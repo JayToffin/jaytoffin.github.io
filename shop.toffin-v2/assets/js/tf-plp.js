@@ -343,11 +343,25 @@
 	});
 
 	/* ---------- urutkan ---------- */
-	var sortEl = document.querySelector('[data-tf-plp-sort]');
-	sortEl.addEventListener('change', function () { state.sort = sortEl.value; apply(); });
+	/* Urutkan: dropdown kustom (tombol + panel; markup di product-list.html, gaya di product-list.css) */
+	var sortDd = document.querySelector('[data-tf-plp-sortdd]');
+	var sortBtn = sortDd.querySelector('.tf-sort__btn');
+	var sortVal = sortDd.querySelector('[data-sort-val]');
+	var sortOpts = [].slice.call(sortDd.querySelectorAll('[data-sort]'));
+	function sortOpen(open) { sortDd.classList.toggle('is-open', open); sortBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+	function setSort(key) {
+		var hit = null;
+		sortOpts.forEach(function (o) { var on = o.getAttribute('data-sort') === key; o.setAttribute('aria-selected', on ? 'true' : 'false'); if (on) hit = o; });
+		if (!hit) return;   /* kunci tak dikenal (mis. ?sort= lama): biarkan pilihan berjalan */
+		state.sort = key; sortVal.textContent = hit.textContent.trim();
+	}
+	sortBtn.addEventListener('click', function () { sortOpen(!sortDd.classList.contains('is-open')); });
+	sortOpts.forEach(function (o) { o.addEventListener('click', function () { setSort(o.getAttribute('data-sort')); sortOpen(false); apply(); }); });
+	document.addEventListener('click', function (e) { if (!sortDd.contains(e.target)) sortOpen(false); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sortOpen(false); });
 	/* urutan awal dari URL, mis. product-list.html?sort=terbaru (link "Lihat Semua Produk" di homepage) */
 	var urlSort = new URLSearchParams(location.search).get('sort');
-	if (urlSort && sortEl.querySelector('option[value="' + urlSort + '"]')) { sortEl.value = urlSort; state.sort = urlSort; }
+	if (urlSort) setSort(urlSort);
 
 	/* ---------- drawer filter (ponsel) ---------- */
 	var backdrop = document.querySelector('[data-tf-plp-backdrop]');

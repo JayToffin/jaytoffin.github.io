@@ -113,33 +113,49 @@
 .tf-plp__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 11px; border: 1px solid #f3c48f; border-radius: 999px; background: var(--tf-orange-soft); color: var(--tf-orange-dark); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 .tf-plp__tag .tf-i { width: 14px; height: 14px; }
 .tf-plp__tag:hover { background: #ffe9d1; }
-/* Urutkan: pil terpadu — ikon sort oranye + label redup + nilai oranye gelap, dipisah garis halus;
-   select-nya polos (tanpa border sendiri), ring fokus tampil di pil lewat :focus-within.
+/* Urutkan versi <select> polos: masih dipakai flashsale.html (data-fs-sort); PLP sendiri kini pakai .tf-sort di bawah.
    margin bawah 0: label Bootstrap mewarisi .5rem, Urutkan jadi naik 4 px */
-.tf-plp__sort {
-	display: flex; align-items: center; margin: 0 0 0 auto;
-	min-height: 40px; padding-left: 14px;
-	border: 1px solid var(--tf-line); border-radius: 999px; background: #fff;
-	font-size: 13.5px; color: var(--tf-muted); white-space: nowrap; cursor: pointer;
+.tf-plp__sort { display: flex; align-items: center; gap: 8px; margin: 0 0 0 auto; font-size: 13.5px; color: var(--tf-muted); white-space: nowrap; }
+.tf-plp__select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d7588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6l6-6'/></svg>") no-repeat right 12px center; color: var(--tf-ink); font: inherit; font-size: 13.5px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tf-plp__select:focus { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
+/* Urutkan: dropdown kustom (tombol + panel, tf-plp.js) menggantikan <select>,
+   karena menu <select> bawaan tidak bisa digaya. Panel: kartu putih membulat dengan
+   bayangan lembut, muncul dengan animasi turun; opsi aktif oranye gelap + centang */
+.tf-sort { position: relative; margin-left: auto; }
+.tf-plp__filterbtn { margin-left: auto; }
+.tf-plp__filterbtn + .tf-sort { margin-left: 0; }
+.tf-sort__btn {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px 8px 14px;
+	border: 1px solid var(--tf-line); border-radius: 10px; background: #fff;
+	font: inherit; font-size: 13.5px; color: var(--tf-muted); white-space: nowrap; cursor: pointer;
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
-.tf-plp__sort::before {
-	content: ""; flex: none; width: 16px; height: 16px; margin-right: 7px;
-	background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f8941f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 9l4-4l4 4'/><path d='M7 5v14'/><path d='M21 15l-4 4l-4-4'/><path d='M17 19V5'/></svg>") center / contain no-repeat;
+.tf-sort__btn:hover { border-color: #dcdfe3; box-shadow: var(--tf-shadow-hover); }
+.tf-sort.is-open .tf-sort__btn { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .16); }
+.tf-sort__ico { width: 17px; height: 17px; color: var(--tf-orange); }
+.tf-sort__val { color: var(--tf-ink); font-weight: 800; }
+.tf-sort__chev { width: 15px; height: 15px; transition: transform .22s ease; }
+.tf-sort.is-open .tf-sort__chev { transform: rotate(180deg); }
+.tf-sort__menu {
+	position: absolute; right: 0; top: calc(100% + 8px); z-index: 120;
+	min-width: 212px; padding: 6px; background: #fff;
+	border: 1px solid var(--tf-line); border-radius: 14px;
+	box-shadow: 0 14px 38px rgba(20, 23, 40, .16);
+	opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right;
+	pointer-events: none; visibility: hidden;
+	transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
-.tf-plp__sort:hover { border-color: rgba(248, 148, 31, .55); box-shadow: 0 2px 12px rgba(248, 148, 31, .16); }
-.tf-plp__sort:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
-.tf-plp__filterbtn { margin-left: auto; }
-.tf-plp__filterbtn + .tf-plp__sort { margin-left: 0; }
-.tf-plp__select {
-	min-height: 38px; margin-left: 9px; padding: 8px 34px 8px 11px;
-	border: 0; border-left: 1px solid var(--tf-line); border-radius: 0 999px 999px 0;
-	background: transparent url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23e07c0c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6l6-6'/></svg>") no-repeat right 13px center;
-	color: var(--tf-orange-dark); font: inherit; font-size: 13.5px; font-weight: 800;
-	-webkit-appearance: none; appearance: none; cursor: pointer;
+.tf-sort.is-open .tf-sort__menu { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.tf-sort__opt {
+	display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+	padding: 10px 12px; border: 0; border-radius: 9px; background: none;
+	font: inherit; font-size: 13.5px; font-weight: 600; color: var(--tf-ink); text-align: left; cursor: pointer;
+	transition: background .15s ease, color .15s ease;
 }
-.tf-plp__select:focus { outline: none; box-shadow: none; }
-.tf-plp__select option { color: var(--tf-ink); font-weight: 600; }   /* daftar pilihan tetap gelap & terbaca */
+.tf-sort__opt:hover, .tf-sort__opt:focus-visible { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
+.tf-sort__opt .tf-i { width: 16px; height: 16px; flex: none; color: var(--tf-orange); opacity: 0; transform: scale(.6); transition: opacity .16s ease, transform .16s ease; }
+.tf-sort__opt[aria-selected="true"] { color: var(--tf-orange-dark); font-weight: 800; }
+.tf-sort__opt[aria-selected="true"] .tf-i { opacity: 1; transform: none; }
 .tf-plp__filterbtn { display: none; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff; color: var(--tf-ink); font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
 .tf-plp__filterbtn .tf-i { width: 18px; height: 18px; }
 .tf-plp__filterbtn .tf-plp__badge { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--tf-orange); color: #fff; font-size: 11px; font-weight: 400; line-height: 1; text-align: center; }
@@ -201,9 +217,8 @@
 @media (max-width: 575.98px) {
 	.tf-plp { padding-top: 12px; }
 	.tf-plp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.tf-plp__sort span { display: none; }
-	.tf-plp__sort { padding-left: 12px; }
-	.tf-plp__select { margin-left: 0; border-left: 0; padding-left: 5px; }   /* tanpa label: ikon langsung bertemu nilai, garis pemisah disembunyikan */
+	.tf-sort__lab { display: none; }   /* ponsel: ikon langsung bertemu nilai aktif */
+	.tf-plp__sort span { display: none; }   /* versi <select> di flashsale.html */
 	.tf-plp__toolbar { gap: 8px; }
 	.tf-plp__head { flex-basis: 100%; }   /* judul satu baris penuh, tombol Filter + Urutkan di baris berikutnya */
 	.tf-plp__title { font-size: 18px; }
