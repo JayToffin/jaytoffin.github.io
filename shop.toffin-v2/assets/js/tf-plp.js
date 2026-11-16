@@ -104,7 +104,6 @@
 		var s = state.sort;
 		if (s === 'termurah') list.sort(function (a, b) { return a.price - b.price; });
 		else if (s === 'termahal') list.sort(function (a, b) { return b.price - a.price; });
-		else if (s === 'terlaris') list.sort(function (a, b) { return b.sold - a.sold; });
 		else if (s === 'terbaru') list.sort(function (a, b) { return b.id - a.id; });
 		state.list = list; state.shown = 0;
 		grid.innerHTML = '';
@@ -302,7 +301,16 @@
 		if (t) { t.parentElement.classList.toggle('is-open'); return; }
 		if (e.target.closest('[data-tf-filter-reset]')) { resetAll(); return; }
 		var more = e.target.closest('[data-tf-filter-more]');
-		if (more) { more.parentElement.querySelectorAll('.tf-filter__opt[hidden]').forEach(function (o) { o.hidden = false; }); more.remove(); }
+		if (more) {   /* toggle: Lihat semua brand ⇄ Tampilkan lebih sedikit; opsi ekstra yang tercentang tetap terlihat saat diringkas */
+			var expand = !more.classList.contains('is-less');
+			more.classList.toggle('is-less', expand);
+			if (!more.getAttribute('data-label')) more.setAttribute('data-label', more.textContent);
+			more.parentElement.querySelectorAll('.tf-filter__opt').forEach(function (o) {
+				if (expand) { if (o.hidden) { o.hidden = false; o.setAttribute('data-xtra', ''); } }
+				else if (o.hasAttribute('data-xtra')) { var i = o.querySelector('input'); o.hidden = !(i && i.checked); }
+			});
+			more.textContent = expand ? 'Tampilkan lebih sedikit' : more.getAttribute('data-label');
+		}
 	});
 	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
 		inp.addEventListener('change', function () { syncFromInputs(); apply(); });
@@ -337,7 +345,7 @@
 	/* ---------- urutkan ---------- */
 	var sortEl = document.querySelector('[data-tf-plp-sort]');
 	sortEl.addEventListener('change', function () { state.sort = sortEl.value; apply(); });
-	/* urutan awal dari URL, mis. product-list.html?sort=terlaris (link "Lihat Semua Produk" di homepage) */
+	/* urutan awal dari URL, mis. product-list.html?sort=terbaru (link "Lihat Semua Produk" di homepage) */
 	var urlSort = new URLSearchParams(location.search).get('sort');
 	if (urlSort && sortEl.querySelector('option[value="' + urlSort + '"]')) { sortEl.value = urlSort; state.sort = urlSort; }
 

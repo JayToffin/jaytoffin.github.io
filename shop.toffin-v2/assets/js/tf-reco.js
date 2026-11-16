@@ -42,7 +42,7 @@
 		promo:      function () { return P.filter(function (p) { return p.old; }).slice(0, 7); }                 /* hanya diskon, 7 */
 	};
 	/* "Lihat Semua Produk" ikut tab: urutan yang dikenali product-list.html (?sort=) */
-	var MORE = { terpopuler: 'product-list.html?sort=terlaris', terbaru: 'product-list.html?sort=terbaru' };
+	var MORE = { terbaru: 'product-list.html?sort=terbaru' };   /* terpopuler: tanpa ?sort — urutan Terlaris sudah dihapus dari PLP */
 
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
