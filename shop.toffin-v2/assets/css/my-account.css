@@ -1,16 +1,16 @@
 /* =====================================================================
-   My Account — sidebar rebuild (Toffin orange #F8941F)
+   My Account — sidebar rebuild (oranye Toffin lewat token --tf-orange)
    Scoped under .ta so it doesn't affect other pages.
    Keeps the existing Bootstrap tab panes/JS; only relayouts + restyles.
    ===================================================================== */
 .ta {
-  --oj: #F8941F;
-  --oj-d: #e07c0c;
-  --oj-soft: #fff4e7;
-  --ink: #212121;
+  --oj: var(--tf-orange);
+  --oj-d: var(--tf-orange-dark);
+  --oj-soft: var(--tf-orange-soft);
+  --ink: var(--tf-ink);
   --body: #3f4351;
   --muted: #8a90a0;
-  --line: #e5e7e9;
+  --line: var(--tf-line);
   font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   display: flex;
   align-items: flex-start;
@@ -44,7 +44,7 @@
   flex: none;
   width: 50px; height: 50px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #F8941F, #ff6a3d);
+  background: linear-gradient(135deg, var(--tf-orange), #ff6a3d);
   color: #fff;
   display: grid; place-items: center;
   font-weight: 800; font-size: 18px;
@@ -83,7 +83,7 @@
   transition: background .15s ease, color .15s ease;
 }
 /* ikon menu: <svg class="tf-i ta-menu__ico"> di markup (sprite Tabler, langkah 8); dulu ::before dengan glyph ikon-font */
-.ta-menu .nav-link .ta-menu__ico { width: 20px; height: 20px; color: #9aa0ab; flex: none; }
+.ta-menu .nav-link .ta-menu__ico { width: 20px; height: 20px; color: var(--tf-muted-2); flex: none; }
 .ta-menu .nav-link:hover { background: #f6f7f9; color: var(--ink); text-decoration: none; }
 .ta-menu .nav-link.active { background: var(--oj-soft); color: var(--oj-d); font-weight: 800; }
 .ta-menu .nav-link.active .ta-menu__ico { color: var(--oj); }
@@ -197,7 +197,7 @@
 .acc-search { position:relative; }
 .acc-search input { width:100%; min-width:230px; border:1px solid var(--line); border-radius:9px; padding:10px 14px 10px 38px; font-size:13.5px; outline:none; }
 .acc-search input:focus { border-color:var(--oj); box-shadow:0 0 0 3px rgba(248,148,31,.15); }
-.acc-search .tf-i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#9aa0ab; font-size:13px; }
+.acc-search .tf-i { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--tf-muted-2); font-size:13px; }
 
 /* ---- Cards ---- */
 .acc-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px; }
@@ -208,7 +208,7 @@
 /* ---- Profil ---- */
 .pf-top { display:flex; align-items:center; gap:18px; padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:20px; }
 .pf-photo { position:relative; flex:none; }
-.pf-photo .av { width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,#F8941F,#ff6a3d); color:#fff; display:grid; place-items:center; font-size:30px; font-weight:800; }
+.pf-photo .av { width:84px; height:84px; border-radius:50%; background:linear-gradient(135deg,var(--tf-orange),#ff6a3d); color:#fff; display:grid; place-items:center; font-size:30px; font-weight:800; }
 .pf-photo .cam { position:absolute; right:-2px; bottom:-2px; width:30px; height:30px; border-radius:50%; background:#fff; border:1px solid var(--line); display:grid; place-items:center; color:var(--oj-d); cursor:pointer; }
 .pf-top__info h4 { font-size:18px; font-weight:800; color:var(--ink); margin:0 0 4px; }
 .pf-top__info p { font-size:13px; color:var(--muted); margin:0; }
@@ -219,7 +219,7 @@
 .pf-form .frow input:focus { border-color:var(--oj); box-shadow:0 0 0 3px rgba(248,148,31,.15); outline:none; }
 .pf-actions { display:flex; gap:10px; margin-top:18px; }
 .verif-badge { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:100px; }
-.verif-badge--pending { background:#fff4e7; color:var(--oj-d); }
+.verif-badge--pending { background:var(--tf-orange-soft); color:var(--oj-d); }
 .verif-badge--ok { background:#e7f6ec; color:#1a8a44; }
 .upload-box { border:1.5px dashed #cfd3da; border-radius:10px; padding:22px; text-align:center; color:var(--muted); font-size:13px; cursor:pointer; transition:border-color .18s,background .18s; }
 .upload-box:hover { border-color:var(--oj); background:var(--oj-soft); }
@@ -234,7 +234,7 @@
 
 /* ---- Balance / wallet hero cards ---- */
 .bal-card { border-radius:14px; padding:22px 24px; color:#fff; position:relative; overflow:hidden; }
-.bal-card--points { background:linear-gradient(120deg,#F8941F,#ff5f2e); }
+.bal-card--points { background:linear-gradient(120deg,var(--tf-orange),#ff5f2e); }
 .bal-card--credit { background:linear-gradient(120deg,#2b2f45,#494f74); }
 .bal-card--service { background:linear-gradient(120deg,#0f9d8f,#12b3a3); }
 .bal-card::after { content:""; position:absolute; right:-30px; top:-30px; width:150px; height:150px; border-radius:50%; background:rgba(255,255,255,.12); }
@@ -271,7 +271,7 @@
 .prod-card__media img { width:100%; height:100%; object-fit:contain; padding:10px; }
 .prod-card__wish { position:absolute; top:8px; right:8px; width:30px; height:30px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.14); display:grid; place-items:center; color:#e0300f; font-size:13px; cursor:pointer; }
 .prod-card__body { padding:10px 11px 12px; display:flex; flex-direction:column; gap:5px; flex:1; }
-.prod-card__name { font-size:13px; color:#31353b; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:35px; }
+.prod-card__name { font-size:13px; color:var(--tf-body); line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:35px; }
 .prod-card__price { font-size:15px; font-weight:800; color:var(--ink); }
 .prod-card__cart { margin-top:auto; padding-top:8px; }
 .prod-card__cart .acc-btn { width:100%; justify-content:center; padding:8px; font-size:12.5px; }
@@ -347,7 +347,8 @@
    Langkah 7 (2026-09-30): halaman ini tidak lagi memuat style.css / custom.css.
    Di bawah ini pengganti kelas tema lama yang masih dipakai markup, nilainya
    disalin dari style.css (.ftco-section, .hero-wrap.hero-bread, .bread) dan
-   custom.css (.tab-myaccount, .point-datepicker, .text-orange, .text-red, .reset-fil).
+   custom.css (.tab-myaccount, .point-datepicker, .reset-fil).
+   .text-orange/.text-red lama dihapus saat audit pewarnaan 2026-11-16: tidak dipakai markup halaman ini.
    ===================================================================== */
 .ta-section { padding: 1rem 0 9em; position: relative; }          /* .ftco-section.pt-3 */
 @media (max-width: 767.98px) { .ta-section { padding-bottom: 2em; } }
@@ -364,6 +365,4 @@
 :where(.ta) a:hover { color: #ff933b; }
 .tab-myaccount { flex-wrap: nowrap; white-space: nowrap; overflow: auto; background: white; border-radius: 15px; border: solid 1px #e9e9e9; padding: 10px; }
 .point-datepicker { height: 44px !important; border-radius: 5px; }
-.text-orange { color: #FFA500; font-weight: bold; }
-.text-red { color: #FF0000; font-weight: bold; }
 @media only screen and (max-width: 767px) { .reset-fil { width: 100%; } }

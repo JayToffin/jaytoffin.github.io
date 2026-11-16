@@ -14,8 +14,8 @@
    ===================================================================== */
 
 :root {
-	--fs-danger: #ef4444;
-	--fs-primary: #f8941f;
+	--fs-danger: var(--tf-red);
+	--fs-primary: var(--tf-orange);
 	--fs-primary-dark: #f96d00;
 	--fs-text: #111;
 	--tf-card-radius: 14px;              /* sudut kartu produk */
@@ -44,7 +44,7 @@
 .swiper-button-next::after, .swiper-button-prev::after {
 	font-size: var(--swiper-navigation-size);
 	font-weight: 700;
-	color: #111827;
+	color: var(--tf-dark);
 }
 .swiper-button-next:hover, .swiper-button-prev:hover {
 	background: #ffffff;
@@ -53,7 +53,7 @@
 	transform: translateY(-2px);
 }
 .swiper-button-next:hover::after, .swiper-button-prev:hover::after {
-	color: #f8941f;
+	color: var(--tf-orange);
 }
 .swiper-button-next:focus-visible, .swiper-button-prev:focus-visible {
 	outline: none;
@@ -222,7 +222,7 @@
 .fs-price-old { display: block; margin-top: 2px; font-size: 12px; color: rgba(0, 0, 0, .55); text-decoration: line-through; }
 .fs-qty { display: block; margin-top: 2px; font-size: 11.5px; color: var(--tf-muted); }
 /* info kedaluwarsa di kartu flash sale (merah, ikon jam) — sama dengan .pd-perks__exp di detail produk */
-.fs-exp { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; color: #b91c1c; font-size: 11.5px; font-weight: 600; line-height: 1.3; }
+.fs-exp { display: flex; align-items: center; gap: 4px; margin: 6px 0 0; color: var(--tf-red-dark); font-size: 11.5px; font-weight: 600; line-height: 1.3; }
 .fs-exp .tf-i { flex: none; width: 13px; height: 13px; }
 /* tombol Add to cart: selalu di dasar kartu, tinggi 36 px, teks 13/600, hover = garis oranye */
 .fs-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 10px; }

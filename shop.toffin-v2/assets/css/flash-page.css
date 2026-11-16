@@ -27,9 +27,9 @@
 .tf-fsp__tab-t { min-width: 0; display: grid; gap: 1px; }
 .tf-fsp__tab-t strong { font-size: 14px; font-weight: 800; line-height: 1.2; }
 .tf-fsp__tab-t small { color: var(--tf-muted); font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tf-fsp__tab.is-on { border-color: var(--tf-orange); background: #fffaf4; box-shadow: inset 0 0 0 1px var(--tf-orange); }
+.tf-fsp__tab.is-on { border-color: var(--tf-orange); background: #fffaf3; box-shadow: inset 0 0 0 1px var(--tf-orange); }
 .tf-fsp__tab.is-on .tf-fsp__tab-ico { background: var(--tf-orange); color: #fff; }
-.tf-fsp__tab[data-fs-tab="fs-live"] .tf-fsp__tab-ico::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: #ef4444; animation: tfBlink 1.2s steps(1, end) infinite; }
+.tf-fsp__tab[data-fs-tab="fs-live"] .tf-fsp__tab-ico::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--tf-red); animation: tfBlink 1.2s steps(1, end) infinite; }
 .tf-fsp__panel[hidden] { display: none; }
 
 /* toolbar: pencarian di dalam flash sale (kolom "Search..." produksi) */
@@ -37,7 +37,7 @@
 .tf-fsp__search:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
 .tf-fsp__search .tf-i { flex: none; width: 16px; height: 16px; color: var(--tf-muted); }
 .tf-fsp__search input { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; outline: 0; background: transparent; color: var(--tf-ink); font: inherit; font-size: 13.5px; }
-.tf-fsp__search input::placeholder { color: #9aa0ad; }
+.tf-fsp__search input::placeholder { color: var(--tf-muted-2); }
 .tf-fsp .tf-fsp__search ~ .tf-plp__sort { margin-left: 0; }
 
 .tf-plp__empty a { color: var(--tf-orange-dark); font-weight: 700; }
@@ -52,7 +52,7 @@
 .fs-btn-remind { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1px solid var(--tf-orange); background: #fff; color: var(--tf-orange-dark); cursor: pointer; }
 .fs-btn-remind .tf-i { width: 16px; height: 16px; }
 .fs-btn-remind:hover { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
-.fs-btn-remind.is-on { border-color: #16a34a; background: #f0faf3; color: #166534; }
+.fs-btn-remind.is-on { border-color: var(--tf-green); background: #f0faf3; color: #166534; }
 .tf-fsp__soon-foot { position: relative; z-index: 1; display: flex; align-items: flex-start; gap: 8px; margin: 16px 0 0; color: var(--tf-muted); font-size: 12.5px; line-height: 1.5; }
 .tf-fsp__soon-foot .tf-i { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--tf-orange-dark); }
 .tf-fsp__soon-foot b { color: var(--tf-ink); }

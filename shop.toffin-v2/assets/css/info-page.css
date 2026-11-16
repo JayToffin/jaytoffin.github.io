@@ -4,13 +4,13 @@
    ===================================================================== */
 
 .ip {
-	--ip-orange: #f8941f;
-	--ip-orange-dark: #e07c0c;
-	--ip-orange-soft: #fff4e7;
-	--ip-ink: #212121;
-	--ip-body: #31353b;
-	--ip-muted: #6d7588;
-	--ip-line: #e5e7e9;
+	--ip-orange: var(--tf-orange);
+	--ip-orange-dark: var(--tf-orange-dark);
+	--ip-orange-soft: var(--tf-orange-soft);
+	--ip-ink: var(--tf-ink);
+	--ip-body: var(--tf-body);
+	--ip-muted: var(--tf-muted);
+	--ip-line: var(--tf-line);
 
 	display: block;
 	color: var(--ip-body);

@@ -115,10 +115,10 @@
 	color: var(--tf-orange-dark); font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
 	transition: background .2s ease, color .2s ease;
 }
-.tf-favguest__reg:hover, .tf-rguest__reg:hover { background: #fff4e6; color: var(--tf-orange-dark); text-decoration: none; }
+.tf-favguest__reg:hover, .tf-rguest__reg:hover { background: var(--tf-orange-soft); color: var(--tf-orange-dark); text-decoration: none; }
 /* belum login (2026-11-03, Rendi): kedua kartu ringkas satu baris & tidak melar setinggi kolom */
 .tf-favguest, .tf-rguest { flex: 0 0 auto; align-self: stretch; }   /* stretch: lebar penuh kolom (start membuat kartu menyusut selebar isi) */
-.tf-favin { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: 6px 14px 14px; border: 1px solid #ffd6d6; border-radius: 10px; background: linear-gradient(120deg, #fff1f1 0%, #fff 70%); }
+.tf-favin { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; padding: 6px 14px 14px; border: 1px solid #ffd6d6; border-radius: 10px; background: linear-gradient(120deg, var(--tf-red-soft) 0%, #fff 70%); }
 /* baris judul = pita kepala seperti baris tab Toffin Rewards: inset kiri-kanan 14px, tinggi 44px, garis bawah; isi di bawahnya
    juga ber-inset 14px, jadi kedua kartu sejajar (Rendi 2026-11-06) */
 .tf-favin__row { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; column-gap: 10px; min-height: 44px; margin: 0 -14px; padding: 0 14px 6px; border-bottom: 1px solid #ffd6d6; }
@@ -232,7 +232,7 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 /* Rewards belum login: kartu ajakan masuk */
 /* kartu tamu dibuat ringkas (ikon & teks sebaris, tombol di bawah) supaya lebih pendek dari versi login;
    tinggi kotak Rewards lalu ditentukan versi login (lihat .tf-rstates), tanpa ruang kosong berlebih */
-.tf-rguest { flex: 1; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "ico txt act"; align-items: center; align-content: center; column-gap: 12px; row-gap: 12px; padding: 12px 16px; border: 1px dashed #f3c48f; border-radius: 10px; background: #fffaf4; }
+.tf-rguest { flex: 1; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: "ico txt act"; align-items: center; align-content: center; column-gap: 12px; row-gap: 12px; padding: 12px 16px; border: 1px dashed var(--tf-orange-line); border-radius: 10px; background: #fffaf3; }
 .tf-rguest__ico { grid-area: ico; }
 .tf-rguest__txt { grid-area: txt; }
 .tf-rguest__act { grid-area: act; }
@@ -535,7 +535,7 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-bcard__more { display: inline-flex; align-items: center; justify-content: center; border-color: transparent; background: #f3f4f6; color: #4b5260; font-size: 11.5px; font-weight: 700; letter-spacing: -.02em; }   /* datar tanpa garis: tidak terbaca sebagai tombol */
 /* harga: baris label "Mulai dari" + pil hemat terbesar, lalu harga paket termurah */
 .tf-bcard__label { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 2px; color: var(--tf-muted); font-size: 11.5px; line-height: 1.3; }
-.tf-bcard__save { flex: none; padding: 1px 7px; border-radius: 999px; background: #e8f7ee; color: #15803d; font-size: 11px; font-weight: 700; }
+.tf-bcard__save { flex: none; padding: 1px 7px; border-radius: 999px; background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 700; }
 .tf-home .tf-carousel .swiper-container-product { padding: 4px 3px; }
 
 /* ---------- FLASH SALE FRAME (.tf-flash) ---------- */

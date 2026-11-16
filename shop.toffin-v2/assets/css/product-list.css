@@ -35,7 +35,7 @@
 .tf-filter__group { border-bottom: 1px solid var(--tf-line); }
 .tf-filter__group:last-child { border-bottom: 0; }
 .tf-filter__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 0 0; border: 0; background: transparent; color: #080808; font: inherit; font-size: 14px; font-weight: 800; line-height: 18px; cursor: pointer; }
-.tf-filter__toggle .tf-i { width: 16px; height: 16px; color: #31353b; transition: transform .2s ease; }
+.tf-filter__toggle .tf-i { width: 16px; height: 16px; color: var(--tf-body); transition: transform .2s ease; }
 .tf-filter__group.is-open .tf-filter__toggle .tf-i { transform: rotate(180deg); }
 .tf-filter__body { display: none; padding: 12px 0 6px; }
 .tf-filter__group.is-open .tf-filter__body { display: block; }
@@ -63,15 +63,15 @@
 }
 .tf-filter__opt:has(input:checked) { color: var(--tf-ink); font-weight: 600; }   /* label tercentang lebih tegas */
 .tf-filter__opt input:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(248, 148, 31, .25); }
-.tf-filter__n { margin-left: auto; padding-left: 6px; color: #9aa0ad; font-size: 11px; }
+.tf-filter__n { margin-left: auto; padding-left: 6px; color: var(--tf-muted-2); font-size: 11px; }
 /* ---------- pohon kategori (tf-plp.js): induk + panah sub, tiga keadaan, cari ---------- */
 .tf-filter__opt input:indeterminate { border-color: var(--tf-orange); background: var(--tf-orange) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round'><path d='M6 12h12'/></svg>") center / 11px no-repeat; }
 .tf-filter__opt:has(input:indeterminate) { color: var(--tf-ink); font-weight: 600; }
-.tf-cat__q { display: flex; align-items: center; gap: 7px; height: 34px; margin: 0 0 8px; padding: 0 10px; border: 1px solid var(--tf-line); border-radius: 8px; background: #fafbfc; color: #9aa0ad; transition: border-color .15s ease, box-shadow .15s ease; }
+.tf-cat__q { display: flex; align-items: center; gap: 7px; height: 34px; margin: 0 0 8px; padding: 0 10px; border: 1px solid var(--tf-line); border-radius: 8px; background: #fafbfc; color: var(--tf-muted-2); transition: border-color .15s ease, box-shadow .15s ease; }
 .tf-cat__q:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); background: #fff; }
 .tf-cat__q .tf-i { flex: none; width: 15px; height: 15px; }
 .tf-cat__q input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 12.5px; color: var(--tf-ink); }
-.tf-cat__q input::placeholder { color: #9aa0ad; }
+.tf-cat__q input::placeholder { color: var(--tf-muted-2); }
 .tf-cat__node[hidden], .tf-cat__sub[hidden] { display: none !important; }
 .tf-cat__node.is-more { display: none; }
 .tf-cat.is-all .tf-cat__node.is-more, .tf-cat.is-search .tf-cat__node.is-more, .tf-cat__node.is-more.is-sel { display: block; }
@@ -97,7 +97,7 @@
 .tf-filter__price:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
 .tf-filter__rp { flex: none; display: grid; place-items: center; width: 43px; background: #f3f4f5; color: rgba(49, 53, 59, .68); font-size: 14px; font-weight: 800; }
 .tf-filter__price input { flex: 1 1 auto; min-width: 0; padding: 0 10px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--tf-ink); }
-.tf-filter__price input::placeholder { color: #9aa0ad; }
+.tf-filter__price input::placeholder { color: var(--tf-muted-2); }
 .tf-filter__apply { display: none; }   /* hanya di drawer ponsel */
 
 /* ---------- banner di atas daftar produk ---------- */
@@ -110,7 +110,7 @@
 .tf-plp__toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .tf-plp__active { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 .tf-plp__active:empty { display: none; }
-.tf-plp__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 11px; border: 1px solid #f3c48f; border-radius: 999px; background: var(--tf-orange-soft); color: var(--tf-orange-dark); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.tf-plp__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 11px; border: 1px solid var(--tf-orange-line); border-radius: 999px; background: var(--tf-orange-soft); color: var(--tf-orange-dark); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 .tf-plp__tag .tf-i { width: 14px; height: 14px; }
 .tf-plp__tag:hover { background: #ffe9d1; }
 /* Urutkan versi <select> polos: masih dipakai flashsale.html (data-fs-sort); PLP sendiri kini pakai .tf-sort di bawah.
@@ -185,7 +185,7 @@
 .tf-plp__sentinel { height: 1px; }
 .tf-plp__status { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 0 6px; color: var(--tf-muted); font-size: 13.5px; text-align: center; }
 /* spinner kecil di depan teks saat memuat batch berikutnya */
-.tf-plp__status.is-loading [data-tf-plp-status-text]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 8px -3px 0; border: 2px solid #f3c48f; border-top-color: var(--tf-orange); border-radius: 50%; animation: tf-spin .8s linear infinite; }
+.tf-plp__status.is-loading [data-tf-plp-status-text]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 8px -3px 0; border: 2px solid var(--tf-orange-line); border-top-color: var(--tf-orange); border-radius: 50%; animation: tf-spin .8s linear infinite; }
 @keyframes tf-spin { to { transform: rotate(360deg); } }
 .tf-plp__more { display: none; }
 .tf-plp__status.is-manual .tf-plp__more { display: inline-flex; }

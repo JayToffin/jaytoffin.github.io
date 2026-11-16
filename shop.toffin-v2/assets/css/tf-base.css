@@ -16,6 +16,25 @@
 	--tf-line: #e5e7e9;
 	--tf-bg: #ffffff;
 	--tf-card: #ffffff;
+	/* Warna semantik lintas halaman (audit pewarnaan 2026-11-16) — pakai lewat var(), jangan tulis hex-nya langsung.
+	   hijau = sukses/stok/gratis · red = error/destruktif · sale = diskon & harga coret · amber = peringatan/pending
+	   dark = permukaan gelap (toast, plat kurir, kartu sambutan) · on-dark = teks terang di atas permukaan gelap
+	   muted-2 = placeholder/disabled/label kecil · orange-line = border oranye muda (chip, tag, kartu tamu) */
+	--tf-green: #16a34a;
+	--tf-green-dark: #15803d;
+	--tf-green-soft: #e8f7ee;
+	--tf-red: #ef4444;
+	--tf-red-dark: #b91c1c;
+	--tf-red-soft: #fff1f1;
+	--tf-sale: #d6453d;
+	--tf-sale-soft: #fdecea;
+	--tf-amber: #d97706;
+	--tf-amber-dark: #b45309;
+	--tf-amber-soft: #fffbeb;
+	--tf-dark: #111827;
+	--tf-on-dark: #e5e7eb;
+	--tf-muted-2: #9aa0ad;
+	--tf-orange-line: #f4c48a;
 	--tf-radius: 8px;
 	--tf-radius-sm: 6px;
 	--tf-shadow: 0 1px 5px rgba(0, 0, 0, .05);
