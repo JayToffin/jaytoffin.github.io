@@ -21,7 +21,7 @@
 			'<div class="tf-vc tf-vc--' + v.type + ' tf-vc--hero"><div class="tf-vc__stub"><strong>' + esc(v.big) + '</strong><span>' + esc(v.unit) + '</span></div>' +
 			'<div class="tf-vc__body"><h3 class="tf-vc__title">' + esc(v.title) + '</h3><p class="tf-vc__terms">' + esc(v.desc) + '</p>' +
 			'<div class="tf-vc__foot"><span class="tf-vc__date">' + ico('i-calendar') + 'Berakhir ' + esc(v.end) + '</span></div></div></div>' +
-			'<h4 class="tf-vd__h">Syarat dan Ketentuan Voucher</h4><ol class="tf-vd__tnc">' +
+			'<h4 class="tf-vd__h">Syarat dan Ketentuan Kupon</h4><ol class="tf-vd__tnc">' +
 			D.tnc.map(function (t) { return '<li><b>' + t[0] + ':</b> ' + t[1] + '</li>'; }).join('') + '</ol>';
 		lastFocus = document.activeElement; dlg.classList.add('is-open'); document.body.classList.add('tf-lock'); $('.tf-dlg__x', dlg).focus();
 	}

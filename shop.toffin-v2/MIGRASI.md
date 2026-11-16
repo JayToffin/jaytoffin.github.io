@@ -1325,6 +1325,12 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Safari lama membuang seluruh aturan). Diuji dengan menghapus semua aturan `:has()` lewat CSSOM: tanpa cadangan hasilnya
     sama dengan foto iPad, dengan cadangan kartu putih normal. Sisa pemakaian `:has()` (hanya penanda pilihan tercentang:
     `.tf-addr`, `.tf-radio`, `.tf-stype`, `.tf-uopt`, filter daftar produk, posisi tombol chat) belum diberi cadangan.
+81. **Voucher → Kupon & tombol Daftar bergaris** (2026-11-13, Rendi). Semua teks yang tampil ke pengguna memakai "kupon"
+    (judul, label, menu akun, ringkasan checkout, pesan kode promo, S&K, `<title>` voucher.html, aria-label slider).
+    Yang sengaja TIDAK diganti: nama file/URL `voucher.html`, `tf-voucher.js`, kelas/ID/atribut `data-*` (`#dlg-voucher`,
+    `data-sum-voucher`, preset slider `vouchers`), kunci data JSON/JS (`"voucher": {...}`, `f.voucher`) — supaya mapping Odoo
+    dan skrip tetap jalan. Homepage: link "Daftar" di kartu tamu Produk Favorit & Toffin Rewards jadi tombol pil bergaris
+    oranye (`.tf-favguest__reg`, `.tf-rguest__reg` di home-modern.css), di ponsel bertumpuk di bawah Masuk selebar tombolnya.
 
 ## Bobot aset lokal `index.html`
 

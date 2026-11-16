@@ -273,7 +273,7 @@
 			(f.ins ? row('Asuransi pengiriman', rp(f.ins)) : '') +
 			row('Biaya packing', rp(f.pack)) +
 			(f.admin ? row('Biaya admin', rp(f.admin)) : '') +
-			(f.voucher ? row('Voucher <b class="tf-od__code">' + esc(f.voucher.code) + '</b>', '−' + rp(f.voucher.amt), 'is-disc') : '') +
+			(f.voucher ? row('Kupon <b class="tf-od__code">' + esc(f.voucher.code) + '</b>', '−' + rp(f.voucher.amt), 'is-disc') : '') +
 			(f.points ? row('Toffin Point', '−' + rp(f.points), 'is-disc') : '');
 		var save = sum.disc + (f.voucher ? f.voucher.amt : 0) + f.points;
 		var tax = o.tax ? '<div class="tf-od__tax">' + ico('i-file-invoice') + '<span><strong>Faktur Pajak</strong><small>' + esc(DATA.tax.name) + ' · NPWP ' + DATA.tax.npwp + '</small><em>' +

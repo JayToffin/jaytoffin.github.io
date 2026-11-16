@@ -260,7 +260,7 @@
 		vBtn.classList.toggle('is-applied', !!(applied && vAmt));
 		vT.innerHTML = applied
 			? '<strong>' + applied.code + (vAmt ? ' · hemat ' + rupiah(vAmt) : '') + '</strong><small>' + (vAmt ? applied.title : 'Syarat Belum Terpenuhi: ' + applied.why) + '</small>'
-			: '<strong>Pakai Voucher atau Kode Promo</strong><small>' + VOUCHERS.filter(function (v) { return !v.expired; }).length + ' voucher tersedia untuk Anda</small>';
+			: '<strong>Pakai Kupon atau Kode Promo</strong><small>' + VOUCHERS.filter(function (v) { return !v.expired; }).length + ' kupon tersedia untuk Anda</small>';
 		$('[data-co-vfsnote]').hidden = !$$('[data-co-item].is-fs:not(.is-off)').length;
 
 		var base = net + ship + ins + pack - vAmt;
@@ -286,7 +286,7 @@
 		setText('[data-sum-ins]', rupiah(ins)); $('[data-sum-ins-row]').hidden = !ins;
 		setText('[data-sum-pack]', rupiah(pack)); $('[data-sum-pack-row]').hidden = !pack;
 		setText('[data-sum-admin]', rupiah(admin)); $('[data-sum-admin-row]').hidden = !pay;
-		setText('[data-sum-voucher]', '−' + rupiah(vAmt)); setText('[data-sum-voucher-lbl]', applied ? 'Voucher ' + applied.code : 'Voucher'); $('[data-sum-voucher-row]').hidden = !vAmt;
+		setText('[data-sum-voucher]', '−' + rupiah(vAmt)); setText('[data-sum-voucher-lbl]', applied ? 'Kupon ' + applied.code : 'Kupon'); $('[data-sum-voucher-row]').hidden = !vAmt;
 		setText('[data-sum-points]', '−' + rupiah(ptsAmt)); $('[data-sum-points-row]').hidden = !ptsAmt;
 		setText('[data-sum-total]', rupiah(total));
 		var save = disc + vAmt + ptsAmt; setText('[data-sum-save-val]', rupiah(save)); $('[data-sum-save]').hidden = !save;
@@ -513,7 +513,7 @@
 		vList.innerHTML = VOUCHERS.map(function (v) {
 			var amt = v.expired ? 0 : v.calc(c), on = applied && applied.code === v.code, off = v.expired || !amt;
 			return '<div class="tf-vcard' + (off && !on ? ' is-off' : '') + '"><span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span><div><p>' + v.title + '</p><small>' + v.desc + ' · <code>' + v.code + '</code></small>' +
-				(v.expired ? '<em>Voucher sudah berakhir</em>' : (!amt ? '<em>' + v.why + '</em>' : '<small style="color:#15803d;font-weight:800">Hemat ' + rupiah(amt) + '</small>')) +
+				(v.expired ? '<em>Kupon sudah berakhir</em>' : (!amt ? '<em>' + v.why + '</em>' : '<small style="color:#15803d;font-weight:800">Hemat ' + rupiah(amt) + '</small>')) +
 				'</div><button type="button" data-v-code="' + v.code + '"' + (off && !on ? ' disabled' : '') + '>' + (on ? 'Lepas' : 'Pakai') + '</button></div>';
 		}).join('');
 	}
@@ -521,16 +521,16 @@
 		code = code.trim().toUpperCase(); if (!code) { msg('Masukkan kode promo.', false); return; }
 		var v = VOUCHERS.filter(function (x) { return x.code === code; })[0];
 		if (!v) { msg('Kode "' + code + '" tidak ditemukan.', false); return; }
-		if (v.expired) { msg('Voucher ' + code + ' sudah berakhir.', false); return; }
+		if (v.expired) { msg('Kupon ' + code + ' sudah berakhir.', false); return; }
 		var amt = v.calc(vctx()); if (!amt) { msg('Belum bisa dipakai: ' + v.why + '.', false); return; }
-		applied = v; msg('Voucher ' + code + ' terpasang, hemat ' + rupiah(amt) + '.', true); recalc(); renderVouchers();
+		applied = v; msg('Kupon ' + code + ' terpasang, hemat ' + rupiah(amt) + '.', true); recalc(); renderVouchers();
 		setTimeout(function () { closeDlg($('#dlg-voucher')); vMsg.hidden = true; }, 700);
 	}
 	vForm.addEventListener('submit', function (e) { e.preventDefault(); applyCode(vInput.value); });
 	vList.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-v-code]'); if (!b || b.disabled) return;
 		var code = b.getAttribute('data-v-code');
-		if (applied && applied.code === code) { applied = null; msg('Voucher ' + code + ' dilepas.', true); recalc(); renderVouchers(); return; }
+		if (applied && applied.code === code) { applied = null; msg('Kupon ' + code + ' dilepas.', true); recalc(); renderVouchers(); return; }
 		applyCode(code);
 	});
 
