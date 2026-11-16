@@ -1,10 +1,10 @@
 /* =====================================================================
    Toffin v2 · tf-reco.js — section "Rekomendasi Untukmu" di homepage.
-   Tab (Untuk Kamu / Terlaris / Promo / Terbaru / Ulasan) mengganti isi grid
+   Tab (Untuk Kamu / Terpopuler / Terbaru / Promo) mengganti isi grid
    dengan daftar berbeda dari katalog contoh di bawah. Kartu = KARTU PRODUK
    GLOBAL (.product + .fs-*), galeri foto diaktifkan lewat tf-sliders.js.
-   Di backend nanti: tiap tab = satu query (rekomendasi, terlaris, promo,
-   terbaru, rating tertinggi); markup kartu tetap sama. Rating & jumlah terjual
+   Di backend nanti: tiap tab = satu query (rekomendasi, terpopuler,
+   terbaru, promo); markup kartu tetap sama. Rating & jumlah terjual
    tidak tampil di kartu (hanya di detail produk); dipakai untuk mengurutkan tab.
    ===================================================================== */
 (function () {
@@ -36,14 +36,13 @@
 
 	function by(key, desc) { return function (a, b) { return desc ? b[key] - a[key] : a[key] - b[key]; }; }
 	var LISTS = {
-		untuk:    function () { return [0, 1, 2, 3, 6, 7, 9, 12, 14, 4].map(function (i) { return P[i]; }); },   /* campuran, 10 */
-		terlaris: function () { return P.slice().sort(by('sold', true)).slice(0, 5); },                       /* 5 */
-		promo:    function () { return P.filter(function (p) { return p.old; }).slice(0, 7); },                 /* hanya diskon, 7 */
-		terbaru:  function () { return P.slice().sort(by('age')).slice(0, 8); },                               /* 8 */
-		ulasan:   function () { return P.slice().sort(function (a, b) { return b.rating - a.rating || b.sold - a.sold; }).slice(0, 4); }   /* 4 */
+		untuk:      function () { return [0, 1, 2, 3, 6, 7, 9, 12, 14, 4].map(function (i) { return P[i]; }); },   /* campuran, 10 */
+		terpopuler: function () { return P.slice().sort(by('sold', true)).slice(0, 5); },                       /* terjual terbanyak, 5 */
+		terbaru:    function () { return P.slice().sort(by('age')).slice(0, 8); },                               /* 8 */
+		promo:      function () { return P.filter(function (p) { return p.old; }).slice(0, 7); }                 /* hanya diskon, 7 */
 	};
 	/* "Lihat Semua Produk" ikut tab: urutan yang dikenali product-list.html (?sort=) */
-	var MORE = { terlaris: 'product-list.html?sort=terlaris', terbaru: 'product-list.html?sort=terbaru' };
+	var MORE = { terpopuler: 'product-list.html?sort=terlaris', terbaru: 'product-list.html?sort=terbaru' };
 
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
