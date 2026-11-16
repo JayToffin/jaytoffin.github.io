@@ -217,7 +217,6 @@
 @media (max-width: 575.98px) {
 	.tf-plp { padding-top: 12px; }
 	.tf-plp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.tf-sort__lab { display: none; }   /* ponsel: ikon langsung bertemu nilai aktif */
 	.tf-plp__sort span { display: none; }   /* versi <select> di flashsale.html */
 	.tf-plp__toolbar { gap: 8px; }
 	.tf-plp__head { flex-basis: 100%; }   /* judul satu baris penuh, tombol Filter + Urutkan di baris berikutnya */
