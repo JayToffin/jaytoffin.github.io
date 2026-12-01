@@ -16,7 +16,7 @@
 	color: var(--ip-body);
 	background: #fff;
 	font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-	font-size: 15px;
+	font-size: 14px;
 	line-height: 1.7;
 }
 
@@ -52,7 +52,7 @@
 	color: var(--ip-ink);
 	margin: 0 0 10px;
 }
-.ip-lead { font-size: 15px; color: var(--ip-muted); margin: 0; max-width: 620px; }
+.ip-lead { font-size: 14px; color: var(--ip-muted); margin: 0; max-width: 620px; }
 
 /* ---------- sticky quick nav ---------- */
 .ip-nav {
@@ -136,7 +136,7 @@
 }
 .ip-p { margin: 0 0 14px; }
 .ip-p:last-child { margin-bottom: 0; }
-.ip-note { font-size: 13.5px; color: var(--ip-muted); margin: 12px 0 0; }
+.ip-note { font-size: 14px; color: var(--ip-muted); margin: 12px 0 0; }
 
 /* ---------- callouts ---------- */
 .ip-callout {
@@ -148,8 +148,8 @@
 	background: #fafbfc;
 	margin: 0 0 8px;
 }
-.ip-callout p { margin: 0; font-size: 14.5px; }
-.ip-callout .tf-i { flex: none; margin-top: 3px; font-size: 15px; color: var(--ip-muted); }
+.ip-callout p { margin: 0; font-size: 14px; }
+.ip-callout .tf-i { flex: none; margin-top: 3px; font-size: 14px; color: var(--ip-muted); }
 .ip-callout--time { background: var(--ip-orange-soft); border-color: #f7e2cb; }
 .ip-callout--time .tf-i { color: var(--ip-orange-dark); }
 .ip-callout--warn { background: #f6f8fb; border-color: #dfe5ee; }
@@ -161,14 +161,14 @@
 	border-radius: 12px;
 	overflow: hidden;
 }
-.ip-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ip-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ip-table th {
 	text-align: left;
 	/* header di-highlight dengan tint oranye, ukuran font disamakan dengan isi */
 	background: var(--ip-orange-soft);
 	color: var(--ip-ink);
 	font-weight: 800;
-	font-size: 14.5px;
+	font-size: 14px;
 	padding: 13px 18px;
 	border-bottom: 1px solid #f0dcc4;
 }
@@ -190,7 +190,7 @@
 	border: 1px solid var(--ip-line);
 	border-radius: 12px;
 }
-.ip-schedule__area { font-weight: 700; color: var(--ip-ink); font-size: 14.5px; }
+.ip-schedule__area { font-weight: 700; color: var(--ip-ink); font-size: 14px; }
 .ip-schedule__area .tf-i { color: var(--ip-orange); margin-right: 8px; }
 .ip-days { display: flex; gap: 6px; flex-wrap: wrap; }
 .ip-day {
@@ -198,7 +198,7 @@
 	border-radius: var(--tf-r-pill);
 	background: var(--ip-orange-soft);
 	color: var(--ip-orange-dark);
-	font-size: 12.5px;
+	font-size: 13px;
 	font-weight: 800;
 	white-space: nowrap;
 }
@@ -214,9 +214,9 @@
 }
 .ip-tier:hover { border-color: #f0d3b4; box-shadow: 0 4px 16px rgba(20, 23, 40, .07); }
 .ip-tier--wide { grid-column: 1 / -1; }
-.ip-tier__price { font-size: 21px; font-weight: 800; color: var(--ip-orange-dark); line-height: 1.2; }
+.ip-tier__price { font-size: 20px; font-weight: 800; color: var(--ip-orange-dark); line-height: 1.2; }
 .ip-tier__lbl {
-	font-size: 10.5px;
+	font-size: 11px;
 	font-weight: 800;
 	letter-spacing: .1em;
 	text-transform: uppercase;
@@ -250,8 +250,8 @@
 	align-items: center;
 	justify-content: center;
 }
-.ip-steps h4 { font-size: 15px; font-weight: 800; color: var(--ip-ink); margin: 3px 0 4px; }
-.ip-steps p { margin: 0; font-size: 14.5px; }
+.ip-steps h4 { font-size: 14px; font-weight: 800; color: var(--ip-ink); margin: 3px 0 4px; }
+.ip-steps p { margin: 0; font-size: 14px; }
 
 /* ---------- help footer card ---------- */
 .ip-help {
@@ -266,7 +266,7 @@
 	background: var(--ip-orange-soft);
 	border: 1px solid #f7e2cb;
 }
-.ip-help h3 { font-size: 17px; font-weight: 800; color: var(--ip-ink); margin: 0 0 4px; }
+.ip-help h3 { font-size: 16px; font-weight: 800; color: var(--ip-ink); margin: 0 0 4px; }
 .ip-help p { margin: 0; font-size: 14px; color: var(--ip-body); }
 .ip-help__btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .ip-btn {
@@ -311,7 +311,7 @@
 	.ip-table td::before {
 		content: attr(data-label);
 		display: block;
-		font-size: 10.5px;
+		font-size: 11px;
 		font-weight: 800;
 		letter-spacing: .08em;
 		text-transform: uppercase;
@@ -338,7 +338,7 @@
 	position: relative;
 	padding-left: 22px;
 	margin-bottom: 10px;
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 1.7;
 }
 .ip-list li:last-child { margin-bottom: 0; }
@@ -369,7 +369,7 @@
 	border-radius: 14px;
 	background: #fafbfc;
 }
-.ip-toc__title { font-size: 15px; font-weight: 800; color: var(--ip-ink); margin: 0 0 14px; }
+.ip-toc__title { font-size: 14px; font-weight: 800; color: var(--ip-ink); margin: 0 0 14px; }
 /* multi-kolom, bukan grid: kolom CSS mengisi ke BAWAH dulu (1-6 kiri, 7-12
    kanan), sedangkan grid mengisi menyamping (1-2, 3-4, ...).
    column-width (bukan column-count) membuat jumlah kolomnya menyesuaikan lebar
@@ -407,7 +407,7 @@
 	border-radius: 10px;
 	background: var(--ip-orange-soft);
 	color: var(--ip-orange-dark);
-	font-size: 15px;
+	font-size: 14px;
 	font-weight: 800;
 }
 
@@ -453,12 +453,12 @@
 	padding: 15px 18px;
 	border: 1px solid var(--ip-line);
 	border-radius: 12px;
-	font-size: 14.5px;
+	font-size: 14px;
 }
 .ip-contact__lbl {
 	flex: none;
 	width: 90px;
-	font-size: 10.5px;
+	font-size: 11px;
 	font-weight: 800;
 	letter-spacing: .08em;
 	text-transform: uppercase;
@@ -478,7 +478,7 @@
 	counter-increment: ip-n;
 	padding-left: 30px;
 	margin-bottom: 9px;
-	font-size: 14.5px;
+	font-size: 14px;
 	line-height: 1.7;
 }
 .ip-ol li:last-child { margin-bottom: 0; }
@@ -502,7 +502,7 @@
 	text-align: center;
 }
 .ip-company p { margin: 0; font-size: 14px; line-height: 1.7; }
-.ip-company__name { font-size: 15px; font-weight: 800; color: var(--ip-ink); margin-bottom: 4px !important; }
+.ip-company__name { font-size: 14px; font-weight: 800; color: var(--ip-ink); margin-bottom: 4px !important; }
 .ip-company a { color: var(--ip-orange-dark); font-weight: 700; text-decoration: none; }
 .ip-company a:hover { text-decoration: underline; }
 
@@ -519,14 +519,14 @@
 	gap: 12px;
 	align-items: flex-start;
 	margin: 0 0 6px;
-	font-size: 15px;
+	font-size: 14px;
 	font-weight: 800;
 	color: var(--ip-ink);
 	line-height: 1.5;
 }
 .ip-qa__n { flex: none; min-width: 22px; font-size: 13px; color: var(--ip-orange-dark); }
 .ip-qa__a { padding-left: 34px; }
-.ip-qa__a p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.7; }
+.ip-qa__a p { margin: 0 0 10px; font-size: 14px; line-height: 1.7; }
 .ip-qa__a p:last-child { margin-bottom: 0; }
 .ip-qa__a .ip-chips { margin-bottom: 0; }
 .ip-toc__c { color: var(--ip-muted); font-weight: 400; }

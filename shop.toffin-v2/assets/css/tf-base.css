@@ -35,10 +35,29 @@
 	--tf-on-dark: #e5e7eb;
 	--tf-muted-2: #9aa0ad;
 	--tf-orange-line: #f4c48a;
-	--tf-radius: 8px;
-	--tf-radius-sm: 6px;
-	--tf-shadow: 0 1px 5px rgba(0, 0, 0, .05);
-	--tf-shadow-hover: 0 4px 16px rgba(0, 0, 0, .12);
+	/* ===== Kulit baru (langkah 4, 2026-12-01): marketplace padat + aksen kaca =====
+	   Skala tipografi (px): 10 · 11 (xs, label kecil) · 12 (sm, meta) · 13 (base, teks utama)
+	   · 14 (md, form & tombol) · 16 (lg, subjudul/harga) · 18 (xl, judul kartu/dialog)
+	   · 20 (judul section) · 22 (judul halaman) · 24–28 (hero/angka besar).
+	   Nilai .5 dan ukuran liar (17/19/21/23/26/30) tidak dipakai lagi. */
+	--tf-fs-xs: 11px;
+	--tf-fs-sm: 12px;
+	--tf-fs-base: 13px;
+	--tf-fs-md: 14px;
+	--tf-fs-lg: 16px;
+	--tf-fs-xl: 18px;
+	--tf-fs-title: 22px;   /* judul halaman, seragam di semua halaman */
+	/* radius: 3 tingkat + pil (--tf-r-pill di bawah) */
+	--tf-r-sm: 8px;    /* thumbnail, chip persegi, elemen kecil */
+	--tf-r-md: 12px;   /* kartu konten & kolom isian — radius utama marketplace */
+	--tf-r-lg: 18px;   /* dialog, sheet, hero, permukaan besar */
+	/* shadow: 3 tingkat, satu basis warna */
+	--tf-shadow-1: 0 1px 4px rgba(15, 23, 42, .06);     /* kartu diam */
+	--tf-shadow-2: 0 8px 24px rgba(15, 23, 42, .12);    /* hover / melayang */
+	--tf-shadow-3: 0 24px 60px rgba(15, 23, 42, .25);   /* dialog / panel besar */
+	/* kaca: chrome (header, bottom nav, bar sticky) */
+	--tf-glass: rgba(255, 255, 255, .78);
+	--tf-glass-blur: blur(18px) saturate(1.4);
 	--tf-font: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
 	/* Pengikatan token (audit redesign 2026-12-01). Nilai = nilai hardcode lama, tampilan tidak berubah;
@@ -48,7 +67,7 @@
 	--tf-orange-rgb: 248, 148, 31;  /* pakai: rgba(var(--tf-orange-rgb), alpha) — satu sumber untuk semua tint oranye */
 
 	/* Tinggi chrome. Angka turunannya ditulis calc(var(..) ± x) supaya ikut berubah saat tinggi header/bottom nav diganti. */
-	--tf-header-h: 66px;            /* desktop; + border 1px = 67px */
+	--tf-header-h: 60px;            /* desktop (kulit baru: diramping dari 66); + border 1px */
 	--tf-header-h-m: 94px;          /* < 1200px; + border 1px = 95px */
 	--tf-bottomnav-h: 65px;
 
@@ -90,7 +109,7 @@
 	background: var(--tf-orange);
 	color: #fff;
 	font-weight: 700;
-	font-size: 15px;
+	font-size: 14px;
 	padding: 13px 26px;
 	border-radius: var(--tf-r-pill);
 	text-decoration: none;
