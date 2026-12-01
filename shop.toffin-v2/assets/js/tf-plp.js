@@ -117,27 +117,9 @@
 		loadMore(true);
 	}
 
-	/* kartu produk = markup kartu "Produk Populer" di homepage (.product + .fs-*), termasuk slider foto .tf-pg */
-	function card(p) {
-		var off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-		var alt = p.name.replace(/"/g, '&quot;');
-		return '<div class="product">'
-			+ '<div class="text"><p class="product__list__item--icons"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
-			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-			+ p.imgs.map(function (src, n) { return '<div class="swiper-slide"><a href="detail-produk.html" class="img-prod"><img class="img-fluid" src="' + src + '" alt="' + alt + ' - foto ' + (n + 1) + '" draggable="false"' + (n ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
-			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
-			+ (off ? '<div class="fs-tag">' + off + '%</div>' : '')
-			+ '<div class="fs-body">'
-			+ '<h3 class="fs-product-title"><a href="detail-produk.html">' + p.name + '</a></h3>'
-			+ '<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">' + rupiah(p.price) + '</span>' + (off ? '<span class="fs-price-old">' + rupiah(p.old) + '</span>' : '') + '</div></div>'
-			+ '<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="#">+ Keranjang</a></div>'
-			+ '</div></div>';
-	}
-	function skeleton(n) {
-		var h = '';
-		for (var i = 0; i < n; i++) h += '<div class="tf-skel" data-tf-skel><div class="tf-skel__media"></div><div class="tf-skel__body"><span class="tf-skel__line"></span><span class="tf-skel__line tf-skel__line--w60"></span><span class="tf-skel__line tf-skel__line--w40"></span></div></div>';
-		return h;
-	}
+	/* kartu produk & skeleton: template bersama window.tfCard (tf-card.js) */
+	function card(p) { return window.tfCard(p); }
+	function skeleton(n) { return window.tfCard.skeleton(n, 'data-tf-skel'); }
 
 	/* ---------- auto-load ---------- */
 	function loadMore(first) {

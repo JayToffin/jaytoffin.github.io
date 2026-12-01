@@ -5,11 +5,11 @@
    ===================================================================== */
 .au, .au-top { font-family: var(--tf-font); color: var(--tf-body); }
 .au *, .au *::before, .au *::after { box-sizing: border-box; }
-body.au-body { background: #fafafa; }
+body.au-body { background: var(--tf-bg-2); }
 
 /* header minimal */
 .au-top { background: #fff; border-bottom: 1px solid var(--tf-line); }
-.au-top__in { display: flex; align-items: center; justify-content: space-between; min-height: 66px; }   /* + border 1px = 67px, sama dengan header utama */
+.au-top__in { display: flex; align-items: center; justify-content: space-between; min-height: var(--tf-header-h); }   /* + border 1px = 67px, sama dengan header utama */
 /* ukuran logo sama dengan header utama (.tf-brand di tf-layout.css) */
 .au-top__logo img { display: block; width: 130px; height: auto; }
 @media (max-width: 1199.98px) { .au-top__logo img { width: auto; height: 22px; } }
@@ -29,7 +29,7 @@ body.au-body { background: #fafafa; }
 .au-field__aside { margin-left: auto; color: var(--tf-orange-dark); font-size: 12.5px; font-weight: 700; text-decoration: none; }
 .au-field__aside:hover { text-decoration: underline; }
 .au-field__box { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 8px 0 14px; border: 1px solid var(--tf-line); border-radius: 12px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
-.au-field__box:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
+.au-field__box:focus-within { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .au-field__box > .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-muted); }
 .au-field__box input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--tf-ink); font: inherit; font-size: 14px; }
 .au-field__box input::placeholder { color: var(--tf-muted-2); }
@@ -40,8 +40,7 @@ body.au-body { background: #fafafa; }
 .au-eye:hover { background: #f6f7f9; color: var(--tf-ink); }
 .au-eye .tf-i { width: 18px; height: 18px; }
 .au-check { display: flex; align-items: center; gap: 9px; margin: 2px 0 18px; color: var(--tf-body); font-size: 13px; cursor: pointer; }
-.au-check input { width: 16px; height: 16px; margin: 0; border: 1.5px solid #c9ced8; border-radius: 5px; background: #fff; -webkit-appearance: none; appearance: none; cursor: pointer; }
-.au-check input:checked { border-color: var(--tf-orange); background: var(--tf-orange) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5l9-9'/></svg>") center / 11px no-repeat; }
+/* kotak centang: gaya kanonik global di tf-base.css */
 .au-submit { width: 100%; justify-content: center; min-height: 48px; border-radius: 12px; font-size: 15px; box-shadow: none; }
 .au-submit:hover { transform: none; box-shadow: none; }
 .au-submit .tf-i { width: 18px; height: 18px; }
@@ -70,11 +69,11 @@ body.au-body { background: #fafafa; }
 .au-perks .tf-i { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: rgba(255,255,255,.1); color: #ffb866; }
 .au-perks strong { display: block; font-size: 14px; font-weight: 800; }
 .au-perks small { display: block; color: rgba(255,255,255,.7); font-size: 12.5px; line-height: 1.4; }
-.au-side { display: grid; place-items: center; padding: 40px 20px; background: #fafafa; }
+.au-side { display: grid; place-items: center; padding: 40px 20px; background: var(--tf-bg-2); }
 @media (max-width: 991.98px) { .au-split { grid-template-columns: 1fr; } .au-panel { min-height: 260px; } .au-panel__c { padding: 28px 20px; } .au-panel h2 { font-size: 22px; margin-bottom: 14px; } .au-perks { display: none; } .au-side { padding: 24px 16px 40px; } .au-card { padding: 24px 20px; } }
 
 /* ===== B · kartu terpusat ===== */
-.au-b { display: grid; place-items: center; min-height: calc(100vh - 64px); padding: 40px 20px; background: radial-gradient(900px 400px at 50% 0%, rgba(248,148,31,.14), rgba(248,148,31,0) 70%), #fafafa; }
+.au-b { display: grid; place-items: center; min-height: calc(100vh - 64px); padding: 40px 20px; background: radial-gradient(900px 400px at 50% 0%, rgba(var(--tf-orange-rgb),.14), rgba(var(--tf-orange-rgb),0) 70%), var(--tf-bg-2); }
 .au-center { display: grid; justify-items: center; gap: 22px; width: 100%; }
 .au-card--solo { max-width: 460px; }
 .au-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 0; padding: 0; list-style: none; color: var(--tf-muted); font-size: 12.5px; font-weight: 700; }
@@ -85,7 +84,7 @@ body.au-body { background: #fafafa; }
 .au-legal a:hover { color: var(--tf-orange-dark); }
 
 /* ===== Daftar (register.html) ===== */
-.au-reg { display: grid; place-items: start center; min-height: calc(100vh - 64px); padding: 32px 20px 56px; background: radial-gradient(900px 400px at 50% 0%, rgba(248,148,31,.14), rgba(248,148,31,0) 70%), #fafafa; }
+.au-reg { display: grid; place-items: start center; min-height: calc(100vh - 64px); padding: 32px 20px 56px; background: radial-gradient(900px 400px at 50% 0%, rgba(var(--tf-orange-rgb),.14), rgba(var(--tf-orange-rgb),0) 70%), var(--tf-bg-2); }
 .au-regwrap { width: 100%; max-width: 720px; }
 .au-card--wide { max-width: none; }
 .au-head p a { color: var(--tf-orange-dark); font-weight: 800; text-decoration: none; }
@@ -105,10 +104,10 @@ body.au-body { background: #fafafa; }
 .au-type__card .tf-i { grid-area: i; width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: #f6f7f9; color: var(--tf-muted); }
 .au-type__card strong { grid-area: t; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .au-type__card small { grid-area: s; color: var(--tf-muted); font-size: 12px; }
-.au-type__opt:hover .au-type__card { border-color: rgba(248,148,31,.5); }
+.au-type__opt:hover .au-type__card { border-color: rgba(var(--tf-orange-rgb),.5); }
 .au-type__opt input:checked + .au-type__card { border-color: var(--tf-orange); background: #fffaf3; box-shadow: inset 0 0 0 1px var(--tf-orange); }
 .au-type__opt input:checked + .au-type__card .tf-i { background: var(--tf-orange); color: #fff; }
-.au-type__opt input:focus-visible + .au-type__card { box-shadow: 0 0 0 3px rgba(248,148,31,.25); }
+.au-type__opt input:focus-visible + .au-type__card { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.25); }
 .au-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
 .au-grid[hidden] { display: none; }
 .au-field--full { grid-column: 1 / -1; }
@@ -138,8 +137,8 @@ body.au-body { background: #fafafa; }
 .au-meter[data-level="4"] i { background: var(--tf-green); }
 /* peta: kolom setengah lebar sejajar Kode pos; tombol bergaya kolom isian */
 .au-mapbtn { display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; padding: 0 10px 0 14px; border: 1px solid var(--tf-line); border-radius: 12px; background: #fff; color: var(--tf-muted-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
-.au-mapbtn:hover { border-color: rgba(248,148,31,.6); }
-.au-mapbtn:focus-visible { outline: 0; border-color: rgba(248,148,31,.6); box-shadow: 0 0 0 3px rgba(248,148,31,.18); }
+.au-mapbtn:hover { border-color: rgba(var(--tf-orange-rgb),.6); }
+.au-mapbtn:focus-visible { outline: 0; border-color: rgba(var(--tf-orange-rgb),.6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.18); }
 .au-mapbtn .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-muted); }
 .au-mapbtn .tf-i:last-child { margin-left: auto; width: 16px; height: 16px; }
 .au-mapbtn span { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
@@ -159,7 +158,7 @@ body.au-body { background: #fafafa; }
 .au-mapframe__pin { position: absolute; left: 50%; top: 50%; z-index: 1100; display: grid; justify-items: center; transform: translate(-50%, -100%); color: var(--tf-orange); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.28)); }
 .au-mapframe__pin img { display: block; width: 34px; height: auto; }   /* marker Toffin (Toffin-V2/assets/img/marker.png), ujung di pusat peta */
 .au-mapframe__pin i { width: 10px; height: 3px; margin-top: -1px; border-radius: 50%; background: rgba(0,0,0,.35); filter: blur(1px); }
-.au-maploc { position: absolute; right: 12px; bottom: 28px; z-index: 1100; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(17,24,39,.16); }
+.au-maploc { position: absolute; right: 12px; bottom: 28px; z-index: 1100; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(17,24,39,.16); }
 .au-maploc:hover { border-color: var(--tf-orange); color: var(--tf-orange-dark); }
 .au-maploc .tf-i { width: 16px; height: 16px; color: var(--tf-orange-dark); }
 .au-mappick { display: flex; align-items: center; gap: 12px; padding: 14px 24px 20px; background: transparent; }   /* mengikuti kaki modal tema: tanpa garis, aksi di kanan */
@@ -212,16 +211,16 @@ body.au-body { background: #fafafa; }
 .au-chip { position: relative; margin: 0; }
 .au-chip input { position: absolute; opacity: 0; pointer-events: none; }
 .au-chip span { display: flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 10px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff; color: var(--tf-body); font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease; }
-.au-chip:hover span { border-color: rgba(248,148,31,.5); }
+.au-chip:hover span { border-color: rgba(var(--tf-orange-rgb),.5); }
 .au-chip input:checked + span { border-color: var(--tf-orange); background: #fffaf3; color: var(--tf-orange-dark); box-shadow: inset 0 0 0 1px var(--tf-orange); }
-.au-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(248,148,31,.25); }
+.au-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.25); }
 .au-fs.is-invalid .au-chip span { border-color: #fecaca; }
 .au-submit .tf-i:first-child { width: 18px; height: 18px; }
 .au-alt a .tf-i { width: 14px; height: 14px; vertical-align: -2px; }
 /* langkah 2: kontak yang cocok */
 .au-matches { display: grid; gap: 10px; margin: 0 0 12px; }
 .au-match { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; border: 1px solid var(--tf-line); border-radius: 14px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
-.au-match:hover { border-color: rgba(248,148,31,.6); }
+.au-match:hover { border-color: rgba(var(--tf-orange-rgb),.6); }
 .au-match.is-picked { border-color: var(--tf-orange); background: #fffaf3; box-shadow: inset 0 0 0 1px var(--tf-orange); }
 .au-match__ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #f6f7f9; color: var(--tf-muted); }
 .au-match__ico .tf-i { width: 20px; height: 20px; }
@@ -252,7 +251,7 @@ a.au-submit { text-decoration: none; }
 /* ===== OTP (otp.html): 6 kotak digit, kirim ulang dengan hitung mundur ===== */
 .au-otp { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 0 0 14px; }
 .au-otp input { width: 100%; height: 56px; border: 1px solid var(--tf-line); border-radius: 12px; background: #fff; color: var(--tf-ink); font: inherit; font-size: 22px; font-weight: 800; text-align: center; outline: 0; transition: border-color .15s ease, box-shadow .15s ease; }
-.au-otp input:focus { border-color: rgba(248,148,31,.6); box-shadow: 0 0 0 3px rgba(248,148,31,.18); }
+.au-otp input:focus { border-color: rgba(var(--tf-orange-rgb),.6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.18); }
 .au-otp input.is-filled { border-color: var(--tf-ink); }
 .au-otp.is-invalid input { border-color: var(--tf-red); }
 .au-submit:disabled { opacity: .5; pointer-events: none; }

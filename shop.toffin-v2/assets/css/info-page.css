@@ -78,7 +78,7 @@
 .ip-chip {
 	flex: none;
 	padding: 8px 16px;
-	border-radius: 100px;
+	border-radius: var(--tf-r-pill);
 	border: 1px solid var(--ip-line);
 	background: #fff;
 	color: var(--ip-body);
@@ -195,7 +195,7 @@
 .ip-days { display: flex; gap: 6px; flex-wrap: wrap; }
 .ip-day {
 	padding: 5px 12px;
-	border-radius: 100px;
+	border-radius: var(--tf-r-pill);
 	background: var(--ip-orange-soft);
 	color: var(--ip-orange-dark);
 	font-size: 12.5px;

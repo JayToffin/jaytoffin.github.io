@@ -4,16 +4,11 @@
    kartu tiket (nilai, judul, keterangan, tanggal berakhir, tombol S&K), modal S&K
    (.tf-dlg di tf-layout.css). Warna: belanja oranye, servis biru.
    ===================================================================== */
-.tf-vp { font-family: var(--tf-font); color: var(--tf-body); background: #fafafa; padding: 16px 0 56px; }
+.tf-vp { font-family: var(--tf-font); color: var(--tf-body); background: var(--tf-bg-2); padding: 16px 0 56px; }
 .tf-vp *, .tf-vp *::before, .tf-vp *::after, .tf-dlg--voucher * { box-sizing: border-box; }
 :where(.tf-vp button, .tf-dlg--voucher button) { font: inherit; color: inherit; cursor: pointer; }
 .tf-vp .tf-i, .tf-dlg--voucher .tf-i { flex: none; }
 
-.tf-vp__crumb { display: flex; align-items: center; gap: 4px; margin: 0 0 12px; color: var(--tf-muted); font-size: 12.5px; font-weight: 700; }
-.tf-vp__crumb a { color: var(--tf-muted); text-decoration: none; }
-.tf-vp__crumb a:hover { color: var(--tf-orange-dark); }
-.tf-vp__crumb .tf-i { width: 14px; height: 14px; }
-.tf-vp__crumb span { color: var(--tf-ink); }
 .tf-vp__title { margin: 0 0 18px; color: var(--tf-ink); font-size: 26px; font-weight: 900; letter-spacing: -.02em; }
 
 /* kelompok */
@@ -54,7 +49,7 @@
 @media (max-width: 1199.98px) { .tf-vp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767.98px) {
 	.tf-vp { padding-top: 10px; }
-	.tf-vp__crumb { display: none; }
+	.tf-vp .tf-crumb { display: none; }
 	.tf-vp__title { margin-bottom: 14px; font-size: 22px; }
 	.tf-vp__h { font-size: 16px; }
 	.tf-vp__grid { grid-template-columns: 1fr; gap: 10px; }

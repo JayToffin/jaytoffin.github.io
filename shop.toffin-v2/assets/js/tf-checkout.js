@@ -260,7 +260,8 @@
 		vBtn.classList.toggle('is-applied', !!(applied && vAmt));
 		vT.innerHTML = applied
 			? '<strong>' + applied.code + (vAmt ? ' · hemat ' + rupiah(vAmt) : '') + '</strong><small>' + (vAmt ? applied.title : 'Syarat Belum Terpenuhi: ' + applied.why) + '</small>'
-			: '<strong>Pakai Kupon atau Kode Promo</strong><small>' + VOUCHERS.filter(function (v) { return !v.expired; }).length + ' kupon tersedia untuk Anda</small>';
+			: (function () { var c = vctx(), n = VOUCHERS.filter(function (v) { return !v.expired && v.calc(c) > 0; }).length;
+				return '<strong>Pakai Kupon atau Kode Promo</strong><small>' + (n ? n + ' kupon bisa dipakai untuk pesanan ini' : 'Masukkan kode promo atau cek syarat kupon') + '</small>'; })();
 		$('[data-co-vfsnote]').hidden = !$$('[data-co-item].is-fs:not(.is-off)').length;
 
 		var base = net + ship + ins + pack - vAmt;
@@ -386,7 +387,7 @@
 
 	/* ---------- dialog ---------- */
 	var lastFocus = null;
-	function openDlg(id) { var d = document.getElementById(id); if (!d) return; lastFocus = document.activeElement; d.classList.add('is-open'); document.body.classList.add('tf-lock'); var f = id === 'dlg-pin' ? d.querySelector('.tf-dlg__x') : d.querySelector('input:checked, input, button'); if (f) f.focus();   /* peta: jangan buka keyboard ponsel */ if (id === 'dlg-voucher') renderVouchers(); }
+	function openDlg(id) { var d = document.getElementById(id); if (!d) return; lastFocus = document.activeElement; d.classList.add('is-open'); document.body.classList.add('tf-lock'); var f = (id === 'dlg-pin' || id === 'dlg-voucher') ? d.querySelector('.tf-dlg__x') : d.querySelector('input:checked, input, button'); if (f) f.focus();   /* peta & kupon: jangan langsung fokus ke isian, keyboard ponsel ikut terbuka */ if (id === 'dlg-voucher') renderVouchers(); }
 	function closeDlg(d) {
 		d.classList.remove('is-open'); document.body.classList.remove('tf-lock');
 		if (d.id === 'dlg-ship' && shipDlg) { $('[data-ship-summary]', shipDlg.el).after(shipDlg.sel); renderShip(shipDlg); shipDlg = null; }   /* kembalikan pilihan ke kartu */
@@ -440,12 +441,78 @@
 		applyAddr(r.value, targets);
 	});
 
+	/* ---------- tambah alamat baru (#dlg-addr-new): kolom alamat = form register.html ---------- */
+	(function () {
+		var form = $('[data-conew-form]'); if (!form) return;
+		/* wilayah contoh, sama dengan tf-auth.js; produksi dari server */
+		var REG = { 'Jakarta': { 'Jakarta Utara': { 'Penjaringan': ['Pluit', 'Penjaringan', 'Kapuk Muara'], 'Kelapa Gading': ['Kelapa Gading Barat', 'Kelapa Gading Timur'] }, 'Jakarta Selatan': { 'Kebayoran Baru': ['Senayan', 'Gunung', 'Melawai'] } }, 'Jawa Barat': { 'Bandung': { 'Coblong': ['Dago', 'Lebak Gede'], 'Sukajadi': ['Pasteur', 'Sukawarna'] }, 'Bogor': { 'Bogor Tengah': ['Pabaton', 'Sempur'] } }, 'Jawa Timur': { 'Surabaya': { 'Gubeng': ['Airlangga', 'Gubeng'], 'Tegalsari': ['Tegalsari', 'Kedungdoro'] } } };
+		var REGION = { 'Bandung': 'bdg' };   /* kab → kode region ongkir; selain ini dianggap jabo (lihat data #co-addresses) */
+		var prov = $('[data-an-prov]'), kab = $('[data-an-kab]'), kec = $('[data-an-kec]'), kel = $('[data-an-kel]');
+		function fill(sel, items, first) { sel.innerHTML = '<option value="">' + first + '</option>' + items.map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join(''); sel.disabled = !items.length; }
+		prov.addEventListener('change', function () { var d = REG[prov.value] || {}; fill(kab, Object.keys(d), Object.keys(d).length ? 'Pilih kota / kabupaten' : 'Pilih provinsi dulu'); fill(kec, [], 'Pilih kota dulu'); fill(kel, [], 'Pilih kecamatan dulu'); });
+		kab.addEventListener('change', function () { var d = (REG[prov.value] || {})[kab.value] || {}; fill(kec, Object.keys(d), 'Pilih kecamatan'); fill(kel, [], 'Pilih kecamatan dulu'); });
+		kec.addEventListener('change', function () { var d = ((REG[prov.value] || {})[kab.value] || {})[kec.value] || []; fill(kel, d, 'Pilih kelurahan'); });
+		form.addEventListener('input', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
+		form.addEventListener('change', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
+
+		var draft = null;   /* titik peta hasil "Tandai lokasi" ({lat, lng}) sebelum alamat disimpan */
+		$('[data-addr-new]').addEventListener('click', function () {
+			form.reset(); draft = null;
+			$('[data-an-pin-t]').textContent = 'Pilih titik di peta'; $('[data-an-pin]').classList.remove('is-set');
+			fill(kab, [], 'Pilih provinsi dulu'); fill(kec, [], 'Pilih kota dulu'); fill(kel, [], 'Pilih kecamatan dulu');
+			$$('.tf-fld', form).forEach(function (f) { f.classList.remove('is-invalid'); });
+			closeDlg($('#dlg-address')); openDlg('dlg-addr-new');
+		});
+		/* tandai lokasi: buka peta pinpoint yang sama dengan alamat tersimpan, mode draft */
+		$('[data-an-pin]').addEventListener('click', function () {
+			closeDlg($('#dlg-addr-new'));
+			pin.onDraft = function (c) {
+				draft = c;
+				$('[data-an-pin-t]').textContent = 'Lokasi ditandai'; $('[data-an-pin]').classList.add('is-set');
+				openDlg('dlg-addr-new');
+			};
+			openPin(null, null, {
+				label: $('[data-an-label]').value.trim() || 'Alamat baru',
+				line: $('[data-an-street]').value.trim(),
+				lat: draft ? draft.lat : -6.2, lng: draft ? draft.lng : 106.816
+			});
+		});
+		/* batal / tutup / klik backdrop: kembali ke dialog pilih alamat */
+		$('#dlg-addr-new').addEventListener('click', function (e) {
+			if ((e.target === e.currentTarget || e.target.closest('[data-dlg-close]')) && addrTarget) setTimeout(function () { openAddr(addrTarget); }, 0);
+		});
+		$('[data-conew-save]').addEventListener('click', function () {
+			var bad = null;
+			[$('[data-an-label]'), $('[data-an-name]'), $('[data-an-phone]'), $('[data-an-street]'), prov, kab, kec, kel].forEach(function (el) {
+				var ok = el.value.trim(); el.closest('.tf-fld').classList.toggle('is-invalid', !ok);
+				if (!ok && !bad) bad = el;
+			});
+			if (bad) { bad.focus(); return; }
+			var esc = window.tfUI.esc, zip = $('[data-an-zip]').value.trim();
+			var a = {
+				id: 'a' + Date.now(), label: esc($('[data-an-label]').value.trim()), main: false,
+				name: esc($('[data-an-name]').value.trim()), phone: esc($('[data-an-phone]').value.trim()),
+				line: esc($('[data-an-street]').value.trim()) + ', ' + kel.value + ', ' + kec.value,
+				city: kab.value + ', ' + prov.value + (zip ? ' ' + esc(zip) : ''),
+				region: REGION[kab.value] || 'jabo', town: kab.value,
+				pin: !!draft, lat: draft ? draft.lat : -6.2, lng: draft ? draft.lng : 106.816
+			};
+			ADDR.push(a);
+			closeDlg($('#dlg-addr-new'));
+			if (addrTarget) {
+				openAddr(addrTarget);   /* kembali ke pemilih dengan alamat baru langsung terpilih */
+				var r = $('[name=address][value="' + a.id + '"]', addrList); if (r) { r.checked = true; syncAddrBtn(); }
+			}
+			window.tfUI.toast('Alamat <b>' + a.label + '</b> tersimpan');
+		});
+	})();
+
 	/* ---------- pinpoint lokasi (tf-map.js; penyedia Leaflet, bisa diganti Google Maps) ---------- */
-	var pin = { id: null, targets: null, picker: null }, pinName = $('[data-pin-name]'), pinPin = $('[data-pin-pin]');
-	function openPin(id, targets) {
-		var a = addrById(id); pin.id = id; pin.targets = targets || null;
-		$('[data-pin-for]').textContent = a.label + ' · ' + a.city;
-		pinName.textContent = a.line;
+	var pin = { id: null, targets: null, picker: null, onDraft: null }, pinName = $('[data-pin-name]'), pinPin = $('[data-pin-pin]');
+	function openPin(id, targets, draft) {   /* draft: dari form tambah alamat, {label, line, lat, lng} tanpa id ADDR */
+		var a = draft || addrById(id); pin.id = draft ? null : id; pin.targets = targets || null;
+		$('[data-pin-for]').textContent = a.label + (a.city ? ' · ' + a.city : '');
+		pinName.textContent = a.line || 'Geser peta untuk menandai lokasi';
 		$('[data-pin-save]').textContent = targets ? 'Simpan lokasi & pakai' : 'Simpan lokasi';
 		openDlg('dlg-pin');
 		if (!window.TFMap) return;
@@ -472,11 +539,23 @@
 		pin.picker.locate(function (ok) { b.disabled = false; if (!ok) pinName.textContent = 'Lokasi perangkat tidak tersedia'; });
 	});
 	$('[data-pin-save]').addEventListener('click', function () {
+		if (pin.onDraft) {   /* mode draft dari form tambah alamat: serahkan titik ke form, jangan sentuh ADDR */
+			var cb = pin.onDraft; pin.onDraft = null;
+			var cd = pin.picker ? pin.picker.center() : { lat: -6.2, lng: 106.816 };
+			closeDlg($('#dlg-pin')); cb({ lat: +cd.lat.toFixed(6), lng: +cd.lng.toFixed(6) });
+			return;
+		}
 		var a = addrById(pin.id); if (!a) return;
 		var c = pin.picker ? pin.picker.center() : { lat: a.lat, lng: a.lng };
 		a.pin = true; a.lat = +c.lat.toFixed(6); a.lng = +c.lng.toFixed(6);   /* produksi: simpan partner_latitude/longitude ke alamat (Odoo) */
 		closeDlg($('#dlg-pin'));
 		if (pin.targets) applyAddr(a.id, pin.targets); else { renderShips(); recalc(); }
+	});
+	/* peta ditutup tanpa menyimpan saat mode draft: kembali ke form tambah alamat */
+	$('#dlg-pin').addEventListener('click', function (e) {
+		if (pin.onDraft && (e.target === e.currentTarget || e.target.closest('[data-dlg-close]'))) {
+			pin.onDraft = null; setTimeout(function () { openDlg('dlg-addr-new'); }, 0);
+		}
 	});
 
 	/* ---------- faktur pajak & NPWP ---------- */
@@ -508,14 +587,29 @@
 	/* voucher */
 	var vList = $('[data-v-list]'), vMsg = $('[data-v-msg]'), vForm = $('[data-v-form]'), vInput = $('[data-v-input]');
 	function msg(t, ok) { vMsg.hidden = false; vMsg.textContent = t; vMsg.className = 'tf-vmsg ' + (ok ? 'is-ok' : 'is-err'); }
+	/* daftar kupon dikelompokkan: bisa dipakai dulu (bisa diketuk di mana saja), lalu yang belum bisa + alasannya */
 	function renderVouchers() {
 		var c = vctx();
-		vList.innerHTML = VOUCHERS.map(function (v) {
-			var amt = v.expired ? 0 : v.calc(c), on = applied && applied.code === v.code, off = v.expired || !amt;
-			return '<div class="tf-vcard' + (off && !on ? ' is-off' : '') + '"><span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span><div><p>' + v.title + '</p><small>' + v.desc + ' · <code>' + v.code + '</code></small>' +
-				(v.expired ? '<em>Kupon sudah berakhir</em>' : (!amt ? '<em>' + v.why + '</em>' : '<small style="color:#15803d;font-weight:800">Hemat ' + rupiah(amt) + '</small>')) +
-				'</div><button type="button" data-v-code="' + v.code + '"' + (off && !on ? ' disabled' : '') + '>' + (on ? 'Lepas' : 'Pakai') + '</button></div>';
-		}).join('');
+		var rows = VOUCHERS.map(function (v) {
+			var amt = v.expired ? 0 : v.calc(c), on = applied && applied.code === v.code;
+			return { v: v, amt: amt, on: on, ok: on || (!v.expired && amt > 0) };
+		});
+		var ok = rows.filter(function (r) { return r.ok; }), no = rows.filter(function (r) { return !r.ok; });
+		function card(r) {
+			var v = r.v;
+			return '<div class="tf-vcard' + (r.on ? ' is-on' : '') + (!r.ok ? ' is-off' : '') + '"'
+				+ (r.ok ? ' data-v-card="' + v.code + '" role="button" tabindex="0" aria-pressed="' + (r.on ? 'true' : 'false') + '"' : '') + '>'
+				+ '<span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span>'
+				+ '<div><p>' + v.title + '</p><small>' + v.desc + ' · <code>' + v.code + '</code></small>'
+				+ (v.expired ? '<em>Kupon sudah berakhir</em>' : (!r.amt ? '<em>' + v.why + '</em>' : '<strong class="tf-vcard__save">Hemat ' + rupiah(r.amt) + '</strong>'))
+				+ '</div>'
+				+ '<button type="button" data-v-code="' + v.code + '"' + (!r.ok ? ' disabled' : '') + ' tabindex="-1">' + (r.on ? 'Lepas' : 'Pakai') + '</button>'
+				+ '<span class="tf-vcard__check" aria-hidden="true"><svg class="tf-i"><use href="#i-check"/></svg></span></div>';
+		}
+		vList.innerHTML = (ok.length
+			? '<p class="tf-vsec">Bisa dipakai (' + ok.length + ')</p>' + ok.map(card).join('')
+			: '<p class="tf-vsec">Tidak ada kupon yang bisa dipakai untuk pesanan ini</p>')
+			+ (no.length ? '<p class="tf-vsec tf-vsec--off">Belum bisa dipakai (' + no.length + ')</p>' + no.map(card).join('') : '');
 	}
 	function applyCode(code) {
 		code = code.trim().toUpperCase(); if (!code) { msg('Masukkan kode promo.', false); return; }
@@ -523,15 +617,27 @@
 		if (!v) { msg('Kode "' + code + '" tidak ditemukan.', false); return; }
 		if (v.expired) { msg('Kupon ' + code + ' sudah berakhir.', false); return; }
 		var amt = v.calc(vctx()); if (!amt) { msg('Belum bisa dipakai: ' + v.why + '.', false); return; }
-		applied = v; msg('Kupon ' + code + ' terpasang, hemat ' + rupiah(amt) + '.', true); recalc(); renderVouchers();
-		setTimeout(function () { closeDlg($('#dlg-voucher')); vMsg.hidden = true; }, 700);
+		applied = v; recalc(); renderVouchers(); vMsg.hidden = true; vInput.value = '';
+		closeDlg($('#dlg-voucher'));
+		window.tfUI.toast('Kupon <b>' + code + '</b> terpasang — hemat ' + rupiah(amt));
+	}
+	function toggleVoucher(code) {
+		if (applied && applied.code === code) {   /* lepas: dialog tetap terbuka supaya bisa langsung pilih kupon lain */
+			applied = null; recalc(); renderVouchers();
+			window.tfUI.toast('Kupon ' + code + ' dilepas', { kind: 'info' });
+			return;
+		}
+		applyCode(code);
 	}
 	vForm.addEventListener('submit', function (e) { e.preventDefault(); applyCode(vInput.value); });
 	vList.addEventListener('click', function (e) {
-		var b = e.target.closest('[data-v-code]'); if (!b || b.disabled) return;
-		var code = b.getAttribute('data-v-code');
-		if (applied && applied.code === code) { applied = null; msg('Kupon ' + code + ' dilepas.', true); recalc(); renderVouchers(); return; }
-		applyCode(code);
+		var el = e.target.closest('[data-v-code], [data-v-card]'); if (!el || el.disabled) return;
+		toggleVoucher(el.getAttribute('data-v-code') || el.getAttribute('data-v-card'));
+	});
+	vList.addEventListener('keydown', function (e) {
+		if (e.key !== 'Enter' && e.key !== ' ') return;
+		var el = e.target.closest('[data-v-card]'); if (!el) return;
+		e.preventDefault(); toggleVoucher(el.getAttribute('data-v-card'));
 	});
 
 	/* ---------- ringkasan pesanan untuk success-checkout.html (sessionStorage tfOrder; produksi: dari server) ---------- */

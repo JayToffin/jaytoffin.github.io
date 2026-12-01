@@ -29,7 +29,7 @@
 .swiper-button-next, .swiper-button-prev {
 	width: 42px;
 	height: 42px;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: rgba(255, 255, 255, 0.94);
 	border: 1px solid rgba(0, 0, 0, 0.08);
 	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
@@ -48,7 +48,7 @@
 }
 .swiper-button-next:hover, .swiper-button-prev:hover {
 	background: #ffffff;
-	border-color: rgba(248, 148, 31, 0.28);
+	border-color: rgba(var(--tf-orange-rgb), 0.28);
 	box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
 	transform: translateY(-2px);
 }
@@ -57,7 +57,7 @@
 }
 .swiper-button-next:focus-visible, .swiper-button-prev:focus-visible {
 	outline: none;
-	box-shadow: 0 0 0 4px rgba(248, 148, 31, 0.14), 0 14px 28px rgba(0, 0, 0, 0.14);
+	box-shadow: 0 0 0 4px rgba(var(--tf-orange-rgb), 0.14), 0 14px 28px rgba(0, 0, 0, 0.14);
 }
 .swiper-button-disabled {
 	opacity: 0.45 !important;
@@ -162,7 +162,7 @@
 	box-shadow: none;
 	transition: border-color .18s ease;
 }
-.product:has(> .fs-body):hover { border-color: rgba(248, 148, 31, .35); }
+.product:has(> .fs-body):hover { border-color: rgba(var(--tf-orange-rgb), .35); }
 /* di dalam slider: semua slide setinggi baris, supaya kartu ber-/tanpa harga coret sama tinggi */
 .swiper-wrapper:has(> .swiper-slide > .product > .fs-body) { align-items: stretch; }
 .swiper-slide:has(> .product > .fs-body) { height: auto; }
@@ -181,7 +181,7 @@
 	box-shadow: none;
 	transition: border-color .18s ease;
 }
-.product.tf-pcard:hover { border-color: rgba(248, 148, 31, .35); }
+.product.tf-pcard:hover { border-color: rgba(var(--tf-orange-rgb), .35); }
 .swiper-wrapper.tf-pcard-wrap { align-items: stretch; }
 .swiper-slide.tf-pcard-slide { height: auto; }
 /* foto (satu gambar) atau galeri .tf-pg: lebar = kartu, persegi, tanpa zoom */
@@ -235,7 +235,7 @@
 	min-height: 36px;
 	padding: 0 12px;
 	border: 1px solid transparent;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1;
@@ -332,7 +332,7 @@
 	align-items: center;
 	gap: 5px;
 	padding: 5px 8px;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: rgba(17, 17, 17, .32);
 	-webkit-backdrop-filter: blur(6px);
 	backdrop-filter: blur(6px);
@@ -344,7 +344,7 @@
 	width: 6px;
 	height: 6px;
 	margin: 0;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: #fff;
 	opacity: .55;
 	transition: width .25s ease, opacity .25s ease, background .25s ease;

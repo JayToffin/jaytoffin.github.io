@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <title>Akun Saya - Toffin Indonesia</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 	<!-- Bootstrap 4.1.3 murni (grid, reboot, utilitas): tiruan bundle Odoo 12 -->
 	<link rel="stylesheet" href="css/bootstrap.min.css">
@@ -549,7 +549,7 @@
 	     Perilaku: assets/js/tf-account.js; peta: assets/js/tf-map.js; gaya: assets/css/account.css. ===== -->
 	<main class="tf-acc" data-tf-account>
 		<div class="tf-container">
-			<nav class="tf-acc__crumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>Akun saya</span></nav>
+			<nav class="tf-crumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>Akun saya</span></nav>
 			<div class="tf-acc__grid">
 			<aside class="tf-acc__side">
 				<div class="tf-acard tf-aprof">
@@ -640,15 +640,14 @@
 						<div class="tf-aform__act" data-verif-act><button type="button" class="tf-abtn" data-verif-save>Kirim untuk verifikasi</button></div>
 					</div></div>
 					<div class="tf-acard tf-asec" id="keamanan"><div class="tf-asec__head"><h3><svg class="tf-i" aria-hidden="true"><use href="#i-shield-check"/></svg> Keamanan</h3></div>
-						<div class="tf-asecure"><svg class="tf-i" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Kata sandi</strong><small>Ubah kata sandi lewat tautan yang dikirim ke email</small></div><button type="button" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-dlg-open="dlg-pass">Ubah</button></div>
+						<div class="tf-asecure"><svg class="tf-i" aria-hidden="true"><use href="#i-lock"/></svg><div><strong>Kata sandi</strong><small>Ubah kata sandi lewat tautan yang dikirim ke email</small></div><button type="button" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-pass-open>Ubah</button></div>
 						<div class="tf-asecure"><svg class="tf-i" aria-hidden="true"><use href="#i-logout"/></svg><div><strong>Keluar dari akun</strong><small>Akhiri sesi di perangkat ini</small></div><a href="login.html" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-tf-logout>Keluar</a></div>
-						<div class="tf-asecure tf-asecure--danger"><svg class="tf-i" aria-hidden="true"><use href="#i-trash"/></svg><div><strong>Hapus akun</strong><small>Permanen; riwayat pesanan dan point ikut terhapus</small></div><button type="button" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-dlg-open="dlg-del">Hapus akun</button></div>
+						<div class="tf-asecure tf-asecure--danger"><svg class="tf-i" aria-hidden="true"><use href="#i-trash"/></svg><div><strong>Hapus akun</strong><small>Permanen; riwayat pesanan dan point ikut terhapus</small></div><button type="button" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-del-open>Hapus akun</button></div>
 					</div>
 				</section>
 			</div>
 			</div>
 		</div>
-		<div class="tf-atoast" data-toast role="status" aria-live="polite" hidden><svg class="tf-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span data-toast-t></span><button type="button" data-toast-undo hidden>Batalkan</button></div>
 	</main>
 
 	<footer class="tf-footer">
@@ -726,36 +725,12 @@
 				<label class="tf-afld"><span>Kota / kabupaten, provinsi, kode pos</span><input type="text" name="city" placeholder="Jakarta Selatan, DKI Jakarta 12150" required><em>Wajib diisi.</em></label>
 				<label class="tf-afld tf-afld--full"><span>Alamat lengkap</span><textarea name="line" rows="2" placeholder="Nama jalan, nomor, RT/RW, kelurahan, kecamatan" required></textarea><em>Alamat wajib diisi.</em></label>
 				<div class="tf-afld tf-afld--full"><span>Pinpoint lokasi</span><div class="tf-apinbox" data-addr-pinbox><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-addr-pintxt>Belum ditandai di peta</span><button type="button" class="tf-alink" data-addr-pin>Tandai di peta</button></div></div>
-				<label class="tf-acheck tf-afld--full"><input type="checkbox" name="main" style="accent-color:#f8941f"> Jadikan alamat utama</label>
+				<label class="tf-acheck tf-afld--full"><input type="checkbox" name="main"> Jadikan alamat utama</label>
 			</form></div>
 			<div class="tf-dlg__foot"><button type="button" class="tf-abtn tf-abtn--ghost" data-dlg-close>Batal</button><button type="button" class="tf-abtn" data-addr-save>Simpan alamat</button></div>
 		</div>
 	</div>
-	<div class="tf-dlg" id="dlg-addr-del" role="dialog" aria-modal="true" aria-labelledby="dlg-addr-del-t">
-		<div class="tf-dlg__box">
-			<div class="tf-dlg__head"><h3 id="dlg-addr-del-t">Hapus Alamat?</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-			<div class="tf-dlg__body"><p data-addr-del-txt>Alamat ini akan dihapus dari akun Anda.</p></div>
-			<div class="tf-dlg__foot"><button type="button" class="tf-abtn tf-abtn--ghost" data-dlg-close>Batal</button><button type="button" class="tf-abtn tf-abtn--danger" data-addr-del-ok>Hapus</button></div>
-		</div>
-	</div>
-	<div class="tf-dlg" id="dlg-pass" role="dialog" aria-modal="true" aria-labelledby="dlg-pass-t">
-		<div class="tf-dlg__box">
-			<div class="tf-dlg__head"><h3 id="dlg-pass-t">Ubah Kata Sandi</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-			<div class="tf-dlg__body"><div data-pass-step="1"><p>Kami kirim tautan untuk membuat kata sandi baru ke email Anda.</p>
-				<label class="tf-afld"><span>Email</span><input type="email" value="rendi@toffin.com" readonly></label></div>
-				<div class="tf-asent" data-pass-step="2" hidden><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><strong>Tautan terkirim</strong><p>Periksa kotak masuk <b>rendi@toffin.com</b> (atau folder spam). Tautan berlaku 1 jam.</p></div></div>
-			<div class="tf-dlg__foot"><button type="button" class="tf-abtn" data-pass-send>Kirim tautan</button></div>
-		</div>
-	</div>
-	<div class="tf-dlg" id="dlg-del" role="dialog" aria-modal="true" aria-labelledby="dlg-del-t">
-		<div class="tf-dlg__box">
-			<div class="tf-dlg__head"><h3 id="dlg-del-t">Hapus Akun?</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-			<div class="tf-dlg__body"><div class="tf-adanger"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Tindakan ini permanen. Riwayat pesanan, alamat, dan Toffin Points akan terhapus dan tidak bisa dikembalikan.</span></div>
-				<label class="tf-afld" style="margin-top:12px"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"><em>Kata sandi salah.</em></label>
-				<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan ingin menghapus akun ini</label></div>
-			<div class="tf-dlg__foot"><button type="button" class="tf-abtn tf-abtn--ghost" data-dlg-close>Batal</button><button type="button" class="tf-abtn tf-abtn--danger" data-del-ok disabled>Hapus akun</button></div>
-		</div>
-	</div>
+	<!-- Konfirmasi hapus alamat, ubah sandi, dan hapus akun memakai dialog universal tfUI (tf-account.js) -->
 	<div class="tf-dlg tf-dlg--pf" id="dlg-pt-filter" role="dialog" aria-modal="true" aria-labelledby="dlg-pt-filter-t">
 		<div class="tf-dlg__box">
 			<div class="tf-dlg__head"><h3 id="dlg-pt-filter-t">Filter Riwayat Point</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>

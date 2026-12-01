@@ -12,20 +12,11 @@
 	'use strict';
 	function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
-	/* ---------- keranjang (contoh tanpa backend) ---------- */
-	var toastEl = null, toastTimer;
-	function toast(html) {
-		if (!toastEl) {
-			toastEl = document.createElement('div'); toastEl.className = 'tf-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite');
-			document.body.appendChild(toastEl);
-		}
-		toastEl.innerHTML = '<svg class="tf-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span>' + html + '</span><a href="cart.html">Lihat keranjang</a>';
-		toastEl.classList.remove('is-on'); void toastEl.offsetWidth; toastEl.classList.add('is-on');
-		clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3200);
-	}
+	/* ---------- keranjang (contoh tanpa backend); umpan balik lewat window.tfUI (tf-nav.js) ---------- */
+	function toast(html) { window.tfUI.toast(html, { link: { href: 'cart.html', label: 'Lihat keranjang' } }); }
 	function addToCart(bundle, btn) {
 		var title = (bundle.querySelector('.fs-product-title, .tf-bundle__title') || {}).textContent || 'Paket';
-		document.querySelectorAll('.tf-util__badge').forEach(function (b) { b.textContent = (parseInt(b.textContent, 10) || 0) + 1; b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); });
+		window.tfUI.badge(1);
 		toast('Paket <b>' + esc(title.trim()) + '</b> masuk keranjang');
 		if (btn) {
 			var html = btn.innerHTML;

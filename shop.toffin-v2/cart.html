@@ -6,7 +6,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
-	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 
 	<!-- Bootstrap 4.1.3 murni (grid, reboot, utilitas): tiruan bundle Odoo 12 -->
@@ -546,7 +546,7 @@
 
 	<main class="tf-cart" data-tf-cart>
 		<div class="tf-container">
-			<nav class="tf-cart__crumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>Keranjang</span></nav>
+			<nav class="tf-crumb" aria-label="Breadcrumb"><a href="index.html">Beranda</a><span>Keranjang</span></nav>
 			<div class="tf-cart__head"><h1 class="tf-cart__title">Keranjang</h1><span class="tf-cart__count" data-cart-head-count>11 barang dari 4 distributor</span></div>
 
 			<div class="tf-cart__grid">
@@ -713,17 +713,6 @@
 			<a href="checkout.html" class="tf-btn" data-sum-cta><span>Beli (<b data-sum-cta-count>11</b>)</span></a>
 		</div>
 	</main>
-
-	<!-- Konfirmasi hapus (tf-cart.js): satu barang, semua barang satu distributor, atau barang terpilih -->
-	<div class="tf-cdlg" id="cart-confirm" role="alertdialog" aria-modal="true" aria-labelledby="cart-confirm-t" aria-describedby="cart-confirm-d" hidden>
-		<div class="tf-cdlg__box">
-			<span class="tf-cdlg__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-trash"/></svg></span>
-			<h3 id="cart-confirm-t" data-cc-title>Hapus Barang?</h3>
-			<p id="cart-confirm-d" data-cc-text></p>
-			<div class="tf-cdlg__items" data-cc-items></div>
-			<div class="tf-cdlg__act"><button type="button" class="tf-cdlg__cancel" data-cc-cancel>Batal</button><button type="button" class="tf-cdlg__ok" data-cc-ok>Hapus</button></div>
-		</div>
-	</div>
 
 	<!-- Footer ringkas untuk halaman transaksi (MIGRASI.md langkah 24): tanpa kolom navigasi, hanya legal + bantuan + metode bayar -->
 	<footer class="tf-footer tf-footer--slim">

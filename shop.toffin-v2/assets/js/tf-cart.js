@@ -5,7 +5,7 @@
    - Checkbox: pilih semua ↔ per distributor ↔ per barang (indeterminate).
    - Stepper jumlah (di qty 1 tombol minus abu-abu, ditekan = hapus; qty 0 / kosong = hapus),
      hapus barang / distributor / yang terpilih (selalu lewat pop-up konfirmasi
-     #cart-confirm; batal → qty kembali 1), keranjang kosong.
+     dialog tfUI; batal → qty kembali 1), keranjang kosong.
    - Ringkasan belanja + bar sticky ponsel + badge keranjang di header.
    - Barang .is-off (habis, varian kosong, atau paket berisi produk kosong) tidak bisa dipilih/di-checkout.
    - Isi paket bundling bisa dibuka-tutup; varian tiap isi paket tampil sebagai chip.
@@ -94,46 +94,49 @@
 		if (g && !g.querySelector('[data-cart-item]')) g.remove();
 	}
 
-	/* ---------- konfirmasi hapus (#cart-confirm) ---------- */
-	var dlg = document.getElementById('cart-confirm'), onOk = null, onCancel = null, lastTrigger = null;
+	/* ---------- konfirmasi hapus: dialog universal window.tfUI (tf-nav.js) ---------- */
 	function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 	function confirmDel(o, ok, cancel) {
-		if (!dlg) { ok(); return; }   /* tanpa markup dialog: langsung hapus */
-		onOk = ok; onCancel = cancel || null; lastTrigger = o.trigger || null;
-		dlg.querySelector('[data-cc-title]').textContent = o.title;
-		dlg.querySelector('[data-cc-text]').textContent = o.text;
-		dlg.querySelector('[data-cc-ok]').textContent = o.ok;
 		var rows = o.rows || [], show = rows.slice(0, 3);
-		dlg.querySelector('[data-cc-items]').innerHTML = show.map(function (r) {
+		var items = '<div class="tf-cdlg__items">' + show.map(function (r) {
 			var img = r.querySelector('.tf-item__thumb img'), name = (r.querySelector('.tf-item__name') || {}).textContent || '', qty = r.querySelector('[data-qty]');
 			return '<div class="tf-cdlg__item"><img src="' + (img ? img.getAttribute('src') : '') + '" alt=""><span>' + esc(name.trim()) + '</span>' + (qty && +qty.value > 1 ? '<b>×' + qty.value + '</b>' : '') + '</div>';
-		}).join('') + (rows.length > 3 ? '<p class="tf-cdlg__more">+' + (rows.length - 3) + ' produk lainnya</p>' : '');
-		dlg.hidden = false; document.body.classList.add('tf-lock');
-		dlg.querySelector('[data-cc-cancel]').focus();
+		}).join('') + (rows.length > 3 ? '<p class="tf-cdlg__more">+' + (rows.length - 3) + ' produk lainnya</p>' : '') + '</div>';
+		window.tfUI.confirm({
+			title: o.title, text: esc(o.text), html: items, ok: o.ok, danger: true, icon: 'i-trash',
+			onOk: function () {
+				/* foto posisi DOM baris + grupnya sebelum dihapus, supaya "Batalkan" bisa mengembalikan persis di tempatnya */
+				var snaps = [], gs = [];
+				rows.forEach(function (r) {
+					var g = r.closest('[data-cart-group], [data-off-group]');
+					if (g && gs.indexOf(g) < 0) { gs.push(g); snaps.push({ el: g, parent: g.parentNode, next: g.nextSibling }); }
+					snaps.push({ el: r, parent: r.parentNode, next: r.nextSibling });
+				});
+				ok();
+				window.tfUI.toast(o.done || (rows.length > 1 ? rows.length + ' produk dihapus dari keranjang' : 'Barang dihapus dari keranjang'), {
+					undo: function () {
+						/* urutan terbalik: baris dulu (ke subtree grupnya), grup terakhir — sibling acuan sudah terpasang kembali */
+						for (var i = snaps.length - 1; i >= 0; i--) {
+							var s = snaps[i];
+							if (s.el.isConnected) continue;
+							if (s.next && s.next.parentNode === s.parent) s.parent.insertBefore(s.el, s.next);
+							else s.parent.appendChild(s.el);
+						}
+						recalc();
+					}
+				});
+			},
+			onCancel: cancel || null
+		});
 	}
 	function askDeleteItem(it, trigger, cancel) {
 		var bundle = !!it.querySelector('[data-bundle-toggle]'), fs = it.classList.contains('is-fs');
 		confirmDel({
 			title: bundle ? 'Hapus paket ini?' : 'Hapus barang ini?',
 			text: (bundle ? 'Paket beserta seluruh isinya akan dihapus dari keranjang.' : 'Barang akan dihapus dari keranjang.') + (fs ? ' Harga flash sale belum tentu masih tersedia jika ditambahkan lagi.' : ''),
-			rows: [it], ok: 'Hapus', trigger: trigger
+			rows: [it], ok: 'Hapus', trigger: trigger, done: bundle ? 'Paket dihapus dari keranjang' : 'Barang dihapus dari keranjang'
 		}, function () { removeRow(it); recalc(); }, cancel);
 	}
-	function closeConfirm(run) {
-		if (!dlg || dlg.hidden) return;
-		dlg.hidden = true; document.body.classList.remove('tf-lock');
-		var fn = run ? onOk : onCancel; onOk = null; onCancel = null;
-		if (fn) fn();
-		if (lastTrigger && document.body.contains(lastTrigger)) lastTrigger.focus();   /* fokus kembali bila tombol masih ada */
-	}
-	if (dlg) {
-		dlg.addEventListener('click', function (e) {
-			if (e.target === dlg || e.target.closest('[data-cc-cancel]')) closeConfirm(false);
-			else if (e.target.closest('[data-cc-ok]')) closeConfirm(true);
-		});
-		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeConfirm(false); });
-	}
-
 	/* ---------- event (delegasi) ---------- */
 	root.addEventListener('change', function (e) {
 		var t = e.target;

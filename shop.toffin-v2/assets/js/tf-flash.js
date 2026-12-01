@@ -86,7 +86,7 @@
 	/* ---------- pemuat bertahap umum: skeleton → kartu, lanjut saat sentinel mendekati layar ---------- */
 	function pager(o) {
 		var shown = 0, loading = false, txt = o.status.querySelector('[data-fs-status-text]');
-		function skel(n) { var h = ''; for (var i = 0; i < n; i++) h += '<div class="tf-skel" data-fs-skel><div class="tf-skel__media"></div><div class="tf-skel__body"><span class="tf-skel__line"></span><span class="tf-skel__line tf-skel__line--w60"></span><span class="tf-skel__line tf-skel__line--w40"></span></div></div>'; return h; }
+		function skel(n) { return window.tfCard.skeleton(n, 'data-fs-skel'); }   /* template bersama tf-card.js */
 		function near() { return o.sentinel.offsetParent && o.sentinel.getBoundingClientRect().top - window.innerHeight < 80; }
 		function load(first) {
 			if (loading || shown >= o.list.length) return;
@@ -118,19 +118,8 @@
 		nextPager = pager({
 			grid: nextGrid, sentinel: document.querySelector('[data-fs-next-sentinel]'), status: document.querySelector('[data-fs-next-status]'),
 			list: NEXT, batch: 12, firstDelay: 500, delay: 900,   /* jeda meniru permintaan ke server supaya skeleton terlihat */
-			card: function (p) {
-				return '<div class="product is-soon">'
-					+ '<div class="text"><p class="product__list__item--icons"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
-					+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-					+ p.imgs.map(function (src, n) { return '<div class="swiper-slide"><a href="detail-produk-flashsale.html" class="img-prod"><img class="img-fluid" src="' + src + '" alt="' + esc(p.name) + ' - foto ' + (n + 1) + '" draggable="false"' + (n ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
-					+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
-					+ '<div class="fs-tag fs-tag--soon">Segera</div>'
-					+ '<div class="fs-body">'
-					+ '<h3 class="fs-product-title"><a href="detail-produk-flashsale.html">' + esc(p.name) + '</a></h3>'
-					+ '<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new fs-price-new--soon">Rp ??.???</span><span class="fs-price-old">' + rupiah(p.old) + '</span></div></div>'
-					+ '<div class="fs-actions"><button type="button" class="fs-btn fs-btn-remind" data-fs-remind aria-pressed="false"><svg class="tf-i" aria-hidden="true"><use href="#i-bell"/></svg><span>Ingatkan saya</span></button></div>'
-					+ '</div></div>';
-			}
+			/* kartu "Segera": template bersama window.tfCard (tf-card.js) */
+			card: function (p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', soon: true }); }
 		});
 		nextGrid.addEventListener('click', function (e) { var a = e.target.closest('.product__list__item--icons a'); if (a) { e.preventDefault(); a.classList.toggle('selected'); } });
 	}
@@ -175,26 +164,9 @@
 		loadMore(true);
 	}
 
-	/* kartu = kartu produk global (.product + .fs-*, galeri .tf-pg), tanpa bar stok (dihapus 13 Okt atas permintaan Rendi) */
-	function card(p) {
-		return '<div class="product">'
-			+ '<div class="text"><p class="product__list__item--icons"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
-			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-			+ p.imgs.map(function (src, n) { return '<div class="swiper-slide"><a href="detail-produk-flashsale.html" class="img-prod"><img class="img-fluid" src="' + src + '" alt="' + esc(p.name) + ' - foto ' + (n + 1) + '" draggable="false"' + (n ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
-			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
-			+ '<div class="fs-tag">' + p.off + '%</div>'
-			+ '<div class="fs-body">'
-			+ '<h3 class="fs-product-title"><a href="detail-produk-flashsale.html">' + esc(p.name) + '</a></h3>'
-			+ '<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">' + rupiah(p.price) + '</span><span class="fs-price-old">' + rupiah(p.old) + '</span></div></div>'
-			+ EXP
-			+ '<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="#">+ Keranjang</a></div>'
-			+ '</div></div>';
-	}
-	function skeleton(n) {
-		var h = '';
-		for (var i = 0; i < n; i++) h += '<div class="tf-skel" data-fs-skel><div class="tf-skel__media"></div><div class="tf-skel__body"><span class="tf-skel__line"></span><span class="tf-skel__line tf-skel__line--w60"></span><span class="tf-skel__line tf-skel__line--w40"></span></div></div>';
-		return h;
-	}
+	/* kartu & skeleton: template bersama window.tfCard (tf-card.js); tanpa bar stok (dihapus 13 Okt atas permintaan Rendi) */
+	function card(p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', extra: EXP }); }
+	function skeleton(n) { return window.tfCard.skeleton(n, 'data-fs-skel'); }
 
 	/* ---------- auto-load per 15 (pengganti ?page= produksi) ---------- */
 	function loadMore(first) {

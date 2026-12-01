@@ -40,7 +40,7 @@
 .tf-header {
 	position: sticky;
 	top: 0;
-	z-index: 1025;
+	z-index: var(--tf-z-header);
 	background: rgba(255, 255, 255, .73);
 	-webkit-backdrop-filter: blur(16px);
 	backdrop-filter: blur(16px);
@@ -50,7 +50,7 @@
 .tf-header__in {
 	display: flex;
 	align-items: center;
-	min-height: 66px;   /* + border-bottom 1px = 67px, sama persis dengan header lama */
+	min-height: var(--tf-header-h);   /* + border-bottom 1px = 67px, sama persis dengan header lama */
 	padding-top: 8px;
 	padding-bottom: 8px;
 }
@@ -92,7 +92,7 @@
 	align-items: center;
 	gap: 8px;
 	padding: 8px 14px;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	color: #0f172a;
 	font-size: 14px;
 	font-weight: 600;
@@ -103,9 +103,9 @@
 .tf-menu__link:hover,
 .tf-menu__item.is-active > .tf-menu__link,
 .tf-dd.is-open > .tf-menu__link {
-	background: rgba(248, 147, 31, .164);
+	background: rgba(var(--tf-orange-rgb), .164);
 	color: var(--tf-dark);
-	box-shadow: inset 0 0 0 1px rgba(248, 148, 31, .12);
+	box-shadow: inset 0 0 0 1px rgba(var(--tf-orange-rgb), .12);
 }
 /* caret kecil pada item yang punya panel */
 .tf-menu__link--dd::after {
@@ -125,7 +125,7 @@
 	position: absolute;
 	top: 100%;
 	left: 0;
-	z-index: 1200;
+	z-index: var(--tf-z-dropdown);
 	opacity: 0;
 	visibility: hidden;
 	pointer-events: none;
@@ -207,12 +207,12 @@
 	margin: 0;
 	padding: 0 16px;
 	border: 1px solid rgba(15, 23, 42, .08);
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: #fff;
 	box-shadow: 0 8px 20px rgba(15, 23, 42, .05);
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
-.tf-search:focus-within { border-color: rgba(248, 148, 31, .24); box-shadow: 0 10px 24px rgba(248, 148, 31, .10); }
+.tf-search:focus-within { border-color: rgba(var(--tf-orange-rgb), .24); box-shadow: 0 10px 24px rgba(var(--tf-orange-rgb), .10); }
 .tf-header__desk .tf-search { flex: 1 1 360px; max-width: 320px; margin-left: 16px; }
 .tf-search__ico { flex: none; width: 16px; height: 16px; color: #6b7280; }
 .tf-search__input {
@@ -253,8 +253,8 @@
    ===================================================================== */
 .tf-sx { position: relative; }
 .tf-header__desk .tf-sx { flex: 1 1 420px; max-width: 420px; margin-left: 16px; }
-.tf-sx__bar { display: flex; align-items: center; height: 44px; border: 1px solid rgba(15, 23, 42, .08); border-radius: 999px; background: #fff; box-shadow: 0 8px 20px rgba(15, 23, 42, .05); transition: border-color .15s ease, box-shadow .15s ease; }
-.tf-sx.is-open .tf-sx__bar, .tf-sx__bar:focus-within { border-color: var(--tf-orange); box-shadow: 0 0 0 4px rgba(248, 148, 31, .14); }
+.tf-sx__bar { display: flex; align-items: center; height: 44px; border: 1px solid rgba(15, 23, 42, .08); border-radius: var(--tf-r-pill); background: #fff; box-shadow: 0 8px 20px rgba(15, 23, 42, .05); transition: border-color .15s ease, box-shadow .15s ease; }
+.tf-sx.is-open .tf-sx__bar, .tf-sx__bar:focus-within { border-color: var(--tf-orange); box-shadow: 0 0 0 4px rgba(var(--tf-orange-rgb), .14); }
 .tf-sx__scope { flex: none; display: inline-flex; align-items: center; gap: 4px; height: 100%; padding: 0 10px 0 16px; border: 0; border-right: 1px solid var(--tf-line); background: transparent; color: var(--tf-ink); font: inherit; font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .tf-sx__scope .tf-i { width: 15px; height: 15px; color: var(--tf-muted); }
 .tf-sx__ico { flex: none; width: 17px; height: 17px; margin: 0 8px 0 12px; color: var(--tf-muted); }
@@ -282,7 +282,7 @@
 .tf-sx__h { margin: 0; color: var(--tf-muted); font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .tf-sx__link { padding: 0; border: 0; background: none; color: var(--tf-orange-dark); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .tf-sx__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.tf-sx__chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-body); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.tf-sx__chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .tf-sx__chip:hover { border-color: var(--tf-orange-line); color: var(--tf-ink); text-decoration: none; }
 .tf-sx__chip > .tf-i { width: 14px; height: 14px; color: var(--tf-muted); }
 .tf-sx__chip img { width: 22px; height: 22px; margin-left: -6px; border-radius: 50%; object-fit: cover; }
@@ -314,7 +314,7 @@
 	min-width: 78px;
 	padding: 6px 10px;
 	border: 1px solid rgba(15, 23, 42, .08);
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: rgba(248, 250, 252, .95);
 	font-size: 11px;
 	font-weight: 600;
@@ -334,7 +334,7 @@
 	width: 44px;
 	height: 44px;
 	border: 1px solid rgba(15, 23, 42, .08);
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: #fff;
 	box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
 	color: #374151;
@@ -353,7 +353,7 @@
 	min-width: 18px;
 	height: 18px;
 	padding: 0 5px;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: var(--tf-orange);
 	color: #fff;
 	font-size: 11px;
@@ -389,7 +389,7 @@
 	white-space: nowrap;
 	transition: background-color .18s ease, color .18s ease, transform .18s ease;
 }
-.tf-acc__item:hover { background: rgba(248, 148, 31, .10); color: var(--tf-orange); transform: translateX(2px); }
+.tf-acc__item:hover { background: rgba(var(--tf-orange-rgb), .10); color: var(--tf-orange); transform: translateX(2px); }
 .tf-acc__divider { height: 0; margin: 8px 0; border-top: 1px solid #e9ecef; }
 .tf-acc__item--danger { color: #dc2626; font-weight: 600; }
 .tf-acc__item--danger:hover { background: rgba(220, 38, 38, .10); color: var(--tf-red-dark); }
@@ -408,7 +408,7 @@
 .tf-macc__cta .tf-btn:not(.tf-btn--ghost), .tf-macc__cta .tf-btn:not(.tf-btn--ghost):hover { color: #fff; }
 .tf-acc__cta .tf-btn--ghost, .tf-macc__cta .tf-btn--ghost { border: 1px solid var(--tf-orange); color: var(--tf-orange-dark); }
 .tf-acc__user { display: flex; align-items: center; gap: 12px; padding: 8px 8px 10px; border-radius: 12px; }
-.tf-acc__user:hover { background: rgba(248, 148, 31, .08); }
+.tf-acc__user:hover { background: rgba(var(--tf-orange-rgb), .08); }
 .tf-acc__ava { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 15px; font-weight: 800; }
 .tf-acc__who { flex: 1; min-width: 0; }
 .tf-acc__who strong { display: block; overflow: hidden; color: var(--tf-dark); font-size: 15px; font-weight: 800; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
@@ -416,14 +416,14 @@
 .tf-acc__who small .tf-i { width: 14px; height: 14px; }
 .tf-acc__user > .tf-i { flex: none; width: 18px; height: 18px; color: #94a3b8; }
 .tf-acc__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 8px; }
-.tf-acc__stats a { display: block; padding: 10px 12px; border: 1px solid #eef0f3; border-radius: 12px; background: #fafafa; transition: border-color .18s ease, background-color .18s ease; }
+.tf-acc__stats a { display: block; padding: 10px 12px; border: 1px solid #eef0f3; border-radius: 12px; background: var(--tf-bg-2); transition: border-color .18s ease, background-color .18s ease; }
 .tf-acc__stats a:hover { border-color: #ffd9a8; background: #fff8ef; }
 .tf-acc__stats small { display: block; color: var(--tf-muted); font-size: 11.5px; line-height: 1.3; }
 .tf-acc__stats strong { display: block; margin-top: 2px; color: var(--tf-dark); font-size: 14.5px; font-weight: 800; line-height: 1.3; }
 
 /* ---------- breakpoint header ---------- */
 @media (max-width: 1199.98px) {
-	.tf-header__in { min-height: 94px; }   /* + border 1px = 95px, sama persis dengan header lama */
+	.tf-header__in { min-height: var(--tf-header-h-m); }   /* + border 1px = 95px, sama persis dengan header lama */
 	.tf-brand:not(.tf-brand--mobile), .tf-header__desk { display: none; }
 	.tf-header__mobile { display: flex; }
 }
@@ -434,7 +434,7 @@
 .tf-backdrop {
 	position: fixed;
 	inset: 0;
-	z-index: 1600;
+	z-index: var(--tf-z-overlay);
 	background: rgba(0, 0, 0, .5);
 	cursor: pointer;
 	opacity: 0;
@@ -446,7 +446,7 @@
 .tf-sheet {
 	position: fixed;
 	inset: 0;
-	z-index: 1610;
+	z-index: var(--tf-z-sheet);
 	width: 100%;
 	height: 100dvh;
 	max-height: 100dvh;
@@ -572,7 +572,7 @@
 .tf-macc__orders-h a { color: var(--tf-orange-dark); font-size: 12.5px; font-weight: 800; }
 .tf-macc__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .tf-macc__steps a { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 56px; padding: 6px 2px; border-radius: 10px; color: #334155; font-size: 12px; font-weight: 600; }
-.tf-macc__steps a:active { background: rgba(248, 148, 31, .10); }
+.tf-macc__steps a:active { background: rgba(var(--tf-orange-rgb), .10); }
 .tf-macc__steps .tf-i { width: 24px; height: 24px; color: var(--tf-orange-dark); }
 .tf-macc .tf-mnav__acc { margin-top: 14px; }
 .tf-macc .tf-mnav__acc a { min-height: 48px; padding: 0; }
@@ -597,8 +597,8 @@
 	left: 0;
 	right: 0;
 	bottom: 0;
-	z-index: 1620;
-	height: 65px;
+	z-index: var(--tf-z-bottomnav);
+	height: var(--tf-bottomnav-h);
 	padding: 0 10px;
 	display: flex;
 	justify-content: space-around;
@@ -622,11 +622,11 @@
 .tf-bottomnav__item.is-active svg { transform: scale(1.1); }
 @media (min-width: 1200px) { .tf-bottomnav { display: none; } }
 /* ruang di bawah halaman supaya bottom nav tidak menutup konten (dari custom.css lama, langkah 6) */
-@media (max-width: 1199.98px) { body { padding-bottom: 70px; } }
+@media (max-width: 1199.98px) { body { padding-bottom: calc(var(--tf-bottomnav-h) + 5px); } }
 /* modal ikut menyisakan ruang bottom nav: kotak modal berhenti 65px di atas tepi bawah, backdrop tetap penuh */
 @media (max-width: 1199.98px) {
-	.modal { bottom: 65px; }
-	.modal .modal-content { max-height: calc(100vh - 3.5rem - 65px); max-height: calc(100dvh - 3.5rem - 65px); }
+	.modal { bottom: var(--tf-bottomnav-h); }
+	.modal .modal-content { max-height: calc(100vh - 3.5rem - var(--tf-bottomnav-h)); max-height: calc(100dvh - 3.5rem - var(--tf-bottomnav-h)); }
 }
 
 /* =====================================================================
@@ -689,8 +689,8 @@
 	/* bottom nav setinggi 65px: tombol chat dan panelnya diangkat supaya tidak tertutup */
 	/* ponsel/tablet (ada navigasi bawah): bubble chat disembunyikan, chat dibuka dari menu Akun (2026-11-06, Rendi) */
 	.tf-chat { display: none; }
-	.tf-chat__toggle { bottom: calc(65px + 14px); width: 52px; height: 52px; font-size: 24px; }
-	.tf-chat__panel { bottom: calc(65px + 80px); }
+	.tf-chat__toggle { bottom: calc(var(--tf-bottomnav-h) + 14px); width: 52px; height: 52px; font-size: 24px; }
+	.tf-chat__panel { bottom: calc(var(--tf-bottomnav-h) + 80px); }
 }
 
 /* =====================================================================
@@ -698,7 +698,7 @@
    (dipindah dari home-modern.css, tanpa perubahan nilai)
    ===================================================================== */
 .tf-deliverbar {
-	background: #fafafa;
+	background: var(--tf-bg-2);
 	border-bottom: 1px solid var(--tf-line);
 }
 .tf-deliverbar .tf-container {
@@ -716,7 +716,7 @@
 	gap: 10px;
 	padding: 5px 12px 5px 6px;
 	border: 1px solid var(--tf-line);
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: #fff;
 	font: inherit;
 	color: var(--tf-ink);
@@ -724,7 +724,7 @@
 	max-width: 100%;
 	transition: border-color .2s ease, box-shadow .2s ease;
 }
-.tf-deliverbar__addr:hover { border-color: var(--tf-orange); box-shadow: 0 2px 10px rgba(248, 148, 31, .16); }
+.tf-deliverbar__addr:hover { border-color: var(--tf-orange); box-shadow: 0 2px 10px rgba(var(--tf-orange-rgb), .16); }
 .tf-deliverbar__ico {
 	width: 28px; height: 28px; border-radius: 50%; flex: none;
 	display: grid; place-items: center;
@@ -748,6 +748,22 @@
 	.tf-deliverbar__addr { width: 100%; justify-content: space-between; }
 	.tf-deliverbar__change { margin-left: auto; }
 }
+
+/* =====================================================================
+   BREADCRUMB BERSAMA .tf-crumb (audit redesign langkah 3, 2026-12-01)
+   Menggantikan 9 definisi per halaman (plp, pd, cart, acc, od, trk, vp,
+   bundle, brands). Markup: <nav class="tf-crumb" aria-label="Breadcrumb">
+   <a>…</a><span>Halaman ini</span></nav> — pemisah › digambar CSS,
+   tanpa ikon SVG di markup. Modifier --light untuk hero gelap (brand).
+   ===================================================================== */
+.tf-crumb { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; color: var(--tf-muted); font-size: 13px; }
+.tf-crumb a { color: var(--tf-muted); text-decoration: none; }
+.tf-crumb a:hover { color: var(--tf-orange-dark); }
+.tf-crumb > :not(:first-child)::before { content: "\203A"; margin-right: 6px; color: var(--tf-muted); font-weight: 400; }
+.tf-crumb > span:last-child { color: var(--tf-ink); font-weight: 600; }
+.tf-crumb--light, .tf-crumb--light a, .tf-crumb--light > span:last-child { color: rgba(255, 255, 255, .62); }
+.tf-crumb--light > :not(:first-child)::before { color: rgba(255, 255, 255, .62); }
+.tf-crumb--light a:hover { color: #fff; }
 
 /* =====================================================================
    FOOTER — light marketplace layout
@@ -908,43 +924,34 @@
 }
 
 /* =====================================================================
-   MODAL · desain default untuk SEMUA .modal Bootstrap 4  (tema "Fusion")
-   Dipilih Rendi 2026-09-29 dari sembilan arah yang dibandingkan di
-   demo/modal.html: kerangka alert & sheet Apple HIG (kaca hangat berblur,
-   sudut 26 px, judul terpusat, tombol tutup bulat abu, label kapital kecil)
-   dengan aksi Material 3 (rata kanan: tombol teks + pil oranye 40 px).
-   Berlaku otomatis pada markup Bootstrap 4 apa adanya, termasuk halaman
-   lama yang masih memakai <a class="close">×</a> dan .btn-primary.
-   Di layar sempit modal tetap kartu di tengah layar, bukan bottom sheet.
-   Varian opsional: .tf-modal--dialog (konfirmasi terpusat + ikon, tanpa ×;
-   Esc, klik backdrop, dan tombol aksi tetap menutup).
+   MODAL · desain default untuk SEMUA .modal Bootstrap 4
+   Diseragamkan dengan dialog .tf-udlg / .tf-dlg (permintaan Rendi
+   2026-12-01, menggantikan tema "Fusion" 2026-09-29): kartu putih polos
+   radius 18, backdrop gelap datar, judul 17/900, tombol pil 44 px
+   (utama oranye penuh, sekunder putih bergaris), label & isian form
+   mengikuti .tf-ufld. Berlaku otomatis pada markup Bootstrap 4 apa
+   adanya. Di layar sempit modal tetap kartu di tengah layar.
    Selektor diawali .modal supaya menang atas aturan Bootstrap.
    ===================================================================== */
 .modal { font-family: var(--tf-font); color: var(--tf-body); }
-.modal-backdrop {
-	background: #000;
-	-webkit-backdrop-filter: blur(4px);
-	backdrop-filter: blur(4px);
-}
-.modal-backdrop.show { opacity: .35; }
+.modal-backdrop { background: #0f1219; }
+.modal-backdrop.show { opacity: .5; }
 /* di atas chrome v2 (backdrop sheet 1600, sheet 1610, bottom nav 1620, chat 999); bawaan Bootstrap 1040/1050 kalah dari bottom nav */
-.modal-backdrop { z-index: 1700; }
-.modal { z-index: 1710; }
+.modal-backdrop { z-index: calc(var(--tf-z-modal) - 10); }
+.modal { z-index: var(--tf-z-modal); }
 /* ukuran */
 .modal .modal-dialog { max-width: 440px; margin: 1.75rem auto; }
 .modal .modal-dialog.modal-sm { max-width: 380px; }
 .modal .modal-dialog.modal-lg { max-width: 800px; }
 .modal .modal-dialog.modal-xl { max-width: 1100px; }
-/* permukaan: kaca hangat; blur baru terasa bila ada isi berwarna di belakangnya */
+/* permukaan: kartu putih polos, sama dengan .tf-udlg__box / .tf-dlg__box */
 .modal .modal-content {
 	max-height: calc(100vh - 3.5rem);   /* fallback browser lama */
 	max-height: calc(100dvh - 3.5rem);
 	border: 0;
-	border-radius: 26px;
-	background: rgba(255, 251, 247, .92);
-	-webkit-backdrop-filter: blur(24px) saturate(1.4);
-	backdrop-filter: blur(24px) saturate(1.4);
-	box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+	border-radius: 18px;
+	background: #fff;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
 	overflow: hidden;
 }
 /* masuk: mengecil dari 110 % sambil memudar seperti alert iOS, menggantikan geser turun 50px bawaan Bootstrap */
@@ -966,27 +973,26 @@
 .modal .modal-title {
 	margin: 0;
 	color: var(--tf-ink);
-	font-size: 18px;
-	font-weight: 800;
-	line-height: 1.3;
-	letter-spacing: -.01em;
+	font-size: 17px;
+	font-weight: 900;
+	line-height: 1.35;
 	text-align: center;
 }
-/* tombol tutup bulat abu ala iOS: bekerja untuk <a class="close">×</a>, <button class="close">, maupun isi SVG */
+/* tombol tutup bulat abu, sama dengan .tf-dlg__x */
 .modal .modal-header .close,
 .modal .close {
 	position: absolute;
-	top: 16px;
-	right: 16px;
+	top: 14px;
+	right: 14px;
 	float: none;
-	width: 30px;
-	height: 30px;
+	width: 34px;
+	height: 34px;
 	margin: 0;
 	padding: 0;
 	border: 0;
-	border-radius: 999px;
-	background: rgba(120, 120, 128, .16);
-	color: #636366;
+	border-radius: var(--tf-r-pill);
+	background: #f3f4f6;
+	color: var(--tf-ink);
 	font-size: 18px;
 	font-weight: 400;
 	line-height: 1;
@@ -1000,13 +1006,13 @@
 	transition: background-color .18s ease, color .18s ease;
 }
 .modal .close:hover, .modal .close:focus-visible {
-	background: rgba(120, 120, 128, .28);
-	color: #1c1c1e;
+	background: #e5e7e9;
+	color: var(--tf-ink);
 	opacity: 1;
 	outline: 0;
 	text-decoration: none;
 }
-.modal .close:focus-visible { box-shadow: 0 0 0 3px rgba(248, 148, 31, .35); }
+.modal .close:focus-visible { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .35); }
 .modal .close svg { width: 14px; height: 14px; display: block; }
 /* markup Bootstrap sering membungkus badan + kaki dalam <form>; form harus ikut jadi kolom flex yang bisa
    menyusut, kalau tidak badan tidak pernah menggulir dan kaki terpotong */
@@ -1015,9 +1021,9 @@
 .modal .modal-body {
 	min-height: 0;
 	padding: 16px 24px 18px;
-	font-size: 15px;
-	line-height: 1.6;
-	color: #4a4540;
+	font-size: 13px;   /* sama dengan .tf-udlg__body dan .tf-dlg__body */
+	line-height: 1.55;
+	color: var(--tf-body);
 	overflow-y: auto;
 	-webkit-overflow-scrolling: touch;
 }
@@ -1034,17 +1040,17 @@
 	background: transparent;
 }
 .modal .modal-footer > * { margin: 0; }
-/* tombol: pil 40 px; .btn Bootstrap dan .tf-btn sama-sama ikut, tanpa ubah markup */
+/* tombol: pil 44 px seperti .tf-udlg__act; .btn Bootstrap dan .tf-btn sama-sama ikut, tanpa ubah markup */
 .modal .btn, .modal .tf-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 8px;
-	min-height: 40px;
+	min-height: 44px;
 	padding: 8px 22px;
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	font-size: 14px;
-	font-weight: 700;
+	font-weight: 800;
 	line-height: 1.2;
 	box-shadow: none;
 	transition: background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease;
@@ -1057,68 +1063,46 @@
 	color: #fff;
 	box-shadow: none;
 }
-/* tombol sekunder = tombol teks. !important di bawah hanya untuk mengalahkan tema lama
-   style.css, yang memberi .btn-secondary warna merah #ff0019 dengan !important. Boleh
-   dilepas setelah langkah 5 mengganti style.css dengan Bootstrap 4.1 murni. */
+/* tombol sekunder = pil putih bergaris, sama dengan .tf-udlg__cancel */
 .modal .btn-secondary, .modal .btn-light, .modal .btn-outline-secondary, .modal .btn-outline-primary, .modal .btn-link, .modal .tf-btn--ghost {
-	padding: 8px 14px;
-	background: transparent !important;
-	border: 0 !important;
-	color: var(--tf-orange-dark) !important;
+	padding: 8px 18px;
+	background: #fff;
+	border: 1px solid var(--tf-line);
+	color: var(--tf-ink);
 	text-decoration: none;
 }
 .modal .btn-secondary:hover, .modal .btn-light:hover, .modal .btn-outline-secondary:hover, .modal .btn-outline-primary:hover, .modal .btn-link:hover, .modal .tf-btn--ghost:hover,
 .modal .btn-secondary:focus-visible, .modal .btn-secondary:not(:disabled):active {
-	background: rgba(248, 148, 31, .1) !important;
-	color: var(--tf-orange-dark) !important;
+	background: #fff;
+	border-color: #c9ccd1;
+	color: var(--tf-ink);
 }
-.modal .btn:focus, .modal .btn:focus-visible { box-shadow: 0 0 0 3px rgba(248, 148, 31, .30); }
-.modal .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
-.modal .btn-danger:hover, .modal .btn-danger:focus-visible { background: var(--tf-red-dark); border-color: var(--tf-red-dark); color: #fff; }
-/* formulir: label kapital kecil dan kolom isian bergaris dalam, ala iOS */
+.modal .btn:focus, .modal .btn:focus-visible { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .30); }
+.modal .btn-danger { background: #e5484d; border-color: #e5484d; color: #fff; }
+.modal .btn-danger:hover, .modal .btn-danger:focus-visible { background: #d13438; border-color: #d13438; color: #fff; }
+/* formulir: label & isian mengikuti .tf-ufld (dialog universal) */
 .modal .form-group { margin-bottom: 14px; }
 .modal .form-group label, .modal .form-check-label {
-	margin-bottom: 6px;
-	color: #6d6d72;
+	margin-bottom: 4px;
+	color: var(--tf-ink);
 	font-size: 12.5px;
-	font-weight: 600;
-	letter-spacing: .04em;
-	text-transform: uppercase;
+	font-weight: 800;
 }
 .modal .form-control {
-	min-height: 48px;
-	padding: 10px 14px;
-	border: 0;
-	border-radius: 12px;
-	background: #fff;
+	min-height: 42px;
+	padding: 9px 12px;
+	border: 1px solid var(--tf-line);
+	border-radius: 11px;
+	background-color: #fff;
 	color: var(--tf-ink);
-	font-size: 16px;
-	box-shadow: inset 0 0 0 1px rgba(60, 60, 67, .14);
+	font-size: 14px;
+	box-shadow: none;
 }
-.modal .form-control:focus { box-shadow: inset 0 0 0 2px var(--tf-orange); }
+.modal .form-control:focus { border-color: var(--tf-orange); box-shadow: 0 0 0 3px var(--tf-orange-soft); }
 .modal .form-control::placeholder { color: var(--tf-muted-2); }
 .modal textarea.form-control { min-height: 96px; }
-.modal input[type="radio"], .modal input[type="checkbox"] { accent-color: var(--tf-orange); }
-/* --- varian dialog: konfirmasi terpusat dengan ikon di atas, tanpa tombol tutup --- */
-.tf-modal--dialog .modal-dialog { max-width: 340px; }
-.tf-modal--dialog .modal-header { display: none; }
-.tf-modal--dialog .modal-body { padding: 26px 24px 8px; text-align: center; }
-.tf-modal--dialog .modal-footer { justify-content: flex-end; padding: 8px 20px 20px; }
-.tf-modal__icon {
-	width: 48px;
-	height: 48px;
-	margin: 0 auto 16px;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	background: var(--tf-orange-soft);
-	color: var(--tf-orange-dark);
-}
-.tf-modal__icon svg { width: 24px; height: 24px; display: block; }
-.tf-modal__icon--danger { background: #fdecec; color: #dc2626; }
-.tf-modal__icon--success { background: var(--tf-green-soft); color: var(--tf-green-dark); }
-.tf-modal__heading { margin: 0 0 8px; color: var(--tf-ink); font-size: 22px; font-weight: 700; }
-.tf-modal__text { margin: 0; color: #4a4540; font-size: 14.5px; }
+/* radio & checkbox di modal: gaya kanonik tf-base.css */
+/* (varian .tf-modal--dialog + .tf-modal__* dihapus 2026-12-01: tak ada pemakai; konfirmasi memakai tfUI.confirm/.tf-udlg) */
 /* --- kartu alamat (komponen bersama): tab Daftar Alamat di my-account.html dan modal pilih alamat di homepage.
        Struktur: .addr-card__top (chip) > __name > __body (+__phone) > __pin > __foot. Elemen boleh <div> atau <span>. --- */
 .addr-card { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--tf-line); border-radius: 12px; }
@@ -1161,7 +1145,7 @@
 	color: var(--tf-muted);
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
-.tf-addr-search:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
+.tf-addr-search:focus-within { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-addr-search .tf-i { flex: none; width: 18px; height: 18px; }
 .tf-addr-search__input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--tf-ink); }
 .tf-addr-search__input::placeholder { color: var(--tf-muted-2); }
@@ -1172,7 +1156,7 @@
 	gap: 6px;
 	padding: 8px 16px 8px 12px;
 	border: 1.5px solid var(--tf-orange);
-	border-radius: 999px;
+	border-radius: var(--tf-r-pill);
 	background: #fff;
 	color: var(--tf-orange-dark);
 	font: inherit;
@@ -1235,7 +1219,7 @@
 .tf-addr__act--muted { color: var(--tf-muted); }
 .tf-addr-empty { margin: 8px 0 12px; color: var(--tf-muted); font-size: 14px; text-align: center; }
 @media (max-width: 575.98px) {
-	.tf-modal--addr .modal-content { height: calc(100vh - 3rem - 65px); height: calc(100dvh - 3rem - 65px); }
+	.tf-modal--addr .modal-content { height: calc(100vh - 3rem - var(--tf-bottomnav-h)); height: calc(100dvh - 3rem - var(--tf-bottomnav-h)); }
 	.tf-modal--addr .modal-body { height: auto; padding: 12px 16px 8px; }
 	.tf-addr-tools { padding: 2px 16px 12px; }
 	.tf-addr { padding: 12px 44px 12px 14px; }
@@ -1257,8 +1241,7 @@
 		margin: 1.5rem 20px;
 	}
 	.modal .modal-dialog-centered::before { display: none; }
-	.tf-modal--dialog .modal-dialog { width: calc(100% - 40px); max-width: 340px; margin: 1.5rem auto; }
-	.modal .modal-content { max-height: calc(100vh - 3rem - 65px); max-height: calc(100dvh - 3rem - 65px); }
+	.modal .modal-content { max-height: calc(100vh - 3rem - var(--tf-bottomnav-h)); max-height: calc(100dvh - 3rem - var(--tf-bottomnav-h)); }
 }
 @media (prefers-reduced-motion: reduce) {
 	.modal.fade .modal-dialog { transition: none; transform: none; }
@@ -1269,11 +1252,11 @@
    (checkout, akun saya). Buka/tutup oleh JS halaman (tanpa jQuery/Bootstrap):
    .tf-dlg.is-open; ponsel = lembar dari bawah. Peta: assets/js/tf-map.js.
    ===================================================================== */
-.tf-dlg { position: fixed; inset: 0; z-index: 3000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
+.tf-dlg { position: fixed; inset: 0; z-index: var(--tf-z-dialog); display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
 .tf-dlg.is-open { display: flex; }
 .tf-dlg__box { display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: min(86vh, 720px); border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); overflow: hidden; }
 .tf-dlg__head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--tf-line); }
-.tf-dlg__head h3 { margin: 0; color: var(--tf-ink); font-size: 17px; font-weight: 800; }
+.tf-dlg__head h3 { margin: 0; color: var(--tf-ink); font-size: 17px; font-weight: 900; }
 .tf-dlg__x { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 0; border-radius: 50%; background: #f3f4f6; color: var(--tf-ink); cursor: pointer; }
 .tf-dlg__x .tf-i { width: 18px; height: 18px; }
 .tf-dlg__body { padding: 16px 20px; overflow-y: auto; font-size: 13px; line-height: 1.55; color: var(--tf-body); }
@@ -1298,7 +1281,7 @@
 .tf-pin__pin.is-moving { transform: translate(-50%, -112%); }
 .tf-pin__pin img { display: block; width: 34px; height: auto; }
 .tf-pin__pin i { width: 10px; height: 3px; margin-top: -1px; border-radius: 50%; background: rgba(0, 0, 0, .35); filter: blur(1px); }
-.tf-pin__loc { position: absolute; right: 12px; bottom: 28px; z-index: 1100; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-ink) !important; font-size: 12.5px; font-weight: 800; box-shadow: 0 6px 16px rgba(17, 24, 39, .12); }
+.tf-pin__loc { position: absolute; right: 12px; bottom: 28px; z-index: 1100; display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-ink) !important; font-size: 12.5px; font-weight: 800; box-shadow: 0 6px 16px rgba(17, 24, 39, .12); }
 .tf-pin__loc:hover { border-color: var(--tf-orange); }
 .tf-pin__loc:disabled { opacity: .6; cursor: wait; }
 .tf-pin__loc .tf-i { width: 16px; height: 16px; color: var(--tf-orange-dark); }
@@ -1321,7 +1304,7 @@
 }
 
 /* ===== Umpan balik bersama (tf-nav.js › tfUI): toast + dialog konfirmasi. MIGRASI langkah 47 ===== */
-.tf-utoast { position: fixed; left: 50%; bottom: 24px; z-index: 3600; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 11px 16px; border-radius: 14px; background: var(--tf-dark); color: #fff; font-family: var(--tf-font); font-size: 13.5px; line-height: 1.4; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
+.tf-utoast { position: fixed; left: 50%; bottom: 24px; z-index: var(--tf-z-toast); display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 11px 16px; border-radius: 14px; background: var(--tf-dark); color: #fff; font-family: var(--tf-font); font-size: 13.5px; line-height: 1.4; box-shadow: 0 14px 34px rgba(0, 0, 0, .28); opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: opacity .2s ease, transform .2s ease; }
 .tf-utoast.is-on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 .tf-utoast > .tf-i { flex: none; width: 20px; height: 20px; color: #4ade80; }
 .tf-utoast--warn > .tf-i { color: #fbbf24; }
@@ -1331,7 +1314,7 @@
 .tf-utoast a:hover, .tf-utoast button:hover { background: rgba(255, 255, 255, .18); text-decoration: none; }
 @media (max-width: 1199.98px) { .tf-utoast { bottom: calc(78px + env(safe-area-inset-bottom)); } }
 
-.tf-udlg { position: fixed; inset: 0; z-index: 3100; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
+.tf-udlg { position: fixed; inset: 0; z-index: calc(var(--tf-z-dialog) + 100); display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
 .tf-udlg[hidden] { display: none; }
 .tf-udlg__box { width: 100%; max-width: 400px; max-height: 90vh; padding: 24px 22px 20px; border-radius: 18px; background: #fff; text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); overflow-y: auto; }
 .tf-udlg__box.is-wide { max-width: 480px; }
@@ -1345,11 +1328,11 @@
 .tf-udlg__body[hidden] { display: none; }
 .tf-udlg__body label.tf-uopt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--tf-line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; font-weight: 700; color: var(--tf-ink); }
 .tf-udlg__body label.tf-uopt:has(input:checked) { border-color: var(--tf-orange); background: var(--tf-orange-soft); }
-.tf-udlg__body label.tf-uopt input { margin-top: 2px; accent-color: var(--tf-orange); }
+.tf-udlg__body label.tf-uopt input { margin-top: 2px; }   /* kotak/lingkaran: gaya kanonik tf-base.css */
 .tf-udlg__body label.tf-uopt small { display: block; color: var(--tf-muted); font-weight: 600; }
 .tf-udlg__body .tf-ufld { display: block; margin-bottom: 10px; }
 .tf-udlg__body .tf-ufld > span { display: block; margin-bottom: 4px; color: var(--tf-ink); font-size: 12.5px; font-weight: 800; }
-.tf-udlg__body .tf-ufld input, .tf-udlg__body .tf-ufld select, .tf-udlg__body .tf-ufld textarea { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--tf-line); border-radius: 11px; font: inherit; font-size: 14px; color: var(--tf-ink); background: #fff; }
+.tf-udlg__body .tf-ufld input, .tf-udlg__body .tf-ufld select, .tf-udlg__body .tf-ufld textarea { width: 100%; min-height: 42px; padding: 9px 12px; border: 1px solid var(--tf-line); border-radius: 11px; font: inherit; font-size: 14px; color: var(--tf-ink); background-color: #fff; }
 .tf-udlg__body .tf-ufld textarea { min-height: 84px; resize: vertical; }
 .tf-udlg__body .tf-ufld input:focus, .tf-udlg__body .tf-ufld select:focus, .tf-udlg__body .tf-ufld textarea:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px var(--tf-orange-soft); }
 .tf-udlg__body .tf-ufld input[readonly] { background: #f6f7f9; color: var(--tf-muted); }
@@ -1368,7 +1351,7 @@
 .tf-udlg__err { margin: 10px 0 0 !important; color: var(--tf-red-dark) !important; font-weight: 700; }
 .tf-udlg__err[hidden] { display: none; }
 .tf-udlg__act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.tf-udlg__act button { min-height: 44px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tf-udlg__act button { min-height: 44px; padding: 0 14px; border-radius: var(--tf-r-pill); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .tf-udlg__act button[hidden] { display: none; }
 .tf-udlg__act button:only-child, .tf-udlg__act button[hidden] + button { grid-column: 1 / -1; }
 .tf-udlg__cancel { border: 1px solid var(--tf-line); background: #fff; color: var(--tf-ink); }

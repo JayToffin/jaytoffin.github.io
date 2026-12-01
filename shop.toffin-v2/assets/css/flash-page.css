@@ -20,8 +20,8 @@
 /* tab sesi */
 .tf-fsp__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 20px; }
 .tf-fsp__tab { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 8px 14px; border: 1px solid var(--tf-line); border-radius: 14px; background: #fff; color: var(--tf-ink); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
-.tf-fsp__tab:hover { border-color: rgba(248, 148, 31, .6); }
-.tf-fsp__tab:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(248, 148, 31, .25); }
+.tf-fsp__tab:hover { border-color: rgba(var(--tf-orange-rgb), .6); }
+.tf-fsp__tab:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
 .tf-fsp__tab-ico { position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 10px; background: #f6f7f9; color: var(--tf-muted); }
 .tf-fsp__tab-ico .tf-i { width: 18px; height: 18px; }
 .tf-fsp__tab-t { min-width: 0; display: grid; gap: 1px; }
@@ -34,7 +34,7 @@
 
 /* toolbar: pencarian di dalam flash sale (kolom "Search..." produksi) */
 .tf-fsp__search { display: flex; align-items: center; gap: 8px; width: 260px; min-height: 40px; margin: 0 0 0 auto; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }
-.tf-fsp__search:focus-within { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
+.tf-fsp__search:focus-within { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-fsp__search .tf-i { flex: none; width: 16px; height: 16px; color: var(--tf-muted); }
 .tf-fsp__search input { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; outline: 0; background: transparent; color: var(--tf-ink); font: inherit; font-size: 13.5px; }
 .tf-fsp__search input::placeholder { color: var(--tf-muted-2); }

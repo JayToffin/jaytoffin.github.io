@@ -5,9 +5,9 @@
    Isi dirender tf-success.js dari ringkasan checkout (sessionStorage tfOrder).
    Halaman tujuan kembali setelah pembayaran berhasil di halaman Xendit.
    ===================================================================== */
-.tf-ok { position: relative; padding: 36px 0 64px; font-family: var(--tf-font); color: var(--tf-body); background: #fafafa; overflow: hidden; }
+.tf-ok { position: relative; padding: 36px 0 64px; font-family: var(--tf-font); color: var(--tf-body); background: var(--tf-bg-2); overflow: hidden; }
 .tf-ok *, .tf-ok *::before, .tf-ok *::after { box-sizing: border-box; }
-.tf-ok::before { content: ""; position: absolute; left: 50%; top: -260px; width: 1100px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, rgba(34, 197, 94, .14), rgba(248, 148, 31, .08) 55%, transparent 75%); transform: translateX(-50%); pointer-events: none; }
+.tf-ok::before { content: ""; position: absolute; left: 50%; top: -260px; width: 1100px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, rgba(34, 197, 94, .14), rgba(var(--tf-orange-rgb), .08) 55%, transparent 75%); transform: translateX(-50%); pointer-events: none; }
 .tf-ok > .tf-container { position: relative; max-width: 560px; }
 :where(.tf-ok button) { font: inherit; color: inherit; cursor: pointer; }
 
@@ -40,7 +40,7 @@
 .tf-rcpt .tf-okhero__act { margin-top: 10px; }
 
 /* tombol salin */
-.tf-okcopy { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 5px 11px; border: 0; border-radius: 999px; background: var(--tf-orange); color: #fff !important; font-size: 12px; font-weight: 800; }
+.tf-okcopy { display: inline-flex; align-items: center; gap: 5px; flex: none; padding: 5px 11px; border: 0; border-radius: var(--tf-r-pill); background: var(--tf-orange); color: #fff !important; font-size: 12px; font-weight: 800; }
 .tf-okcopy .tf-i { width: 14px; height: 14px; }
 .tf-okcopy.is-done { background: var(--tf-green); }
 
@@ -48,7 +48,7 @@
 .tf-okhero__act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
 .tf-okhero__act .tf-btn { justify-content: center; min-height: 48px; font-size: 14.5px; }
 .tf-okhero__act .tf-btn .tf-i { width: 18px; height: 18px; }
-.tf-okbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 16px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-ink) !important; font-size: 14.5px; font-weight: 800; text-decoration: none; transition: border-color .15s ease, color .15s ease; }
+.tf-okbtn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 16px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-ink) !important; font-size: 14.5px; font-weight: 800; text-decoration: none; transition: border-color .15s ease, color .15s ease; }
 .tf-okbtn:hover { border-color: var(--tf-orange); color: var(--tf-orange-dark) !important; text-decoration: none; }
 .tf-okbtn .tf-i { width: 18px; height: 18px; }
 

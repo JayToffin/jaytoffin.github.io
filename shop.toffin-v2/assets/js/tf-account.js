@@ -49,13 +49,8 @@
 	window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
 	show(location.hash.slice(1));
 
-	/* ---------- toast ---------- */
-	var toast = $('[data-toast]'), toastT = $('[data-toast-t]'), undoBtn = $('[data-toast-undo]'), toastTimer, undoFn = null;
-	function say(text, undo) {
-		toastT.textContent = text; undoFn = undo || null; undoBtn.hidden = !undo; toast.hidden = false;
-		clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.hidden = true; undoFn = null; }, undo ? 5000 : 2600);
-	}
-	undoBtn.addEventListener('click', function () { if (undoFn) undoFn(); toast.hidden = true; undoFn = null; });
+	/* ---------- toast: toast universal window.tfUI (tf-nav.js), tombol Batalkan lewat opsi undo ---------- */
+	function say(text, undo) { window.tfUI.toast(window.tfUI.esc(text), { undo: undo || null, ms: undo ? 5000 : 2600 }); }
 
 	/* ---------- dialog ---------- */
 	var lastFocus = null;
@@ -188,14 +183,20 @@
 		if ((b = e.target.closest('[data-addr-new]'))) { openAddrForm(null); return; }
 		if ((b = e.target.closest('[data-a-edit]'))) { openAddrForm(byId(b.getAttribute('data-a-edit'))); return; }
 		if ((b = e.target.closest('[data-a-main]'))) { var m = byId(b.getAttribute('data-a-main')); ADDR.forEach(function (x) { x.main = x === m; }); renderAddrs(); say('Alamat ' + m.label + ' dijadikan utama'); return; }
-		if ((b = e.target.closest('[data-a-del]'))) { var d = byId(b.getAttribute('data-a-del')); delId = d.id; $('[data-addr-del-txt]').textContent = 'Alamat "' + d.label + '" (' + d.name + ') akan dihapus dari akun Anda.'; openDlg('dlg-addr-del'); return; }
+		if ((b = e.target.closest('[data-a-del]'))) {   /* konfirmasi lewat dialog universal tfUI */
+			var d = byId(b.getAttribute('data-a-del'));
+			window.tfUI.confirm({
+				title: 'Hapus Alamat?', danger: true, icon: 'i-trash', ok: 'Hapus',
+				text: 'Alamat <b>' + window.tfUI.esc(d.label) + '</b> (' + window.tfUI.esc(d.name) + ') akan dihapus dari akun Anda.',
+				onOk: function () {
+					var i = ADDR.indexOf(d); if (i < 0) return;
+					ADDR.splice(i, 1); renderAddrs();
+					say('Alamat ' + d.label + ' dihapus', function () { ADDR.splice(i, 0, d); renderAddrs(); });
+				}
+			});
+			return;
+		}
 		if ((b = e.target.closest('[data-a-pin]'))) { var p = byId(b.getAttribute('data-a-pin')); openPin(p.label + ' · ' + p.city, { lat: p.lat || -6.2, lng: p.lng || 106.816, line: p.line }, function (c) { p.pin = true; p.lat = c.lat; p.lng = c.lng; renderAddrs(); say('Lokasi ' + p.label + ' tersimpan'); }); }
-	});
-	var delId = null;
-	$('[data-addr-del-ok]').addEventListener('click', function () {
-		var i = ADDR.indexOf(byId(delId)); if (i < 0) return;
-		var gone = ADDR.splice(i, 1)[0]; renderAddrs(); closeDlg($('#dlg-addr-del'));
-		say('Alamat ' + gone.label + ' dihapus', function () { ADDR.splice(i, 0, gone); renderAddrs(); });
 	});
 	$('[data-addr-pin]').addEventListener('click', function () {
 		var c = draftPin || (editing && editing.lat ? { lat: editing.lat, lng: editing.lng } : { lat: -6.2, lng: 106.816 });
@@ -451,22 +452,46 @@
 		}, 700);
 	}
 	renderVerif();
-	document.addEventListener('click', function (e) {   /* dialog ubah sandi selalu mulai dari langkah 1 */
-		if (!e.target.closest('[data-dlg-open="dlg-pass"]')) return;
-		var b = $('[data-pass-send]'); $('[data-pass-step="1"]').hidden = false; $('[data-pass-step="2"]').hidden = true; b.textContent = 'Kirim tautan'; b.removeAttribute('data-dlg-close');
-	}, true);
-	$('[data-pass-send]').addEventListener('click', function () {
-		var b = this; b.disabled = true; b.textContent = 'Mengirim…';
-		setTimeout(function () { $('[data-pass-step="1"]').hidden = true; $('[data-pass-step="2"]').hidden = false; b.disabled = false; b.textContent = 'Selesai'; b.setAttribute('data-dlg-close', ''); }, 900);
+	/* ubah sandi: dialog universal tfUI, 2 langkah (kirim tautan → terkirim) */
+	document.addEventListener('click', function (e) {
+		if (!e.target.closest('[data-pass-open]')) return;
+		e.preventDefault();
+		var sent = false;
+		window.tfUI.confirm({
+			title: 'Ubah Kata Sandi', icon: 'i-mail', cancel: false, ok: 'Kirim tautan',
+			html: '<p>Kami kirim tautan untuk membuat kata sandi baru ke email Anda.</p>'
+				+ '<label class="tf-afld"><span>Email</span><input type="email" value="rendi@toffin.com" readonly></label>',
+			onOk: function (body, h) {
+				if (sent) return;   /* langkah 2: tombol "Selesai" menutup dialog */
+				h.button.disabled = true; h.button.textContent = 'Mengirim…';
+				setTimeout(function () {
+					body.innerHTML = '<div class="tf-asent"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><strong>Tautan terkirim</strong><p>Periksa kotak masuk <b>rendi@toffin.com</b> (atau folder spam). Tautan berlaku 1 jam.</p></div>';
+					h.button.disabled = false; h.button.textContent = 'Selesai'; sent = true;
+				}, 900);
+				return false;
+			}
+		});
 	});
-	/* hapus akun: wajib kata sandi + centang. Contoh: sandi "rahasia". Produksi: verifikasi sandi di server (atau OTP) sebelum hapus */
-	var delAgree = $('[data-del-agree]'), delOk = $('[data-del-ok]'), delPass = $('[data-del-pass]');
-	function delCheck() { delOk.disabled = !(delAgree.checked && delPass.value.length >= 6); }
-	delAgree.addEventListener('change', delCheck); delPass.addEventListener('input', function () { delPass.closest('.tf-afld').classList.remove('is-invalid'); delCheck(); });
-	delOk.addEventListener('click', function () {
-		if (delPass.value !== 'rahasia') { delPass.closest('.tf-afld').classList.add('is-invalid'); delPass.focus(); return; }
-		delOk.disabled = true; delOk.textContent = 'Menghapus…';
-		setTimeout(function () { location.href = 'index.html?keluar=1'; }, 900);   /* produksi: hapus akun di server, kirim email "akun dihapus" */
+	/* hapus akun: dialog universal tfUI; wajib kata sandi + centang. Contoh: sandi "rahasia".
+	   Produksi: verifikasi sandi di server (atau OTP) sebelum hapus, kirim email "akun dihapus". */
+	document.addEventListener('click', function (e) {
+		if (!e.target.closest('[data-del-open]')) return;
+		e.preventDefault();
+		window.tfUI.confirm({
+			title: 'Hapus Akun?', danger: true, icon: 'i-alert-circle', ok: 'Hapus akun',
+			html: '<div class="tf-adanger"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Tindakan ini permanen. Riwayat pesanan, alamat, dan Toffin Points akan terhapus dan tidak bisa dikembalikan.</span></div>'
+				+ '<label class="tf-afld" style="margin-top:12px"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"></label>'
+				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan ingin menghapus akun ini</label>',
+			onOk: function (body, h) {
+				var pass = body.querySelector('[data-del-pass]'), agree = body.querySelector('[data-del-agree]');
+				if (pass.value.length < 6) { h.error('Masukkan kata sandi akun Anda (minimal 6 karakter).'); pass.focus(); return false; }
+				if (!agree.checked) { h.error('Centang persetujuan terlebih dulu.'); return false; }
+				if (pass.value !== 'rahasia') { h.error('Kata sandi salah.'); pass.focus(); return false; }
+				h.button.disabled = true; h.button.textContent = 'Menghapus…';
+				setTimeout(function () { location.href = 'index.html?keluar=1'; }, 900);
+				return false;   /* tetap terbuka sampai berpindah halaman */
+			}
+		});
 	});
 	/* hapus metode pembayaran: dialog konfirmasi, lalu toast dengan Batalkan */
 	$$('[data-pay-del]').forEach(function (b) { b.addEventListener('click', function () {

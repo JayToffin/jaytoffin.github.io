@@ -40,6 +40,30 @@
 	--tf-shadow: 0 1px 5px rgba(0, 0, 0, .05);
 	--tf-shadow-hover: 0 4px 16px rgba(0, 0, 0, .12);
 	--tf-font: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+	/* Pengikatan token (audit redesign 2026-12-01). Nilai = nilai hardcode lama, tampilan tidak berubah;
+	   tujuannya supaya kulit baru cukup mengganti nilai di sini. */
+	--tf-bg-2: #fafafa;             /* latar halaman & permukaan abu muda (dulu hardcode di hampir semua halaman) */
+	--tf-r-pill: 999px;             /* pil penuh; juga menggantikan 100px lama (identik untuk elemen < 200px) */
+	--tf-orange-rgb: 248, 148, 31;  /* pakai: rgba(var(--tf-orange-rgb), alpha) — satu sumber untuk semua tint oranye */
+
+	/* Tinggi chrome. Angka turunannya ditulis calc(var(..) ± x) supaya ikut berubah saat tinggi header/bottom nav diganti. */
+	--tf-header-h: 66px;            /* desktop; + border 1px = 67px */
+	--tf-header-h-m: 94px;          /* < 1200px; + border 1px = 95px */
+	--tf-bottomnav-h: 65px;
+
+	/* Tangga z-index (nilai persis seperti sebelumnya). Backdrop = lapisannya - 10. */
+	--tf-z-header: 1025;
+	--tf-z-dropdown: 1200;          /* dropdown & mega menu header */
+	--tf-z-bar: 1500;               /* header checkout, sticky bar PDP */
+	--tf-z-overlay: 1600;           /* bar beli sticky mobile; juga backdrop sheet */
+	--tf-z-sheet: 1610;
+	--tf-z-bottomnav: 1620;
+	--tf-z-drawer: 1660;            /* drawer filter PLP */
+	--tf-z-modal: 1710;             /* modal Bootstrap */
+	--tf-z-lightbox: 2000;
+	--tf-z-dialog: 3000;            /* tf-dlg / tf-cdlg; tf-udlg = +100 */
+	--tf-z-toast: 3600;             /* tf-utoast; toast halaman = -100 */
 }
 
 /* Lebar konten. Header, delivery bar, konten, dan footer memakai wrapper
@@ -68,18 +92,18 @@
 	font-weight: 700;
 	font-size: 15px;
 	padding: 13px 26px;
-	border-radius: 100px;
+	border-radius: var(--tf-r-pill);
 	text-decoration: none;
 	border: none;
 	cursor: pointer;
-	box-shadow: 0 10px 24px rgba(248, 148, 31, .38);
+	box-shadow: 0 10px 24px rgba(var(--tf-orange-rgb), .38);
 	transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
 }
 .tf-btn:hover {
 	background: var(--tf-orange-dark);
 	color: #fff;
 	transform: translateY(-2px);
-	box-shadow: 0 14px 30px rgba(248, 148, 31, .45);
+	box-shadow: 0 14px 30px rgba(var(--tf-orange-rgb), .45);
 	text-decoration: none;
 }
 .tf-btn--ghost {
@@ -109,8 +133,8 @@ html { -webkit-tap-highlight-color: transparent; }   /* ponsel: tanpa sorotan bi
    selalu focus-visible sehingga kolom isian sengaja tidak diberi cincin. */
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--tf-orange); outline-offset: 2px; }
 .btn:focus, .btn.focus { box-shadow: none; }
-.btn:focus-visible { box-shadow: 0 0 0 3px rgba(248, 148, 31, .30); }
-.form-control:focus { border-color: rgba(248, 148, 31, .6); box-shadow: 0 0 0 3px rgba(248, 148, 31, .18); }
+.btn:focus-visible { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .30); }
+.form-control:focus { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 
 /* =====================================================================
    AUDIT MOBILE (2026-11-03, MIGRASI langkah 49)
@@ -144,3 +168,86 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 /* gambar beratribut width/height (anti-geser tata letak, audit 2026-11-06): tinggi tetap mengikuti rasio.
    :where() = spesifisitas nol, jadi aturan tinggi mana pun di CSS halaman tetap menang */
 :where(img[width][height]) { height: auto; }
+
+/* =====================================================================
+   CHECKBOX KANONIK (audit redesign langkah 3, 2026-12-01)
+   Satu gaya untuk SEMUA input[type=checkbox]: kotak 18px radius 6,
+   centang/garis SVG putih di atas oranye, hover oranye, fokus ring
+   lembut, tekan sedikit mengecil. Menggantikan 3 versi kustom lama
+   (.tf-check keranjang, .tf-filter__opt PLP, .au-check auth) dan
+   accent-color native di modal/akun/dialog.
+   Toggle .tf-switch (checkout) aman: aturannya dimuat belakangan dan
+   input-nya memang tak terlihat (opacity 0).
+   ===================================================================== */
+input[type="checkbox"] {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1.5px solid #c9ccd1;
+	border-radius: 6px;
+	background: #fff center / 12px no-repeat;
+	vertical-align: -4px;   /* sejajar teks pada label non-flex */
+	cursor: pointer;
+	transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+input[type="checkbox"]:hover { border-color: var(--tf-orange); }
+input[type="checkbox"]:active { transform: scale(.9); }
+input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { border-color: var(--tf-orange); background-color: var(--tf-orange); }
+input[type="checkbox"]:checked { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5l9-10'/></svg>"); }
+input[type="checkbox"]:indeterminate { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'><path d='M6 12h12'/></svg>"); }
+input[type="checkbox"]:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
+input[type="checkbox"]:disabled { border-color: #e3e5e8; background-color: #f3f4f6; cursor: not-allowed; transform: none; }
+input[type="checkbox"]:disabled:checked, input[type="checkbox"]:disabled:indeterminate { border-color: #e3e5e8; background-color: #d6d9de; }
+@media (prefers-reduced-motion: reduce) { input[type="checkbox"] { transition: none; } input[type="checkbox"]:active { transform: none; } }
+
+/* =====================================================================
+   RADIO KANONIK (2026-12-01) — pasangan checkbox di atas: lingkaran 18px,
+   terpilih = cincin oranye tebal (titik putih 8px). Menggantikan duplikat
+   .tf-radio input & .tf-pm__row input (checkout) dan accent-color modal.
+   Radio tersembunyi pola chip (.pd-chip, .au-chip, .tf-pfopt,
+   .tf-addr__radio) aman: aturan mereka lebih spesifik.
+   ===================================================================== */
+input[type="radio"] {
+	-webkit-appearance: none;
+	appearance: none;
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1.5px solid #c9ccd1;
+	border-radius: 50%;
+	background: #fff;
+	vertical-align: -4px;
+	cursor: pointer;
+	transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+input[type="radio"]:hover { border-color: var(--tf-orange); }
+input[type="radio"]:active { transform: scale(.9); }
+input[type="radio"]:checked { border: 5px solid var(--tf-orange); }
+input[type="radio"]:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
+input[type="radio"]:disabled { border-color: #e3e5e8; background: #f3f4f6; cursor: not-allowed; transform: none; }
+input[type="radio"]:disabled:checked { border-color: #d6d9de; }
+@media (prefers-reduced-motion: reduce) { input[type="radio"] { transition: none; } input[type="radio"]:active { transform: none; } }
+
+/* =====================================================================
+   SELECT KANONIK (2026-12-01) — panah chevron Tabler abu yang sama untuk
+   semua <select>, menggantikan panah bawaan browser dan 3 data-URI yang
+   tersebar (PLP, promo bundle, varian bundle).
+   PENTING: aturan select di CSS halaman harus memakai background-color,
+   bukan shorthand background:, supaya gambar panah ini tidak tertimpa.
+   (Pengecualian sadar: select register/auth memakai ikon chevron inline
+   di markup — shorthand background: transparent di auth.css sekaligus
+   mematikan panah ini supaya tidak dobel; bentuk panahnya sama persis.)
+   ===================================================================== */
+select {
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236d7588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6l6-6'/></svg>");
+	background-repeat: no-repeat;
+	background-position: right 12px center;
+	background-size: 16px 16px;
+	padding-right: 36px;
+}

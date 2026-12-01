@@ -7,7 +7,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 	<meta name="robots" content="noindex">
 
-	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 	<!-- Bootstrap 4.1.3 murni (grid, reboot, utilitas): tiruan bundle Odoo 12 -->
 	<link rel="stylesheet" href="css/bootstrap.min.css">
@@ -217,8 +217,34 @@
 	<div class="tf-dlg" id="dlg-address" role="dialog" aria-modal="true" aria-labelledby="dlg-address-t">
 		<div class="tf-dlg__box">
 			<div class="tf-dlg__head"><h3 id="dlg-address-t">Pilih Alamat Tujuan</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-			<div class="tf-dlg__body"><p class="tf-dlg__lead" data-addr-for></p><div class="tf-coaddrs" data-addr-list></div><a href="pilih-alamat.html" class="tf-coaddrs__add"><svg class="tf-i" aria-hidden="true"><use href="#i-plus"/></svg> Tambah alamat baru</a></div>
+			<div class="tf-dlg__body"><p class="tf-dlg__lead" data-addr-for></p><div class="tf-coaddrs" data-addr-list></div><button type="button" class="tf-coaddrs__add" data-addr-new><svg class="tf-i" aria-hidden="true"><use href="#i-plus"/></svg> Tambah alamat baru</button></div>
 			<div class="tf-dlg__foot tf-dlg__foot--addr"><label class="tf-check"><input type="checkbox" data-addr-all><span>Pakai untuk semua pengiriman</span></label><button type="button" class="tf-btn" data-addr-save><span data-addr-save-t>Pakai alamat ini</span></button></div>
+		</div>
+	</div>
+
+	<!-- Tambah alamat baru (dibuka dari dialog pilih alamat): kolom alamat = form alamat register.html
+	     (provinsi → kota/kabupaten → kecamatan → kelurahan berjenjang + kode pos), ditambah data penerima.
+	     Pinpoint tidak diminta di sini: alamat baru tersimpan tanpa pin, lalu alur "Tandai lokasi & pakai"
+	     yang sudah ada berjalan saat alamat dipakai. -->
+	<div class="tf-dlg" id="dlg-addr-new" role="dialog" aria-modal="true" aria-labelledby="dlg-addr-new-t">
+		<div class="tf-dlg__box">
+			<div class="tf-dlg__head"><h3 id="dlg-addr-new-t">Tambah Alamat Baru</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+			<div class="tf-dlg__body"><form class="tf-conew" data-conew-form novalidate>
+				<label class="tf-fld"><span>Label alamat</span><input type="text" name="label" placeholder="Kantor, Gudang, Outlet" maxlength="30" data-an-label><em>Label wajib diisi.</em></label>
+				<label class="tf-fld"><span>Nama penerima</span><input type="text" name="name" autocomplete="name" data-an-name><em>Nama penerima wajib diisi.</em></label>
+				<label class="tf-fld tf-fld--full"><span>No. handphone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" data-an-phone><em>Nomor handphone wajib diisi.</em></label>
+				<label class="tf-fld tf-fld--full"><span>Alamat</span><textarea name="street" rows="2" placeholder="Nama jalan, nomor, RT/RW, patokan" data-an-street></textarea><em>Alamat wajib diisi.</em></label>
+				<label class="tf-fld"><span>Provinsi</span><select name="state_id" data-an-prov><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Bali">Bali</option><option value="Bangka Belitung">Bangka Belitung</option><option value="Banten">Banten</option><option value="Bengkulu">Bengkulu</option><option value="Gorontalo">Gorontalo</option><option value="Jakarta">Jakarta</option><option value="Jambi">Jambi</option><option value="Jawa Barat">Jawa Barat</option><option value="Jawa Tengah">Jawa Tengah</option><option value="Jawa Timur">Jawa Timur</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Kepulauan Riau">Kepulauan Riau</option><option value="Lampung">Lampung</option><option value="Maluku">Maluku</option><option value="Maluku Utara">Maluku Utara</option><option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option><option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option><option value="Papua">Papua</option><option value="Papua Barat">Papua Barat</option><option value="Riau">Riau</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Sulawesi Utara">Sulawesi Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Yogyakarta">Yogyakarta</option></select><em>Pilih provinsi.</em></label>
+				<label class="tf-fld"><span>Kota / Kabupaten</span><select name="kabupaten_id" disabled data-an-kab><option value="">Pilih provinsi dulu</option></select><em>Pilih kota / kabupaten.</em></label>
+				<label class="tf-fld"><span>Kecamatan</span><select name="kecamatan_id" disabled data-an-kec><option value="">Pilih kota dulu</option></select><em>Pilih kecamatan.</em></label>
+				<label class="tf-fld"><span>Kelurahan</span><select name="kelurahan_id" disabled data-an-kel><option value="">Pilih kecamatan dulu</option></select><em>Pilih kelurahan.</em></label>
+				<label class="tf-fld"><span>Kode pos</span><input type="text" name="zip_code" inputmode="numeric" maxlength="5" placeholder="5 digit" data-an-zip></label>
+				<div class="tf-fld tf-fld--full"><span>Tandai lokasi</span>
+					<button type="button" class="tf-conew__pin" data-an-pin><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-an-pin-t>Pilih titik di peta</span><svg class="tf-i tf-conew__pin-chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+					<em class="tf-conew__pin-hint">Bila dilewati, titik lokasi diminta saat alamat ini dipakai.</em>
+				</div>
+			</form></div>
+			<div class="tf-dlg__foot"><button type="button" class="tf-btn tf-btn--ghost" data-dlg-close>Batal</button><button type="button" class="tf-btn" data-conew-save>Simpan alamat</button></div>
 		</div>
 	</div>
 

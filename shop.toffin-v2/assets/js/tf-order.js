@@ -38,9 +38,8 @@
 	document.title = 'Pesanan ' + o.no + ' - Toffin Indonesia';
 	$('[data-od-crumb]').textContent = o.no;
 
-	/* ---------- toast & salin ---------- */
-	var toast = $('[data-od-toast]'), toastT = $('[data-od-toast-t]'), tTimer;
-	function say(t) { toastT.textContent = t; toast.hidden = false; clearTimeout(tTimer); tTimer = setTimeout(function () { toast.hidden = true; }, 2400); }
+	/* ---------- toast & salin: toast universal window.tfUI (tf-nav.js) ---------- */
+	function say(t) { window.tfUI.toast(window.tfUI.esc(t), { ms: 2400 }); }
 	function copyBtn(text, label) { return '<button type="button" class="tf-od__copy" data-od-copy="' + esc(text) + '" data-od-copy-l="' + esc(label) + '" aria-label="Salin ' + esc(label) + '">' + ico('i-copy') + '<span>Salin</span></button>'; }
 
 	/* ---------- progres ---------- */

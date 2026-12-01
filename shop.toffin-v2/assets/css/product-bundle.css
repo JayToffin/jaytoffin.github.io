@@ -7,15 +7,11 @@
    ===================================================================== */
 .tf-bundle-page { font-family: var(--tf-font); color: var(--tf-body); background: #fff; padding: 18px 0 56px; }
 .tf-bundle-page *, .tf-bundle-page *::before, .tf-bundle-page *::after { box-sizing: border-box; }
-.tf-bundle-page__crumb { display: flex; gap: 6px; margin: 0 0 12px; color: var(--tf-muted); font-size: 13px; }
-.tf-bundle-page__crumb a { color: var(--tf-muted); text-decoration: none; }
-.tf-bundle-page__crumb a:hover { color: var(--tf-orange-dark); }
-.tf-bundle-page__crumb span::before { content: "\203A"; margin-right: 6px; }
 
 /* baris paket (dirapikan 13 Okt): satu bingkai, ringkasan berlatar lembut rata, isi paket di atas abu muda
    dengan kartu putih tanpa garis, jadi tidak ada lagi kotak di dalam kotak */
 .tf-bundle { display: grid; grid-template-columns: 250px minmax(0, 1fr); margin: 0 0 16px; border: 1px solid var(--tf-line); border-radius: 16px; background: #fff; overflow: hidden; scroll-margin-top: 84px; transition: border-color .15s ease, box-shadow .15s ease; }
-.tf-bundle:hover { border-color: rgba(248, 148, 31, .45); box-shadow: 0 10px 28px rgba(17, 24, 39, .06); }
+.tf-bundle:hover { border-color: rgba(var(--tf-orange-rgb), .45); box-shadow: 0 10px 28px rgba(17, 24, 39, .06); }
 .tf-bundle[hidden] { display: none; }
 /* ringkasan: isi dikelompokkan dan dipusatkan vertikal, bukan nama di atas & harga di dasar dengan celah kosong */
 .tf-bundle__sum { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 22px 20px; border-right: 1px solid #fde3c4; background: #fff8f0; }
@@ -27,7 +23,7 @@
 .tf-bundle__was { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 2px; }
 .tf-bundle__was s { color: var(--tf-muted); font-size: 12.5px; font-weight: 600; }
 /* pil hemat hijau = .tf-bcard__save homepage */
-.tf-bundle__save { padding: 2px 9px; border-radius: 999px; background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11.5px; font-weight: 800; }
+.tf-bundle__save { padding: 2px 9px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11.5px; font-weight: 800; }
 .tf-bundle__cta { justify-content: center; margin-top: 16px; min-height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; box-shadow: none; }
 .tf-bundle__cta:hover { transform: none; box-shadow: none; }
 
@@ -42,7 +38,7 @@
 .tf-bundle__swiper .swiper-wrapper { align-items: stretch; }
 .tf-bundle__swiper .swiper-slide { height: auto; }
 /* panah kaca seperti slider homepage: muncul saat hover, sembunyi di ujung */
-.tf-bundle__carousel .swiper-button-next, .tf-bundle__carousel .swiper-button-prev { top: 50%; width: 36px; height: 36px; margin-top: 0; border: 1px solid rgba(0, 0, 0, .08); border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--tf-ink); box-shadow: 0 8px 24px rgba(20, 23, 40, .14); opacity: 0 !important; transform: translateY(-50%); transition: opacity .2s ease, transform .2s ease; }
+.tf-bundle__carousel .swiper-button-next, .tf-bundle__carousel .swiper-button-prev { top: 50%; width: 36px; height: 36px; margin-top: 0; border: 1px solid rgba(0, 0, 0, .08); border-radius: var(--tf-r-pill); background: rgba(255, 255, 255, .92); color: var(--tf-ink); box-shadow: 0 8px 24px rgba(20, 23, 40, .14); opacity: 0 !important; transform: translateY(-50%); transition: opacity .2s ease, transform .2s ease; }
 .tf-bundle__carousel .swiper-button-next::after, .tf-bundle__carousel .swiper-button-prev::after { font-size: 13px; font-weight: 900; }
 .tf-bundle__carousel .swiper-button-prev { left: 6px; right: auto; }
 .tf-bundle__carousel .swiper-button-next { right: 6px; left: auto; }
@@ -52,7 +48,7 @@
 .tf-bundle__carousel .swiper-button-lock { display: none; }
 /* paket > 10 produk: slide ke-11 dst. disembunyikan; ubin ini membukanya (tf-bundle.js) */
 .tf-bundle__swiper .swiper-slide[hidden] { display: none; }
-.tf-bundle__more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 100%; min-height: 260px; padding: 16px; border: 1px dashed rgba(248, 148, 31, .55); border-radius: var(--tf-card-radius, 14px); background: #fffaf3; color: var(--tf-ink); font: inherit; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+.tf-bundle__more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 100%; min-height: 260px; padding: 16px; border: 1px dashed rgba(var(--tf-orange-rgb), .55); border-radius: var(--tf-card-radius, 14px); background: #fffaf3; color: var(--tf-ink); font: inherit; font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
 .tf-bundle__more:hover { background: var(--tf-orange-soft); border-color: var(--tf-orange); }
 .tf-bundle__more-n { color: var(--tf-orange-dark); font-size: 30px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
 .tf-bundle__more em { margin-top: 10px; color: var(--tf-orange-dark); font-size: 12.5px; font-style: normal; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
@@ -90,15 +86,13 @@
    HALAMAN PROMO BUNDLING (MIGRASI.md langkah 29): header promo, baris
    unggulan (memakai .tf-bundle di atas), grid kartu paket .tf-pk
    ===================================================================== */
-.tf-promo-page { background: #fafafa; }
-.tf-bundle-page__crumb span a { color: inherit; text-decoration: none; }
-.tf-bundle-page__crumb span a:hover { color: var(--tf-orange-dark); }
+.tf-promo-page { background: var(--tf-bg-2); }
 
 /* header promo: blok gelap espresso + garis trikolor Italia, eyebrow, judul utama, kolase mesin */
 .tf-promo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px; align-items: center; margin: 0 0 26px; padding: 34px 36px; border-radius: 20px; overflow: hidden; color: #fff;
-	background: radial-gradient(600px 300px at 85% 30%, rgba(248, 148, 31, .35), transparent 70%), linear-gradient(120deg, #1d1410 0%, #2c1d14 55%, #3b2617 100%); }
+	background: radial-gradient(600px 300px at 85% 30%, rgba(var(--tf-orange-rgb), .35), transparent 70%), linear-gradient(120deg, #1d1410 0%, #2c1d14 55%, #3b2617 100%); }
 .tf-promo__flag { position: absolute; left: 36px; top: 0; width: 96px; height: 6px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #009246 0 33.3%, #f4f5f0 33.3% 66.6%, #ce2b37 66.6%); }   /* trikolor kecil di dalam blok gelap (di tepi atas halaman bagian putihnya hilang) */
-.tf-promo__eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; background: rgba(255, 255, 255, .08); color: #ffd3a1; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.tf-promo__eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: var(--tf-r-pill); background: rgba(255, 255, 255, .08); color: #ffd3a1; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .tf-promo__eyebrow .tf-i { width: 15px; height: 15px; }
 .tf-promo h1 { margin: 14px 0 10px; color: #fff; font-size: clamp(28px, 3.4vw, 42px); font-weight: 900; letter-spacing: -.025em; line-height: 1.05; }
 .tf-promo h1 span { display: block; color: var(--tf-orange); }
@@ -119,12 +113,12 @@
 .tf-promo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tf-promo-bar .tf-promo-sec { margin: 0; }
 .tf-promo-sort { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--tf-muted); font-size: 13.5px; white-space: nowrap; }
-.tf-promo-sort select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d7588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6l6-6'/></svg>") no-repeat right 12px center; color: var(--tf-ink); font: inherit; font-size: 13.5px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tf-promo-sort select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: 10px; background-color: #fff;   /* panah: select kanonik tf-base.css */ color: var(--tf-ink); font: inherit; font-size: 13.5px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .tf-promo-chips { display: flex; gap: 8px; margin: 12px 0 16px; overflow-x: auto; scrollbar-width: none; }
 .tf-promo-chips::-webkit-scrollbar { display: none; }
-.tf-promo-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-body); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.tf-promo-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
 .tf-promo-chip span { color: var(--tf-muted-2); font-size: 11.5px; }
-.tf-promo-chip:hover { border-color: rgba(248, 148, 31, .6); }
+.tf-promo-chip:hover { border-color: rgba(var(--tf-orange-rgb), .6); }
 .tf-promo-chip.is-on { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-promo-chip.is-on span { color: var(--tf-orange-dark); }
 
@@ -189,22 +183,12 @@
 }
 .tf-pk-empty { grid-column: 1 / -1; padding: 40px 16px; color: var(--tf-muted); text-align: center; }
 /* penanda paket bervarian di kartu */
-.tf-pk__var { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--tf-line); border-radius: 999px; background: #fff; color: var(--tf-body); font-size: 10.5px; font-weight: 800; line-height: 1.4; }   /* label di foto (posisi hati kartu global): tinggi kartu tetap sama */
+.tf-pk__var { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font-size: 10.5px; font-weight: 800; line-height: 1.4; }   /* label di foto (posisi hati kartu global): tinggi kartu tetap sama */
 .tf-pk__var .tf-i { flex: none; width: 12px; height: 12px; color: var(--tf-orange-dark); }
 /* tombol Add to cart (kartu global): keadaan "Masuk keranjang" sesaat */
 .tf-pk .fs-btn .tf-i { width: 16px; height: 16px; }
 .tf-pk .fs-btn.is-added { background: var(--tf-green); border-color: var(--tf-green); color: #fff; opacity: 1; }
-/* angka keranjang di header berdenyut saat bertambah */
-.tf-util__badge.is-bump { animation: tfBump .45s ease; }
-@keyframes tfBump { 40% { transform: scale(1.45); } }
-/* notifikasi masuk keranjang */
-.tf-toast { position: fixed; left: 50%; bottom: 24px; z-index: 1700; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 12px 14px 12px 16px; border-radius: 14px; background: var(--tf-ink); color: #fff; font-family: var(--tf-font); font-size: 13.5px; line-height: 1.4; box-shadow: 0 18px 40px rgba(0, 0, 0, .25); opacity: 0; pointer-events: none; transform: translate(-50%, 16px); transition: opacity .2s ease, transform .2s ease; }
-.tf-toast.is-on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
-.tf-toast > .tf-i { flex: none; width: 20px; height: 20px; color: #4ade80; }
-.tf-toast b { font-weight: 800; }
-.tf-toast a { flex: none; margin-left: 6px; color: #ffb866; font-weight: 800; white-space: nowrap; text-decoration: none; }
-.tf-toast a:hover { text-decoration: underline; }
-@media (max-width: 991.98px) { .tf-toast { bottom: 84px; } }   /* di atas navigasi bawah ponsel */
+/* angka keranjang berdenyut & notifikasi masuk keranjang: pakai tfBump + .tf-utoast universal (tf-layout.css + tfUI di tf-nav.js) */
 
 @media (max-width: 1199.98px) { .tf-promo { grid-template-columns: minmax(0, 1fr) 360px; } .tf-promo__art span { width: 150px; height: 150px; } .tf-promo__art span:nth-child(2) { width: 170px; height: 170px; } .tf-promo__art { height: 190px; } }
 @media (max-width: 991.98px) {
@@ -286,7 +270,7 @@
 	padding: 5px 30px 5px 10px;
 	border: 1px solid var(--tf-line);
 	border-radius: 8px;
-	background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d7588' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6l6-6'/></svg>") no-repeat right 10px center;
+	background-color: #fff;   /* panah: select kanonik tf-base.css */
 	font: inherit;
 	font-size: 13px;
 	font-weight: 400;
@@ -298,14 +282,14 @@
 .bv-pkg { margin: 0 0 4px; color: var(--tf-body); font-size: 12.5px; }
 .bv-pkg b { color: var(--tf-ink); }
 .bv-item:not(.bv-item--need) .bv-name { margin: 0; }   /* tanpa varian: hanya nama, rata tengah dengan foto */
-.bv-item--need .bv-name::after { content: "Wajib pilih"; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+.bv-item--need .bv-name::after { content: "Wajib pilih"; margin-left: 8px; padding: 1px 7px; border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
 .bv-err { display: none; margin-top: 5px; color: var(--tf-red-dark); font-size: 12px; font-weight: 700; }
 .bv-item.is-invalid .bv-select { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(239, 68, 68, .14); }
 .bv-item.is-invalid .bv-err { display: block; }
 .tf-modal--bv .modal-footer { gap: 8px; }
 .tf-modal--bv .modal-footer .tf-btn .tf-i { width: 17px; height: 17px; }
 .bv-select:focus {
-	border-color: rgba(248, 148, 31, .6);
-	box-shadow: 0 0 0 3px rgba(248, 148, 31, .18);
+	border-color: rgba(var(--tf-orange-rgb), .6);
+	box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18);
 	outline: none;
 }

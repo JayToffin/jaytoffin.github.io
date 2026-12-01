@@ -47,21 +47,8 @@
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function esc(s) { return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
-	function card(p) {
-		var off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-		var n = esc(p.name);
-		return '<div class="product">'
-			+ '<div class="text"><p class="product__list__item--icons"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
-			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-			+ p.imgs.map(function (src, i) { return '<div class="swiper-slide"><a href="detail-produk.html" class="img-prod"><img class="img-fluid" src="images/' + src + '" alt="' + n + ' - foto ' + (i + 1) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
-			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
-			+ (off ? '<div class="fs-tag">' + off + '%</div>' : '')
-			+ '<div class="fs-body">'
-			+ '<h3 class="fs-product-title"><a href="detail-produk.html">' + n + '</a></h3>'
-			+ '<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">' + rupiah(p.price) + '</span>' + (off ? '<span class="fs-price-old">' + rupiah(p.old) + '</span>' : '') + '</div></div>'
-			+ '<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="#">+ Keranjang</a></div>'
-			+ '</div></div>';
-	}
+	/* kartu produk: template bersama window.tfCard (tf-card.js); path gambar data di sini relatif 'images/' */
+	function card(p) { return window.tfCard(p, { imgBase: 'images/' }); }
 
 	function show(key) {
 		tabs.forEach(function (t) {
