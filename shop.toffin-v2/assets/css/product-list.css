@@ -27,7 +27,7 @@
 .tf-filter__title { margin: 0; color: #080808; font-size: 14px; font-weight: 800; line-height: 18px; }
 .tf-filter__reset { border: 0; background: transparent; padding: 0; color: var(--tf-orange-dark); font: inherit; font-size: 12px; font-weight: 700; line-height: 18px; cursor: pointer; }
 .tf-filter__reset:hover { text-decoration: underline; }
-.tf-filter__box { background: #fff; border: 1px solid var(--tf-line); border-radius: 8px; padding: 0 12px; }
+.tf-filter__box { background: #fff; border: 1px solid var(--tf-line); border-radius: var(--tf-r-sm); padding: 0 12px; }
 .tf-filter__group { border-bottom: 1px solid var(--tf-line); }
 .tf-filter__group:last-child { border-bottom: 0; }
 .tf-filter__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 0 0; border: 0; background: transparent; color: #080808; font: inherit; font-size: 14px; font-weight: 800; line-height: 18px; cursor: pointer; }
@@ -45,7 +45,7 @@
 .tf-filter__n { margin-left: auto; padding-left: 6px; color: var(--tf-muted-2); font-size: 11px; }
 /* ---------- pohon kategori (tf-plp.js): induk + panah sub, tiga keadaan, cari ---------- */
 .tf-filter__opt:has(input:indeterminate) { color: var(--tf-ink); font-weight: 600; }
-.tf-cat__q { display: flex; align-items: center; gap: 7px; height: 34px; margin: 0 0 8px; padding: 0 10px; border: 1px solid var(--tf-line); border-radius: 8px; background: #fafbfc; color: var(--tf-muted-2); transition: border-color .15s ease, box-shadow .15s ease; }
+.tf-cat__q { display: flex; align-items: center; gap: 7px; height: 34px; margin: 0 0 8px; padding: 0 10px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-sm); background: var(--tf-bg-2); color: var(--tf-muted-2); transition: border-color .15s ease, box-shadow .15s ease; }
 .tf-cat__q:focus-within { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); background: #fff; }
 .tf-cat__q .tf-i { flex: none; width: 15px; height: 15px; }
 .tf-cat__q input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 13px; color: var(--tf-ink); }
@@ -59,18 +59,18 @@
 .tf-cat__row .tf-filter__opt, .tf-cat__sub { align-items: flex-start; }
 .tf-cat__row .tf-filter__opt input, .tf-cat__sub input { margin-top: 1px; }
 .tf-cat__x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: -4px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: #6b7280; cursor: pointer; }
-.tf-cat__x:hover { background: #f3f4f6; color: var(--tf-ink); }
+.tf-cat__x:hover { background: var(--tf-bg-3); color: var(--tf-ink); }
 .tf-cat__x .tf-i { width: 15px; height: 15px; transition: transform .2s ease; }
 .tf-cat__x.is-none { visibility: hidden; }
 .tf-cat__node.is-exp .tf-cat__x .tf-i { transform: rotate(180deg); }
-.tf-cat__subs { display: none; margin: 0 0 4px 7px; padding-left: 14px; border-left: 1.5px solid #eceef1; }
+.tf-cat__subs { display: none; margin: 0 0 4px 7px; padding-left: 14px; border-left: 1.5px solid var(--tf-line); }
 .tf-cat__node.is-exp .tf-cat__subs, .tf-cat.is-search .tf-cat__node.is-hit .tf-cat__subs { display: block; }
 .tf-cat__sub { padding: 4px 0; }
 .tf-cat__sub.is-zero, .tf-cat__node.is-zero > .tf-cat__row .tf-filter__opt { color: #a3a8b3; }
 .tf-cat__empty { margin: 4px 0 8px; color: var(--tf-muted); font-size: 12px; }
 .tf-filter__more { display: block; border: 0; background: transparent; padding: 4px 0 6px; color: var(--tf-orange-dark); font: inherit; font-size: 12px; font-weight: 400; line-height: 18px; cursor: pointer; }
 .tf-filter__more:hover { text-decoration: underline; }
-.tf-filter__price { display: flex; align-items: stretch; height: 38px; margin: 0 0 16px; border: 1px solid var(--tf-line); border-radius: 8px; overflow: hidden; background: #fff; }
+.tf-filter__price { display: flex; align-items: stretch; height: 38px; margin: 0 0 16px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-sm); overflow: hidden; background: #fff; }
 .tf-filter__price:last-child { margin-bottom: 10px; }
 .tf-filter__price:focus-within { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-filter__rp { flex: none; display: grid; place-items: center; width: 43px; background: #f3f4f5; color: rgba(49, 53, 59, .68); font-size: 14px; font-weight: 800; }
@@ -80,9 +80,9 @@
 
 /* ---------- banner di atas daftar produk ---------- */
 /* tinggi banner ditentukan rasio kotaknya (bukan rasio file gambar): 3:1 di desktop, 2.4:1 di ponsel; gambar di-crop cover */
-.tf-plp__banner { display: block; margin: 0 0 16px; border-radius: 15px; overflow: hidden; background: #f3f4f6; aspect-ratio: 3 / 1; }
+.tf-plp__banner { display: block; margin: 0 0 16px; border-radius: var(--tf-r-md); overflow: hidden; background: var(--tf-bg-3); aspect-ratio: 3 / 1; }
 .tf-plp__banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-@media (max-width: 575.98px) { .tf-plp__banner { aspect-ratio: 2.4 / 1; border-radius: 12px; } }
+@media (max-width: 575.98px) { .tf-plp__banner { aspect-ratio: 2.4 / 1; border-radius: var(--tf-r-md); } }
 
 /* ---------- toolbar ---------- */
 .tf-plp__toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -104,7 +104,7 @@
 .tf-plp__filterbtn + .tf-sort { margin-left: 0; }
 .tf-sort__btn {
 	display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px 8px 14px;
-	border: 1px solid var(--tf-line); border-radius: 10px; background: #fff;
+	border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff;
 	font: inherit; font-size: 14px; color: var(--tf-muted); white-space: nowrap; cursor: pointer;
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
@@ -117,7 +117,7 @@
 .tf-sort__menu {
 	position: absolute; right: 0; top: calc(100% + 8px); z-index: 120;
 	min-width: 212px; padding: 6px; background: #fff;
-	border: 1px solid var(--tf-line); border-radius: 14px;
+	border: 1px solid var(--tf-line); border-radius: var(--tf-r-md);
 	box-shadow: 0 14px 38px rgba(20, 23, 40, .16);
 	opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right;
 	pointer-events: none; visibility: hidden;
@@ -126,7 +126,7 @@
 .tf-sort.is-open .tf-sort__menu { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 .tf-sort__opt {
 	display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
-	padding: 10px 12px; border: 0; border-radius: 9px; background: none;
+	padding: 10px 12px; border: 0; border-radius: var(--tf-r-sm); background: none;
 	font: inherit; font-size: 14px; font-weight: 600; color: var(--tf-ink); text-align: left; cursor: pointer;
 	transition: background .15s ease, color .15s ease;
 }
@@ -134,7 +134,7 @@
 .tf-sort__opt .tf-i { width: 16px; height: 16px; flex: none; color: var(--tf-orange); opacity: 0; transform: scale(.6); transition: opacity .16s ease, transform .16s ease; }
 .tf-sort__opt[aria-selected="true"] { color: var(--tf-orange-dark); font-weight: 800; }
 .tf-sort__opt[aria-selected="true"] .tf-i { opacity: 1; transform: none; }
-.tf-plp__filterbtn { display: none; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--tf-line); border-radius: 10px; background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.tf-plp__filterbtn { display: none; align-items: center; gap: 7px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
 .tf-plp__filterbtn .tf-i { width: 18px; height: 18px; }
 .tf-plp__filterbtn .tf-plp__badge { display: inline-grid; place-items: center; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--tf-r-pill); background: var(--tf-orange); color: #fff; font-size: 11px; font-weight: 400; line-height: 1; text-align: center; }
 .tf-plp__filterbtn .tf-plp__badge:empty { display: none; }
@@ -150,13 +150,13 @@
 .tf-plp__empty strong { display: block; margin-bottom: 6px; color: var(--tf-ink); font-size: 16px; }
 
 /* skeleton saat memuat batch berikutnya */
-.tf-skel { border: 1px solid var(--tf-line); border-radius: 12px; background: #fff; overflow: hidden; }
-.tf-skel__media { aspect-ratio: 1; background: #eef0f3; }
+.tf-skel { border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; overflow: hidden; }
+.tf-skel__media { aspect-ratio: 1; background: var(--tf-bg-3); }
 .tf-skel__body { padding: 10px; display: grid; gap: 8px; }
-.tf-skel__line { height: 11px; border-radius: 6px; background: #eef0f3; }
+.tf-skel__line { height: 11px; border-radius: 6px; background: var(--tf-bg-3); }
 .tf-skel__line--w60 { width: 60%; }
 .tf-skel__line--w40 { width: 40%; height: 15px; }
-.tf-skel__media, .tf-skel__line { background-image: linear-gradient(90deg, #eef0f3 0%, #f7f8fa 40%, #eef0f3 80%); background-size: 200% 100%; animation: tf-shimmer 1.2s linear infinite; }
+.tf-skel__media, .tf-skel__line { background-image: linear-gradient(90deg, var(--tf-bg-3) 0%, var(--tf-bg-2) 40%, var(--tf-bg-3) 80%); background-size: 200% 100%; animation: tf-shimmer 1.2s linear infinite; }
 @keyframes tf-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* sentinel & status auto-load */
@@ -176,12 +176,12 @@
 	.tf-plp__layout { display: block; }
 	.tf-plp__filterbtn { display: inline-flex; }
 	/* sidebar jadi drawer dari kiri */
-	.tf-filter { position: fixed; top: 0; left: 0; bottom: 0; z-index: var(--tf-z-drawer); width: min(86vw, 360px); max-height: none; background: #fff; border-radius: 0 18px 18px 0; padding: 0 18px 90px; font-size: 14px; transform: translateX(-100%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); box-shadow: var(--tf-shadow-3); }
+	.tf-filter { position: fixed; top: 0; left: 0; bottom: 0; z-index: var(--tf-z-drawer); width: min(86vw, 360px); max-height: none; background: #fff; border-radius: 0 var(--tf-r-lg) var(--tf-r-lg) 0; padding: 0 18px 90px; font-size: 14px; transform: translateX(-100%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); box-shadow: var(--tf-shadow-3); }
 	.tf-filter.is-open { transform: none; }
 	.tf-filter__opt { font-size: 14px; }
 	.tf-filter__head { position: sticky; top: 0; background: #fff; z-index: 1; padding: 14px 0 10px; }
 	.tf-filter__box { border: 0; padding: 0; }
-	.tf-filter__close { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 8px; border: 0; border-radius: 50%; background: #f3f4f6; color: var(--tf-ink); cursor: pointer; }
+	.tf-filter__close { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 8px; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
 	.tf-filter__close .tf-i { width: 16px; height: 16px; }
 	.tf-filter__apply { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--tf-line); width: min(86vw, 360px); }
 	.tf-filter__apply .tf-btn { flex: 1 1 0; justify-content: center; min-height: 44px; }

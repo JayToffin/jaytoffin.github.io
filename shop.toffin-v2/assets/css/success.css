@@ -21,7 +21,7 @@
 
 /* struk */
 .tf-rcpt { display: flex; flex-direction: column; gap: 18px; }
-.tf-rcpt__paper { position: relative; padding: 30px 26px 30px; background: #fff; border-radius: 20px 20px 0 0; box-shadow: 0 18px 40px rgba(17, 24, 39, .08); text-align: center; }
+.tf-rcpt__paper { position: relative; padding: 30px 26px 30px; background: #fff; border-radius: var(--tf-r-lg) var(--tf-r-lg) 0 0; box-shadow: 0 18px 40px rgba(17, 24, 39, .08); text-align: center; }
 .tf-rcpt__paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -12px; height: 12px; background: radial-gradient(circle at 10px 0, #fff 10px, transparent 10.5px) 0 0 / 20px 12px repeat-x; filter: drop-shadow(0 6px 6px rgba(17, 24, 39, .05)); }
 .tf-rcpt .tf-okhero__badge { width: 64px; height: 64px; margin-bottom: 12px; }
 .tf-rcpt .tf-okhero__badge svg { width: 30px; height: 30px; }
@@ -32,7 +32,7 @@
 .tf-rcpt__top { padding-bottom: 20px; border-bottom: 2px dashed var(--tf-line); }
 .tf-rcpt__rows { margin: 8px 0 0; text-align: left; }
 .tf-rcpt__rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
-.tf-rcpt__rows > div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid #f1f2f4; }
+.tf-rcpt__rows > div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--tf-line); }
 .tf-rcpt__rows dt { color: var(--tf-muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .tf-rcpt__rows dd { display: inline-flex; align-items: center; justify-content: flex-end; gap: 8px; margin: 0; color: var(--tf-ink); font-size: 14px; font-weight: 700; text-align: right; }
 .tf-rcpt__rows dd strong { font-weight: 900; letter-spacing: .03em; }

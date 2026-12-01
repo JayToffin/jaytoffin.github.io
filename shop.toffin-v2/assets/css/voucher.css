@@ -14,13 +14,13 @@
 /* kelompok */
 .tf-vp__sec + .tf-vp__sec { margin-top: 30px; }
 .tf-vp__h { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--tf-ink); font-size: 18px; font-weight: 900; }
-.tf-vp__h .tf-i { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
+.tf-vp__h .tf-i { width: 34px; height: 34px; padding: 8px; border-radius: var(--tf-r-md); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-vp__h--servis .tf-i { background: #eff4ff; color: #2563eb; }
 .tf-vp__h span { color: var(--tf-muted); font-size: 13px; font-weight: 700; }
 .tf-vp__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
 /* kartu tiket */
-.tf-vc { --vc: var(--tf-orange); --vc2: #ff5f2e; --vcs: #fff6ee; position: relative; display: flex; min-height: 128px; border: 1px solid #eceef1; border-radius: var(--tf-r-md); background: #fff; overflow: hidden; transition: box-shadow .2s ease, transform .2s ease; }
+.tf-vc { --vc: var(--tf-orange); --vc2: #ff5f2e; --vcs: #fff6ee; position: relative; display: flex; min-height: 128px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; overflow: hidden; transition: box-shadow .2s ease, transform .2s ease; }
 .tf-vc:hover { box-shadow: 0 12px 28px rgba(15, 23, 42, .08); transform: translateY(-2px); }
 .tf-vc--servis { --vc: #2563eb; --vc2: #4f46e5; --vcs: #eff4ff; }
 .tf-vc__stub { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 96px; padding: 0 8px; background: linear-gradient(140deg, var(--vc) 0%, var(--vc2) 100%); color: #fff; text-align: center; line-height: 1.05; overflow: hidden; }

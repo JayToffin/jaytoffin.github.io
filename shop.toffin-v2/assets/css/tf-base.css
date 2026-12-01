@@ -63,6 +63,7 @@
 	/* Pengikatan token (audit redesign 2026-12-01). Nilai = nilai hardcode lama, tampilan tidak berubah;
 	   tujuannya supaya kulit baru cukup mengganti nilai di sini. */
 	--tf-bg-2: #fafafa;             /* latar halaman & permukaan abu muda (dulu hardcode di hampir semua halaman) */
+	--tf-bg-3: #f3f4f6;             /* permukaan abu lebih gelap: hover baris, latar ikon, bilah (fase D menyatukan #f3f4f6/#f1f2f5/#eef0f3) */
 	--tf-r-pill: 999px;             /* pil penuh; juga menggantikan 100px lama (identik untuk elemen < 200px) */
 	--tf-orange-rgb: 248, 148, 31;  /* pakai: rgba(var(--tf-orange-rgb), alpha) — satu sumber untuk semua tint oranye */
 
@@ -218,7 +219,7 @@ input[type="checkbox"]:checked, input[type="checkbox"]:indeterminate { border-co
 input[type="checkbox"]:checked { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5l9-10'/></svg>"); }
 input[type="checkbox"]:indeterminate { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round'><path d='M6 12h12'/></svg>"); }
 input[type="checkbox"]:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
-input[type="checkbox"]:disabled { border-color: #e3e5e8; background-color: #f3f4f6; cursor: not-allowed; transform: none; }
+input[type="checkbox"]:disabled { border-color: #e3e5e8; background-color: var(--tf-bg-3); cursor: not-allowed; transform: none; }
 input[type="checkbox"]:disabled:checked, input[type="checkbox"]:disabled:indeterminate { border-color: #e3e5e8; background-color: #d6d9de; }
 @media (prefers-reduced-motion: reduce) { input[type="checkbox"] { transition: none; } input[type="checkbox"]:active { transform: none; } }
 
@@ -247,7 +248,7 @@ input[type="radio"]:hover { border-color: var(--tf-orange); }
 input[type="radio"]:active { transform: scale(.9); }
 input[type="radio"]:checked { border: 5px solid var(--tf-orange); }
 input[type="radio"]:focus-visible { outline: 0; box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
-input[type="radio"]:disabled { border-color: #e3e5e8; background: #f3f4f6; cursor: not-allowed; transform: none; }
+input[type="radio"]:disabled { border-color: #e3e5e8; background: var(--tf-bg-3); cursor: not-allowed; transform: none; }
 input[type="radio"]:disabled:checked { border-color: #d6d9de; }
 @media (prefers-reduced-motion: reduce) { input[type="radio"] { transition: none; } input[type="radio"]:active { transform: none; } }
 

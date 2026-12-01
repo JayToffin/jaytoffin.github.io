@@ -10,7 +10,7 @@
 
 /* baris paket (dirapikan 13 Okt): satu bingkai, ringkasan berlatar lembut rata, isi paket di atas abu muda
    dengan kartu putih tanpa garis, jadi tidak ada lagi kotak di dalam kotak */
-.tf-bundle { display: grid; grid-template-columns: 250px minmax(0, 1fr); margin: 0 0 16px; border: 1px solid var(--tf-line); border-radius: 16px; background: #fff; overflow: hidden; scroll-margin-top: 84px; transition: border-color .15s ease, box-shadow .15s ease; }
+.tf-bundle { display: grid; grid-template-columns: 250px minmax(0, 1fr); margin: 0 0 16px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; overflow: hidden; scroll-margin-top: 84px; transition: border-color .15s ease, box-shadow .15s ease; }
 .tf-bundle:hover { border-color: rgba(var(--tf-orange-rgb), .45); box-shadow: 0 10px 28px rgba(17, 24, 39, .06); }
 .tf-bundle[hidden] { display: none; }
 /* ringkasan: isi dikelompokkan dan dipusatkan vertikal, bukan nama di atas & harga di dasar dengan celah kosong */
@@ -24,11 +24,11 @@
 .tf-bundle__was s { color: var(--tf-muted); font-size: 13px; font-weight: 600; }
 /* pil hemat hijau = .tf-bcard__save homepage */
 .tf-bundle__save { padding: 2px 9px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 12px; font-weight: 800; }
-.tf-bundle__cta { justify-content: center; margin-top: 16px; min-height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; box-shadow: none; }
+.tf-bundle__cta { justify-content: center; margin-top: 16px; min-height: 42px; padding: 0 18px; border-radius: var(--tf-r-md); font-size: 14px; box-shadow: none; }
 .tf-bundle__cta:hover { transform: none; box-shadow: none; }
 
 /* isi paket: slider kartu produk global, tanpa tombol & hati */
-.tf-bundle__items { min-width: 0; padding: 16px; background: #f7f8fa; }
+.tf-bundle__items { min-width: 0; padding: 16px; background: var(--tf-bg-2); }
 .tf-bundle__items .product, .tf-bundle__items .product:hover { border: 0; }   /* kartu putih di atas abu: tanpa garis */
 .tf-bundle__items .product .fs-body { padding: 10px 12px 12px; }
 .tf-bundle__items .product .fs-price-new { font-size: 14px; }
@@ -72,7 +72,7 @@
 @media (max-width: 767.98px) {
 	.tf-bundle-page { padding-top: 12px; }
 	.tf-bundle__more { min-height: 200px; }
-	.tf-bundle { border-radius: 14px; }
+	.tf-bundle { border-radius: var(--tf-r-md); }
 	/* ponsel: nama penuh di atas, lalu harga kiri + tombol kanan sebaris */
 	.tf-bundle__sum { grid-template-areas: "best best" "cat cat" "title title" "price cta"; align-items: end; padding: 14px; row-gap: 4px; }
 	.tf-bundle__price { justify-items: start; text-align: left; margin-top: 6px; }
@@ -89,7 +89,7 @@
 .tf-promo-page { background: var(--tf-bg-2); }
 
 /* header promo: blok gelap espresso + garis trikolor Italia, eyebrow, judul utama, kolase mesin */
-.tf-promo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px; align-items: center; margin: 0 0 26px; padding: 34px 36px; border-radius: 20px; overflow: hidden; color: #fff;
+.tf-promo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 24px; align-items: center; margin: 0 0 26px; padding: 34px 36px; border-radius: var(--tf-r-lg); overflow: hidden; color: #fff;
 	background: radial-gradient(600px 300px at 85% 30%, rgba(var(--tf-orange-rgb), .35), transparent 70%), linear-gradient(120deg, #1d1410 0%, #2c1d14 55%, #3b2617 100%); }
 .tf-promo__flag { position: absolute; left: 36px; top: 0; width: 96px; height: 6px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, #009246 0 33.3%, #f4f5f0 33.3% 66.6%, #ce2b37 66.6%); }   /* trikolor kecil di dalam blok gelap (di tepi atas halaman bagian putihnya hilang) */
 .tf-promo__eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid rgba(255, 255, 255, .22); border-radius: var(--tf-r-pill); background: rgba(255, 255, 255, .08); color: #ffd3a1; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
@@ -98,7 +98,7 @@
 .tf-promo h1 span { display: block; color: var(--tf-orange); }
 .tf-promo p { max-width: 520px; margin: 0; color: rgba(255, 255, 255, .78); font-size: 14px; line-height: 1.55; }
 .tf-promo__art { position: relative; height: 230px; }
-.tf-promo__art span { position: absolute; display: grid; place-items: center; width: 190px; height: 190px; padding: 12px; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
+.tf-promo__art span { position: absolute; display: grid; place-items: center; width: 190px; height: 190px; padding: 12px; border-radius: var(--tf-r-lg); background: #fff; box-shadow: 0 24px 50px rgba(0, 0, 0, .35); }
 .tf-promo__art img { width: 100%; height: 100%; object-fit: contain; }
 .tf-promo__art span:nth-child(1) { left: 0; top: 30px; transform: rotate(-7deg); }
 .tf-promo__art span:nth-child(2) { left: 50%; top: 0; z-index: 2; transform: translateX(-50%); width: 210px; height: 210px; }
@@ -113,7 +113,7 @@
 .tf-promo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tf-promo-bar .tf-promo-sec { margin: 0; }
 .tf-promo-sort { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--tf-muted); font-size: 14px; white-space: nowrap; }
-.tf-promo-sort select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: 10px; background-color: #fff;   /* panah: select kanonik tf-base.css */ color: var(--tf-ink); font: inherit; font-size: 14px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
+.tf-promo-sort select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background-color: #fff;   /* panah: select kanonik tf-base.css */ color: var(--tf-ink); font: inherit; font-size: 14px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .tf-promo-chips { display: flex; gap: 8px; margin: 12px 0 16px; overflow-x: auto; scrollbar-width: none; }
 .tf-promo-chips::-webkit-scrollbar { display: none; }
 .tf-promo-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
@@ -133,9 +133,9 @@
 .tf-pk__name:hover { color: var(--fs-primary-dark); }
 .tf-pk .fs-product-title { margin-bottom: 4px; }   /* tinggi 2 baris tetap (kartu global): harga & tombol sejajar antar kartu */
 .tf-pk__thumbs { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; min-height: 28px; }
-.tf-pk__thumbs > span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 2px; border: 1px solid var(--tf-line); border-radius: 7px; background: #fff; }
+.tf-pk__thumbs > span { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 2px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-sm); background: #fff; }
 .tf-pk__thumbs img { width: 100%; height: 100%; object-fit: contain; }
-.tf-pk__thumbs .tf-pk__more { background: #f6f7f9; color: var(--tf-muted); font-size: 11px; font-weight: 800; }
+.tf-pk__thumbs .tf-pk__more { background: var(--tf-bg-2); color: var(--tf-muted); font-size: 11px; font-weight: 800; }
 /* isi paket: panel menutupi area foto di dalam kartu (bukan memanjangkan kartu), supaya kartu lain di baris yang sama
    tidak ikut memanjang dan tombolnya tidak melompat. Batas bawah panel (--isi-bottom) diatur tf-bundle.js tepat di atas
    tautan "Lihat isi paket", jadi tautan (untuk menutup), harga, dan tombol tetap terlihat. */
@@ -149,7 +149,7 @@
 .tf-pk__panel-h { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--tf-line); color: var(--tf-ink); font-size: 13px; font-weight: 800; }
 .tf-pk__isi ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tf-pk__isi li { display: block; }
-.tf-pk__item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center; margin: -4px; padding: 4px; border-radius: 8px; text-decoration: none; transition: background .15s ease; }   /* tiap produk menaut ke detail produk */
+.tf-pk__item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; align-items: center; margin: -4px; padding: 4px; border-radius: var(--tf-r-sm); text-decoration: none; transition: background .15s ease; }   /* tiap produk menaut ke detail produk */
 .tf-pk__item:hover { background: #fff7ee; text-decoration: none; }
 .tf-pk__item:hover span { color: var(--tf-orange-dark); }
 .tf-pk__isi li img { width: 28px; height: 28px; padding: 2px; border: 1px solid var(--tf-line); border-radius: 6px; object-fit: contain; }
@@ -165,7 +165,7 @@
 	.tf-pk .fs-body { padding: 12px 14px 14px; }   /* dirapatkan 13 Okt: 16/16/18 → 12/14/14 */
 	.tf-pk .fs-product-title { --tf-title-size: 15px; margin-bottom: 6px; }
 	.tf-pk__thumbs { gap: 5px; margin-bottom: 8px; min-height: 30px; }
-	.tf-pk__thumbs > span { width: 30px; height: 30px; padding: 3px; border-radius: 7px; }
+	.tf-pk__thumbs > span { width: 30px; height: 30px; padding: 3px; border-radius: var(--tf-r-sm); }
 	.tf-pk__thumbs .tf-pk__more { font-size: 12px; }
 	.tf-pk .fs-price-new { font-size: 18px; }
 	.tf-pk .fs-price-old { font-size: 13px; }
@@ -198,7 +198,7 @@
 }
 @media (max-width: 767.98px) { .tf-pk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (max-width: 575.98px) {
-	.tf-promo { padding: 24px 18px 20px; border-radius: 16px; margin-bottom: 20px; }
+	.tf-promo { padding: 24px 18px 20px; border-radius: var(--tf-r-md); margin-bottom: 20px; }
 	.tf-promo__flag { left: 18px; width: 72px; }
 	.tf-promo p { font-size: 13px; }
 	.tf-promo-sort span { display: none; }
@@ -232,7 +232,7 @@
 	width: 40px;
 	height: 40px;
 	border: 1px solid var(--tf-line);
-	border-radius: 8px;
+	border-radius: var(--tf-r-sm);
 	overflow: hidden;
 	background: #fff;
 }
@@ -269,7 +269,7 @@
 	min-height: 34px;
 	padding: 5px 30px 5px 10px;
 	border: 1px solid var(--tf-line);
-	border-radius: 8px;
+	border-radius: var(--tf-r-sm);
 	background-color: #fff;   /* panah: select kanonik tf-base.css */
 	font: inherit;
 	font-size: 13px;
