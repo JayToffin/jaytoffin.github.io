@@ -178,7 +178,7 @@
 			var og = b.closest('[data-off-group]'), orows = $$('[data-cart-item]', og);
 			confirmDel({
 				title: 'Hapus ' + orows.length + ' Produk yang Tidak Bisa Diproses?',
-				text: 'Produk ini sedang tidak tersedia. Produk lain di keranjang tetap tersimpan.',
+				text: 'Produk tidak tersedia. Produk lain di keranjang tetap tersimpan.',
 				rows: orows, ok: 'Hapus semua', trigger: b
 			}, function () { og.remove(); recalc(); });
 			return;
