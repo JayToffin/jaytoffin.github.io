@@ -1,6 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-products.css — komponen produk GLOBAL
-   - KARTU PRODUK: satu gaya untuk semua kartu (.product + .fs-*), dipakai
+   - KARTU PRODUK: satu gaya untuk semua kartu (.tf-product + .fs-*), dipakai
      homepage, daftar produk, paket bundling, tab Favorit my-account, dan
      halaman yang akan didesain ulang. Halaman TIDAK menulis CSS kartu sendiri;
      perbedaan per section lewat kelas varian di pembungkus kartu:
@@ -147,9 +147,9 @@
 	}
 }
 /* =====================================================================
-   KARTU PRODUK GLOBAL (.product + .fs-body)
+   KARTU PRODUK GLOBAL (.tf-product + .fs-body)
    ===================================================================== */
-.product:has(> .fs-body) {
+.tf-product:has(> .fs-body) {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -162,13 +162,13 @@
 	box-shadow: none;
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
-.product:has(> .fs-body):hover { border-color: var(--tf-orange-line); box-shadow: var(--tf-shadow-2); }
+.tf-product:has(> .fs-body):hover { border-color: var(--tf-orange-line); box-shadow: var(--tf-shadow-2); }
 /* di dalam slider: semua slide setinggi baris, supaya kartu ber-/tanpa harga coret sama tinggi */
-.swiper-wrapper:has(> .swiper-slide > .product > .fs-body) { align-items: stretch; }
-.swiper-slide:has(> .product > .fs-body) { height: auto; }
+.swiper-wrapper:has(> .swiper-slide > .tf-product > .fs-body) { align-items: stretch; }
+.swiper-slide:has(> .tf-product > .fs-body) { height: auto; }
 /* cadangan tanpa :has() untuk Safari < 15.4 (iPad lama): kelas dipasang tf-nav.js, isinya sama persis dengan aturan di atas.
    Sengaja aturan terpisah: selektor :has() di dalam daftar yang sama akan membuat Safari lama membuang seluruh aturan. */
-.product.tf-pcard {
+.tf-product.tf-pcard {
 	position: relative;
 	display: flex;
 	flex-direction: column;
@@ -181,15 +181,15 @@
 	box-shadow: none;
 	transition: border-color .18s ease, box-shadow .18s ease;
 }
-.product.tf-pcard:hover { border-color: var(--tf-orange-line); box-shadow: var(--tf-shadow-2); }
+.tf-product.tf-pcard:hover { border-color: var(--tf-orange-line); box-shadow: var(--tf-shadow-2); }
 .swiper-wrapper.tf-pcard-wrap { align-items: stretch; }
 .swiper-slide.tf-pcard-slide { height: auto; }
 /* foto (satu gambar) atau galeri .tf-pg: lebar = kartu, persegi, tanpa zoom */
-.product > .img-prod, .product > .tf-pg { flex: none; width: 100%; min-width: 0; }
-.product > .img-prod { position: relative; display: block; margin: 0; aspect-ratio: 1; overflow: hidden; background: #fff; }
-.product .img-prod img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transform: none; }
+.tf-product > .tf-product__img, .tf-product > .tf-pg { flex: none; width: 100%; min-width: 0; }
+.tf-product > .tf-product__img { position: relative; display: block; margin: 0; aspect-ratio: 1; overflow: hidden; background: #fff; }
+.tf-product .tf-product__img img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transform: none; }
 /* ikon favorit di kanan atas foto */
-.product > .text .product__list__item--icons { position: absolute; top: 11px; right: 11px; z-index: 3; margin: 0; background: transparent; }
+.tf-product > .text .tf-product__fav { position: absolute; top: 11px; right: 11px; z-index: 3; margin: 0; background: transparent; }
 /* label diskon: pil merah di kiri atas foto, hanya angka persen */
 .fs-tag {
 	position: absolute;
@@ -249,8 +249,8 @@
 
 /* ---------- varian per section ---------- */
 /* flash sale: kartu putih di bingkai berwarna, tanpa garis sama sekali (border 0, bukan transparan) */
-.tf-cards--flash .product:has(> .fs-body), .tf-cards--flash .product:has(> .fs-body):hover { border: 0; }
-.tf-cards--flash .product.tf-pcard, .tf-cards--flash .product.tf-pcard:hover { border: 0; }   /* cadangan tanpa :has() */
+.tf-cards--flash .tf-product:has(> .fs-body), .tf-cards--flash .tf-product:has(> .fs-body):hover { border: 0; }
+.tf-cards--flash .tf-product.tf-pcard, .tf-cards--flash .tf-product.tf-pcard:hover { border: 0; }   /* cadangan tanpa :has() */
 /* grid padat (daftar produk 5 kolom): nama & harga lebih kecil, dot galeri lebih kecil */
 .tf-cards--compact .fs-product-title { --tf-title-size: 12px; margin-bottom: 4px; }
 .tf-cards--compact .fs-price-new { font-size: 14px; }
@@ -258,61 +258,61 @@
 .tf-cards--compact .tf-pg .tf-pg__dots { bottom: 8px; gap: 4px; padding: 4px 6px; }
 .tf-cards--compact .tf-pg .swiper-pagination-bullet { width: 4px; height: 4px; }
 .tf-cards--compact .tf-pg .swiper-pagination-bullet-active { width: 12px; }
-.flashsale-product-list-section, .product-slider-section {
+.tf-flashsale-section, .tf-slider-section {
 	padding:22px;
 }
 @media (max-width: 575.98px) {
-	.flashsale-product-list-section, .product-slider-section {
+	.tf-flashsale-section, .tf-slider-section {
 		padding:16px;
 		border-radius:16px;
 	}
 }
 
 /* ---------- grid kartu (tab Favorit my-account) ---------- */
-.product-grid {
+.tf-product-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 20px;
 }
-.product-grid-item {
+.tf-product-grid-item {
 	width: 100%;
 }
 @media (max-width:991.98px) {
-	.product-grid {
+	.tf-product-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 18px;
 	}
 }
 @media (max-width:767.98px) {
-	.product-grid {
+	.tf-product-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 14px;
 	}
 }
 @media (max-width:420px) {
-	.product-grid {
+	.tf-product-grid {
 		gap: 12px;
 	}
 }
 
 /* ---------- ikon favorit: hati berisi abu muda, merah saat .selected (tf-app.js / tf-plp.js), 22 px ---------- */
-.product__list__item--icons a { display: block; color: #d3d3d3; text-decoration: none; transition: color .15s ease; }
-.product__list__item--icons a:hover { color: #b8bdc7; }
-.product__list__item--icons a.selected, .product__list__item--icons a.selected:hover { color: #ff2d55; }
-.product__list__item--icons .tf-i, .product__list__item--icons .tf-i--2x { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .12)); }
+.tf-product__fav a { display: block; color: #d3d3d3; text-decoration: none; transition: color .15s ease; }
+.tf-product__fav a:hover { color: #b8bdc7; }
+.tf-product__fav a.selected, .tf-product__fav a.selected:hover { color: #ff2d55; }
+.tf-product__fav .tf-i, .tf-product__fav .tf-i--2x { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .12)); }
 
 /* ---------- galeri foto kartu (.tf-pg): geser di foto, dot pagination; init di tf-sliders.js ---------- */
 .tf-pg { position: relative; overflow: hidden; background: #fff; }
 .tf-pg.swiper { z-index: 0; }                       /* jangan menutupi badge diskon & ikon hati */
 .tf-pg .swiper-slide { height: auto; }
-.tf-pg .img-prod {
+.tf-pg .tf-product__img {
 	position: relative;
 	display: block;
 	width: 100%;
 	aspect-ratio: 1;
 	overflow: hidden;
 }
-.tf-pg .img-prod img {
+.tf-pg .tf-product__img img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;

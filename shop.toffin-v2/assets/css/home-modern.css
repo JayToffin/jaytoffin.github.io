@@ -504,8 +504,8 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 /* soften the very-round product cards to match the page's rounding */
 .tf-home .fs-section { padding: 26px 0 0; background: transparent; }
 /* product row sits directly under the header, aligned to the page container */
-.tf-home .flashsale-product-list-section { padding-top: 14px; }
-.tf-home .flashsale-product-list-section .swiper-container-product { padding: 4px 3px 8px; }
+.tf-home .tf-flashsale-section { padding-top: 14px; }
+.tf-home .tf-flashsale-section .swiper-container-product { padding: 4px 3px 8px; }
 
 /* ---------- Toffin Rewards: switchable tab panels ---------- */
 /* panel tab Rewards ditumpuk di satu sel grid: kotak setinggi panel tertinggi (Voucher), tidak melompat
@@ -525,10 +525,10 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 	padding-left: 0;
 	padding-right: 0;
 }
-.tf-home section.flashsale-product-list-section { padding-top: 18px !important; }
-/* ---------- Produk Bundle: kartu = KARTU PRODUK GLOBAL (.product + .fs-body); di sini hanya bagian khas bundle ---------- */
+.tf-home section.tf-flashsale-section { padding-top: 18px !important; }
+/* ---------- Produk Bundle: kartu = KARTU PRODUK GLOBAL (.tf-product + .fs-body); di sini hanya bagian khas bundle ---------- */
 .tf-home .tf-bundle-swiper { padding: 4px 3px 8px; }
-.tf-bcard > .img-prod { aspect-ratio: 4 / 5; }   /* banner promo dari backend, tampil utuh tanpa label */
+.tf-bcard > .tf-product__img { aspect-ratio: 4 / 5; }   /* banner promo dari backend, tampil utuh tanpa label */
 /* foto mini produk: ≤4 tampil semua, lebih dari itu 3 foto + "+N" (99+ bila sisa > 99) */
 .tf-bcard__avatars { display: flex; gap: 4px; margin-bottom: 8px; }
 .tf-bcard__avatars img, .tf-bcard__more { flex: none; width: 34px; height: 34px; border-radius: var(--tf-r-sm); border: 1px solid var(--tf-line); background: #fff; object-fit: cover; }
@@ -868,5 +868,5 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 
 /* audit beranda ponsel (2026-11-06): Rekomendasi cukup 6 kartu di ponsel (sisanya lewat "Lihat semua produk") supaya halaman tidak terlalu panjang */
 @media (max-width: 575.98px) {
-	.tf-home [data-tf-reco-grid] > .product:nth-child(n+7) { display: none; }
+	.tf-home [data-tf-reco-grid] > .tf-product:nth-child(n+7) { display: none; }
 }

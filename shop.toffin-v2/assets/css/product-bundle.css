@@ -29,10 +29,10 @@
 
 /* isi paket: slider kartu produk global, tanpa tombol & hati */
 .tf-bundle__items { min-width: 0; padding: 16px; background: var(--tf-bg-2); }
-.tf-bundle__items .product, .tf-bundle__items .product:hover { border: 0; }   /* kartu putih di atas abu: tanpa garis */
-.tf-bundle__items .product .fs-body { padding: 10px 12px 12px; }
-.tf-bundle__items .product .fs-price-new { font-size: 14px; }
-.tf-bundle__items .product .fs-product-title { --tf-title-size: 12.5px; }
+.tf-bundle__items .tf-product, .tf-bundle__items .tf-product:hover { border: 0; }   /* kartu putih di atas abu: tanpa garis */
+.tf-bundle__items .tf-product .fs-body { padding: 10px 12px 12px; }
+.tf-bundle__items .tf-product .fs-price-new { font-size: 14px; }
+.tf-bundle__items .tf-product .fs-product-title { --tf-title-size: 12.5px; }
 .tf-bundle__carousel { position: relative; }
 .tf-bundle__swiper { overflow: hidden; }
 .tf-bundle__swiper .swiper-wrapper { align-items: stretch; }
@@ -122,7 +122,7 @@
 .tf-promo-chip.is-on { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-promo-chip.is-on span { color: var(--tf-orange-dark); }
 
-/* grid kartu paket: kartu = KARTU PRODUK GLOBAL (.product + .fs-*, tf-products.css); 4/3/2 kolom (≥992 / 768 / di bawahnya); di ≥768 px isi kartu diperbesar (lihat blok "skala kartu paket").
+/* grid kartu paket: kartu = KARTU PRODUK GLOBAL (.tf-product + .fs-*, tf-products.css); 4/3/2 kolom (≥992 / 768 / di bawahnya); di ≥768 px isi kartu diperbesar (lihat blok "skala kartu paket").
    Di sini hanya tambahan khas paket: jumlah produk, foto mini isi, isi lipat, label varian. */
 .tf-pk-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .tf-pk[hidden] { display: none; }

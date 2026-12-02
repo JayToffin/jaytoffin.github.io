@@ -1107,26 +1107,7 @@
 .modal textarea.form-control { min-height: 96px; }
 /* radio & checkbox di modal: gaya kanonik tf-base.css */
 /* (varian .tf-modal--dialog + .tf-modal__* dihapus 2026-12-01: tak ada pemakai; konfirmasi memakai tfUI.confirm/.tf-udlg) */
-/* --- kartu alamat (komponen bersama): tab Daftar Alamat di my-account.html dan modal pilih alamat di homepage.
-       Struktur: .addr-card__top (chip) > __name > __body (+__phone) > __pin > __foot. Elemen boleh <div> atau <span>. --- */
-.addr-card { display: flex; flex-direction: column; padding: 18px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); }
-.addr-card--main { border-color: var(--tf-orange); background: #fffdf9; }
-.addr-card__top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 6px; background: var(--tf-line); color: #5a6070; font-size: 11px; font-weight: 800; }
-.chip--main { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
-.addr-card__name { display: block; margin: 0 0 6px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
-.addr-card__body { display: block; color: var(--body, var(--tf-body)); font-size: 13px; line-height: 1.55; }   /* --body hanya ada di .ta (my-account) */
-.addr-card__phone { display: block; margin-top: 4px; color: var(--tf-ink); font-weight: 600; }
-.addr-card__pin { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 12px; }
-.addr-card__pin--ok { color: #1a8a44; }
-.addr-card__pin--no { color: var(--tf-muted-2); }
-.addr-card__foot { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--tf-line); }
-.addr-card__foot a { color: var(--tf-orange-dark); font-size: 13px; font-weight: 700; text-decoration: none; }
-/* versi <button> untuk dipakai di dalam <label> (modal): reset tampilan tombol, sisanya sama dengan tautan di atas */
-.addr-card__foot .addr-card__link { padding: 0; border: 0; background: transparent; color: var(--tf-orange-dark); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.addr-card__foot .addr-card__link:hover { text-decoration: underline; }
-.addr-card__foot a.del, .addr-card__foot .addr-card__link.del { color: #e0300f; }
-.addr-card__foot .spacer { flex: 1; }
+/* (kartu alamat .addr-card/.chip lama dihapus 2026-12-02: tak ada pemakai — digantikan .tf-addr (modal), .tf-aaddr (akun), .tf-coaddr (checkout)) */
 
 /* --- modal pilih alamat, pola marketplace (Tokopedia/Shopee): pencarian dipin di atas, kartu menggulir, tombol dipin di bawah --- */
 .tf-modal--addr .modal-dialog { max-width: 520px; }

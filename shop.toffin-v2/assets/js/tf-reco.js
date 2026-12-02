@@ -2,7 +2,7 @@
    Toffin v2 · tf-reco.js — section "Rekomendasi Untukmu" di homepage.
    Tab (Untuk Kamu / Terpopuler / Terbaru / Promo) mengganti isi grid
    dengan daftar berbeda dari katalog contoh di bawah. Kartu = KARTU PRODUK
-   GLOBAL (.product + .fs-*), galeri foto diaktifkan lewat tf-sliders.js.
+   GLOBAL (.tf-product + .fs-*), galeri foto diaktifkan lewat tf-sliders.js.
    Di backend nanti: tiap tab = satu query (rekomendasi, terpopuler,
    terbaru, promo); markup kartu tetap sama. Rating & jumlah terjual
    tidak tampil di kartu (hanya di detail produk); dipakai untuk mengurutkan tab.

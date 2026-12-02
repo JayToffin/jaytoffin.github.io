@@ -2,7 +2,7 @@
    Toffin v2 · product-list.css — halaman daftar produk (product-list.html)
    Tata letak: sidebar filter (≥992 px) + konten; di bawahnya sidebar jadi drawer.
    Grid 5 kolom ≥1200, 4 ≥992, 3 ≥768, 2 di bawahnya. Kartu = kartu produk homepage
-   (.product + .fs-* di tf-products.css). Auto-load: tf-plp.js mengamati .tf-plp__sentinel.
+   (.tf-product + .fs-* di tf-products.css). Auto-load: tf-plp.js mengamati .tf-plp__sentinel.
    Dimuat sesudah tf-products.css.
    ===================================================================== */
 .tf-plp { font-family: var(--tf-font); color: var(--tf-body); background: var(--tf-bg-2); padding: 18px 0 40px; }
@@ -141,8 +141,8 @@
 
 /* ---------- grid ---------- */
 .tf-plp__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }   /* jarak antar kartu 16 px = Tokopedia */
-.tf-plp__grid > .product { min-width: 0; }
-.tf-plp .product-slider-section { padding: 0; }
+.tf-plp__grid > .tf-product { min-width: 0; }
+.tf-plp .tf-slider-section { padding: 0; }
 /* kartu produk: gaya global tf-products.css, varian .tf-cards--compact di .tf-plp__grid */
 
 /* ikon favorit: gaya global di tf-products.css */

@@ -46,7 +46,7 @@
 .tf-fsp__when { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--tf-ink); font-size: 13px; font-weight: 700; }
 .tf-fsp__when .tf-i { width: 16px; height: 16px; color: var(--tf-orange-dark); }
 .tf-fsp__grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.tf-fsp__grid > .product { min-width: 0; height: 100%; margin: 0; }
+.tf-fsp__grid > .tf-product { min-width: 0; height: 100%; margin: 0; }
 .fs-tag--soon { background: var(--tf-ink); }
 .fs-price-new--soon { color: var(--tf-muted); letter-spacing: .04em; }
 .fs-btn-remind { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; border: 1px solid var(--tf-orange); background: #fff; color: var(--tf-orange-dark); cursor: pointer; }

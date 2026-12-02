@@ -61,7 +61,7 @@
 	}
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-fs-remind]'); if (!b) return;
-		var card = b.closest('.product, article'), tEl = card && card.querySelector('.fs-product-title'), name = tEl ? tEl.textContent.trim() : 'produk ini';
+		var card = b.closest('.tf-product, article'), tEl = card && card.querySelector('.fs-product-title'), name = tEl ? tEl.textContent.trim() : 'produk ini';
 		var sess = document.querySelector('[data-fs-tab="fs-next"]'), when = sess ? sess.textContent.replace(/\s+/g, ' ').trim() : 'sesi berikutnya';
 		if (b.classList.contains('is-on')) {   /* matikan: tanpa dialog, bisa dibatalkan lewat toast */
 			setRemind(b, false);
@@ -121,7 +121,7 @@
 			/* kartu "Segera": template bersama window.tfCard (tf-card.js) */
 			card: function (p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', soon: true }); }
 		});
-		nextGrid.addEventListener('click', function (e) { var a = e.target.closest('.product__list__item--icons a'); if (a) { e.preventDefault(); a.classList.toggle('selected'); } });
+		nextGrid.addEventListener('click', function (e) { var a = e.target.closest('.tf-product__fav a'); if (a) { e.preventDefault(); a.classList.toggle('selected'); } });
 	}
 
 	/* =====================================================================
@@ -269,7 +269,7 @@
 
 	/* ---------- favorit & tautan "flash sale berikutnya" di keadaan kosong ---------- */
 	grid.addEventListener('click', function (e) {
-		var a = e.target.closest('.product__list__item--icons a');
+		var a = e.target.closest('.tf-product__fav a');
 		if (a) { e.preventDefault(); a.classList.toggle('selected'); return; }
 		if (e.target.closest('[data-fs-goto-next]')) { e.preventDefault(); showTab('fs-next', true); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 	});

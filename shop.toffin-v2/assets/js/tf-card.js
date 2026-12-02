@@ -1,6 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-card.js — kartu produk bersama (audit redesign langkah 3)
-   Satu-satunya tempat markup kartu produk dirender JS (.product + .fs-*,
+   Satu-satunya tempat markup kartu produk dirender JS (.tf-product + .fs-*,
    galeri .tf-pg). Dipakai tf-plp.js, tf-reco.js, tf-flash.js; muat berkas
    ini sebelum ketiganya. Markup yang sama juga ada statis di index.html &
    detail-produk.html — kalau kartu berubah, ubah di sini dan di sana.
@@ -27,10 +27,10 @@
 		var href = o.href || 'detail-produk.html';
 		var off = p.off != null ? p.off : (p.old && p.price ? Math.round((1 - p.price / p.old) * 100) : 0);
 		var n = esc(p.name), base = o.imgBase || '';
-		return '<div class="product' + (o.soon ? ' is-soon' : '') + '">'
-			+ '<div class="text"><p class="product__list__item--icons"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
+		return '<div class="tf-product' + (o.soon ? ' is-soon' : '') + '">'
+			+ '<div class="text"><p class="tf-product__fav"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
 			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-			+ p.imgs.map(function (src, i) { return '<div class="swiper-slide"><a href="' + href + '" class="img-prod"><img class="img-fluid" src="' + base + src + '" alt="' + n + ' - foto ' + (i + 1) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
+			+ p.imgs.map(function (src, i) { return '<div class="swiper-slide"><a href="' + href + '" class="tf-product__img"><img class="img-fluid" src="' + base + src + '" alt="' + n + ' - foto ' + (i + 1) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
 			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
 			+ (o.soon ? '<div class="fs-tag fs-tag--soon">Segera</div>' : off ? '<div class="fs-tag">' + off + '%</div>' : '')
 			+ '<div class="fs-body">'

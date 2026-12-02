@@ -594,7 +594,7 @@
 					<div class="tf-filter__apply"><button type="button" class="tf-btn tf-btn--ghost" data-tf-filter-reset>Reset</button><button type="button" class="tf-btn" data-tf-plp-close>Terapkan</button></div>
 				</aside>
 
-				<section class="tf-plp__content product-slider-section" aria-label="Daftar produk">   <!-- .product-slider-section = kelas section "Produk Populer" homepage, supaya kartu .product mendapat CSS yang sama -->
+				<section class="tf-plp__content tf-slider-section" aria-label="Daftar produk">   <!-- .tf-slider-section = kelas section "Produk Populer" homepage, supaya kartu .tf-product mendapat CSS yang sama -->
 					<!-- banner promo di atas daftar produk (gambar: images/banner-product.png, 2880×803) -->
 					<a href="promotion.html" class="tf-plp__banner"><img src="images/banner-product.png" alt="Promo produk Toffin" width="2880" height="803"></a>
 
@@ -619,7 +619,7 @@
 					</div>
 					<div class="tf-plp__active" data-tf-plp-active aria-label="Filter aktif"></div>
 
-					<!-- Grid 5 kolom; kartu = kartu produk homepage (.product + .fs-*), dirender tf-plp.js per batch 15 saat sentinel mendekati layar -->
+					<!-- Grid 5 kolom; kartu = kartu produk homepage (.tf-product + .fs-*), dirender tf-plp.js per batch 15 saat sentinel mendekati layar -->
 					<div class="tf-plp__grid tf-cards--compact" data-tf-plp-grid aria-live="polite"></div>
 					<div class="tf-plp__sentinel" data-tf-plp-sentinel aria-hidden="true"></div>
 					<div class="tf-plp__status" data-tf-plp-status>

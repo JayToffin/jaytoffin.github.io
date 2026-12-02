@@ -295,12 +295,12 @@ document.addEventListener('mouseover', function (e) {
 	/* ---------- Add to cart dari kartu produk (homepage, daftar produk, flash sale, rekomendasi) ----------
 	   Kartu paket bundling (data-bundle-cta) punya alur sendiri di tf-bundle.js. */
 	document.addEventListener('click', function (e) {
-		var btn = e.target.closest('.product .fs-btn-primary, .tf-cards .fs-btn-primary, .tf-favlist .fs-btn-primary');   /* .tf-favlist: popup Pesan produk favorit di beranda */
+		var btn = e.target.closest('.tf-product .fs-btn-primary, .tf-cards .fs-btn-primary, .tf-favlist .fs-btn-primary');   /* .tf-favlist: popup Pesan produk favorit di beranda */
 		if (!btn || btn.hasAttribute('data-bundle-cta') || btn.closest('[data-tf-bundle]')) return;
 		if (btn.tagName === 'A' && btn.getAttribute('href') && btn.getAttribute('href') !== '#') return;   /* tautan sungguhan (mis. ke detail) */
 		e.preventDefault();
 		if (btn.classList.contains('is-added')) return;
-		var card = btn.closest('.product, .fs-card, article') || btn.parentNode, tEl = card.querySelector('.fs-product-title');
+		var card = btn.closest('.tf-product, .fs-card, article') || btn.parentNode, tEl = card.querySelector('.fs-product-title');
 		var name = tEl ? tEl.textContent.trim() : 'Produk';
 		badge(1);
 		toast('<b>' + esc(name) + '</b> masuk keranjang', { link: { href: 'cart.html', label: 'Lihat keranjang' } });
@@ -325,14 +325,14 @@ document.addEventListener('mouseover', function (e) {
 })();
 
 /* ---------- penanda kartu produk untuk browser tanpa :has() (MIGRASI langkah 80) ----------
-   Gaya kartu produk global ditulis dengan .product:has(> .fs-body) (tf-products.css). Safari < 15.4 (iPad lama)
+   Gaya kartu produk global ditulis dengan .tf-product:has(> .fs-body) (tf-products.css). Safari < 15.4 (iPad lama)
    membuang aturan itu sehingga kartu flash sale kehilangan latar putih. Di sini kartu diberi kelas biasa
    (.tf-pcard, slide .tf-pcard-slide, wrapper .tf-pcard-wrap) yang punya aturan cadangan identik.
    Kartu yang dirender belakangan (tf-flash, tf-plp, tf-reco, muat-lagi) ikut ditandai lewat MutationObserver. */
 (function () {
 	'use strict';
 	function mark(root) {
-		var bodies = (root || document).querySelectorAll('.product > .fs-body');
+		var bodies = (root || document).querySelectorAll('.tf-product > .fs-body');
 		for (var i = 0; i < bodies.length; i++) {
 			var card = bodies[i].parentNode;
 			if (card.classList.contains('tf-pcard')) continue;

@@ -359,7 +359,7 @@
 
 	/* ---------- favorit: sama seperti homepage (tf-app.js), ikon hati diberi .selected ---------- */
 	grid.addEventListener('click', function (e) {
-		var a = e.target.closest('.product__list__item--icons a'); if (!a) return;
+		var a = e.target.closest('.tf-product__fav a'); if (!a) return;
 		e.preventDefault(); a.classList.toggle('selected');
 	});
 
