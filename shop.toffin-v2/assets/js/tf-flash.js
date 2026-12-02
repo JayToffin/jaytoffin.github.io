@@ -53,7 +53,6 @@
 	tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-fs-tab'), true); }); });
 
 	/* ---------- ingatkan saya: delegasi karena kartu dirender JS (contoh: hanya keadaan tombol; produksi = simpan pengingat) ---------- */
-	var remindVia = 'wa';   /* kanal terakhir yang dipilih, dipakai sebagai bawaan berikutnya */
 	function setRemind(b, on) {
 		b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on);
 		b.querySelector('use').setAttribute('href', on ? '#i-bell-ringing' : '#i-bell');
@@ -68,17 +67,15 @@
 			window.tfUI.toast('Pengingat <b>' + window.tfUI.esc(name) + '</b> dimatikan', { kind: 'info', undo: function () { setRemind(b, true); } });
 			return;
 		}
-		/* aktifkan: pilih kanal pengingat. Produksi: simpan ke server (partner + produk + sesi + kanal), kirim 10 menit sebelum sesi */
-		var opt = function (v, l, d) { return '<label class="tf-uopt"><input type="radio" name="via" value="' + v + '"' + (remindVia === v ? ' checked' : '') + '><span>' + l + '<small>' + d + '</small></span></label>'; };
+		/* aktifkan: di web kanal pengingat = EMAIL saja (Rendi 2 Des; notifikasi app hanya dari aplikasi).
+		   Produksi: simpan ke server (partner + produk + sesi), kirim email 10 menit sebelum sesi. */
 		window.tfUI.confirm({
-			title: 'Ingatkan Saya saat Sesi Mulai', icon: 'i-bell-ringing', ok: 'Aktifkan pengingat',
-			text: '<b>' + window.tfUI.esc(name) + '</b><br>Kami kirim pengingat 10 menit sebelum sesi flash sale dimulai.',
-			html: opt('wa', 'WhatsApp', 'ke nomor akun Anda') + opt('email', 'Email', 'ke email akun Anda') + opt('app', 'Notifikasi Toffin App', 'hanya bila aplikasi terpasang'),
-			onOk: function (body) {
-				var v = body.querySelector('[name=via]:checked'); remindVia = v ? v.value : 'wa';
+			title: 'Ingatkan Saya lewat Email', icon: 'i-mail', ok: 'Aktifkan pengingat',
+			text: '<b>' + window.tfUI.esc(name) + '</b><br>Kami kirim email pengingat 10 menit sebelum sesi flash sale dimulai.',
+			html: '<label class="tf-ufld"><span>Email</span><input type="email" value="rendi@toffin.com" readonly></label>',
+			onOk: function () {
 				setRemind(b, true);
-				var lbl = { wa: 'WhatsApp', email: 'email', app: 'notifikasi app' }[remindVia];
-				window.tfUI.toast('Pengingat aktif. Kami kirim via <b>' + lbl + '</b> 10 menit sebelum sesi.', { undo: function () { setRemind(b, false); } });
+				window.tfUI.toast('Pengingat aktif — kami email 10 menit sebelum sesi.', { undo: function () { setRemind(b, false); } });
 			}
 		});
 	});
