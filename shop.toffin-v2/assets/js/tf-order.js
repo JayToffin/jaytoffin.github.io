@@ -255,7 +255,7 @@
 			toggle = '<button type="button" class="tf-coi__toggle" data-od-toggle aria-expanded="false"><span>Lihat isi paket</span> ' + ico('i-chevron-down') + '</button>';
 			subs = '<div class="tf-coi__subs">' + it.bundle.map(function (b) { return '<div class="tf-cosub"><img src="' + b[1] + '" alt="" loading="lazy"><div><p>' + esc(b[0]) + '</p><small>' + (b[2] ? '<span class="tf-cosub__var">' + esc(b[2]) + '</span>' : '') + rp(b[3]) + ' · 1 pcs</small></div></div>'; }).join('') + '</div>';
 		}
-		if (it.gift) subs = '<div class="tf-coi__subs tf-coi__subs--gift"><p class="tf-coi__giftlbl">' + ico('i-gift') + ' Bonus produk</p>' + it.gift.map(function (g) { return '<div class="tf-cosub"><img src="' + g[1] + '" alt="" loading="lazy"><div><p>' + esc(g[0]) + '</p><small>1 pcs</small></div><span class="tf-cosub__free">Gratis</span></div>'; }).join('') + '</div>';
+		if (it.gift) subs = '<div class="tf-coi__subs tf-coi__subs--gift"><p class="tf-coi__giftlbl">' + ico('i-gift') + ' Bonus Produk</p>' + it.gift.map(function (g) { return '<div class="tf-cosub"><img src="' + g[1] + '" alt="" loading="lazy"><div><p>' + esc(g[0]) + '</p><small>1 pcs</small></div><span class="tf-cosub__free">Gratis</span></div>'; }).join('') + '</div>';
 		var href = it.href || 'detail-produk.html';
 		return '<article class="tf-coi' + (it.fs ? ' is-fs' : '') + '"><a href="' + href + '" class="tf-coi__thumb"><img src="' + it.img + '" alt="' + esc(it.name) + '" loading="lazy"></a>' +
 			'<div class="tf-coi__info">' + tag + '<h3 class="tf-coi__name"><a href="' + href + '">' + esc(it.name) + '</a></h3>' + v + '<p class="tf-coi__unit">' + unit + '</p>' + toggle + '</div>' +
