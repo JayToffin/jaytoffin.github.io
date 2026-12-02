@@ -69,7 +69,7 @@
 
 	/* Tinggi chrome. Angka turunannya ditulis calc(var(..) ± x) supaya ikut berubah saat tinggi header/bottom nav diganti. */
 	--tf-header-h: 60px;            /* desktop (kulit baru: diramping dari 66); + border 1px */
-	--tf-header-h-m: 94px;          /* < 1200px; + border 1px = 95px */
+	--tf-header-h-m: 60px;          /* < 1200px; dirampingkan dari 94 (terlalu tebal di ponsel, Rendi 2 Des) — sama dengan desktop */
 	--tf-bottomnav-h: 65px;   /* di perangkat ber-safe-area nilainya ditinggikan lewat @supports di bawah */
 
 	/* iPhone ber-home-indicator: bottom nav ditinggikan sebesar safe-area; semua turunan

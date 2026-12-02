@@ -239,7 +239,7 @@
 }
 /* pemicu pencarian di mobile: kotak cari berupa tombol. Ikon & teks satu sumbu, teks biasa 13.5px
    (bukan kapital 10px berjarak lebar) supaya sebanding dengan ikon 18px. */
-.tf-search--trigger { width: 100%; flex: 1 1 360px; max-width: none; min-width: 0; height: 46px; gap: 8px; padding: 0 14px; text-align: left; cursor: text; }
+.tf-search--trigger { width: 100%; flex: 1 1 360px; max-width: none; min-width: 0; height: 40px; gap: 8px; padding: 0 14px; text-align: left; cursor: text; }
 .tf-search--trigger .tf-search__ico { display: grid; place-items: center; width: 20px; height: 20px; color: #6b7280; }
 .tf-search--trigger .tf-search__ico .tf-i { display: block; width: 20px; height: 20px; }
 .tf-search__placeholder { flex: 1 1 auto; min-width: 0; padding-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -422,7 +422,7 @@
 
 /* ---------- breakpoint header ---------- */
 @media (max-width: 1199.98px) {
-	.tf-header__in { min-height: var(--tf-header-h-m); }   /* + border 1px = 95px, sama persis dengan header lama */
+	.tf-header__in { min-height: var(--tf-header-h-m); }   /* tinggi dari token tf-base + border 1px */
 	.tf-brand:not(.tf-brand--mobile), .tf-header__desk { display: none; }
 	.tf-header__mobile { display: flex; }
 }
