@@ -11,7 +11,7 @@
      o: {href, imgBase, soon, extra}
         href    tujuan tautan kartu (default detail-produk.html)
         imgBase awalan path gambar (tf-reco memakai 'images/')
-        soon    kartu sesi berikutnya flash sale: tag "Segera", harga disamarkan,
+        soon    kartu sesi berikutnya flash sale: tanpa tag, harga disamarkan,
                 tombol "Ingatkan saya" (data-fs-remind)
         extra   HTML tambahan setelah baris harga (mis. countdown flash sale)
    tfCard.skeleton(n, attr) — n kartu rangka; attr penanda (data-tf-skel /
@@ -32,7 +32,7 @@
 			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
 			+ p.imgs.map(function (src, i) { return '<div class="swiper-slide"><a href="' + href + '" class="tf-product__img"><img class="img-fluid" src="' + base + src + '" alt="' + n + ' - foto ' + (i + 1) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
 			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
-			+ (o.soon ? '<div class="fs-tag fs-tag--soon">Segera</div>' : off ? '<div class="fs-tag">' + off + '%</div>' : '')
+			+ (o.soon ? '' : off ? '<div class="fs-tag">' + off + '%</div>' : '')   /* kartu "akan datang" tanpa label Segera (Rendi 2 Des) */
 			+ '<div class="fs-body">'
 			+ '<h3 class="fs-product-title"><a href="' + href + '">' + n + '</a></h3>'
 			+ '<div class="fs-price-row"><div class="fs-price">'
