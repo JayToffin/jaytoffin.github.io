@@ -77,14 +77,15 @@
 .tf-item__total { color: var(--tf-ink); font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
 .tf-item__act { display: flex; align-items: center; gap: 6px; }
 /* stepper jumlah */
-.tf-qty { display: inline-flex; align-items: center; height: 32px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; overflow: hidden; }
-.tf-qty button { width: 30px; height: 30px; padding: 0; border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; color: var(--tf-orange-dark); }
+/* stepper qty: satu desain dengan .pd-stepper--sm di detail produk (fase E) — kotak r-md, bukan pil */
+.tf-qty { display: inline-flex; align-items: center; height: 34px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; overflow: hidden; }
+.tf-qty button { display: grid; place-items: center; width: 32px; height: 100%; padding: 0; border: 0; background: #fff; color: var(--tf-ink); cursor: pointer; }
 .tf-qty button .tf-i { width: 16px; height: 16px; }
-.tf-qty button:disabled { color: #c9ccd1; cursor: not-allowed; }
-.tf-qty button:not(:disabled):hover { background: var(--tf-orange-soft); }
+.tf-qty button:not(:disabled):hover { color: var(--tf-orange-dark); background: var(--tf-bg-2); }
+.tf-qty button:disabled { color: #c4c8cf; cursor: not-allowed; }
 .tf-qty button.is-del { color: #b0b5bf; }   /* qty 1: minus = hapus (konfirmasi) */
 .tf-qty button.is-del:hover { background: var(--tf-sale-soft); color: var(--tf-sale); }
-.tf-qty input { width: 36px; height: 30px; padding: 0; border: 0; background: transparent; text-align: center; font: inherit; font-size: 14px; font-weight: 800; color: var(--tf-ink); -moz-appearance: textfield; }
+.tf-qty input { width: 40px; height: 100%; padding: 0; border: 0; border-left: 1px solid var(--tf-line); border-right: 1px solid var(--tf-line); background: transparent; text-align: center; font: inherit; font-size: 13px; font-weight: 800; color: var(--tf-ink); -moz-appearance: textfield; }
 .tf-qty input::-webkit-outer-spin-button, .tf-qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .tf-qty input:focus { outline: 0; }
 
@@ -93,6 +94,7 @@
 .tf-item.is-off .tf-item__name, .tf-item.is-off .tf-item__unit { color: var(--tf-muted-2); }
 .tf-item__off-note { display: inline-flex; align-items: center; gap: 5px; margin: 6px 0 0; padding: 3px 9px; border-radius: var(--tf-r-pill); background: var(--tf-sale-soft); color: var(--tf-sale); font-size: 12px; font-weight: 800; }
 .tf-item__off-note .tf-i { width: 13px; height: 13px; }
+.tf-sub .tf-item__off-note { margin-top: 2px; }   /* di baris bonus: lebih rapat (dulu inline style) */
 .tf-item.is-off .tf-item__tag { filter: grayscale(1); opacity: .7; }
 .tf-item.is-off .tf-item__unit s, .tf-item.is-off .tf-item__off { opacity: .6; }
 /* bagian "Tidak bisa diproses" (dibuat tf-cart.js) */
@@ -139,11 +141,17 @@
 .tf-gift .tf-sub__thumb { width: 44px; height: 44px; }
 
 /* ---------- ringkasan belanja ---------- */
+/* Ringkasan belanja/pembayaran BERSAMA (fase E): dipakai cart, checkout, dan detail-pembelian
+   (ketiganya memuat cart.css). Dulu checkout punya salinan .tf-cosum__* — kini tinggal
+   ekstensi khususnya (tombol kupon, todo, CTA bayar) yang tersisa di checkout.css. */
 .tf-sum { padding: 18px 18px 16px; }
 .tf-sum__title { margin: 0 0 12px; color: var(--tf-ink); font-size: 16px; font-weight: 800; }
-.tf-sum__row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; color: var(--tf-muted); }
-.tf-sum__row span:last-child { color: var(--tf-body); font-weight: 700; white-space: nowrap; }
+.tf-sum__rows { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--tf-line); }
+.tf-sum__row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 13px; color: var(--tf-body); }
+.tf-sum__row span:last-child { color: var(--tf-ink); font-weight: 700; white-space: nowrap; }
 .tf-sum__row.is-disc span:last-child { color: var(--tf-green-dark); }
+.tf-sum__row.is-sub { padding-left: 12px; color: var(--tf-muted); font-size: 12px; }
+.tf-sum__row.is-sub span:last-child { color: var(--tf-muted); font-weight: 600; }
 .tf-sum__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--tf-line); }
 .tf-sum__total span:first-child { color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-sum__total strong { color: var(--tf-ink); font-size: 22px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }

@@ -250,7 +250,7 @@
                 link.href = item.href || '#';
                 if (item.isLogout) {
                     link.classList.add('tf-mnav__link--danger');
-                    link.innerHTML = '<svg class="tf-i" aria-hidden="true" style="margin-right: 8px;"><use href="#i-logout"/></svg> ' + item.label;
+                    link.innerHTML = '<svg class="tf-i" aria-hidden="true"><use href="#i-logout"/></svg> ' + item.label;
                 } else {
                     link.textContent = item.label;
                 }

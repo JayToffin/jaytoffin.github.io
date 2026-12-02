@@ -535,3 +535,5 @@
 	/* di layar sempit indentasi jawaban dilepas agar teks tidak terlalu sempit */
 	.ip-qa__a { padding-left: 0; }
 }
+
+.ip-callout--gap { margin-top: 28px; }   /* jarak ekstra sebelum callout penutup (dulu inline style) */

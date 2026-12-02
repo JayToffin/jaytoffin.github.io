@@ -296,8 +296,6 @@
 .tf-upload small { color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 
 /* ---------- ringkasan ---------- */
-.tf-cosum { padding: 18px; }
-.tf-cosum__title { margin: 0 0 12px; color: var(--tf-ink); font-size: 16px; font-weight: 800; }
 .tf-cosum__btn { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 1px dashed var(--tf-orange-line); border-radius: var(--tf-r-md); background: #fffaf3; text-align: left; transition: border-color .15s ease; }
 .tf-cosum__btn:hover { border-color: var(--tf-orange); }
 .tf-cosum__btn > .tf-i:first-child { flex: none; width: 20px; height: 20px; color: var(--tf-orange-dark); }
@@ -321,18 +319,6 @@
 .tf-switch input:checked + i { background: var(--tf-orange); }
 .tf-switch input:checked + i::after { transform: translateX(17px); }
 .tf-switch input:focus-visible + i { outline: 2px solid var(--tf-orange); outline-offset: 2px; }
-.tf-cosum__rows { margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--tf-line); }
-.tf-cosum__row { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; font-size: 13px; color: var(--tf-body); }
-.tf-cosum__row > span:last-child { color: var(--tf-ink); font-weight: 700; white-space: nowrap; }
-.tf-cosum__row.is-disc > span:last-child { color: var(--tf-green-dark); }
-.tf-cosum__row.is-sub { padding-left: 12px; color: var(--tf-muted); font-size: 12px; }
-.tf-cosum__row.is-sub > span:last-child { color: var(--tf-muted); font-weight: 600; }
-.tf-cosum__total { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--tf-line); }
-.tf-cosum__total span { color: var(--tf-ink); font-size: 14px; font-weight: 800; }
-.tf-cosum__total strong { color: var(--tf-ink); font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
-.tf-cosum__save { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 9px 12px; border-radius: var(--tf-r-md); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 13px; font-weight: 700; }
-.tf-cosum__save span { display: inline-flex; align-items: center; gap: 6px; }
-.tf-cosum__save .tf-i { width: 15px; height: 15px; }
 .tf-cosum__earn { display: flex; align-items: center; gap: 6px; margin: 8px 2px 0; color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-cosum__earn .tf-i { width: 14px; height: 14px; color: var(--tf-amber); }
 .tf-cosum__earn b { color: var(--tf-amber-dark); }
@@ -389,6 +375,7 @@
 #dlg-addr-new .tf-dlg__foot .tf-btn--ghost { border: 1px solid var(--tf-line); box-shadow: none; }
 @media (max-width: 575.98px) { .tf-conew { grid-template-columns: 1fr; } }
 
+/* ringkasan: gaya bersama .tf-sum di cart.css; di bawah hanya ekstensi checkout */
 /* voucher di modal */
 .tf-vform { display: flex; gap: 8px; }
 .tf-vform input { flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }

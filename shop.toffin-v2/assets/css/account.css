@@ -337,6 +337,7 @@
 /* ---------- toast: pakai .tf-utoast universal (tf-layout.css + tfUI di tf-nav.js) ---------- */
 
 /* dialog di halaman akun */
+.tf-udlg__body .tf-afld { margin-top: 12px; }   /* jarak field dari teks/peringatan di atasnya (dulu inline style) */
 .tf-dlg__body .tf-aform { gap: 12px; }
 .tf-dlg__body h6 { margin: 14px 0 6px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-dlg__body p { margin: 0 0 8px; }

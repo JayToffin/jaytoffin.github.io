@@ -230,7 +230,7 @@
 			title: 'Batalkan Pesanan ' + o.no + '?', danger: true, icon: 'i-ban', ok: 'Batalkan pesanan', cancel: 'Kembali',
 			text: 'Pesanan belum dibayar, jadi bisa dibatalkan tanpa biaya. Setelah dibatalkan, tagihan ' + esc(o.pay.method) + ' tidak berlaku dan barang kembali ke stok.',
 			html: opt('Ingin mengubah produk atau jumlah', true) + opt('Ingin mengganti alamat atau pengiriman') + opt('Ingin mengganti metode pembayaran') + opt('Berubah pikiran') + opt('Lainnya') +
-				'<label class="tf-ufld" style="margin-top:6px"><span>Catatan (opsional)</span><input type="text" data-cx-note maxlength="140" placeholder="Misal: akan pesan ulang dengan varian lain"></label>',
+				'<label class="tf-ufld"><span>Catatan (opsional)</span><input type="text" data-cx-note maxlength="140" placeholder="Misal: akan pesan ulang dengan varian lain"></label>',
 			onOk: function (body) {
 				var why = body.querySelector('[name=why]:checked');
 				L.cancelled = { at: fmtD(new Date()), reason: why ? why.value : 'Lainnya', note: body.querySelector('[data-cx-note]').value.trim() }; saveLocal();
@@ -265,7 +265,7 @@
 	/* ---------- rincian pembayaran ---------- */
 	function payment() {
 		var paid = st !== 'unpaid' && st !== 'expired';
-		var row = function (l, v, cls) { return '<div class="tf-cosum__row' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><span>' + v + '</span></div>'; };
+		var row = function (l, v, cls) { return '<div class="tf-sum__row' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><span>' + v + '</span></div>'; };
 		var rows = row('Total harga (' + sum.count + ' barang)', rp(sum.gross)) +
 			(sum.disc ? row('Diskon produk', '−' + rp(sum.disc), 'is-disc') : '') +
 			row('Ongkos kirim', f.ship ? rp(f.ship) : 'Gratis') +
@@ -286,11 +286,11 @@
 			expired: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>',
 			cancelled: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>'
 		}[st];
-		return '<div class="tf-co__card tf-cosum"><h2 class="tf-cosum__title">Rincian Pembayaran</h2>' +
+		return '<div class="tf-co__card tf-sum"><h2 class="tf-sum__title">Rincian Pembayaran</h2>' +
 			'<div class="tf-od__pm"><img src="images/payment/' + o.pay.logo + '.svg" alt=""><span><strong>' + esc(o.pay.method) + '</strong><small>' + (paid ? 'Dibayar ' + o.pay.paid : (st === 'unpaid' ? 'Bayar sebelum ' : st === 'cancelled' ? 'Dibatalkan, batas bayar ' : 'Batas bayar ') + o.deadline_t.replace(' 2026', '').replace(' WIB', '')) + '</small></span></div>' +
-			'<div class="tf-cosum__rows">' + rows + '</div>' +
-			'<div class="tf-cosum__total"><span>' + (paid ? 'Total dibayar' : 'Total tagihan') + '</span><strong>' + rp(sum.total) + '</strong></div>' +
-			(save && st !== 'expired' && st !== 'cancelled' ? '<div class="tf-cosum__save"><span>' + ico('i-bolt') + ' Anda hemat</span><strong>' + rp(save) + '</strong></div>' : '') + earn + tax +
+			'<div class="tf-sum__rows">' + rows + '</div>' +
+			'<div class="tf-sum__total"><span>' + (paid ? 'Total dibayar' : 'Total tagihan') + '</span><strong>' + rp(sum.total) + '</strong></div>' +
+			(save && st !== 'expired' && st !== 'cancelled' ? '<div class="tf-sum__save"><span>' + ico('i-bolt') + ' Anda hemat</span><strong>' + rp(save) + '</strong></div>' : '') + earn + tax +
 			'<div class="tf-od__acts">' + acts + '</div></div>' +
 			'<a href="https://wa.me/6281199833780?text=' + encodeURIComponent('Halo Toffin, saya butuh bantuan untuk pesanan ' + o.no) + '" target="_blank" rel="noopener noreferrer" class="tf-co__card tf-co__help">' + ico('i-brand-whatsapp') + '<span><strong>Ada Kendala dengan Pesanan?</strong> Chat tim Toffin via WhatsApp.</span></a>';
 	}

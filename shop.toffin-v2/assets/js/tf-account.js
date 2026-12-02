@@ -480,7 +480,7 @@
 		window.tfUI.confirm({
 			title: 'Hapus Akun?', danger: true, icon: 'i-alert-circle', ok: 'Hapus akun',
 			html: '<div class="tf-adanger"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Tindakan ini permanen. Riwayat pesanan, alamat, dan Toffin Points akan terhapus dan tidak bisa dikembalikan.</span></div>'
-				+ '<label class="tf-afld" style="margin-top:12px"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"></label>'
+				+ '<label class="tf-afld"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"></label>'
 				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan ingin menghapus akun ini</label>',
 			onOk: function (body, h) {
 				var pass = body.querySelector('[data-del-pass]'), agree = body.querySelector('[data-del-agree]');

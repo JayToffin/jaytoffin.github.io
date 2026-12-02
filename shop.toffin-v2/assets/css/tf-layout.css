@@ -500,6 +500,7 @@
 .tf-mnav__sublist .tf-mnav__link { padding: 14px 0; color: #1f1f1f; font-size: 14px; font-weight: 600; }
 .tf-mnav__sublist .tf-mnav__link { justify-content: flex-start; }
 .tf-mnav__link--danger, .tf-mnav__link--danger .tf-i { color: #dc2626; font-weight: 600; }
+.tf-mnav__link--danger .tf-i { margin-right: 8px; }
 .tf-mnav__link--danger:hover { background: rgba(220, 38, 38, .05); }
 
 /* kepala tampilan: tombol kembali + judul */

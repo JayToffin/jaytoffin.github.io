@@ -838,34 +838,13 @@
 		<!-- bottom bar -->
 		<div class="tf-fbottom">
 			<div class="tf-container tf-fbottom__in">
-				<p class="tf-fcopy">&copy; <script>document.write(new Date().getFullYear());</script> <a
+				<p class="tf-fcopy">&copy; <span data-tf-year>2026</span> <a
 						href="https://toffin.id" target="_blank" rel="noopener noreferrer">Toffin Indonesia</a>. Hak cipta dilindungi.</p>
 			</div>
 		</div>
 	</footer>
 
-	<script>
-		// Highlight the quick-nav chip for whichever section is currently in view.
-		// rootMargin's top offset accounts for the sticky nav; the negative bottom
-		// keeps only the upper band of the viewport as the "active" zone so the
-		// chip flips once per section rather than on every scroll tick.
-		(function () {
-			var chips = [].slice.call(document.querySelectorAll('.ip-chip'));
-			var secs = chips.map(function (c) { return document.querySelector(c.getAttribute('href')); });
-			if (!chips.length || !('IntersectionObserver' in window)) return;
-
-			var io = new IntersectionObserver(function (entries) {
-				entries.forEach(function (e) {
-					if (!e.isIntersecting) return;
-					var i = secs.indexOf(e.target);
-					if (i < 0) return;
-					chips.forEach(function (c, n) { c.classList.toggle('is-active', n === i); });
-				});
-			}, { rootMargin: '-80px 0px -65% 0px' });
-
-			secs.forEach(function (s) { if (s) io.observe(s); });
-		})();
-	</script>
+	<script src="assets/js/tf-info.js"></script>
 
 	<!-- Stack v2 -->
 	<script src="assets/js/tf-nav.js"></script>

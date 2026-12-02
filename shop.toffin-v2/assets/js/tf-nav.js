@@ -353,3 +353,10 @@ document.addEventListener('mouseover', function (e) {
 		(window.requestAnimationFrame || setTimeout)(function () { queued = false; mark(); });
 	}).observe(document.body, { childList: true, subtree: true });
 })();
+
+/* Tahun copyright footer: menggantikan <script>document.write(...)</script> inline di tiap halaman.
+   Di Odoo nanti cukup t-esc di template footer. */
+(function () {
+	var y = String(new Date().getFullYear());
+	document.querySelectorAll('[data-tf-year]').forEach(function (el) { el.textContent = y; });
+})();
