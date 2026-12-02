@@ -1145,6 +1145,7 @@
 .tf-modal--addr .modal-body { height: min(58vh, 520px); max-height: none; padding: 14px 24px 8px; }   /* tinggi tetap: hasil pencarian tidak mengecilkan modal */
 .tf-modal--addr .modal-footer { flex-wrap: nowrap; gap: 10px; border-top: 1px solid var(--tf-line); padding-top: 14px; }
 .tf-modal--addr .modal-footer .tf-btn, .tf-modal--addr .modal-footer .tf-addr-add { flex: 1 1 0; justify-content: center; min-height: 46px; font-size: 14px; }
+@media (max-width: 575.98px) { .tf-modal--addr .modal-footer { gap: 8px; } .tf-modal--addr .modal-footer .tf-btn, .tf-modal--addr .modal-footer .tf-addr-add { min-height: 44px; padding-left: 10px; padding-right: 10px; font-size: 13px; } }
 .tf-addr-tools { display: flex; gap: 10px; padding: 4px 24px 14px; border-bottom: 1px solid var(--tf-line); }
 .tf-addr-search {
 	flex: 1 1 auto;
@@ -1170,6 +1171,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
+	white-space: nowrap;   /* label jangan patah dua baris (Rendi 2 Des, mobile) */
 	padding: 8px 16px 8px 12px;
 	border: 1.5px solid var(--tf-orange);
 	border-radius: var(--tf-r-pill);

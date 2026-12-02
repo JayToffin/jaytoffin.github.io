@@ -165,11 +165,14 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 /* =====================================================================
    AUDIT MOBILE (2026-11-03, MIGRASI langkah 49)
    ===================================================================== */
-/* iOS Safari memperbesar halaman saat fokus ke isian < 16px; samakan 16px di ponsel.
-   Dikecualikan: kotak OTP & qty sudah besar/khusus, checkbox/radio/range tidak relevan. */
+/* iOS Safari memperbesar halaman saat fokus ke isian < 16px. Ukuran 16 hanya SAAT FOKUS:
+   keputusan zoom iOS dibaca dari ukuran terkomputasi pada momen fokus, jadi :focus 16px cukup
+   mencegahnya — selepas fokus teks kembali ke ukuran komponennya (13–14px), tidak "besar
+   setelah diketik" (Rendi 2 Des). Dikecualikan: kotak OTP & qty sudah besar/khusus,
+   checkbox/radio/range tidak relevan. */
 @media (max-width: 575.98px) {
-	input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([data-otp]):not([data-au-otp-boxes] input),
-	select, textarea { font-size: 16px !important; }
+	input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([data-otp]):not([data-au-otp-boxes] input):focus,
+	select:focus, textarea:focus { font-size: 16px !important; }
 }
 /* Target sentuh: perluas area ketuk kontrol kecil (ikon tooltip, tutup chip, salin, tautan teks) tanpa mengubah tampilan. */
 @media (max-width: 1199.98px) {
