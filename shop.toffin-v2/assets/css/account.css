@@ -372,7 +372,7 @@
 	.tf-aprof__top { grid-row: span 2; }
 	.tf-aprof__name { margin-top: 0; }
 	.tf-aprof__badges { margin-top: 6px; }
-	.tf-amtabs { position: sticky; top: 56px; z-index: 50; display: flex; gap: 6px; margin: 0 calc(-1 * var(--tf-gutter)) 14px; padding: 8px var(--tf-gutter); overflow-x: auto; background: var(--tf-glass); -webkit-backdrop-filter: var(--tf-glass-blur); backdrop-filter: var(--tf-glass-blur); border-bottom: 1px solid var(--tf-line); scrollbar-width: none; }
+	.tf-amtabs { position: sticky; top: calc(var(--tf-header-h-m) + 1px);   /* tepat di bawah header mobile sticky (audit 2026-12-02: dulu 56px, menyelinap di balik header) */ z-index: 50; display: flex; gap: 6px; margin: 0 calc(-1 * var(--tf-gutter)) 14px; padding: 8px var(--tf-gutter); overflow-x: auto; background: var(--tf-glass); -webkit-backdrop-filter: var(--tf-glass-blur); backdrop-filter: var(--tf-glass-blur); border-bottom: 1px solid var(--tf-line); scrollbar-width: none; }
 	.tf-amtabs::-webkit-scrollbar { display: none; }
 	/* audit mobile 2026-11-03: fade di tepi kanan sebagai petunjuk masih ada tab di kanan */
 	.tf-amtabs { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 36px), transparent); }

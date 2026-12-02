@@ -302,4 +302,4 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 .pd-rel .tf-viewall .tf-i { width: 16px; height: 16px; }
 
 /* audit mobile 2026-11-03: tombol chat naik di atas bar sticky (bar 61px + bottom nav 65px) supaya tidak tertimpa */
-@media (max-width: 1199.98px) { body:has(.pd-stickybar.is-on) .tf-chat__toggle { bottom: calc(var(--tf-bottomnav-h) + 61px + 12px); } }
+/* (aturan pengangkat tombol chat dihapus 2026-12-02: chat sudah disembunyikan di <1200 oleh tf-layout.css) */

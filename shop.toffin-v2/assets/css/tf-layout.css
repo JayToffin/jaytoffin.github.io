@@ -599,7 +599,7 @@
 	bottom: 0;
 	z-index: var(--tf-z-bottomnav);
 	height: var(--tf-bottomnav-h);
-	padding: 0 10px;
+	padding: 0 10px env(safe-area-inset-bottom);   /* isi nav tetap di pita 65px atas; safe-area di bawahnya */
 	display: flex;
 	justify-content: space-around;
 	align-items: center;
@@ -689,13 +689,11 @@
 .tf-chat__text { flex: 1; display: flex; flex-direction: column; }
 .tf-chat__title { color: #333; font-size: 13px; font-weight: 700; }
 .tf-chat__desc { color: #666; font-size: 10px; }
-@media (max-width: 991.98px) {
-	/* bottom nav setinggi 65px: tombol chat dan panelnya diangkat supaya tidak tertutup */
-	/* ponsel/tablet (ada navigasi bawah): bubble chat disembunyikan, chat dibuka dari menu Akun (2026-11-06, Rendi) */
-	.tf-chat { display: none; }
-	.tf-chat__toggle { bottom: calc(var(--tf-bottomnav-h) + 14px); width: 52px; height: 52px; font-size: 24px; }
-	.tf-chat__panel { bottom: calc(var(--tf-bottomnav-h) + 80px); }
-}
+/* Ada navigasi bawah (<1200): bubble chat disembunyikan, chat dibuka dari menu Akun (2026-11-06, Rendi).
+   Audit mobile 2026-12-02: batas lama 992 membuat bubble tampil di tablet 992–1199 dan tertimpa
+   bottom nav (z-index chat di bawah nav); batas disamakan dengan bottom nav, aturan pengangkat
+   yang sudah mati ikut dihapus. */
+@media (max-width: 1199.98px) { .tf-chat { display: none; } }
 
 /* =====================================================================
    DELIVERY BAR: alamat kirim + keunggulan singkat

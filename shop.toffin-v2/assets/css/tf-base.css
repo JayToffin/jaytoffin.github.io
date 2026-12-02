@@ -70,8 +70,11 @@
 	/* Tinggi chrome. Angka turunannya ditulis calc(var(..) ± x) supaya ikut berubah saat tinggi header/bottom nav diganti. */
 	--tf-header-h: 60px;            /* desktop (kulit baru: diramping dari 66); + border 1px */
 	--tf-header-h-m: 94px;          /* < 1200px; + border 1px = 95px */
-	--tf-bottomnav-h: 65px;
+	--tf-bottomnav-h: 65px;   /* di perangkat ber-safe-area nilainya ditinggikan lewat @supports di bawah */
 
+	/* iPhone ber-home-indicator: bottom nav ditinggikan sebesar safe-area; semua turunan
+	   (bar sticky, posisi modal, padding body) ikut otomatis karena memakai token ini.
+	   Isi nav tetap di pita 65px atas lewat padding-bottom di .tf-bottomnav (tf-layout.css). */
 	/* Tangga z-index (nilai persis seperti sebelumnya). Backdrop = lapisannya - 10. */
 	--tf-z-header: 1025;
 	--tf-z-dropdown: 1200;          /* dropdown & mega menu header */
@@ -84,6 +87,9 @@
 	--tf-z-lightbox: 2000;
 	--tf-z-dialog: 3000;            /* tf-dlg / tf-cdlg; tf-udlg = +100 */
 	--tf-z-toast: 3600;             /* tf-utoast; toast halaman = -100 */
+}
+@supports (padding: env(safe-area-inset-bottom)) {
+	:root { --tf-bottomnav-h: calc(65px + env(safe-area-inset-bottom)); }
 }
 
 /* Lebar konten. Header, delivery bar, konten, dan footer memakai wrapper

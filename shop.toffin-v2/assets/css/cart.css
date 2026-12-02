@@ -251,4 +251,4 @@
 }
 
 /* audit mobile 2026-11-03: tombol chat naik di atas bar sticky keranjang (63px + bottom nav 65px) */
-@media (max-width: 1199.98px) { body:has(.tf-cart:not(.is-empty) .tf-cart__sticky) .tf-chat__toggle { bottom: calc(var(--tf-bottomnav-h) + 63px + 12px); } }
+/* (aturan pengangkat tombol chat dihapus 2026-12-02: chat sudah disembunyikan di <1200 oleh tf-layout.css) */
