@@ -408,7 +408,14 @@
 		var c = e.target.closest('[data-dlg-close]'); if (c) { closeDlg(c.closest('.tf-dlg')); return; }
 		if (e.target.classList.contains('tf-dlg')) closeDlg(e.target);
 	});
-	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = $('.tf-dlg.is-open'); if (d) closeDlg(d); } });
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') return;
+		var d = $('.tf-dlg.is-open'); if (!d) return;
+		closeDlg(d);
+		/* UX berurutan: Esc pun kembali ke layar sebelumnya, bukan menutup semuanya */
+		if (d.id === 'dlg-pin' && pin.onDraft) { pin.onDraft = null; openDlg('dlg-addr-new'); }
+		else if (d.id === 'dlg-addr-new' && addrTarget) openAddr(addrTarget);
+	});
 	var addrTarget = null, addrList = $('[data-addr-list]');
 	function openAddr(sh) {
 		addrTarget = sh;
@@ -441,34 +448,22 @@
 		applyAddr(r.value, targets);
 	});
 
-	/* ---------- tambah alamat baru (#dlg-addr-new): kolom alamat = form register.html ---------- */
+	/* ---------- tambah alamat baru (#dlg-addr-new): kolom alamat bersama tf-addrform.js ---------- */
 	(function () {
-		var form = $('[data-conew-form]'); if (!form) return;
-		/* wilayah contoh, sama dengan tf-auth.js; produksi dari server */
-		var REG = { 'Jakarta': { 'Jakarta Utara': { 'Penjaringan': ['Pluit', 'Penjaringan', 'Kapuk Muara'], 'Kelapa Gading': ['Kelapa Gading Barat', 'Kelapa Gading Timur'] }, 'Jakarta Selatan': { 'Kebayoran Baru': ['Senayan', 'Gunung', 'Melawai'] } }, 'Jawa Barat': { 'Bandung': { 'Coblong': ['Dago', 'Lebak Gede'], 'Sukajadi': ['Pasteur', 'Sukawarna'] }, 'Bogor': { 'Bogor Tengah': ['Pabaton', 'Sempur'] } }, 'Jawa Timur': { 'Surabaya': { 'Gubeng': ['Airlangga', 'Gubeng'], 'Tegalsari': ['Tegalsari', 'Kedungdoro'] } } };
-		var REGION = { 'Bandung': 'bdg' };   /* kab → kode region ongkir; selain ini dianggap jabo (lihat data #co-addresses) */
-		var prov = $('[data-an-prov]'), kab = $('[data-an-kab]'), kec = $('[data-an-kec]'), kel = $('[data-an-kel]');
-		function fill(sel, items, first) { sel.innerHTML = '<option value="">' + first + '</option>' + items.map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join(''); sel.disabled = !items.length; }
-		prov.addEventListener('change', function () { var d = REG[prov.value] || {}; fill(kab, Object.keys(d), Object.keys(d).length ? 'Pilih kota / kabupaten' : 'Pilih provinsi dulu'); fill(kec, [], 'Pilih kota dulu'); fill(kel, [], 'Pilih kecamatan dulu'); });
-		kab.addEventListener('change', function () { var d = (REG[prov.value] || {})[kab.value] || {}; fill(kec, Object.keys(d), 'Pilih kecamatan'); fill(kel, [], 'Pilih kecamatan dulu'); });
-		kec.addEventListener('change', function () { var d = ((REG[prov.value] || {})[kab.value] || {})[kec.value] || []; fill(kel, d, 'Pilih kelurahan'); });
-		form.addEventListener('input', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
-		form.addEventListener('change', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
-
+		var form = $('[data-anf]'); if (!form || !window.tfAddrForm) return;
+		window.tfAddrForm.wire(form);
 		var draft = null;   /* titik peta hasil "Tandai lokasi" ({lat, lng}) sebelum alamat disimpan */
 		$('[data-addr-new]').addEventListener('click', function () {
-			form.reset(); draft = null;
+			window.tfAddrForm.reset(form); draft = null;
 			$('[data-an-pin-t]').textContent = 'Pilih titik di peta'; $('[data-an-pin]').classList.remove('is-set');
-			fill(kab, [], 'Pilih provinsi dulu'); fill(kec, [], 'Pilih kota dulu'); fill(kel, [], 'Pilih kecamatan dulu');
-			$$('.tf-fld', form).forEach(function (f) { f.classList.remove('is-invalid'); });
 			closeDlg($('#dlg-address')); openDlg('dlg-addr-new');
 		});
-		/* tandai lokasi: buka peta pinpoint yang sama dengan alamat tersimpan, mode draft */
+		/* tandai lokasi: peta pinpoint yang sama dengan alamat tersimpan, mode draft */
 		$('[data-an-pin]').addEventListener('click', function () {
 			closeDlg($('#dlg-addr-new'));
 			pin.onDraft = function (c) {
 				draft = c;
-				$('[data-an-pin-t]').textContent = 'Lokasi ditandai'; $('[data-an-pin]').classList.add('is-set');
+				$('[data-an-pin-t]').textContent = 'Lokasi sudah ditandai (' + c.lat.toFixed(5) + ', ' + c.lng.toFixed(5) + ')'; $('[data-an-pin]').classList.add('is-set');   /* format sama dengan alamat profil */
 				openDlg('dlg-addr-new');
 			};
 			openPin(null, null, {
@@ -481,22 +476,9 @@
 		$('#dlg-addr-new').addEventListener('click', function (e) {
 			if ((e.target === e.currentTarget || e.target.closest('[data-dlg-close]')) && addrTarget) setTimeout(function () { openAddr(addrTarget); }, 0);
 		});
-		$('[data-conew-save]').addEventListener('click', function () {
-			var bad = null;
-			[$('[data-an-label]'), $('[data-an-name]'), $('[data-an-phone]'), $('[data-an-street]'), prov, kab, kec, kel].forEach(function (el) {
-				var ok = el.value.trim(); el.closest('.tf-fld').classList.toggle('is-invalid', !ok);
-				if (!ok && !bad) bad = el;
-			});
-			if (bad) { bad.focus(); return; }
-			var esc = window.tfUI.esc, zip = $('[data-an-zip]').value.trim();
-			var a = {
-				id: 'a' + Date.now(), label: esc($('[data-an-label]').value.trim()), main: false,
-				name: esc($('[data-an-name]').value.trim()), phone: esc($('[data-an-phone]').value.trim()),
-				line: esc($('[data-an-street]').value.trim()) + ', ' + kel.value + ', ' + kec.value,
-				city: kab.value + ', ' + prov.value + (zip ? ' ' + esc(zip) : ''),
-				region: REGION[kab.value] || 'jabo', town: kab.value,
-				pin: !!draft, lat: draft ? draft.lat : -6.2, lng: draft ? draft.lng : 106.816
-			};
+		$('[data-anf-save]').addEventListener('click', function () {
+			var v = window.tfAddrForm.collect(form); if (!v) return;
+			var a = Object.assign({ id: 'a' + Date.now(), main: false, pin: !!draft, lat: draft ? draft.lat : -6.2, lng: draft ? draft.lng : 106.816 }, v);
 			ADDR.push(a);
 			closeDlg($('#dlg-addr-new'));
 			if (addrTarget) {

@@ -752,6 +752,38 @@
 }
 
 /* =====================================================================
+   FORM ALAMAT BERSAMA .tf-anf (2026-12-02) — kolom = form alamat
+   register.html: label/nama/HP + alamat + kaskade Provinsi→Kota→
+   Kecamatan→Kelurahan + kode pos. Dipakai dialog tambah/ubah alamat di
+   checkout, akun, dan beranda; logika di assets/js/tf-addrform.js.
+   ===================================================================== */
+.tf-anf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tf-anf .tf-anf__fld--full { grid-column: 1 / -1; }
+.tf-anf__fld { display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.tf-anf__fld > span { color: var(--tf-ink); font-size: 13px; font-weight: 800; }
+.tf-anf__fld input, .tf-anf__fld textarea, .tf-anf__fld select { width: 100%; padding: 10px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background-color: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; resize: vertical; }
+.tf-anf__fld select { padding-right: 36px; cursor: pointer; }
+.tf-anf__fld input:focus, .tf-anf__fld textarea:focus, .tf-anf__fld select:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
+.tf-anf__fld select:disabled { background-color: var(--tf-bg-2); color: var(--tf-muted-2); cursor: not-allowed; }
+.tf-anf__fld em { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 700; }
+.tf-anf__fld.is-invalid input, .tf-anf__fld.is-invalid textarea, .tf-anf__fld.is-invalid select { border-color: #f87171; }
+.tf-anf__fld.is-invalid em { display: block; }
+/* tombol tandai lokasi (pola .au-mapbtn register) */
+.tf-anf__pin { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 10px 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-muted-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+.tf-anf__pin:hover { border-color: rgba(var(--tf-orange-rgb), .6); }
+.tf-anf__pin:focus-visible { outline: 0; border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
+.tf-anf__pin .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-muted); }
+.tf-anf__pin-chev { margin-left: auto; }
+.tf-anf__pin.is-set { color: var(--tf-ink); font-weight: 700; }
+.tf-anf__pin.is-set > .tf-i:first-child { color: var(--tf-green); }
+.tf-anf__hint { color: var(--tf-muted-2); font-size: 12px; font-style: normal; font-weight: 600; }
+.tf-anf__hint .tf-i { width: 14px; height: 14px; vertical-align: -2px; }
+/* kaki dialog form alamat: dua tombol selebar sama, Batal bergaris */
+.tf-dlg__foot--anf button { flex: 1 1 0; justify-content: center; }
+.tf-dlg__foot--anf .tf-btn--ghost { border: 1px solid var(--tf-line); box-shadow: none; }
+@media (max-width: 575.98px) { .tf-anf { grid-template-columns: 1fr; } }
+
+/* =====================================================================
    BREADCRUMB BERSAMA .tf-crumb (audit redesign langkah 3, 2026-12-01)
    Menggantikan 9 definisi per halaman (plp, pd, cart, acc, od, trk, vp,
    bundle, brands). Markup: <nav class="tf-crumb" aria-label="Breadcrumb">

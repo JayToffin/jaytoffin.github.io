@@ -355,25 +355,7 @@
 .tf-coaddrs__add { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; padding: 11px; border: 1px dashed var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-orange-dark); font: inherit; font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; }
 .tf-coaddrs__add:hover { border-color: var(--tf-orange); color: var(--tf-orange-dark); text-decoration: none; }
 
-/* ---------- form tambah alamat baru (#dlg-addr-new); kolom alamat mengikuti register.html ---------- */
-.tf-conew { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tf-conew .tf-fld--full { grid-column: 1 / -1; }
-.tf-fld select { width: 100%; padding: 10px 36px 10px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background-color: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; cursor: pointer; }
-.tf-fld select:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
-.tf-fld select:disabled { background-color: var(--tf-bg-2); color: var(--tf-muted-2); cursor: not-allowed; }
-.tf-fld.is-invalid select { border-color: #f87171; }
-/* tombol tandai lokasi: pola .au-mapbtn register */
-.tf-conew__pin { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 10px 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-muted-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
-.tf-conew__pin:hover { border-color: rgba(var(--tf-orange-rgb), .6); }
-.tf-conew__pin:focus-visible { outline: 0; border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
-.tf-conew__pin .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-muted); }
-.tf-conew__pin-chev { margin-left: auto; }
-.tf-conew__pin.is-set { color: var(--tf-ink); font-weight: 700; }
-.tf-conew__pin.is-set > .tf-i:first-child { color: var(--tf-green); }
-.tf-conew__pin-hint { color: var(--tf-muted-2); font-size: 12px; font-style: normal; font-weight: 600; }
-#dlg-addr-new .tf-dlg__foot button { flex: 1 1 0; justify-content: center; }
-#dlg-addr-new .tf-dlg__foot .tf-btn--ghost { border: 1px solid var(--tf-line); box-shadow: none; }
-@media (max-width: 575.98px) { .tf-conew { grid-template-columns: 1fr; } }
+/* form tambah alamat: komponen bersama .tf-anf di tf-layout.css + tf-addrform.js */
 
 /* ringkasan: gaya bersama .tf-sum di cart.css; di bawah hanya ekstensi checkout */
 /* voucher di modal */

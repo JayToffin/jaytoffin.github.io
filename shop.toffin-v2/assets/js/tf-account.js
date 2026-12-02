@@ -61,7 +61,12 @@
 		var c = e.target.closest('[data-dlg-close]'); if (c) { closeDlg(c.closest('.tf-dlg')); return; }
 		if (e.target.classList && e.target.classList.contains('tf-dlg')) closeDlg(e.target);
 	});
-	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var d = $$('.tf-dlg.is-open').pop(); if (d) closeDlg(d); } });
+	document.addEventListener('keydown', function (e) {
+		if (e.key !== 'Escape') return;
+		var d = $$('.tf-dlg.is-open').pop(); if (!d) return;
+		closeDlg(d);
+		if (d.id === 'dlg-pin' && pin.back) { var b = pin.back; pin.back = null; setTimeout(b, 0); }   /* Esc di peta: kembali ke form */
+	});
 
 	/* ---------- daftar belanja ---------- */
 	var oStatus = 'all', oq = $('[data-osearch]');
@@ -170,12 +175,12 @@
 		$('[data-addr-pintxt]').textContent = p ? 'Lokasi sudah ditandai (' + p.lat.toFixed(5) + ', ' + p.lng.toFixed(5) + ')' : 'Belum ditandai di peta';
 		$('[data-addr-pin]').textContent = p ? 'Ubah titik' : 'Tandai di peta';
 	}
+	if (window.tfAddrForm) window.tfAddrForm.wire(aForm);   /* kolom alamat bersama (tf-addrform.js), sama dengan checkout & register */
 	function openAddrForm(a) {
 		editing = a || null; draftPin = a && a.pin ? { lat: a.lat, lng: a.lng } : null;
 		$('[data-addr-title]').textContent = a ? 'Ubah alamat' : 'Tambah alamat';
-		['name', 'phone', 'label', 'city', 'line'].forEach(function (k) { aForm[k].value = a ? a[k] : ''; });
+		if (a) window.tfAddrForm.fill(aForm, a); else window.tfAddrForm.reset(aForm);
 		aForm.main.checked = !!(a && a.main); aForm.main.disabled = !!(a && a.main);
-		$$('.tf-afld', aForm).forEach(function (f) { f.classList.remove('is-invalid'); });
 		setPinBox(draftPin); openDlg('dlg-addr');
 	}
 	root.addEventListener('click', function (e) {
@@ -200,14 +205,14 @@
 	});
 	$('[data-addr-pin]').addEventListener('click', function () {
 		var c = draftPin || (editing && editing.lat ? { lat: editing.lat, lng: editing.lng } : { lat: -6.2, lng: 106.816 });
-		openPin(aForm.city.value || 'Alamat baru', { lat: c.lat, lng: c.lng, line: aForm.line.value }, function (p) { draftPin = p; setPinBox(p); });
+		closeDlg($('#dlg-addr'));   /* UX berurutan: form ditutup saat peta dibuka, lalu kembali ke form */
+		pin.back = function () { openDlg('dlg-addr'); };
+		openPin(aForm.label.value.trim() || 'Alamat baru', { lat: c.lat, lng: c.lng, line: aForm.street.value.trim() }, function (p) { draftPin = p; setPinBox(p); });
 	});
-	aForm.addEventListener('input', function (e) { var f = e.target.closest('.tf-afld'); if (f) f.classList.remove('is-invalid'); });
 	$('[data-addr-save]').addEventListener('click', function () {
-		var bad = ['name', 'phone', 'label', 'city', 'line'].filter(function (k) { var v = !aForm[k].value.trim(); aForm[k].closest('.tf-afld').classList.toggle('is-invalid', v); return v; });
-		if (bad.length) { aForm[bad[0]].focus(); return; }
+		var v = window.tfAddrForm.collect(aForm); if (!v) return;
 		var a = editing || { id: 'a' + Date.now(), pin: false };
-		['name', 'phone', 'label', 'city', 'line'].forEach(function (k) { a[k] = aForm[k].value.trim(); });
+		Object.assign(a, v);   /* termasuk subfield street/prov/kab/kec/kel/zip untuk ubah-alamat berikutnya */
 		if (draftPin) { a.pin = true; a.lat = draftPin.lat; a.lng = draftPin.lng; }
 		if (aForm.main.checked) ADDR.forEach(function (x) { x.main = false; });
 		a.main = aForm.main.checked || !!(editing && editing.main) || !ADDR.length;
@@ -217,7 +222,7 @@
 	renderAddrs();
 
 	/* pinpoint (tf-map.js; penyedia Leaflet, bisa diganti Google Maps) */
-	var pin = { picker: null, done: null }, pinName = $('[data-pin-name]'), pinPin = $('[data-pin-pin]');
+	var pin = { picker: null, done: null, back: null }, pinName = $('[data-pin-name]'), pinPin = $('[data-pin-pin]');
 	function openPin(label, a, done) {
 		pin.done = done; $('[data-pin-for]').textContent = label; pinName.textContent = a.line || 'Geser peta';
 		openDlg('dlg-pin');
@@ -235,6 +240,13 @@
 	$('[data-pin-save]').addEventListener('click', function () {
 		var c = pin.picker ? pin.picker.center() : null; closeDlg($('#dlg-pin'));
 		if (c && pin.done) pin.done({ lat: +c.lat.toFixed(6), lng: +c.lng.toFixed(6) });   /* produksi: partner_latitude/longitude */
+		if (pin.back) { var b = pin.back; pin.back = null; setTimeout(b, 0); }   /* kembali ke form alamat */
+	});
+	/* peta ditutup tanpa simpan (×/backdrop): kembali ke dialog asal */
+	document.addEventListener('click', function (e) {
+		var d = document.getElementById('dlg-pin'); if (!d || !pin.back) return;
+		var x = e.target.closest('[data-dlg-close]');
+		if (e.target === d || (x && x.closest('.tf-dlg') === d)) { var b = pin.back; pin.back = null; setTimeout(b, 0); }
 	});
 
 	/* ---------- profil & keamanan ---------- */

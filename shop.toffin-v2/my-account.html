@@ -718,14 +718,18 @@
 	<div class="tf-dlg" id="dlg-addr" role="dialog" aria-modal="true" aria-labelledby="dlg-addr-t">
 		<div class="tf-dlg__box">
 			<div class="tf-dlg__head"><h3 id="dlg-addr-t"><span data-addr-title>Tambah Alamat</span></h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
-			<div class="tf-dlg__body"><form class="tf-aform" data-addr-form novalidate>
-				<label class="tf-afld"><span>Nama penerima</span><input type="text" name="name" required><em>Nama penerima wajib diisi.</em></label>
-				<label class="tf-afld"><span>No. handphone</span><input type="tel" name="phone" required><em>Nomor wajib diisi.</em></label>
-				<label class="tf-afld"><span>Label alamat</span><input type="text" name="label" placeholder="Kantor, Gudang, Outlet" required><em>Label wajib diisi.</em></label>
-				<label class="tf-afld"><span>Kota / kabupaten, provinsi, kode pos</span><input type="text" name="city" placeholder="Jakarta Selatan, DKI Jakarta 12150" required><em>Wajib diisi.</em></label>
-				<label class="tf-afld tf-afld--full"><span>Alamat lengkap</span><textarea name="line" rows="2" placeholder="Nama jalan, nomor, RT/RW, kelurahan, kecamatan" required></textarea><em>Alamat wajib diisi.</em></label>
-				<div class="tf-afld tf-afld--full"><span>Pinpoint lokasi</span><div class="tf-apinbox" data-addr-pinbox><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-addr-pintxt>Belum ditandai di peta</span><button type="button" class="tf-alink" data-addr-pin>Tandai di peta</button></div></div>
-				<label class="tf-acheck tf-afld--full"><input type="checkbox" name="main"> Jadikan alamat utama</label>
+			<div class="tf-dlg__body"><form class="tf-anf" data-addr-form novalidate>
+				<label class="tf-anf__fld"><span>Label alamat</span><input type="text" name="label" placeholder="Kantor, Gudang, Outlet" maxlength="30" data-an-label><em>Label wajib diisi.</em></label>
+				<label class="tf-anf__fld"><span>Nama penerima</span><input type="text" name="name" autocomplete="name" data-an-name><em>Nama penerima wajib diisi.</em></label>
+				<label class="tf-anf__fld tf-anf__fld--full"><span>No. handphone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" data-an-phone><em>Nomor handphone wajib diisi.</em></label>
+				<label class="tf-anf__fld tf-anf__fld--full"><span>Alamat</span><textarea name="street" rows="2" placeholder="Nama jalan, nomor, RT/RW, patokan" data-an-street></textarea><em>Alamat wajib diisi.</em></label>
+				<label class="tf-anf__fld"><span>Provinsi</span><select name="state_id" data-an-prov><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Bali">Bali</option><option value="Bangka Belitung">Bangka Belitung</option><option value="Banten">Banten</option><option value="Bengkulu">Bengkulu</option><option value="Gorontalo">Gorontalo</option><option value="Jakarta">Jakarta</option><option value="Jambi">Jambi</option><option value="Jawa Barat">Jawa Barat</option><option value="Jawa Tengah">Jawa Tengah</option><option value="Jawa Timur">Jawa Timur</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Kepulauan Riau">Kepulauan Riau</option><option value="Lampung">Lampung</option><option value="Maluku">Maluku</option><option value="Maluku Utara">Maluku Utara</option><option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option><option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option><option value="Papua">Papua</option><option value="Papua Barat">Papua Barat</option><option value="Riau">Riau</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Sulawesi Utara">Sulawesi Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Yogyakarta">Yogyakarta</option></select><em>Pilih provinsi.</em></label>
+				<label class="tf-anf__fld"><span>Kota / Kabupaten</span><select name="kabupaten_id" disabled data-an-kab><option value="">Pilih provinsi dulu</option></select><em>Pilih kota / kabupaten.</em></label>
+				<label class="tf-anf__fld"><span>Kecamatan</span><select name="kecamatan_id" disabled data-an-kec><option value="">Pilih kota dulu</option></select><em>Pilih kecamatan.</em></label>
+				<label class="tf-anf__fld"><span>Kelurahan</span><select name="kelurahan_id" disabled data-an-kel><option value="">Pilih kecamatan dulu</option></select><em>Pilih kelurahan.</em></label>
+				<label class="tf-anf__fld"><span>Kode pos</span><input type="text" name="zip_code" inputmode="numeric" maxlength="5" placeholder="5 digit" data-an-zip></label>
+				<div class="tf-anf__fld tf-anf__fld--full"><span>Pinpoint lokasi</span><div class="tf-apinbox" data-addr-pinbox><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-addr-pintxt>Belum ditandai di peta</span><button type="button" class="tf-alink" data-addr-pin>Tandai di peta</button></div></div>
+				<label class="tf-acheck tf-anf__fld--full"><input type="checkbox" name="main"> Jadikan alamat utama</label>
 			</form></div>
 			<div class="tf-dlg__foot"><button type="button" class="tf-abtn tf-abtn--ghost" data-dlg-close>Batal</button><button type="button" class="tf-abtn" data-addr-save>Simpan alamat</button></div>
 		</div>
@@ -803,6 +807,7 @@
 	<script src="assets/js/mobile-nav.js"></script>
 	<script src="assets/js/tf-app.js"></script>
 	<script src="assets/js/tf-map.js"></script>
+	<script src="assets/js/tf-addrform.js"></script>
 	<script src="assets/js/tf-account.js"></script>
 
 

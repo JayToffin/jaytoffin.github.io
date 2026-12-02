@@ -338,7 +338,7 @@
 
 /* dialog di halaman akun */
 .tf-udlg__body .tf-afld { margin-top: 12px; }   /* jarak field dari teks/peringatan di atasnya (dulu inline style) */
-.tf-dlg__body .tf-aform { gap: 12px; }
+/* (.tf-aform di dialog alamat diganti .tf-anf bersama, 2026-12-02) */
 .tf-dlg__body h6 { margin: 14px 0 6px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-dlg__body p { margin: 0 0 8px; }
 .tf-apinbox { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: var(--tf-bg-2); font-size: 13px; }
