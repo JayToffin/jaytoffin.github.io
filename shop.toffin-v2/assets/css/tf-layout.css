@@ -744,8 +744,8 @@
 }
 .tf-deliverbar__perks li { display: inline-flex; align-items: center; gap: 7px; }
 .tf-deliverbar__perks .tf-i { color: var(--tf-orange); font-size: 12px; }
-@media (max-width: 992px) { .tf-deliverbar__perks { display: none; } }
-@media (max-width: 576px) {
+@media (max-width: 991.98px) { .tf-deliverbar__perks { display: none; } }
+@media (max-width: 575.98px) {
 	.tf-deliverbar .tf-container { min-height: 44px; }
 	.tf-deliverbar__addr { width: 100%; justify-content: space-between; }
 	.tf-deliverbar__change { margin-left: auto; }
@@ -896,11 +896,11 @@
 .tf-fmini { display: flex; gap: 20px; font-size: 13px; }
 .tf-fmini a { color: var(--tf-muted); }
 
-@media (max-width: 1080px) {
+@media (max-width: 1079.98px) {
 	.tf-fmain { grid-template-columns: 1.6fr 1fr 1fr; }
 	.tf-fcol--contact { grid-column: 1 / -1; }
 }
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
 	.tf-fmain { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
 	.tf-fbrand { grid-column: 1 / -1; }
 	.tf-fcol--contact { grid-column: 1 / -1; }

@@ -290,7 +290,7 @@
 /* =====================================================================
    Mobile
    ===================================================================== */
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
 	.ip-tiers { grid-template-columns: 1fr; }
 
 	/* Tables become stacked cards. A 2-column table cannot shrink below its
@@ -327,7 +327,7 @@
 	.ip-btn { flex: 1; justify-content: center; }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 479.98px) {
 	.ip-h2 { gap: 10px; }
 	.ip-h2__ico { width: 32px; height: 32px; font-size: 14px; }
 }
@@ -467,7 +467,7 @@
 .ip-contact__item a { color: var(--ip-orange-dark); font-weight: 700; text-decoration: none; }
 .ip-contact__item a:hover { text-decoration: underline; }
 
-@media (max-width: 767px) {
+@media (max-width: 767.98px) {
 	.ip-toc { padding: 18px 18px; }
 }
 
@@ -531,7 +531,7 @@
 .ip-qa__a .ip-chips { margin-bottom: 0; }
 .ip-toc__c { color: var(--ip-muted); font-weight: 400; }
 
-@media (max-width: 479px) {
+@media (max-width: 479.98px) {
 	/* di layar sempit indentasi jawaban dilepas agar teks tidak terlalu sempit */
 	.ip-qa__a { padding-left: 0; }
 }

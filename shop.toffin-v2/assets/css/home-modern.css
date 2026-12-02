@@ -428,18 +428,18 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-appband__media img { max-height: 240px; width: auto; height: auto; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1079.98px) {
 	.tf-appband { grid-template-columns: 1fr; }
 	.tf-appband__media { display: none; }
 }
-@media (max-width: 860px) {
+@media (max-width: 859.98px) {
 	.tf-widgets { grid-template-columns: 1fr; }
 }
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
 	.tf-benefits { grid-template-columns: 1fr; }
 	.tf-section { padding: 24px 0; }
 }
-@media (max-width: 560px) {
+@media (max-width: 575.98px) {
 	.tf-reward__body { flex-direction: column; align-items: stretch; }
 	.tf-reward__btn { align-self: stretch; }
 }
@@ -489,14 +489,15 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 	.tf-reward__btn { align-self: flex-end; height: 36px; width: auto; min-width: 76px; font-size: 13px; }
 	.tf-reward__note { margin-top: 8px; font-size: 11px; }
 }
-/* recommendation grid responsive columns */
-@media (max-width: 992px) {
+/* kolom grid rekomendasi: titik potong Bootstrap, selaras grid PLP & flash sale (audit tablet 2026-12-02;
+   dulu 992/720/520 sehingga di lebar yang sama kartu beranda beda ukuran dengan grid lain) */
+@media (max-width: 1199.98px) {
 	.tf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
-@media (max-width: 720px) {
+@media (max-width: 991.98px) {
 	.tf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (max-width: 520px) {
+@media (max-width: 575.98px) {
 	.tf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
 
@@ -779,11 +780,11 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-flash--soft .tf-flash__more-sub { color: var(--tf-muted); opacity: 1; }
 
 /* ---------- responsif ---------- */
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
 	.tf-flash.fs-section { padding: 18px 16px 20px; border-radius: var(--tf-r-lg); }
 	.tf-flash__right { width: 100%; justify-content: space-between; }
 }
-@media (max-width: 576px) {
+@media (max-width: 575.98px) {
 	.tf-flash.fs-section { padding: 16px 12px 18px; border-radius: var(--tf-r-lg); }
 	.tf-flash__head { gap: 12px; margin-bottom: 14px; }
 	.tf-flash__timer { width: 100%; align-items: flex-start; gap: 6px; }
@@ -854,10 +855,10 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 	.tf-home .tf-hero-swiper .swiper-button-next,
 	.tf-home .tf-hero-swiper .swiper-button-prev { display: none; }
 }
-@media (min-width: 576px) and (max-width: 768px) {
+@media (min-width: 576px) and (max-width: 767.98px) {
 	.tf-hero-swiper--triple .tf-hero-poster { border-radius: var(--tf-r-md); }
 }
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
 	.tf-tabs {
 		flex-wrap: nowrap; justify-content: flex-start; gap: 0;
 		overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
