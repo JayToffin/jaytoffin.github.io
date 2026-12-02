@@ -967,7 +967,7 @@
    adanya. Di layar sempit modal tetap kartu di tengah layar.
    Selektor diawali .modal supaya menang atas aturan Bootstrap.
    ===================================================================== */
-.modal { font-family: var(--tf-font); color: var(--tf-body); }
+.modal { font-family: var(--tf-font); color: var(--tf-body); overscroll-behavior: contain; }
 .modal-backdrop { background: #0f1219; }
 .modal-backdrop.show { opacity: .5; }
 /* di atas chrome v2 (backdrop sheet 1600, sheet 1610, bottom nav 1620, chat 999); bawaan Bootstrap 1040/1050 kalah dari bottom nav */
@@ -1060,6 +1060,7 @@
 	color: var(--tf-body);
 	overflow-y: auto;
 	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
 }
 .modal .modal-body > :last-child { margin-bottom: 0; }
 /* kaki: aksi rata kanan, tanpa garis */
@@ -1267,14 +1268,20 @@
    (checkout, akun saya). Buka/tutup oleh JS halaman (tanpa jQuery/Bootstrap):
    .tf-dlg.is-open; ponsel = lembar dari bawah. Peta: assets/js/tf-map.js.
    ===================================================================== */
-.tf-dlg { position: fixed; inset: 0; z-index: var(--tf-z-dialog); display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
+/* STANDAR DIALOG (Rendi 2 Des 2026): SEMUA popup = kartu terpusat di semua ukuran layar
+   (tanpa bottom sheet — sheet yang menempel bawah melompat naik-turun saat address bar
+   browser ponsel menyusut/memanjang ketika digulir). Resep anti-glitch:
+   - tinggi maksimum pakai dvh (vh sebagai fallback): mengikuti viewport dinamis;
+   - overlay & area gulir diberi overscroll-behavior: contain: gulir tidak merembet ke halaman;
+   - kepala & kaki tetap, hanya __body yang menggulir (box = kolom flex overflow hidden). */
+.tf-dlg { position: fixed; inset: 0; z-index: var(--tf-z-dialog); display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); overscroll-behavior: contain; }
 .tf-dlg.is-open { display: flex; }
-.tf-dlg__box { display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: min(86vh, 720px); border-radius: var(--tf-r-lg); background: #fff; box-shadow: var(--tf-shadow-3); overflow: hidden; }
+.tf-dlg__box { display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: min(86vh, 720px); max-height: min(86dvh, 720px); border-radius: var(--tf-r-lg); background: #fff; box-shadow: var(--tf-shadow-3); overflow: hidden; }
 .tf-dlg__head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--tf-line); }
 .tf-dlg__head h3 { margin: 0; color: var(--tf-ink); font-size: 16px; font-weight: 900; }
 .tf-dlg__x { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
 .tf-dlg__x .tf-i { width: 18px; height: 18px; }
-.tf-dlg__body { padding: 16px 20px; overflow-y: auto; font-size: 13px; line-height: 1.55; color: var(--tf-body); }
+.tf-dlg__body { padding: 16px 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; font-size: 13px; line-height: 1.55; color: var(--tf-body); }
 .tf-dlg__body h4 { margin: 16px 0 6px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-dlg__body h4:first-child { margin-top: 0; }
 .tf-dlg__body ul { margin: 0 0 8px; padding-left: 18px; }
@@ -1309,8 +1316,8 @@
 .tf-pin__pick .tf-btn { flex: none; padding: 11px 20px; font-size: 14px; }
 
 @media (max-width: 575.98px) {
-	.tf-dlg { align-items: flex-end; padding: 0; }
-	.tf-dlg__box { max-width: none; max-height: 88vh; border-radius: var(--tf-r-lg) var(--tf-r-lg) 0 0; }
+	.tf-dlg { padding: 14px; }   /* tetap kartu terpusat (standar dialog); dulu bottom sheet */
+	.tf-dlg__box { max-height: 88vh; max-height: 88dvh; }
 	.tf-pin__frame { height: 54vh; }
 	.tf-pin__pick { flex-wrap: wrap; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
 	.tf-pin__pick .tf-btn { flex: 1 1 100%; justify-content: center; }
@@ -1329,9 +1336,9 @@
 .tf-utoast a:hover, .tf-utoast button:hover { background: rgba(255, 255, 255, .18); text-decoration: none; }
 @media (max-width: 1199.98px) { .tf-utoast { bottom: calc(78px + env(safe-area-inset-bottom)); } }
 
-.tf-udlg { position: fixed; inset: 0; z-index: calc(var(--tf-z-dialog) + 100); display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); }
+.tf-udlg { position: fixed; inset: 0; z-index: calc(var(--tf-z-dialog) + 100); display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); overscroll-behavior: contain; }
 .tf-udlg[hidden] { display: none; }
-.tf-udlg__box { width: 100%; max-width: 400px; max-height: 90vh; padding: 24px 22px 20px; border-radius: var(--tf-r-lg); background: #fff; text-align: center; box-shadow: var(--tf-shadow-3); overflow-y: auto; }
+.tf-udlg__box { width: 100%; max-width: 400px; max-height: 90vh; max-height: 90dvh; overscroll-behavior: contain; padding: 24px 22px 20px; border-radius: var(--tf-r-lg); background: #fff; text-align: center; box-shadow: var(--tf-shadow-3); overflow-y: auto; }
 .tf-udlg__box.is-wide { max-width: 480px; }
 .tf-udlg__ico { display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 12px; border-radius: 50%; background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-udlg__box.is-danger .tf-udlg__ico { background: var(--tf-red-soft); color: #e5484d; }
@@ -1377,7 +1384,7 @@
 .tf-udlg__box.is-danger .tf-udlg__ok { background: #e5484d; }
 .tf-udlg__box.is-danger .tf-udlg__ok:hover { background: #d13438; }
 .tf-udlg__act button:focus-visible { outline: 2px solid var(--tf-orange); outline-offset: 2px; }
-@media (max-width: 575.98px) { .tf-udlg { align-items: flex-end; padding: 0; } .tf-udlg__box, .tf-udlg__box.is-wide { max-width: none; border-radius: var(--tf-r-lg) var(--tf-r-lg) 0 0; padding-bottom: calc(20px + env(safe-area-inset-bottom)); } }
+@media (max-width: 575.98px) { .tf-udlg { padding: 14px; } }   /* tetap kartu terpusat (standar dialog); dulu bottom sheet */
 
 /* badge keranjang: animasi saat bertambah (sebelumnya hanya di product-bundle.css) */
 .tf-util__badge.is-bump { animation: tfBump .45s ease; }
