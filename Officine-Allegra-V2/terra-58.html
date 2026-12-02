@@ -6,27 +6,26 @@
     ============================================================
     TERRA 58 · GRINDER PAGE TEMPLATE
     ············································································
-    Terra is the grinder line: 58 / 66 / 83 = flat burr diameter in mm.
-    The same structure runs on terra-58 / terra-66 / terra-83.
+    Terra is the grinder line: 58 / 64 / 83 = flat burr diameter in mm.
+    The same structure runs on terra-58 / terra-64 / terra-83.
 
     Markers in this file
       CONTENT:   prose to replace with the final copy
       CONFIRM:   a figure to verify · every "TBD" in section 04
       GO-LIVE:   a switch to flip before publishing
 
-    Feature and detail names are grinder-typical defaults — check them against
-    the real spec sheet before publishing.
+    Copy and figures filled from TERRA_CATALOGO (2026) · assets/docs/terra-catalogo.pdf.
+    Still open: noise level, voltage, detail/dark renders.
 
     Images   assets/images/terra/terra-58-*.png
              Eight slots, same filenames, see assets/images/terra/README.md
 
     Go-live  1) robots meta → "index, follow, max-image-preview:large, max-snippet:-1"
-             2) nav on ALL pages: link Terra 58/66/83, drop the "soon" badges
+             2) nav on ALL pages: link Terra 58/64/83, drop the "soon" badges
                 (desktop mega-menu + mobile drawer)
              3) footer: add a Terra column (optional)
              4) sitemap.xml: uncomment the Terra block · llms.txt: add a Terra section
-             5) section 06: attach the PDFs, remove "is-pending" from each row
-             6) bump ?v= on terra.css whenever the stylesheet changes
+             5) bump ?v= on terra.css whenever the stylesheet changes
     ============================================================
   -->
   <meta charset="UTF-8" />
@@ -34,33 +33,33 @@
   <title>Terra 58 · Officine Allegra — 58 mm Flat Burr Espresso Grinder</title>
   <!-- CONTENT: meta description, max ~155 characters -->
   <meta name="description"
-    content="Terra 58 · espresso grinder with 58 mm flat burrs and stepless micrometric adjustment. Designed and built in the Officine Allegra workshop in Milan." />
+    content="Terra 58 Instant · espresso grinder with 58 mm K110 steel flat burrs, parallel micrometric adjustment and LCD dose programming. Hand-assembled by Officine Allegra." />
   <link rel="icon" href="assets/images/favicon.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Workbench&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=20260922" />
   <link rel="stylesheet" href="assets/css/dinamica-pro.css?v=20260911" />
   <link rel="stylesheet" href="assets/css/dinamica.css?v=20260911" />
-  <link rel="stylesheet" href="assets/css/terra.css?v=20260923c" />
+  <link rel="stylesheet" href="assets/css/terra.css?v=20261120h" />
   <link rel="canonical" href="https://officineallegra.com/terra-58" />
   <!-- GO-LIVE: switch to "index, follow, max-image-preview:large, max-snippet:-1" -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="author" content="Officine Allegra Srl" />
-  <meta name="theme-color" content="#f6f6ee" />
+  <meta name="theme-color" content="#ffffff" />
   <meta property="og:type" content="product" />
   <meta property="og:site_name" content="Officine Allegra" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Terra 58 · Officine Allegra — 58 mm Flat Burr Espresso Grinder" />
-  <meta property="og:description" content="Terra 58 · espresso grinder with 58 mm flat burrs and stepless micrometric adjustment. Designed and built in the Officine Allegra workshop in Milan." />
+  <meta property="og:description" content="Terra 58 Instant · espresso grinder with 58 mm K110 steel flat burrs, parallel micrometric adjustment and LCD dose programming. Hand-assembled by Officine Allegra." />
   <meta property="og:url" content="https://officineallegra.com/terra-58" />
   <meta property="og:image" content="https://officineallegra.com/assets/images/terra/terra-58-cover.png" />
   <meta property="og:image:alt" content="Officine Allegra Terra 58 espresso grinder" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Terra 58 · Officine Allegra — 58 mm Flat Burr Espresso Grinder" />
-  <meta name="twitter:description" content="Terra 58 · espresso grinder with 58 mm flat burrs and stepless micrometric adjustment. Designed and built in the Officine Allegra workshop in Milan." />
+  <meta name="twitter:description" content="Terra 58 Instant · espresso grinder with 58 mm K110 steel flat burrs, parallel micrometric adjustment and LCD dose programming. Hand-assembled by Officine Allegra." />
   <meta name="twitter:image" content="https://officineallegra.com/assets/images/terra/terra-58-cover.png" />
   <script type="application/ld+json">
   {
@@ -71,7 +70,7 @@
         "name": "Terra 58",
         "url": "https://officineallegra.com/terra-58",
         "image": "https://officineallegra.com/assets/images/terra/terra-58-cover.png",
-        "description": "Espresso grinder with 58 mm flat burrs and stepless micrometric grind adjustment. Designed and built in the Officine Allegra workshop in Milan.",
+        "description": "Espresso grinder with 58 mm K110 steel flat burrs, parallel micrometric grind adjustment and a capacitive LCD for single and double dose programming. Hand-assembled by Officine Allegra.",
         "category": "Coffee Grinder",
         "brand": {
           "@type": "Brand",
@@ -92,6 +91,21 @@
             "@type": "PropertyValue",
             "name": "Burr type",
             "value": "Flat"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Burr material",
+            "value": "K110 tool steel"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Motor power",
+            "value": "610 W"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Hopper capacity",
+            "value": "700 g"
           }
         ]
       },
@@ -123,7 +137,7 @@
   </script>
 </head>
 
-<body>
+<body class="terra-skin">
   <!-- ============== TOP TICKER ============== -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
@@ -182,7 +196,7 @@
             <a class="nav-link is-current" href="#">Terra <span class="caret"></span></a>
             <div class="mega-menu mega-menu--compact" role="menu">
               <a class="mega-link is-current" href="terra-58">Terra 58</a>
-              <a class="mega-link" href="terra-66">Terra 66</a>
+              <a class="mega-link" href="terra-64">Terra 64</a>
               <a class="mega-link" href="terra-83">Terra 83</a>
             </div>
           </div>
@@ -217,7 +231,7 @@
         <a href="#">Terra <span style="font-family:'Archer',Georgia,serif;font-style:italic;color:var(--orange);font-size:18px;">+</span></a>
         <div class="submenu">
           <a href="terra-58" class="is-current">Terra 58</a>
-          <a href="terra-66">Terra 66</a>
+          <a href="terra-64">Terra 64</a>
           <a href="terra-83">Terra 83</a>
         </div>
       </li>
@@ -251,8 +265,9 @@
 
           <div class="dp-hero-meta reveal">
             <!-- CONTENT: hero intro · what it grinds, who it is for, the one idea that defines it -->
-            <p>A grinder is a gap held true under load. Terra 58 puts 58 mm flat burrs behind a stepless
-              micrometric collar, machined and assembled in our workshop in Milan.</p>
+            <p>High-durability 58 mm K110 steel burrs and 800 kg of burr lifespan in the smallest body
+              of the line. Parallel micrometric adjustment, a capacitive LCD and an adjustable fork
+              make precision a daily standard.</p>
           </div>
         </div>
 
@@ -261,24 +276,23 @@
           <span class="stage-tag">Terra 58 · cover view</span>
           <!-- IMAGE: transparent PNG render, 1068 × 740 px · terra-58-cover.png -->
           <img src="assets/images/terra/terra-58-cover.png" alt="Officine Allegra Terra 58 espresso grinder — cover view" />
-          <!-- CONFIRM: throughput and idle speed -->
           <div class="dp-stage-coords">
-            <span><b>58</b>mm</span><span><b>0.0</b>g/s</span><span><b>0000</b>rpm</span>
+            <span><b>58</b>mm</span><span><b>2.4</b>s · 7 g</span><span><b>1400</b>rpm</span>
           </div>
         </div>
 
-        <!-- CONFIRM: the three figures below · keep iv. "Made in Italy" -->
+        <!-- Figures from the Terra catalogue technical sheet -->
         <div class="dp-hero-stats reveal">
           <div class="hero-stat"><span class="ix">i.</span>
             <div class="num">58<small>mm</small></div>
             <div class="lbl">Flat burr diameter</div>
           </div>
           <div class="hero-stat"><span class="ix">ii.</span>
-            <div class="num">0<small>.0 g/s</small></div>
-            <div class="lbl">Grinding capacity</div>
+            <div class="num">610<small>W</small></div>
+            <div class="lbl">Motor · 1,400 rpm</div>
           </div>
           <div class="hero-stat"><span class="ix">iii.</span>
-            <div class="num">0<small>00 g</small></div>
+            <div class="num">700<small>g</small></div>
             <div class="lbl">Hopper capacity</div>
           </div>
           <div class="hero-stat"><span class="ix">iv.</span>
@@ -316,49 +330,49 @@
           <li class="dp-feature-item">
             <span class="dp-feature-num">01</span>
             <div class="dp-feature-body">
-              <h4>Flat Burrs · 58 mm</h4>
+              <h4>Flat Burrs · 58 mm K110</h4>
               <p class="dp-feature-tagline">— the heart of the grinder.</p>
-              <p>58 mm flat burrs, ground and matched in-house, running in a chamber built to hold them aligned. The particle distribution they produce is what reaches the cup.</p>
+              <p>High-durability 58 mm flat burrs in K110 tool steel, rated for 800 kg of coffee before replacement. The particle distribution they produce is what reaches the cup.</p>
             </div>
           </li>
           <li class="dp-feature-item">
             <span class="dp-feature-num">02</span>
             <div class="dp-feature-body">
-              <h4>Micrometric Grind Adjustment</h4>
-              <p class="dp-feature-tagline">— stepless, repeatable, precise.</p>
-              <p>A stepless collar with a reference scale. Find the setting, note it, return to it after changing coffee — no detents to fight, no guessing between shots.</p>
+              <h4>Parallel Micrometric Adjustment</h4>
+              <p class="dp-feature-tagline">— the gap, held true.</p>
+              <p>A micrometric collar on a parallel system keeps the burrs aligned across the whole range. Find the setting, note it, return to it after changing coffee.</p>
             </div>
           </li>
           <li class="dp-feature-item">
             <span class="dp-feature-num">03</span>
             <div class="dp-feature-body">
-              <h4>Grind-by-Weight Dosing</h4>
-              <p class="dp-feature-tagline">— dose by mass, not by time.</p>
-              <p>Set the target weight once and reproduce it shot after shot. Dosing by mass removes the drift that timed grinding picks up as beans age.</p>
+              <h4>Capacitive LCD Display</h4>
+              <p class="dp-feature-tagline">— one touch, two doses.</p>
+              <p>A capacitive LCD lets you preprogram a single or a double dose and recall either one mid-service, without leaving the workflow.</p>
             </div>
           </li>
           <li class="dp-feature-item">
             <span class="dp-feature-num">04</span>
             <div class="dp-feature-body">
-              <h4>Portafilter Fork &amp; Spout</h4>
+              <h4>Height-Adjustable Fork</h4>
               <p class="dp-feature-tagline">— grounds where they belong.</p>
-              <p>An adjustable fork holds the basket while the grinder works, so both hands stay free. The spout keeps the dose in the basket and off the counter.</p>
+              <p>The upper portafilter support adjusts in height to hold any basket while the grinder works, so both hands stay free.</p>
             </div>
           </li>
           <li class="dp-feature-item">
             <span class="dp-feature-num">05</span>
             <div class="dp-feature-body">
-              <h4>Hopper &amp; Single-Dose</h4>
-              <p class="dp-feature-tagline">— bean management, either way.</p>
-              <p>Run a full hopper with the shutter closed through service, or single-dose straight into the chamber when the coffee changes through the day.</p>
+              <h4>700 g Hopper</h4>
+              <p class="dp-feature-tagline">— bean management, right-sized.</p>
+              <p>A 700 gram hopper matched to the 58's footprint — enough beans for service, compact enough for the tightest counter.</p>
             </div>
           </li>
           <li class="dp-feature-item">
             <span class="dp-feature-num">06</span>
             <div class="dp-feature-body">
-              <h4>Motor &amp; Acoustics</h4>
-              <p class="dp-feature-tagline">— torque without the noise.</p>
-              <p>Torque held at the finest settings, thermal behaviour that stays predictable across a full shift, and a noise level measured at the working position.</p>
+              <h4>Ventilated Motor</h4>
+              <p class="dp-feature-tagline">— torque without the heat.</p>
+              <p>A ventilated 610 W motor at 1,400 rpm holds torque at the finest settings and keeps burr temperature predictable across a full shift.</p>
             </div>
           </li>
         </ol>
@@ -384,45 +398,45 @@
             <div class="dp-detail-card-visual crosshair-frame">
               <span class="ch-tl"></span><span class="ch-tr"></span><span class="ch-bl"></span><span class="ch-br"></span>
               <span class="badge orange">● Burr set · 26</span>
-              <!-- IMAGE: 1200 × 900 px · terra-58-detail-1.png -->
-              <img src="assets/images/terra/terra-58-detail-1.png" alt="Terra 58 — burr set" />
+              <!-- IMAGE: 1200 × 900 px · terra-58-detail-1.jpg -->
+              <img src="assets/images/terra/terra-58-detail-1.jpg" alt="Terra 58 — burr set" />
             </div>
             <div class="dp-detail-card-body">
               <span class="dp-detail-ix">i.</span>
               <h4>Burr Set</h4>
               <p class="tagline">— matched, aligned, replaceable.</p>
               <p>Machined carriers locate each burr so the gap stays true across the whole adjustment range.</p>
-              <span class="dp-spec-inline">58 mm flat · special steel</span>
+              <span class="dp-spec-inline">58 mm flat · K110 steel</span>
             </div>
           </article>
           <article class="dp-detail-card">
             <div class="dp-detail-card-visual crosshair-frame">
               <span class="ch-tl"></span><span class="ch-tr"></span><span class="ch-bl"></span><span class="ch-br"></span>
               <span class="badge orange">● Adjustment · 26</span>
-              <!-- IMAGE: 1200 × 900 px · terra-58-detail-2.png -->
-              <img src="assets/images/terra/terra-58-detail-2.png" alt="Terra 58 — adjustment collar" />
+              <!-- IMAGE: 1200 × 900 px · terra-58-detail-2.jpg -->
+              <img src="assets/images/terra/terra-58-detail-2.jpg" alt="Terra 58 — adjustment collar" />
             </div>
             <div class="dp-detail-card-body">
               <span class="dp-detail-ix">ii.</span>
               <h4>Adjustment Collar</h4>
               <p class="tagline">— the gesture, refined.</p>
               <p>A weighted collar with a reference scale: fine enough to feel, firm enough to hold its setting.</p>
-              <span class="dp-spec-inline">Stepless · micrometric</span>
+              <span class="dp-spec-inline">Parallel · micrometric</span>
             </div>
           </article>
           <article class="dp-detail-card">
             <div class="dp-detail-card-visual crosshair-frame">
               <span class="ch-tl"></span><span class="ch-tr"></span><span class="ch-bl"></span><span class="ch-br"></span>
               <span class="badge orange">● Controls · flush</span>
-              <!-- IMAGE: 1200 × 900 px · terra-58-detail-3.png -->
-              <img src="assets/images/terra/terra-58-detail-3.png" alt="Terra 58 — display and controls" />
+              <!-- IMAGE: 1200 × 900 px · terra-58-detail-3.jpg -->
+              <img src="assets/images/terra/terra-58-detail-3.jpg" alt="Terra 58 — display and controls" />
             </div>
             <div class="dp-detail-card-body">
               <span class="dp-detail-ix">iii.</span>
               <h4>Display &amp; Controls</h4>
               <p class="tagline">— excellence at a touch.</p>
-              <p>Dose memory and a shot timer, read at a glance mid-service and set without leaving the workflow.</p>
-              <span class="dp-spec-inline">Dose memory · timer</span>
+              <p>A capacitive LCD with a preprogrammed single and double dose, read at a glance and set without leaving the workflow.</p>
+              <span class="dp-spec-inline">LCD · 1–2 dose memory</span>
             </div>
           </article>
         </div>
@@ -452,8 +466,7 @@
             <div class="dp-boiler-meta">
               <span class="ix">i.</span>
               <h4>Flat Burrs</h4>
-              <!-- CONFIRM: burr material and coating -->
-              <p><b>58mm</b> flat burrs, ground and matched in-house, cut for espresso extraction.</p>
+              <p><b>58mm</b> flat burrs in K110 tool steel, rated for 800 kg, cut for espresso extraction.</p>
             </div>
           </div>
           <div class="dp-boiler-divider" aria-hidden="true"></div>
@@ -465,9 +478,8 @@
             <div class="dp-boiler-meta">
               <span class="ix">ii.</span>
               <h4>Motor &amp; Drive</h4>
-              <!-- CONFIRM: nominal power and idle speed -->
-              <p><b>TBD W</b> at TBD rpm, holding torque at the finest setting without letting burr
-                temperature run away.</p>
+              <p><b>610 W</b> at 1,400 rpm, ventilated, holding torque at the finest setting without
+                letting burr temperature run away.</p>
             </div>
           </div>
         </div>
@@ -485,9 +497,8 @@
             <span class="badge">● Grinding chamber</span>
             <!-- IMAGE: transparent PNG on dark, 1200 × 1200 px · terra-58-burrs.png -->
             <img src="assets/images/terra/terra-58-burrs.png" alt="Terra 58 · grinding chamber and burr carrier" />
-            <!-- CONFIRM: grind retention figure -->
             <div class="dp-duo-coords">
-              <span><b>58</b>mm · burr</span><span><b>TBD</b>g · retention</span>
+              <span><b>58</b>mm · burr</span><span><b>800</b>kg · burr life</span>
             </div>
           </div>
 
@@ -551,74 +562,37 @@
               <h4>Terra <span class="it">58</span></h4>
             </header>
             <!-- CONTENT: positioning statement, one line -->
-            <p>The entry of the Terra line. 58 mm flat burrs in the smallest footprint we build.</p>
-            <!-- CONFIRM: every TBD below · add or remove rows as needed -->
+            <p>The entry of the Terra line: Terra 58 Instant. 58 mm flat burrs in the smallest footprint we build.</p>
             <dl class="dp-config-specs">
               <div>
-                <dt>Burrs</dt>
-                <dd>Flat · 58 mm</dd>
+                <dt>Motor power</dt>
+                <dd>610 W</dd>
               </div>
               <div>
-                <dt>Burr material</dt>
-                <dd>TBD</dd>
+                <dt>Rotations per minute</dt>
+                <dd>1,400 rpm</dd>
               </div>
               <div>
-                <dt>Motor speed <small>(idle)</small></dt>
-                <dd>TBD rpm</dd>
+                <dt>Burr diameter</dt>
+                <dd>58 mm</dd>
               </div>
               <div>
-                <dt>Nominal power</dt>
-                <dd>TBD W</dd>
-              </div>
-              <div>
-                <dt>Grinding capacity</dt>
-                <dd>TBD g/s</dd>
-              </div>
-              <div>
-                <dt>Grind adjustment</dt>
-                <dd>Stepless · micrometric</dd>
+                <dt>Time per espresso dose <small>(7 g)</small></dt>
+                <dd>2.4 s</dd>
               </div>
               <div>
                 <dt>Hopper capacity</dt>
-                <dd>TBD g</dd>
+                <dd>700 g</dd>
               </div>
               <div>
-                <dt>Dosing</dt>
-                <dd>TBD</dd>
-              </div>
-              <div>
-                <dt>Dimensions <small>(W &times; D &times; H)</small></dt>
-                <dd>TBD mm</dd>
+                <dt>Height &times; width &times; depth</dt>
+                <dd>570 &times; 176 &times; 270 mm</dd>
               </div>
               <div>
                 <dt>Net weight</dt>
-                <dd>TBD kg</dd>
-              </div>
-              <div>
-                <dt>Noise level</dt>
-                <dd>TBD dB(A)</dd>
-              </div>
-              <div>
-                <dt>Voltage</dt>
-                <dd>TBD V</dd>
-              </div>
-              <div>
-                <dt>Frequency</dt>
-                <dd>50/60 Hz</dd>
-              </div>
-              <div class="dp-config-spec--colors">
-                <dt>Finish</dt>
-                <dd class="dp-config-colors">
-                  <span class="dp-config-color"><span class="dp-config-swatch dp-config-swatch--notturno" aria-hidden="true"></span>Notturno</span>
-                  <span class="dp-config-color"><span class="dp-config-swatch dp-config-swatch--artico" aria-hidden="true"></span>Artico</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Made in</dt>
-                <dd>Italy</dd>
+                <dd>6.1 kg</dd>
               </div>
             </dl>
-            <p class="dp-config-note"><span class="dp-config-note-mark">*</span> Technical data to be confirmed.</p>
           </article>
         </div>
 
@@ -626,12 +600,12 @@
         <div class="dp-shared-features reveal">
           <span class="dp-shared-eyebrow">— Standard across the Terra Line</span>
           <ul>
-            <li>58 mm flat burrs</li>
-            <li>Stepless grind adjustment</li>
-            <li>Grind-by-weight dosing</li>
-            <li>Hands-free portafilter fork</li>
-            <li>Single-dose capable</li>
-            <li>Machined aluminium body</li>
+            <li>K110 steel flat burrs</li>
+            <li>Parallel micrometric adjustment</li>
+            <li>Quick chamber access</li>
+            <li>Height-adjustable portafilter fork</li>
+            <li>Food-contact certified materials</li>
+            <li>Hand-assembled, one by one</li>
           </ul>
         </div>
       </div>
@@ -645,8 +619,8 @@
           <div>
             <h2>Three burr sets,<br><span class="it">one DNA.</span></h2>
             <!-- CONTENT: section lead -->
-            <p class="lead">58, 66, 83 millimetres — one design language, three burr diameters. Choose by
-              throughput and cup profile, not by compromise.</p>
+            <p class="lead">58, 64, 83 millimetres — one design language, three burr diameters, four
+              configurations. Choose by throughput and cup profile, not by compromise.</p>
           </div>
         </div>
 
@@ -665,14 +639,14 @@
                 <span class="dp-line-cta">You are here <span class="arrow">→</span></span>
               </div>
             </a>
-            <a class="dp-line-item" href="terra-66">
+            <a class="dp-line-item" href="terra-64">
               <div class="dp-line-image-cell">
-                <img src="assets/images/terra/terra-66-cover.png" alt="Terra 66 espresso grinder" />
+                <img src="assets/images/terra/terra-64-cover.png" alt="Terra 64 espresso grinder" />
               </div>
               <div class="dp-line-caption">
                 <span class="dp-line-ix">ii.</span>
-                <span class="dp-line-label">Terra 66</span>
-                <span class="dp-line-meta">— 66 mm flat burrs · standard</span>
+                <span class="dp-line-label">Terra 64</span>
+                <span class="dp-line-meta">— 64 mm flat burrs · instant &amp; doser</span>
                 <span class="dp-line-cta">View model <span class="arrow">→</span></span>
               </div>
             </a>
@@ -692,48 +666,6 @@
       </div>
     </section>
 
-    <!-- ============== 06 · DELIVERY & DOCUMENTS ============== -->
-    <section class="tr-box">
-      <div class="container">
-        <div class="section-head reveal">
-          <div class="num-block">06.<small>Delivery &amp; Documents</small></div>
-          <div>
-            <h2>What arrives,<br><span class="it">and what to read.</span></h2>
-            <!-- CONTENT: section lead -->
-            <p class="lead">Everything that ships with Terra 58, and the documents behind it.</p>
-          </div>
-        </div>
-
-        <div class="tr-box-grid reveal">
-          <div class="tr-box-col">
-            <span class="tr-box-eyebrow">— In the box</span>
-            <!-- CONFIRM: the packing list -->
-            <ul class="tr-box-list">
-              <li><span class="qty">01 ×</span><span>Terra 58 grinder body</span></li>
-              <li><span class="qty">01 ×</span><span>Bean hopper with lid and shutter</span></li>
-              <li><span class="qty">01 ×</span><span>Portafilter fork · adjustable</span></li>
-              <li><span class="qty">01 ×</span><span>Dosing cup · stainless steel</span></li>
-              <li><span class="qty">01 ×</span><span>Burr cleaning brush</span></li>
-              <li><span class="qty">01 ×</span><span>Instruction manual · multilingual</span></li>
-            </ul>
-          </div>
-
-          <div class="tr-box-col">
-            <span class="tr-box-eyebrow">— Downloads</span>
-            <!-- GO-LIVE: set each href to its PDF, then remove "is-pending" from that row -->
-            <ul class="tr-dl-list">
-              <li><a class="tr-dl is-pending" href="#" aria-disabled="true"><span class="tr-dl-name">Product brochure</span><span class="tr-dl-meta">PDF · pending</span></a></li>
-              <li><a class="tr-dl is-pending" href="#" aria-disabled="true"><span class="tr-dl-name">Instruction manual</span><span class="tr-dl-meta">PDF · pending</span></a></li>
-              <li><a class="tr-dl is-pending" href="#" aria-disabled="true"><span class="tr-dl-name">Technical data sheet</span><span class="tr-dl-meta">PDF · pending</span></a></li>
-              <li><a class="tr-dl is-pending" href="#" aria-disabled="true"><span class="tr-dl-name">Spare parts list</span><span class="tr-dl-meta">PDF · pending</span></a></li>
-              <li><a class="tr-dl is-pending" href="#" aria-disabled="true"><span class="tr-dl-name">Declaration of conformity</span><span class="tr-dl-meta">PDF · pending</span></a></li>
-            </ul>
-            <p class="tr-box-note"><span class="mark">*</span> Documents are being prepared. Links open once the files are attached.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ============== CTA ============== -->
     <section class="dp-cta">
       <div class="container">
@@ -745,11 +677,22 @@
           </div>
           <div class="dp-cta-actions">
             <a href="mailto:alex@officineallegra.com?subject=Request%20a%20Quote%20%E2%80%94%20Officine%20Allegra%20Terra%2058" class="btn-primary">Request Quote <span class="arrow">→</span></a>
-            <a href="terra-66" class="btn-outline">Discover Terra 66 <span class="arrow">→</span></a>
+            <a href="terra-64" class="btn-outline">Discover Terra 64 <span class="arrow">→</span></a>
           </div>
         </div>
       </div>
     </section>
+    <!-- ============== COLOPHON · catalogue meta (from TERRA_CATALOGO) ============== -->
+    <div class="container">
+      <div class="tr-colophon" aria-hidden="true">
+        <span class="mark">✳</span>
+        <span>Terra Grinders Collections</span>
+        <span class="mid">design research district</span>
+        <span class="sp"></span>
+        <span class="pill">0</span><span class="pill">4</span><span class="pill">Models</span>
+        <span class="yr">2026</span>
+      </div>
+    </div>
   </main>
 
   <!-- ============== FOOTER ============== -->
