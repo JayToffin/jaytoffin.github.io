@@ -2230,8 +2230,10 @@ textarea {
 
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: 90px;
+  /* merek + Professional, Grinders, Domestic, About — kolom Grinders ditambahkan
+     3 Des 2026 saat lini Terra terbit, jarak dirapatkan agar lima kolom muat */
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 56px;
   align-items: start;
   padding-bottom: 60px;
   border-bottom: 1px solid rgba(246, 246, 238, 0.18);
