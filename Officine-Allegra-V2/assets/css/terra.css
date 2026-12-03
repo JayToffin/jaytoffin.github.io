@@ -62,10 +62,11 @@
   border-top: none;
 }
 .tr-burr-dia {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-dot);
+  font-weight: 800;
   font-size: clamp(38px, 4.4vw, 62px);
-  line-height: 0.9;
-  letter-spacing: -0.01em;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
   color: var(--orange);
 }
 .tr-burr-dia small {
@@ -230,7 +231,8 @@
    TERRA CATALOGO SKIN · body.terra-skin
    Visual language lifted from TERRA_CATALOGO (2026):
    white pages + #f9f9f9 panels, industrial red #e73e23,
-   display type Anton (font judul template Officine Allegra),
+   judul hero dot-matrix persegi (Doto ROND 0) seperti katalog, slot judul
+   lain Anton (font template Officine Allegra),
    typewriter body (Space Mono), black keyword highlights, pill chips,
    perspective wire grid. Scoped to the Terra pages only —
    content and layout structure unchanged.
@@ -245,24 +247,43 @@ body.terra-skin {
   --muted: #6f6f6f;
   --muted-2: #9b9b9b;
   --rule: #e6e6e6;
-  --font-display: 'Anton', 'Helvetica Neue', sans-serif;   /* judul & angka display = font template Officine Allegra (Rendi 3 Des) */
+  --font-dot: 'Doto', 'Courier New', monospace;            /* judul hero saja: dot-matrix persegi (ROND 0), bahasa visual katalog */
   --font-mono: 'Space Mono', 'Courier New', monospace;
+  font-variation-settings: 'ROND' 0;   /* titik Doto jadi persegi; font lain tak punya sumbu ini */
   background: var(--ivory);
 }
 
 /* ---------- display type · judul template (Anton) ---------- */
+/* Judul hero sendirian memakai dot-matrix persegi: katalog menyebut bahasa
+   visualnya "a rigorous dot-matrix design … elevating the pixel to true
+   graphic architecture". Doto adalah font dot yang sama dengan katalog, dan
+   sumbu variabel ROND-nya dipatok 0 supaya titiknya persegi, bukan bundar.
+   Hanya h1 — di h2 ke bawah (23-44px) titik-titiknya mulai saling menempel,
+   jadi seluruh slot lain tetap Anton. (Rendi 3 Des) */
 body.terra-skin .dp-hero-headline h1 {
-  font-family: var(--font-display);
-  font-size: clamp(48px, 6.6vw, 96px);
-  line-height: 1.02;
-  letter-spacing: -0.015em;
+  font-family: var(--font-dot);
+  font-weight: 800;
+  font-size: clamp(42px, 5.8vw, 84px);
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  font-synthesis: none;
+}
+/* aksen di dalam judul ikut dot — hanya dibedakan warna merah, seperti katalog;
+   Archer italic di sebelah dot-matrix bertabrakan gayanya */
+body.terra-skin .dp-hero-headline h1 .it {
+  font-family: var(--font-dot);
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--orange);
 }
 body.terra-skin .section-head h2,
 body.terra-skin .dp-cta-text h2 {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.2vw, 44px);
-  line-height: 1.06;
-  letter-spacing: -0.005em;
+  font-family: var(--font-dot);
+  font-size: clamp(24px, 2.9vw, 40px);
+  line-height: 1.14;
+  letter-spacing: 0.02em;
 }
 /* red dot after the heading — the catalogue's ● */
 body.terra-skin .section-head h2::after,
@@ -275,28 +296,28 @@ body.terra-skin .dp-cta-text h2::after {
   background: var(--orange);
   margin-left: 0.3em;
 }
-body.terra-skin .dp-hero-headline h1 .it,
 body.terra-skin .section-head h2 .it,
-body.terra-skin .dp-cta-text h2 .it {
-  font-family: 'Archer', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.015em;
+body.terra-skin .dp-cta-text h2 .it,
+body.terra-skin .tr-specs-sheet h4 .it {
+  font-family: var(--font-dot);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   line-height: inherit;
   color: var(--orange);
 }
 body.terra-skin .section-head .num-block {
-  font-family: var(--font-display);
+  font-family: var(--font-dot);
   font-size: 22px;
+  letter-spacing: 0.02em;
 }
 body.terra-skin .section-head .num-block small {
   font-family: var(--font-mono);
   letter-spacing: 0.12em;
 }
-/* Anton hanya punya satu bobot — bold warisan akan disintesis dan merusak
-   bentuk hurufnya, jadi tiap slot judul dipatok 400 */
-body.terra-skin .dp-hero-headline h1,
+/* Doto dimuat dalam dua bobot nyata (700 & 800): slot judul dipatok 700,
+   hero 800. font-synthesis dimatikan supaya browser tak pernah menebalkan
+   sendiri — pada font titik, bold palsu membuat titik saling menempel. */
 body.terra-skin .section-head h2,
 body.terra-skin .dp-cta-text h2,
 body.terra-skin .section-head .num-block,
@@ -305,7 +326,7 @@ body.terra-skin .dp-duo-features li::before,
 body.terra-skin .dp-hero-stats .hero-place .ttl,
 body.terra-skin .tr-specs-sheet h4,
 body.terra-skin .dp-line-label {
-  font-weight: 400;
+  font-weight: 700;
   font-synthesis: none;
 }
 
@@ -419,17 +440,17 @@ body.terra-skin .dp-detail--head-only + .dp-detail--compact { padding-top: 12px;
    menyesuaikan isi (bukan track 70-100px milik template) */
 body.terra-skin .dp-feature-item { grid-template-columns: auto 1fr; }
 body.terra-skin .dp-feature-num {
-  font-family: var(--font-display);
+  font-family: var(--font-dot);
   font-size: clamp(20px, 1.9vw, 27px);
   color: var(--orange);
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.02em;
   min-width: 56px;
 }
 body.terra-skin .dp-duo-features li::before {
-  font-family: var(--font-display);
+  font-family: var(--font-dot);
   font-size: 19px;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
 }
 
 /* ---------- serif-italic accents → mono ---------- */
@@ -461,12 +482,17 @@ body.terra-skin .dp-hero-stage .stage-tag {
   color: var(--ink-2);
   z-index: 2;
 }
+body.terra-skin .dp-hero-stats .hero-stat .num {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
 body.terra-skin .dp-hero-stats .hero-stat .num small { font-size: 14px; }
 body.terra-skin .dp-hero-stats .hero-place .ttl {
-  font-family: var(--font-display);
+  font-family: var(--font-dot);
   font-style: normal;
   font-size: 19px;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
 }
 body.terra-skin .dp-line-meta { font-size: 11px; }
@@ -476,6 +502,15 @@ body.terra-skin .dp-cta-eyebrow {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* angka tebal di baris koordinat: template memakai Anton, di sini ikut dot
+   supaya tidak jadi satu-satunya sisa Anton di tengah seksi yang sudah dot */
+body.terra-skin .dp-duo-coords b,
+body.terra-skin .dp-stage-coords b {
+  font-family: var(--font-dot);
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* ---------- labels & chips · mono + pills ---------- */
@@ -540,9 +575,9 @@ body.terra-skin .tr-specs-sheet header {
   gap: 2px 10px;
 }
 body.terra-skin .tr-specs-sheet h4 {
-  font-family: var(--font-display);
+  font-family: var(--font-dot);
   font-size: 28px;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
   line-height: 1.15;
   flex-basis: 100%;
   margin-top: 4px;
@@ -550,14 +585,6 @@ body.terra-skin .tr-specs-sheet h4 {
   border-radius: 0;
   padding: 0;
   background: none;
-}
-body.terra-skin .tr-specs-sheet h4 .it {
-  font-family: 'Archer', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: -0.015em;
-  color: var(--orange);
 }
 body.terra-skin .tr-specs-sheet .dp-config-specs > div {
   grid-template-columns: auto 1fr;
@@ -611,8 +638,8 @@ body.terra-skin .dp-shared-features { border-color: var(--ink-2); }
 
 /* ---------- line-up ---------- */
 body.terra-skin .dp-line-label {
-  font-family: var(--font-display);
-  letter-spacing: 0;
+  font-family: var(--font-dot);
+  letter-spacing: 0.02em;
 }
 body.terra-skin .tr-line .dp-line-label { font-size: 18px; }
 body.terra-skin .dp-line-cta { font-weight: 700; }
