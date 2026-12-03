@@ -15,3 +15,9 @@ package-lock.json
 # Sampah ekstraksi zip macOS
 __MACOSX/
 **/._*
+
+# Arsip & paket deploy — dibuat ulang kapan saja, jangan masuk repo
+*.zip
+
+# Hasil impor Figma (bahan mentah, bukan bagian situs)
+.figma-import/

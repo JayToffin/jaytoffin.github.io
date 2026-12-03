@@ -14,7 +14,7 @@
       CONFIRM:   a figure to verify · every "TBD" in section 04
       GO-LIVE:   a switch to flip before publishing
 
-    Copy and figures filled from TERRA_CATALOGO (2026) · assets/docs/terra-catalogo.pdf.
+    Copy and figures filled from TERRA_CATALOGO (2026) — the brand catalogue (PDF kept in git history, not in this folder).
     Still open: noise level, voltage, detail/dark renders.
 
     Images   assets/images/terra/terra-64-*.png
@@ -38,12 +38,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Workbench&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=20260922" />
   <link rel="stylesheet" href="assets/css/dinamica-pro.css?v=20260911" />
   <link rel="stylesheet" href="assets/css/dinamica.css?v=20260911" />
-  <link rel="stylesheet" href="assets/css/terra.css?v=20261120h" />
+  <link rel="stylesheet" href="assets/css/terra.css?v=20261203e" />
   <link rel="canonical" href="https://officineallegra.com/terra-64" />
   <!-- GO-LIVE: switch to "index, follow, max-image-preview:large, max-snippet:-1" -->
   <meta name="robots" content="noindex, nofollow" />
@@ -282,12 +282,12 @@
             <div class="lbl">Flat burr diameter</div>
           </div>
           <div class="hero-stat"><span class="ix">ii.</span>
-            <div class="num">02<small>cfg</small></div>
-            <div class="lbl">Instant &amp; Doser</div>
+            <div class="num">610<small>W</small></div>
+            <div class="lbl">Motor Instant · 1,300 rpm</div>
           </div>
           <div class="hero-stat"><span class="ix">iii.</span>
-            <div class="num">2500<small>kg</small></div>
-            <div class="lbl">Burr lifespan · Instant</div>
+            <div class="num">1400<small>g</small></div>
+            <div class="lbl">Hopper capacity · Instant</div>
           </div>
           <div class="hero-stat"><span class="ix">iv.</span>
             <div class="num">100<small>%</small></div>
@@ -453,21 +453,22 @@
 
         <div class="dp-duo-boilers reveal">
           <div class="dp-boiler-card">
-            <div class="dp-boiler-visual">
-              <!-- IMAGE: transparent PNG on dark, 900 × 900 px · terra-64-burr-geometry.png -->
-              <img src="assets/images/terra/terra-64-burr-geometry.png" alt="Terra 64 · 64 mm flat burr geometry" />
+            <div class="dp-boiler-visual tr-fill">
+              <!-- IMAGE: 900 × 900 px · terra-64-burr-geometry.jpg (crop 1:1, mengisi penuh bingkai) -->
+              <img src="assets/images/terra/terra-64-burr-geometry.jpg" alt="Terra 64 · 64 mm flat burr geometry" />
             </div>
             <div class="dp-boiler-meta">
               <span class="ix">i.</span>
               <h4>Flat Burrs</h4>
-              <p><b>64mm</b> flat burrs in K110 tool steel, rated up to 2,500 kg, cut for espresso extraction.</p>
+              <p><b>64mm</b> flat burrs in K110 tool steel, rated for 2,500 kg (Instant) and 1,350 kg (Doser),
+                cut for espresso extraction.</p>
             </div>
           </div>
           <div class="dp-boiler-divider" aria-hidden="true"></div>
           <div class="dp-boiler-card">
             <div class="dp-boiler-visual">
-              <!-- IMAGE: transparent PNG on dark, 900 × 900 px · terra-64-motor.png -->
-              <img src="assets/images/terra/terra-64-motor.png" alt="Terra 64 · motor and drive" />
+              <!-- IMAGE: 2000 × 2000 px · Terra_83_64_motor.png (cutaway 64/83 Instant) -->
+              <img src="assets/images/terra/Terra_83_64_motor.png" alt="Terra 64 · motor and drive" />
             </div>
             <div class="dp-boiler-meta">
               <span class="ix">ii.</span>
@@ -489,10 +490,10 @@
           <div class="dp-duo-image crosshair-frame reveal">
             <span class="ch-tl"></span><span class="ch-tr"></span><span class="ch-bl"></span><span class="ch-br"></span>
             <span class="badge">● Grinding chamber</span>
-            <!-- IMAGE: transparent PNG on dark, 1200 × 1200 px · terra-64-burrs.png -->
-            <img src="assets/images/terra/terra-64-burrs.png" alt="Terra 64 · grinding chamber and burr carrier" />
+            <!-- IMAGE: 2000 × 2000 px · terra-64-grinding-chamber.png (cutaway 64 Doser) -->
+            <img src="assets/images/terra/terra-64-grinding-chamber.png" alt="Terra 64 · grinding chamber and burr carrier" />
             <div class="dp-duo-coords">
-              <span><b>64</b>mm · burr</span><span><b>2500</b>kg · burr life</span>
+              <span><b>64</b>mm · burr</span><span><b>2500</b>kg · burr life Instant</span><span><b>1350</b>kg · Doser</span>
             </div>
           </div>
 
@@ -560,11 +561,17 @@
             <dl class="dp-config-specs">
               <div>
                 <dt>Motor power</dt>
-                <dd>610 W <small>Instant</small> &middot; 250 W <small>Doser</small></dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>610 W</span>
+                  <small>Doser</small><span>250 W</span>
+                </dd>
               </div>
               <div>
                 <dt>Rotations per minute</dt>
-                <dd>1,300 rpm <small>Instant</small> &middot; 1,400 rpm <small>Doser</small></dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>1,300 rpm</span>
+                  <small>Doser</small><span>1,400 rpm</span>
+                </dd>
               </div>
               <div>
                 <dt>Burr diameter</dt>
@@ -572,19 +579,31 @@
               </div>
               <div>
                 <dt>Time per espresso dose <small>(7 g)</small></dt>
-                <dd>1.7 s <small>Instant</small></dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>1.7 s</span>
+                  <small>Doser</small><span class="is-na">&mdash;</span>
+                </dd>
               </div>
               <div>
                 <dt>Hopper capacity</dt>
-                <dd>1,400 g <small>Instant</small> &middot; 1,250 g <small>Doser</small></dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>1,400 g</span>
+                  <small>Doser</small><span>1,250 g</span>
+                </dd>
               </div>
               <div>
                 <dt>Height &times; width &times; depth</dt>
-                <dd>570 &times; 215 &times; 330 &middot; 570 &times; 220 &times; 390 mm</dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>570 &times; 215 &times; 330 mm</span>
+                  <small>Doser</small><span>570 &times; 220 &times; 390 mm</span>
+                </dd>
               </div>
               <div>
                 <dt>Net weight</dt>
-                <dd>13.8 kg <small>Instant</small> &middot; 11.6 kg <small>Doser</small></dd>
+                <dd class="tr-dual">
+                  <small>Instant</small><span>13.8 kg</span>
+                  <small>Doser</small><span>11.6 kg</span>
+                </dd>
               </div>
             </dl>
           </article>

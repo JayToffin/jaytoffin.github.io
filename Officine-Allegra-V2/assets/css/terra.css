@@ -20,6 +20,37 @@
 .tr-burr .dp-duo-image img,
 .tr-burr .dp-boiler-visual img { max-width: 92%; }
 
+/* Bingkai foto seksi 03 dibuat terang (Rendi 3 Des): foto cutaway dan crop burr
+   berlatar putih solid, jadi di panel hitam tampak seperti kotak putih tertempel.
+   Ubin putih + sudut crosshair hitam = kartu katalog, fotonya menyatu dengan bingkai. */
+.tr-burr .dp-duo-image,
+.tr-burr .dp-boiler-visual {
+  background: var(--ivory);
+}
+/* kartu i & ii: ubin fotonya dijaga kecil, teks spesifikasi yang jadi isi utama */
+.tr-burr .dp-boiler-card { grid-template-columns: 190px 1fr; }
+/* foto burr sudah berupa crop persegi, jadi dibiarkan mengisi penuh ubin —
+   tanpa padding dan tanpa pinggiran putih (kartu ii tetap contain, mesinnya utuh) */
+.tr-burr .dp-boiler-visual.tr-fill { padding: 0; }
+.tr-burr .dp-boiler-visual.tr-fill img {
+  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* ruang bawah ekstra: foto kini mengisi penuh bingkai, jadi baris koordinat
+   diberi jalur putih sendiri supaya tidak menumpang di atas mesin */
+.tr-burr .dp-duo-image { padding: 28px 28px 64px; }
+/* koordinat di dalam ubin ikut gelap agar terbaca di atas putih;
+   boleh turun baris karena Terra 64 memuat durabilitas dua konfigurasi */
+.tr-burr .dp-duo-coords {
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  padding: 0 16px;
+}
+.tr-burr .dp-duo-coords b { color: var(--ink-2); }
+
 .tr-burr-callout {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -101,6 +132,21 @@
   padding: 10px 0;
   font-size: 14px;
 }
+/* Terra 64 punya dua konfigurasi: nilai Instant dan Doser dipisah jadi dua baris
+   sendiri, bukan dirangkai "610 W Instant · 250 W Doser" dalam satu baris yang
+   mudah terbaca sebagai satu deret angka (Rendi 3 Des) */
+.tr-specs-sheet .tr-dual {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: end;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 4px;
+}
+.tr-specs-sheet .tr-dual > small { justify-self: start; }
+.tr-specs-sheet .tr-dual > span { justify-self: end; text-align: right; }
+.tr-specs-sheet .tr-dual .is-na { color: var(--muted); }
+
 .tr-specs-sheet .dp-config-specs dt small {
   font-family: 'Archer', Georgia, serif;
   font-style: italic;
@@ -148,117 +194,34 @@
 .tr-line .dp-line-cta .arrow { transition: transform 0.25s var(--e-out); }
 .tr-line .dp-line-item:hover .dp-line-cta .arrow { transform: translateX(4px); }
 
-/* ============== 06 · IN THE BOX & DOWNLOADS ============== */
-.tr-box {
-  padding: 72px 0;
-  background: var(--ivory-2);
-  border-bottom: 1px solid var(--rule);
-}
-.tr-box-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-.tr-box-col {
-  padding: 26px 26px 28px;
-  background: var(--ivory);
-  border: 1px solid var(--black);
-  display: flex;
-  flex-direction: column;
-}
-.tr-box-eyebrow {
-  font-family: 'Archer', Georgia, serif;
-  font-style: italic;
-  font-size: 14px;
-  color: var(--orange);
-  margin-bottom: 16px;
-}
-.tr-box-list,
-.tr-dl-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule);
-}
-.tr-box-list li {
-  display: grid;
-  grid-template-columns: 34px 1fr;
-  gap: 12px;
-  align-items: baseline;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: 'Archer', Georgia, serif;
-  font-size: 15px;
-  color: var(--ink-2);
-}
-.tr-box-list .qty {
-  font-family: 'Archivo', sans-serif;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--orange);
-}
-.tr-dl-list li { border-bottom: 1px solid var(--rule); }
-.tr-dl {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 13px 0;
-  transition: color 0.2s, padding-left 0.25s var(--e-out);
-}
-.tr-dl:hover {
-  color: var(--orange);
-  padding-left: 6px;
-}
-.tr-dl-name {
-  font-family: 'Archer', Georgia, serif;
-  font-size: 15px;
-}
-.tr-dl-meta {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.tr-dl:hover .tr-dl-meta { color: var(--orange); }
-.tr-dl.is-pending {
-  pointer-events: none;
-  opacity: 0.55;
-}
-.tr-box-note {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
-  font-family: 'Archer', Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted);
-}
-.tr-box-note .mark {
-  color: var(--orange);
-  font-weight: 600;
-  margin-right: 4px;
-}
 
 /* ============== RESPONSIVE ============== */
 @media (max-width: 900px) {
   .tr-details,
-  .tr-line,
-  .tr-box { padding: 48px 0; }
+  .tr-line { padding: 48px 0; }
   .tr-burr-callout {
     grid-template-columns: 1fr;
     gap: 10px;
     padding: 20px;
   }
-  .tr-specs-grid,
-  .tr-box-grid { grid-template-columns: 1fr; }
+  .tr-specs-grid { grid-template-columns: 1fr; }
   .tr-specs-visual {
     aspect-ratio: 4 / 3;
     padding: 24px;
+  }
+  /* Kartu Flat Burrs & Motor tetap berupa thumbnail kecil di sebelah teks
+     (bawaan template menumpuknya jadi ubin selebar layar — sejak bingkainya
+     putih, itu jadi blok putih besar yang mendominasi seksi) — Rendi 3 Des */
+  .tr-burr .dp-boiler-card {
+    grid-template-columns: 104px 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: 20px;
+  }
+  .tr-burr .dp-boiler-visual {
+    aspect-ratio: 1 / 1;
+    max-height: none;
+    padding: 8px;
   }
   .tr-line .dp-line-image-cell { max-height: none; }
 }
@@ -267,22 +230,11 @@
    TERRA CATALOGO SKIN · body.terra-skin
    Visual language lifted from TERRA_CATALOGO (2026):
    white pages + #f9f9f9 panels, industrial red #e73e23,
-   dot-matrix display type (Workbench), typewriter body
-   (Space Mono), black keyword highlights, pill-shaped chips,
+   display type Anton (font judul template Officine Allegra),
+   typewriter body (Space Mono), black keyword highlights, pill chips,
    perspective wire grid. Scoped to the Terra pages only —
    content and layout structure unchanged.
    ============================================================ */
-/* Ndot 57 — the Nothing (nothing.tech) dot-matrix typeface, self-hosted.
-   Display slots only (headings, numerals); body stays Space Mono.
-   NOTE: proprietary — "NOTHING Tech. All Rights Reserved". Fine for this
-   noindex mockup; clear the licence (or fall back to Workbench) at go-live. */
-@font-face {
-  font-family: 'NDot57';
-  src: url('../fonts/Ndot57-Regular.otf') format('opentype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 body.terra-skin {
   --orange: #e73e23;
   --orange-soft: #fbe3de;
@@ -293,24 +245,24 @@ body.terra-skin {
   --muted: #6f6f6f;
   --muted-2: #9b9b9b;
   --rule: #e6e6e6;
-  --font-dot: 'NDot57', 'Workbench', 'Courier New', monospace;
+  --font-display: 'Anton', 'Helvetica Neue', sans-serif;   /* judul & angka display = font template Officine Allegra (Rendi 3 Des) */
   --font-mono: 'Space Mono', 'Courier New', monospace;
   background: var(--ivory);
 }
 
-/* ---------- display type · dot matrix ---------- */
+/* ---------- display type · judul template (Anton) ---------- */
 body.terra-skin .dp-hero-headline h1 {
-  font-family: var(--font-dot);
-  font-size: clamp(42px, 6.2vw, 88px);
-  line-height: 1.14;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6.6vw, 96px);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
 }
 body.terra-skin .section-head h2,
 body.terra-skin .dp-cta-text h2 {
-  font-family: var(--font-dot);
-  font-size: clamp(23px, 3vw, 40px);
-  line-height: 1.24;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 44px);
+  line-height: 1.06;
+  letter-spacing: -0.005em;
 }
 /* red dot after the heading — the catalogue's ● */
 body.terra-skin .section-head h2::after,
@@ -326,24 +278,24 @@ body.terra-skin .dp-cta-text h2::after {
 body.terra-skin .dp-hero-headline h1 .it,
 body.terra-skin .section-head h2 .it,
 body.terra-skin .dp-cta-text h2 .it {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: inherit;
-  text-transform: uppercase;
-  letter-spacing: 0;
+  font-family: 'Archer', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
   line-height: inherit;
   color: var(--orange);
 }
 body.terra-skin .section-head .num-block {
-  font-family: var(--font-dot);
+  font-family: var(--font-display);
   font-size: 22px;
 }
 body.terra-skin .section-head .num-block small {
   font-family: var(--font-mono);
   letter-spacing: 0.12em;
 }
-/* NDot57 ships a single weight — an inherited bold gets synthesised and
-   thickens the dots until they touch, so every dot-font slot pins 400 */
+/* Anton hanya punya satu bobot — bold warisan akan disintesis dan merusak
+   bentuk hurufnya, jadi tiap slot judul dipatok 400 */
 body.terra-skin .dp-hero-headline h1,
 body.terra-skin .section-head h2,
 body.terra-skin .dp-cta-text h2,
@@ -393,8 +345,7 @@ body.terra-skin .dp-boiler-meta p,
 body.terra-skin .tr-burr-callout p,
 body.terra-skin .dp-config p,
 body.terra-skin .dp-cta-text p,
-body.terra-skin .dp-config-note,
-body.terra-skin .tr-box-note {
+body.terra-skin .dp-config-note {
   font-family: var(--font-mono);
   font-style: normal;
 }
@@ -408,8 +359,7 @@ body.terra-skin .dp-boiler-meta p,
 body.terra-skin .dp-config p,
 body.terra-skin .tr-burr-callout p { font-size: 13.5px; line-height: 1.65; }
 body.terra-skin .dp-cta-text p { font-size: 14px; }
-body.terra-skin .dp-config-note,
-body.terra-skin .tr-box-note { font-size: 11.5px; }
+body.terra-skin .dp-config-note { font-size: 11.5px; }
 
 /* taglines → the catalogue's grey // lines */
 body.terra-skin .dp-feature-tagline,
@@ -465,19 +415,19 @@ body.terra-skin .dp-boiler-meta p b {
 body.terra-skin .dp-detail--head-only .section-head { margin-bottom: 0; }
 body.terra-skin .dp-detail--head-only + .dp-detail--compact { padding-top: 12px; }
 
-/* dot-matrix numerals — NDot digits run wide, so the number column
-   sizes to its content instead of the 70-100px track built for Anton */
+/* angka fitur versi katalog: lebih kecil dari template, jadi kolomnya
+   menyesuaikan isi (bukan track 70-100px milik template) */
 body.terra-skin .dp-feature-item { grid-template-columns: auto 1fr; }
 body.terra-skin .dp-feature-num {
-  font-family: var(--font-dot);
+  font-family: var(--font-display);
   font-size: clamp(20px, 1.9vw, 27px);
   color: var(--orange);
   line-height: 1.2;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   min-width: 56px;
 }
 body.terra-skin .dp-duo-features li::before {
-  font-family: var(--font-dot);
+  font-family: var(--font-display);
   font-size: 19px;
   letter-spacing: 0;
 }
@@ -490,7 +440,6 @@ body.terra-skin .dp-boiler-meta .ix,
 body.terra-skin .dp-line-ix,
 body.terra-skin .dp-shared-eyebrow,
 body.terra-skin .dp-cta-eyebrow,
-body.terra-skin .tr-box-eyebrow,
 body.terra-skin .dp-line-meta,
 body.terra-skin .dp-hero-stage .stage-tag,
 body.terra-skin .dp-hero-stats .hero-place .sub,
@@ -514,17 +463,15 @@ body.terra-skin .dp-hero-stage .stage-tag {
 }
 body.terra-skin .dp-hero-stats .hero-stat .num small { font-size: 14px; }
 body.terra-skin .dp-hero-stats .hero-place .ttl {
-  font-family: var(--font-dot);
+  font-family: var(--font-display);
   font-style: normal;
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  word-spacing: 0.2em; /* NDot57 has a narrow space glyph */
+  font-size: 19px;
+  letter-spacing: 0.01em;
   color: var(--ink-2);
 }
 body.terra-skin .dp-line-meta { font-size: 11px; }
 body.terra-skin .dp-shared-eyebrow,
-body.terra-skin .dp-cta-eyebrow,
-body.terra-skin .tr-box-eyebrow {
+body.terra-skin .dp-cta-eyebrow {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -537,7 +484,6 @@ body.terra-skin .dp-duo-coords,
 body.terra-skin .dp-hero-stats .hero-stat .lbl,
 body.terra-skin .badge,
 body.terra-skin .dp-spec-inline,
-body.terra-skin .tr-dl-meta,
 body.terra-skin .dp-line-cta,
 body.terra-skin .dp-line-flag,
 body.terra-skin .dp-print-marks,
@@ -594,9 +540,9 @@ body.terra-skin .tr-specs-sheet header {
   gap: 2px 10px;
 }
 body.terra-skin .tr-specs-sheet h4 {
-  font-family: var(--font-dot);
-  font-size: 26px;
-  letter-spacing: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: -0.01em;
   line-height: 1.15;
   flex-basis: 100%;
   margin-top: 4px;
@@ -606,11 +552,11 @@ body.terra-skin .tr-specs-sheet h4 {
   background: none;
 }
 body.terra-skin .tr-specs-sheet h4 .it {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: inherit;
-  text-transform: uppercase;
-  letter-spacing: 0;
+  font-family: 'Archer', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.015em;
   color: var(--orange);
 }
 body.terra-skin .tr-specs-sheet .dp-config-specs > div {
@@ -660,23 +606,12 @@ body.terra-skin .dp-config-specs dd small {
   letter-spacing: 0.06em;
 }
 
-/* ---------- shared features & box ---------- */
+/* ---------- shared features ---------- */
 body.terra-skin .dp-shared-features { border-color: var(--ink-2); }
-body.terra-skin .tr-box-col { border-color: var(--ink-2); }
-body.terra-skin .tr-box-list li,
-body.terra-skin .tr-dl-name {
-  font-family: var(--font-mono);
-  font-size: 13px;
-}
-body.terra-skin .tr-box-list .qty {
-  font-family: var(--font-mono);
-  font-weight: 700;
-}
-body.terra-skin .tr-dl-meta { font-size: 9.5px; }
 
 /* ---------- line-up ---------- */
 body.terra-skin .dp-line-label {
-  font-family: var(--font-dot);
+  font-family: var(--font-display);
   letter-spacing: 0;
 }
 body.terra-skin .tr-line .dp-line-label { font-size: 18px; }
@@ -725,6 +660,9 @@ body.terra-skin .tr-colophon .yr { margin-left: 6px; }
     padding: 10px 0;
   }
   body.terra-skin .dp-config-specs dd { text-align: left; }
+  /* baris Instant/Doser ikut rata kiri saat label pindah ke atas nilainya */
+  body.terra-skin .tr-specs-sheet .tr-dual { justify-content: start; }
+  body.terra-skin .tr-specs-sheet .tr-dual > span { justify-self: start; text-align: left; }
   body.terra-skin .dp-config-colors { justify-content: flex-start; }
   body.terra-skin .dp-feature-num { margin-bottom: 0; }
   body.terra-skin .dp-hero-headline h1 { font-size: clamp(36px, 10vw, 52px); }
