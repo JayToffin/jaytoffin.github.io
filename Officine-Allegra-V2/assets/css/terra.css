@@ -38,9 +38,35 @@
   height: 100%;
   object-fit: cover;
 }
-/* ruang bawah ekstra: foto kini mengisi penuh bingkai, jadi baris koordinat
-   diberi jalur putih sendiri supaya tidak menumpang di atas mesin */
-.tr-burr .dp-duo-image { padding: 28px 28px 64px; }
+/* Ubin chamber disusun tiga baris, bukan tumpukan absolut (Rendi 3 Des):
+   bawaan template meletakkan badge dan baris koordinat sebagai lapisan melayang
+   di atas foto — aman ketika rendernya kecil dan berlatar gelap, tapi foto
+   cutaway sekarang mengisi hampir seluruh bingkai sehingga teksnya menindih
+   badan mesin. Dengan grid, tinggi foto adalah sisa ruang setelah badge dan
+   koordinat mengambil bagiannya, jadi tidak mungkin lagi bertumpuk di ukuran
+   layar mana pun. Sudut crosshair tetap absolut, jadi tidak ikut jadi baris. */
+.tr-burr .dp-duo-image {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-content: stretch;
+  gap: 12px;
+  padding: 18px;
+}
+.tr-burr .dp-duo-image .badge {
+  position: static;
+  justify-self: start;
+}
+.tr-burr .dp-duo-image img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  align-self: center;
+}
+.tr-burr .dp-duo-coords {
+  position: static;
+  bottom: auto;
+}
 /* koordinat di dalam ubin ikut gelap agar terbaca di atas putih;
    boleh turun baris karena Terra 64 memuat durabilitas dua konfigurasi */
 .tr-burr .dp-duo-coords {
@@ -94,27 +120,33 @@
   gap: 24px;
   align-items: start;
 }
-/* 3:4 portrait frame — a grinder is a tall object */
+/* 3:4 portrait frame — a grinder is a tall object.
+   Disusun dua baris (badge, lalu foto) dengan alasan yang sama seperti ubin
+   chamber di seksi 03: render potret 900x1200 mengisi bingkai 3:4 persis, jadi
+   badge yang melayang pasti menindih kepala mesin. Tinggi foto = sisa ruang
+   setelah badge, sehingga tidak pernah bertumpuk. (Rendi 3 Des) */
 .tr-specs-visual {
   position: relative;
   aspect-ratio: 3 / 4;
-  padding: 32px;
+  padding: 18px;
   background: var(--ivory);
   border: 1px solid var(--rule);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
   overflow: hidden;
 }
 .tr-specs-visual img {
   max-width: 100%;
   max-height: 100%;
+  min-height: 0;
+  align-self: center;
   object-fit: contain;
 }
 .tr-specs-visual .badge {
-  position: absolute;
-  top: 20px;
-  left: 20px;
+  position: static;
+  justify-self: start;
   z-index: 5;
   padding: 6px 12px;
   background: var(--orange);
@@ -550,15 +582,17 @@ body.terra-skin .tr-specs-grid { align-items: stretch; }
 @media (min-width: 901px) {
   body.terra-skin .tr-specs-visual {
     aspect-ratio: auto;
-    padding: 0;
+    padding: 18px;
   }
   /* absolute render: the visual adds no height of its own, so the
-     sheet defines the row and the render scales down to match it */
+     sheet defines the row and the render scales down to match it.
+     Sisi atas disisakan 54px untuk jalur badge — di sini foto tidak ikut
+     baris grid (karena absolut), jadi jarak itu harus dipesan manual. */
   body.terra-skin .tr-specs-visual img {
     position: absolute;
-    inset: 24px;
-    width: calc(100% - 48px);
-    height: calc(100% - 48px);
+    inset: 54px 24px 24px;
+    width: auto;
+    height: auto;
     object-fit: contain;
   }
 }
