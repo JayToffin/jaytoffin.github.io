@@ -591,8 +591,11 @@ body.terra-skin .tr-specs-grid { align-items: stretch; }
   body.terra-skin .tr-specs-visual img {
     position: absolute;
     inset: 54px 24px 24px;
-    width: auto;
-    height: auto;
+    /* ukuran wajib eksplisit: pada elemen tergantikan (img), width/height auto
+       memakai ukuran intrinsik gambar, bukan jarak antar-inset — akibatnya kotak
+       jadi selebar berkas aslinya, 'right' diabaikan, dan gambar menempel ke kiri */
+    width: calc(100% - 48px);
+    height: calc(100% - 78px);
     object-fit: contain;
   }
 }
