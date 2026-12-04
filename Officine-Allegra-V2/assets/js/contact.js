@@ -1,6 +1,6 @@
 /* ============================================================
    CONTACT PAGE · Officine Allegra
-   Form validation · Lazy-loaded global map (Leaflet)
+   Form validation · Lazy-loaded global map (MapLibre)
    ============================================================ */
 (function () {
 
@@ -102,7 +102,7 @@
     });
   }
 
-  // ---------- Map: lazy-load Leaflet + render world markers on click ----------
+  // ---------- Map: lazy-load MapLibre + render world markers on click ----------
   const locations = [
     { lat: 45.4364, lng: 9.3500, name: 'Milan', country: 'Italy', primary: true },
     { lat: 23.6345, lng: -102.5528, name: 'Mexico' },
@@ -122,76 +122,111 @@
     { lat: -2.5489, lng: 118.0149, name: 'Indonesia' },
   ];
 
-  const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-  const LEAFLET_JS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  // MapLibre GL JS + OpenFreeMap (gaya Positron), sama dengan peta cabang di
+  // Toffin-V2. Sebelumnya Leaflet + basemap Esri World Light Gray: Esri tidak
+  // pernah menyatakan endpoint tanpa API key itu boleh dipakai situs komersial,
+  // dan metadata service-nya menandai dirinya "In mature support; no longer
+  // updated". OpenFreeMap menyatakan terang-terangan: gratis, tanpa batas,
+  // tanpa registrasi, tanpa API key, tanpa cookie.
+  // Versi 5.x yang dipakai, bukan 6.x, karena 6 hanya mengirim bundel ESM.
+  // integrity = berkas dari CDN ditolak browser kalau isinya berubah; menaikkan
+  // versi berarti mengganti hash-nya juga.
+  const MAPLIBRE_CSS = {
+    url: 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css',
+    integrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK',
+  };
+  const MAPLIBRE_JS = {
+    url: 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js',
+    integrity: 'sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL',
+  };
+  // Satu-satunya titik yang perlu diganti kalau pindah penyedia peta.
+  const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
-  const loadStylesheet = href => new Promise((resolve, reject) => {
-    if (document.querySelector(`link[href="${href}"]`)) return resolve();
+  const loadStylesheet = ({ url, integrity }) => new Promise((resolve, reject) => {
+    if (document.querySelector(`link[href="${url}"]`)) return resolve();
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = href;
+    link.href = url;
+    link.integrity = integrity;
+    link.crossOrigin = 'anonymous';
     link.onload = resolve;
     link.onerror = reject;
     document.head.appendChild(link);
   });
 
-  const loadScript = src => new Promise((resolve, reject) => {
-    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+  const loadScript = ({ url, integrity }) => new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${url}"]`)) return resolve();
     const s = document.createElement('script');
-    s.src = src;
+    s.src = url;
+    s.integrity = integrity;
+    s.crossOrigin = 'anonymous';
     s.async = true;
     s.onload = resolve;
     s.onerror = reject;
     document.body.appendChild(s);
   });
 
+  // Elemen pin dibungkus satu lapis: MapLibre memasang position:absolute dan
+  // transform di elemen marker, sedangkan .oa-pin butuh position:relative
+  // untuk memusatkan titik dan cincin pulsanya.
+  const createPin = (primary) => {
+    const size = primary ? 24 : 14;
+    const wrap = document.createElement('div');
+    wrap.style.width = `${size}px`;
+    wrap.style.height = `${size}px`;
+    wrap.style.cursor = 'pointer';
+    const pin = document.createElement('span');
+    pin.className = primary ? 'oa-pin oa-pin--workshop' : 'oa-pin oa-pin--market';
+    pin.style.width = '100%';
+    pin.style.height = '100%';
+    pin.innerHTML = primary
+      ? '<span class="pin-ring"></span><span class="pin-dot"></span>'
+      : '<span class="pin-dot"></span>';
+    wrap.appendChild(pin);
+    return wrap;
+  };
+
+  // Melempar error kalau perangkat tidak mendukung WebGL — ditangkap di loadMap.
   const initMap = (container) => {
-    const L = window.L;
-    const map = L.map(container, {
-      zoomControl: true,
-      scrollWheelZoom: false,
-      attributionControl: true,
-      worldCopyJump: true,
-    }).setView([22, 10], 2);
-
-    // Esri World Light Gray Base: basemap minimalis tanpa API key.
-    // CARTO basemaps kini menandai tile dengan "API KEY REQUIRED" bila tanpa key.
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-      maxZoom: 16,
-    }).addTo(map);
-
-    const workshopIcon = L.divIcon({
-      className: 'oa-pin oa-pin--workshop',
-      html: '<span class="pin-ring"></span><span class="pin-dot"></span>',
-      iconSize: [24, 24],
-      iconAnchor: [12, 12],
+    const maplibregl = window.maplibregl;
+    const map = new maplibregl.Map({
+      container,
+      style: MAP_STYLE,
+      center: [10, 22], // MapLibre pakai [lng, lat]
+      zoom: 1,
+      // Atribusi "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" datang
+      // otomatis dari TileJSON dan wajib terlihat; jangan diisi manual (jadi
+      // dobel) dan jangan disembunyikan lewat CSS.
+      attributionControl: { compact: false },
+      // Pengganti scrollWheelZoom: false — roda mouse dan geser satu jari
+      // tetap menggulir halaman, zoom lewat ctrl/⌘ + scroll atau tombol.
+      cooperativeGestures: true,
     });
-    const marketIcon = L.divIcon({
-      className: 'oa-pin oa-pin--market',
-      html: '<span class="pin-dot"></span>',
-      iconSize: [14, 14],
-      iconAnchor: [7, 7],
-    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
 
-    const markers = [];
+    const bounds = new maplibregl.LngLatBounds();
     locations.forEach(loc => {
-      const icon = loc.primary ? workshopIcon : marketIcon;
       const subtitle = loc.primary ? 'Workshop · Officine Allegra' : 'Market presence';
-      const popup = `
+      const popup = new maplibregl.Popup({
+        closeButton: false,
+        offset: loc.primary ? 14 : 9,
+        className: 'oa-popup-wrap',
+        focusAfterOpen: false,
+      }).setHTML(`
         <div class="oa-popup">
           <span class="oa-popup-eyebrow">${loc.primary ? '— Workshop' : '— Presence'}</span>
           <h5>${loc.name}${loc.country ? ` <span class="oa-popup-country">· ${loc.country}</span>` : ''}</h5>
           <p>${subtitle}</p>
-        </div>`;
-      const m = L.marker([loc.lat, loc.lng], { icon })
-        .addTo(map)
-        .bindPopup(popup, { closeButton: false, offset: [0, -4] });
-      markers.push(m);
+        </div>`);
+      new maplibregl.Marker({ element: createPin(loc.primary), anchor: 'center' })
+        .setLngLat([loc.lng, loc.lat])
+        .setPopup(popup)
+        .addTo(map);
+      bounds.extend([loc.lng, loc.lat]);
     });
 
-    const group = L.featureGroup(markers);
-    map.fitBounds(group.getBounds(), { padding: [40, 40], maxZoom: 4 });
+    // maxZoom 3 di MapLibre setara zoom 4 di Leaflet (ubin 512px vs 256px).
+    map.fitBounds(bounds, { padding: 40, maxZoom: 3, duration: 0 });
   };
 
   const loadMapBtn = document.getElementById('loadMapBtn');
@@ -205,14 +240,18 @@
       loaded = true;
       loadMapBtn.disabled = true;
       loadMapBtn.textContent = 'Loading…';
+      let mapContainer = null;
       try {
-        await loadStylesheet(LEAFLET_CSS);
-        await loadScript(LEAFLET_JS);
-        const mapContainer = document.createElement('div');
-        mapContainer.className = 'leaflet-container-oa';
+        await loadStylesheet(MAPLIBRE_CSS);
+        await loadScript(MAPLIBRE_JS);
+        mapContainer = document.createElement('div');
+        mapContainer.className = 'oa-map';
         mapPlaceholder.replaceWith(mapContainer);
         initMap(mapContainer);
       } catch (err) {
+        // CDN gagal, atau perangkat tanpa WebGL: kembalikan placeholder
+        // supaya bingkainya tidak kosong dan tombolnya bisa dicoba lagi.
+        if (mapContainer && mapContainer.isConnected) mapContainer.replaceWith(mapPlaceholder);
         loaded = false;
         loadMapBtn.disabled = false;
         loadMapBtn.textContent = 'Retry';
