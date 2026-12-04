@@ -389,8 +389,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ════════════════════════════════════════════════════════════════
-//  TOFFIN BRANCH MAP — Google Maps with custom marker pin
-//  Dipakai di contact.html; dipanggil oleh callback Google Maps script
+//  TOFFIN BRANCH MAP — Leaflet + ubin OpenStreetMap
+//  Dipakai di contact.html.
+//
+//  Kenapa bukan Google Maps JS API lagi: key lama memicu
+//  BillingNotEnabledMapError — project Google Cloud pemiliknya tidak punya
+//  akun billing aktif, jadi peta tertutup lapisan gelap plus watermark
+//  "For development purposes only". Leaflet + ubin OSM tidak butuh API key
+//  maupun kartu kredit, jadi masalah itu hilang di akarnya.
+//
+//  Syarat Tile Usage Policy OSM yang harus tetap dipenuhi:
+//  - URL ubin persis https://tile.openstreetmap.org/{z}/{x}/{y}.png
+//  - atribusi "© OpenStreetMap contributors" wajib terlihat di atas peta;
+//    jangan disembunyikan lewat CSS (lihat .leaflet-control-attribution
+//    di contact.css)
+//  - jangan pasang Referrer-Policy ketat di halaman ini — header Referer
+//    wajib sampai ke server ubin
+//  - jangan prefetch / bulk download ubin (tidak ada fitur offline di sini)
+//  Layanannya best-effort tanpa SLA. Kalau trafik halaman ini naik jauh,
+//  cukup ganti TOFFIN_MAP_TILE.url ke penyedia lain (MapTiler, Stadia, dll)
+//  — sisa kode tidak perlu diubah sama sekali.
+//  https://operations.osmfoundation.org/policies/tiles/
 // ════════════════════════════════════════════════════════════════
 const TOFFIN_BRANCHES = [
   { name: 'Toffin Jakarta',      address: 'Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Kec. Penjaringan, Kota Jakarta Utara, DKI Jakarta 14450', lat: -6.115727592238671, lng: 106.7864420677443, phone: '+62 21 6669-0166' },
@@ -414,59 +433,78 @@ const TOFFIN_BRANCHES = [
   { name: 'Toffin Makassar',     address: 'Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133', lat: -5.164973859150786, lng: 119.41901976619326, phone: '+62 822-4001-0009' },
 ];
 
-// Dipanggil otomatis oleh script tag callback=initToffinMap
+// Satu-satunya titik yang perlu diganti kalau pindah penyedia ubin.
+const TOFFIN_MAP_TILE = {
+  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  maxZoom: 19,
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' +
+    ' · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Laporkan masalah peta</a>',
+};
+
 function initToffinMap() {
   const mapEl = document.querySelector('[data-toffin-map]');
-  if (!mapEl || !window.google || !window.google.maps) return;
+  // Leaflet dimuat dari CDN sebelum file ini. Kalau CDN-nya gagal, window.L
+  // kosong — halaman tetap jalan, cuma bloknya diam sebagai kotak abu.
+  if (!mapEl || !window.L || mapEl.dataset.mapReady === '1') return;
+  mapEl.dataset.mapReady = '1';
 
-  const map = new google.maps.Map(mapEl, {
-    center: { lat: -2.5, lng: 117.5 },  // Pusat geografis Indonesia
+  const map = L.map(mapEl, {
+    center: [-2.5, 117.5], // Pusat geografis Indonesia
     zoom: 5,
-    mapTypeControl: false,
-    streetViewControl: false,
-    fullscreenControl: true,
-    zoomControl: true,
-    gestureHandling: 'cooperative',
-    // Editorial map style — muted/clean (match brand mood)
-    styles: [
-      { featureType: 'poi', elementType: 'labels', stylers: [{ visibility: 'off' }] },
-      { featureType: 'transit', elementType: 'labels', stylers: [{ visibility: 'off' }] },
-      { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
-      { featureType: 'landscape', stylers: [{ saturation: -30 }, { lightness: 5 }] },
-      { featureType: 'water', stylers: [{ color: '#dde4ea' }] },
-    ],
+    minZoom: 4,
+    // Kontrol zoom dipindah ke kanan bawah supaya posisinya sama seperti
+    // peta Google sebelumnya (default Leaflet kiri atas).
+    zoomControl: false,
+    // Pengganti gestureHandling: 'cooperative' milik Google — scroll roda mouse
+    // dan geser satu jari tetap menggulir halaman, tidak terjebak di peta.
+    // Teks peringatannya otomatis bahasa Indonesia karena <html lang="id">.
+    gestureHandling: true,
   });
+
+  L.control.zoom({ position: 'bottomright' }).addTo(map);
+
+  // Prefix bawaan Leaflet menyertakan ikon bendera Ukraina. Kredit Leaflet-nya
+  // tetap dipertahankan, benderanya saja yang dilepas supaya peta korporat ini
+  // tidak membawa elemen politik yang tidak disengaja.
+  map.attributionControl.setPrefix(
+    '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'
+  );
+
+  L.tileLayer(TOFFIN_MAP_TILE.url, {
+    maxZoom: TOFFIN_MAP_TILE.maxZoom,
+    attribution: TOFFIN_MAP_TILE.attribution,
+  }).addTo(map);
 
   // marker.png aslinya 512×512 square — scale proporsional 1:1 supaya gak distorsi.
   // anchor pakai CENTER (bukan bottom-center) karena pin design square, visual center
   // = koordinat target. Hasilnya: pin presisi di lat/lng tanpa offset.
   const PIN_SIZE = 36;
-  const customIcon = {
-    url: 'assets/img/marker.png',
-    scaledSize: new google.maps.Size(PIN_SIZE, PIN_SIZE),
-    anchor: new google.maps.Point(PIN_SIZE / 2, PIN_SIZE / 2),
-  };
+  const customIcon = L.icon({
+    iconUrl: 'assets/img/marker.png',
+    iconSize: [PIN_SIZE, PIN_SIZE],
+    iconAnchor: [PIN_SIZE / 2, PIN_SIZE / 2],
+    popupAnchor: [0, -PIN_SIZE / 2],
+  });
 
   // SVG icon untuk popup actions (lebih clean dari emoji)
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 015 .82h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L9.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>';
   const ICON_DIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
 
-  const infoWindow = new google.maps.InfoWindow({ maxWidth: 320 });
-
   TOFFIN_BRANCHES.forEach((branch) => {
-    const marker = new google.maps.Marker({
-      position: { lat: branch.lat, lng: branch.lng },
-      map: map,
+    const telHref = branch.phone.replace(/[^0-9+]/g, '');
+    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
+    const shortName = branch.name.replace(/^Toffin\s+/, '');
+
+    L.marker([branch.lat, branch.lng], {
       icon: customIcon,
       title: branch.name,
-      optimized: true,
-    });
-
-    marker.addListener('click', () => {
-      const telHref = branch.phone.replace(/[^0-9+]/g, '');
-      const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
-      const shortName = branch.name.replace(/^Toffin\s+/, '');
-      infoWindow.setContent(`
+      alt: branch.name,
+      riseOnHover: true,
+    })
+      .addTo(map)
+      .bindPopup(
+        `
         <article class="map-popup">
           <img class="map-popup-logo" src="assets/img/root/logo-black.png" alt="Toffin" />
           <h5 class="map-popup-title">${shortName}</h5>
@@ -476,35 +514,44 @@ function initToffinMap() {
             <a href="${dirUrl}" target="_blank" rel="noopener" class="map-popup-link map-popup-link--primary">${ICON_DIR}<span>Petunjuk Arah</span></a>
           </div>
         </article>
-      `);
-      infoWindow.open({ anchor: marker, map: map });
-    });
+      `,
+        {
+          className: 'toffin-popup',
+          minWidth: 260,
+          maxWidth: 320,
+          autoPanPadding: [24, 24],
+        }
+      );
   });
 
   // Auto-fit map ke semua marker — adaptif untuk semua viewport (mobile/desktop).
-  // Padding lebih besar di mobile supaya marker tepi tidak nempel edge.
-  const bounds = new google.maps.LatLngBounds();
-  TOFFIN_BRANCHES.forEach((b) => bounds.extend({ lat: b.lat, lng: b.lng }));
-  const isMobile = window.innerWidth <= 768;
-  map.fitBounds(bounds, isMobile
-    ? { top: 30, right: 20, bottom: 30, left: 20 }
-    : { top: 50, right: 50, bottom: 50, left: 50 });
+  // Padding Leaflet formatnya [horizontal, vertikal]; di mobile sisi kiri-kanan
+  // dibuat lebih rapat supaya zoom-nya tidak terlalu jauh.
+  const bounds = L.latLngBounds(TOFFIN_BRANCHES.map((b) => [b.lat, b.lng]));
+  const fitAll = () => {
+    const isMobile = window.innerWidth <= 768;
+    map.fitBounds(bounds, { padding: isMobile ? [20, 30] : [50, 50] });
+  };
+  fitAll();
 
-  // Re-fit kalau window di-resize (rotate device / desktop resize)
+  // Re-fit kalau window di-resize (rotate device / desktop resize).
+  // invalidateSize() dipanggil dulu karena Leaflet menyimpan ukuran container.
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      const isMobileNow = window.innerWidth <= 768;
-      map.fitBounds(bounds, isMobileNow
-        ? { top: 30, right: 20, bottom: 30, left: 20 }
-        : { top: 50, right: 50, bottom: 50, left: 50 });
+      map.invalidateSize();
+      fitAll();
     }, 200);
   });
 }
 
-// Expose ke window karena Google Maps script callback memerlukan global
-window.initToffinMap = initToffinMap;
+// Dulu dipanggil Google lewat ?callback=initToffinMap; sekarang dipanggil sendiri.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initToffinMap, { once: true });
+} else {
+  initToffinMap();
+}
 
 /* ════════════════════════════════════════════════════════════════════
    ══ INSIGHT FEED — WordPress REST API integration                  ══

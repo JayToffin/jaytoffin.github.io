@@ -59,7 +59,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="assets/css/contact.css?v=20261027" />
+  <!-- Leaflet — peta 19 cabang. Dimuat sebelum contact.css supaya override
+       chrome popup di contact.css menang tanpa perlu !important. -->
+  <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+        crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css"
+        integrity="sha384-IKK988kZjVpx+y4Iqax/6yU7EVQx/sHewAKb/iqDCb9tCtgy25bGk5ZINDla9rgv"
+        crossorigin="anonymous" />
+  <link rel="stylesheet" href="assets/css/contact.css?v=20261204" />
 </head>
 <body>
 
@@ -403,9 +412,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- EmailJS SDK — for contact form submission -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script src="assets/js/toffin-script.js?v=20261027b"></script>
-<!-- Google Maps loaded async; callback initToffinMap di toffin-script.js -->
-<script async defer
-  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDIRn-Px3dCuziYhi7kwyBgsNfaQAKobO4&callback=initToffinMap"></script>
+<!-- Leaflet + gesture handling — harus di atas toffin-script.js, karena
+     initToffinMap() butuh window.L sudah ada saat DOMContentLoaded. -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+        crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"
+        integrity="sha384-TqJpQ0URK8MzCC4s3ekivmwQmVfay3oiXhBt/Vl5nViiMrO7+rdFTc5VKDeUuto8"
+        crossorigin="anonymous"></script>
+<script src="assets/js/toffin-script.js?v=20261204"></script>
 </body>
 </html>
