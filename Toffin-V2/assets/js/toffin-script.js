@@ -389,27 +389,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ════════════════════════════════════════════════════════════════
-//  TOFFIN BRANCH MAP — Leaflet + ubin OpenStreetMap
+//  TOFFIN BRANCH MAP — Leaflet + basemap Esri World Light Gray
 //  Dipakai di contact.html.
 //
 //  Kenapa bukan Google Maps JS API lagi: key lama memicu
 //  BillingNotEnabledMapError — project Google Cloud pemiliknya tidak punya
 //  akun billing aktif, jadi peta tertutup lapisan gelap plus watermark
-//  "For development purposes only". Leaflet + ubin OSM tidak butuh API key
-//  maupun kartu kredit, jadi masalah itu hilang di akarnya.
+//  "For development purposes only". Leaflet tidak butuh API key maupun
+//  kartu kredit, jadi masalah itu hilang di akarnya.
 //
-//  Syarat Tile Usage Policy OSM yang harus tetap dipenuhi:
-//  - URL ubin persis https://tile.openstreetmap.org/{z}/{x}/{y}.png
-//  - atribusi "© OpenStreetMap contributors" wajib terlihat di atas peta;
-//    jangan disembunyikan lewat CSS (lihat .leaflet-control-attribution
-//    di contact.css)
-//  - jangan pasang Referrer-Policy ketat di halaman ini — header Referer
-//    wajib sampai ke server ubin
-//  - jangan prefetch / bulk download ubin (tidak ada fitur offline di sini)
-//  Layanannya best-effort tanpa SLA. Kalau trafik halaman ini naik jauh,
-//  cukup ganti TOFFIN_MAP_TILE.url ke penyedia lain (MapTiler, Stadia, dll)
-//  — sisa kode tidak perlu diubah sama sekali.
-//  https://operations.osmfoundation.org/policies/tiles/
+//  Kenapa Esri, bukan ubin OpenStreetMap: tile.openstreetmap.org menolak
+//  permintaan yang tidak membawa header Referer ("Access blocked", 418).
+//  Preview lokal lewat file:// sebagian browser tidak mengirim header itu,
+//  jadi petanya tampak rusak padahal produksi baik-baik saja. Esri melayani
+//  tanpa syarat Referer, jadi preview berkas langsung ikut jalan.
+//  Sumber ini sama persis dengan yang sudah dipakai Officine Allegra
+//  (Officine-Allegra-V2/assets/js/contact.js) — satu keputusan, dua situs.
+//
+//  Yang harus tetap dijaga:
+//  - atribusi Esri wajib terlihat di atas peta; jangan disembunyikan lewat
+//    CSS (lihat .leaflet-control-attribution di contact.css)
+//  - basemap-nya dua lapis: Canvas abu-abu polos + lapisan Reference yang
+//    berisi nama kota. Keduanya harus dimuat, kalau tidak peta jadi tanpa
+//    label sama sekali.
+//  Kalau nanti perlu pindah penyedia, TOFFIN_MAP_TILE di bawah adalah
+//  satu-satunya titik yang perlu diubah.
 // ════════════════════════════════════════════════════════════════
 const TOFFIN_BRANCHES = [
   { name: 'Toffin Jakarta',      address: 'Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Kec. Penjaringan, Kota Jakarta Utara, DKI Jakarta 14450', lat: -6.115727592238671, lng: 106.7864420677443, phone: '+62 21 6669-0166' },
@@ -434,12 +438,15 @@ const TOFFIN_BRANCHES = [
 ];
 
 // Satu-satunya titik yang perlu diganti kalau pindah penyedia ubin.
+// base   = kanvas abu-abu tanpa tulisan
+// labels = lapisan nama kota/negara, ditumpuk di atas base
 const TOFFIN_MAP_TILE = {
-  url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  maxZoom: 19,
+  base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+  labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+  maxZoom: 16,
   attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors' +
-    ' · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Laporkan masalah peta</a>',
+    'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>' +
+    ' &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
 };
 
 function initToffinMap() {
@@ -471,9 +478,14 @@ function initToffinMap() {
     '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'
   );
 
-  L.tileLayer(TOFFIN_MAP_TILE.url, {
+  // Kanvas dulu, baru lapisan nama kota di atasnya. Atribusi cukup ditempel
+  // sekali di lapisan dasar supaya tidak tercetak dobel di pojok peta.
+  L.tileLayer(TOFFIN_MAP_TILE.base, {
     maxZoom: TOFFIN_MAP_TILE.maxZoom,
     attribution: TOFFIN_MAP_TILE.attribution,
+  }).addTo(map);
+  L.tileLayer(TOFFIN_MAP_TILE.labels, {
+    maxZoom: TOFFIN_MAP_TILE.maxZoom,
   }).addTo(map);
 
   // marker.png aslinya 512×512 square — scale proporsional 1:1 supaya gak distorsi.

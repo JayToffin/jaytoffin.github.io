@@ -386,13 +386,10 @@
       font-family: var(--font-sans);
       background: var(--gray-100);
     }
-    /* Ubin OSM aslinya penuh warna. Di-mute supaya senada mood editorial brand —
-       pengganti styles[] milik Google Maps dulu (saturation -30, lightness +5).
-       Filter hanya kena tile pane; marker, popup, dan kontrol hidup di pane lain
-       jadi warna oranye pin tetap utuh. */
-    .branches-section .leaflet-tile-pane {
-      filter: grayscale(0.55) saturate(0.7) brightness(1.04) contrast(0.95);
-    }
+    /* Basemap Esri World Light Gray sudah abu-abu bersih dari sananya, jadi
+       tidak perlu filter grayscale seperti waktu masih memakai ubin OSM yang
+       penuh warna. Peran styles[] milik Google Maps dulu (saturation -30,
+       lightness +5) sekarang diambil alih oleh basemap-nya sendiri. */
     /* Peringatan gesture ("Gunakan dua jari…" / "Gunakan ctrl + scroll…") —
        bawaan plugin pakai Roboto 22px, disamakan dengan tipografi situs. */
     .branches-section .leaflet-container:after {
@@ -412,9 +409,8 @@
       background: var(--gray-100);
       color: var(--black);
     }
-    /* PENTING: atribusi ini syarat Tile Usage Policy OSM — boleh ditata
-       sehalus apa pun, tapi jangan di-display:none atau ditutupi elemen lain,
-       kalau tidak akses ubinnya bisa diblokir. */
+    /* PENTING: atribusi Esri ini syarat pemakaian basemap-nya — boleh ditata
+       sehalus apa pun, tapi jangan di-display:none atau ditutupi elemen lain. */
     .branches-section .leaflet-control-attribution {
       font-family: var(--font-sans);
       font-size: 0.65rem;
