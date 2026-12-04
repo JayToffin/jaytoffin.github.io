@@ -389,31 +389,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ════════════════════════════════════════════════════════════════
-//  TOFFIN BRANCH MAP — Leaflet + basemap Esri World Light Gray
+//  TOFFIN BRANCH MAP — MapLibre GL JS + OpenFreeMap (gaya Positron)
 //  Dipakai di contact.html.
 //
-//  Kenapa bukan Google Maps JS API lagi: key lama memicu
+//  Kenapa bukan Google Maps JS API: key lama memicu
 //  BillingNotEnabledMapError — project Google Cloud pemiliknya tidak punya
 //  akun billing aktif, jadi peta tertutup lapisan gelap plus watermark
-//  "For development purposes only". Leaflet tidak butuh API key maupun
-//  kartu kredit, jadi masalah itu hilang di akarnya.
+//  "For development purposes only". Maps JS API mewajibkan kartu terdaftar
+//  meski pemakaian masih di dalam kuota gratis.
 //
-//  Kenapa Esri, bukan ubin OpenStreetMap: tile.openstreetmap.org menolak
-//  permintaan yang tidak membawa header Referer ("Access blocked", 418).
-//  Preview lokal lewat file:// sebagian browser tidak mengirim header itu,
-//  jadi petanya tampak rusak padahal produksi baik-baik saja. Esri melayani
-//  tanpa syarat Referer, jadi preview berkas langsung ikut jalan.
-//  Sumber ini sama persis dengan yang sudah dipakai Officine Allegra
-//  (Officine-Allegra-V2/assets/js/contact.js) — satu keputusan, dua situs.
+//  Kenapa OpenFreeMap, setelah sempat mampir ke OSM lalu Esri:
+//  - tile.openstreetmap.org menolak permintaan tanpa header Referer
+//    ("Access blocked", 418). Preview lokal lewat file:// jadi tampak rusak.
+//  - server.arcgisonline.com melayani tanpa Referer, tapi Esri tidak pernah
+//    menyatakan endpoint tanpa API key itu boleh dipakai situs komersial,
+//    dan metadata service-nya sendiri menandai dirinya
+//    "In mature support; no longer updated".
+//  - OpenFreeMap menyatakan terang-terangan: gratis, tanpa batas jumlah map
+//    view maupun request, tanpa registrasi, tanpa API key, tanpa cookie.
+//    Sudah diuji melayani tanpa header Referer, jadi preview file:// jalan.
 //
 //  Yang harus tetap dijaga:
-//  - atribusi Esri wajib terlihat di atas peta; jangan disembunyikan lewat
-//    CSS (lihat .leaflet-control-attribution di contact.css)
-//  - basemap-nya dua lapis: Canvas abu-abu polos + lapisan Reference yang
-//    berisi nama kota. Keduanya harus dimuat, kalau tidak peta jadi tanpa
-//    label sama sekali.
-//  Kalau nanti perlu pindah penyedia, TOFFIN_MAP_TILE di bawah adalah
-//  satu-satunya titik yang perlu diubah.
+//  - atribusi OpenFreeMap / OpenMapTiles / OpenStreetMap datang otomatis dari
+//    TileJSON dan wajib terlihat; jangan disembunyikan lewat CSS (.maplibregl-ctrl-attrib
+//    di contact.css)
+//  - MapLibre menggambar lewat WebGL. Kalau perangkatnya tidak mendukung,
+//    pembuatan peta dibungkus try/catch supaya halaman tidak ikut rusak.
+//  Layanannya dibiayai donasi dan tanpa SLA. Kalau suatu saat perlu pindah,
+//  TOFFIN_MAP_STYLE di bawah adalah satu-satunya titik yang perlu diubah —
+//  gaya apa pun yang mengikuti spesifikasi style MapLibre bisa dipasang.
+//  https://openfreemap.org
 // ════════════════════════════════════════════════════════════════
 const TOFFIN_BRANCHES = [
   { name: 'Toffin Jakarta',      address: 'Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Kec. Penjaringan, Kota Jakarta Utara, DKI Jakarta 14450', lat: -6.115727592238671, lng: 106.7864420677443, phone: '+62 21 6669-0166' },
@@ -437,67 +442,50 @@ const TOFFIN_BRANCHES = [
   { name: 'Toffin Makassar',     address: 'Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133', lat: -5.164973859150786, lng: 119.41901976619326, phone: '+62 822-4001-0009' },
 ];
 
-// Satu-satunya titik yang perlu diganti kalau pindah penyedia ubin.
-// base   = kanvas abu-abu tanpa tulisan
-// labels = lapisan nama kota/negara, ditumpuk di atas base
-const TOFFIN_MAP_TILE = {
-  base: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-  labels: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
-  maxZoom: 16,
-  attribution:
-    'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>' +
-    ' &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-};
+// Satu-satunya titik yang perlu diganti kalau pindah penyedia peta.
+const TOFFIN_MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
 
 function initToffinMap() {
   const mapEl = document.querySelector('[data-toffin-map]');
-  // Leaflet dimuat dari CDN sebelum file ini. Kalau CDN-nya gagal, window.L
-  // kosong — halaman tetap jalan, cuma bloknya diam sebagai kotak abu.
-  if (!mapEl || !window.L || mapEl.dataset.mapReady === '1') return;
+  // MapLibre dimuat dari CDN sebelum file ini. Kalau CDN-nya gagal,
+  // window.maplibregl kosong — halaman tetap jalan, bloknya diam jadi kotak abu.
+  if (!mapEl || !window.maplibregl || mapEl.dataset.mapReady === '1') return;
   mapEl.dataset.mapReady = '1';
 
-  const map = L.map(mapEl, {
-    center: [-2.5, 117.5], // Pusat geografis Indonesia
-    zoom: 5,
-    minZoom: 4,
-    // Kontrol zoom dipindah ke kanan bawah supaya posisinya sama seperti
-    // peta Google sebelumnya (default Leaflet kiri atas).
-    zoomControl: false,
-    // Pengganti gestureHandling: 'cooperative' milik Google — scroll roda mouse
-    // dan geser satu jari tetap menggulir halaman, tidak terjebak di peta.
-    // Teks peringatannya otomatis bahasa Indonesia karena <html lang="id">.
-    gestureHandling: true,
-  });
+  let map;
+  try {
+    map = new maplibregl.Map({
+      container: mapEl,
+      style: TOFFIN_MAP_STYLE,
+      center: [117.5, -2.5], // Pusat geografis Indonesia; MapLibre pakai [lng, lat]
+      zoom: 4,
+      minZoom: 3,
+      // Atribusi tidak diisi manual: TileJSON OpenFreeMap sudah membawa teks
+      // "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" dan MapLibre
+      // memasangnya sendiri. Mengisi customAttribution bikin tercetak dobel.
+      attributionControl: { compact: false },
+      // Pengganti gestureHandling: 'cooperative' milik Google — scroll roda mouse
+      // dan geser satu jari tetap menggulir halaman, tidak terjebak di peta.
+      cooperativeGestures: true,
+      locale: {
+        'CooperativeGesturesHandler.WindowsHelpText': 'Gunakan ctrl + scroll untuk memperbesar peta',
+        'CooperativeGesturesHandler.MacHelpText': 'Gunakan ⌘ + scroll untuk memperbesar peta',
+        'CooperativeGesturesHandler.MobileHelpText': 'Gunakan dua jari untuk menggerakkan peta',
+      },
+    });
+  } catch (err) {
+    // Perangkat tanpa WebGL. Biarkan blok peta diam, jangan jatuhkan halaman.
+    console.warn('[Peta] MapLibre gagal dijalankan, blok peta dilewati:', err);
+    return;
+  }
 
-  L.control.zoom({ position: 'bottomright' }).addTo(map);
-
-  // Prefix bawaan Leaflet menyertakan ikon bendera Ukraina. Kredit Leaflet-nya
-  // tetap dipertahankan, benderanya saja yang dilepas supaya peta korporat ini
-  // tidak membawa elemen politik yang tidak disengaja.
-  map.attributionControl.setPrefix(
-    '<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>'
-  );
-
-  // Kanvas dulu, baru lapisan nama kota di atasnya. Atribusi cukup ditempel
-  // sekali di lapisan dasar supaya tidak tercetak dobel di pojok peta.
-  L.tileLayer(TOFFIN_MAP_TILE.base, {
-    maxZoom: TOFFIN_MAP_TILE.maxZoom,
-    attribution: TOFFIN_MAP_TILE.attribution,
-  }).addTo(map);
-  L.tileLayer(TOFFIN_MAP_TILE.labels, {
-    maxZoom: TOFFIN_MAP_TILE.maxZoom,
-  }).addTo(map);
+  // Kontrol zoom di kanan bawah supaya posisinya sama seperti peta Google dulu.
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'bottom-right');
 
   // marker.png aslinya 512×512 square — scale proporsional 1:1 supaya gak distorsi.
   // anchor pakai CENTER (bukan bottom-center) karena pin design square, visual center
   // = koordinat target. Hasilnya: pin presisi di lat/lng tanpa offset.
   const PIN_SIZE = 36;
-  const customIcon = L.icon({
-    iconUrl: 'assets/img/marker.png',
-    iconSize: [PIN_SIZE, PIN_SIZE],
-    iconAnchor: [PIN_SIZE / 2, PIN_SIZE / 2],
-    popupAnchor: [0, -PIN_SIZE / 2],
-  });
 
   // SVG icon untuk popup actions (lebih clean dari emoji)
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 015 .82h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L9.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>';
@@ -508,15 +496,19 @@ function initToffinMap() {
     const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
     const shortName = branch.name.replace(/^Toffin\s+/, '');
 
-    L.marker([branch.lat, branch.lng], {
-      icon: customIcon,
-      title: branch.name,
-      alt: branch.name,
-      riseOnHover: true,
-    })
-      .addTo(map)
-      .bindPopup(
-        `
+    const pin = document.createElement('img');
+    pin.src = 'assets/img/marker.png';
+    pin.width = PIN_SIZE;
+    pin.height = PIN_SIZE;
+    pin.alt = branch.name;
+    pin.title = branch.name;
+    pin.className = 'toffin-map-pin';
+
+    const popup = new maplibregl.Popup({
+      offset: PIN_SIZE / 2 + 6, // keluar dari badan pin, bukan menindihnya
+      maxWidth: '320px',
+      className: 'toffin-popup',
+    }).setHTML(`
         <article class="map-popup">
           <img class="map-popup-logo" src="assets/img/root/logo-black.png" alt="Toffin" />
           <h5 class="map-popup-title">${shortName}</h5>
@@ -526,35 +518,36 @@ function initToffinMap() {
             <a href="${dirUrl}" target="_blank" rel="noopener" class="map-popup-link map-popup-link--primary">${ICON_DIR}<span>Petunjuk Arah</span></a>
           </div>
         </article>
-      `,
-        {
-          className: 'toffin-popup',
-          minWidth: 260,
-          maxWidth: 320,
-          autoPanPadding: [24, 24],
-        }
-      );
+      `);
+
+    new maplibregl.Marker({ element: pin, anchor: 'center' })
+      .setLngLat([branch.lng, branch.lat])
+      .setPopup(popup)
+      .addTo(map);
   });
 
   // Auto-fit map ke semua marker — adaptif untuk semua viewport (mobile/desktop).
-  // Padding Leaflet formatnya [horizontal, vertikal]; di mobile sisi kiri-kanan
-  // dibuat lebih rapat supaya zoom-nya tidak terlalu jauh.
-  const bounds = L.latLngBounds(TOFFIN_BRANCHES.map((b) => [b.lat, b.lng]));
-  const fitAll = () => {
+  // Padding lebih besar di mobile supaya marker tepi tidak nempel edge.
+  const bounds = new maplibregl.LngLatBounds();
+  TOFFIN_BRANCHES.forEach((b) => bounds.extend([b.lng, b.lat]));
+  const fitAll = (animate) => {
     const isMobile = window.innerWidth <= 768;
-    map.fitBounds(bounds, { padding: isMobile ? [20, 30] : [50, 50] });
+    map.fitBounds(bounds, {
+      padding: isMobile
+        ? { top: 30, bottom: 30, left: 20, right: 20 }
+        : { top: 50, bottom: 50, left: 50, right: 50 },
+      duration: animate ? 300 : 0,
+    });
   };
-  fitAll();
+  fitAll(false);
 
   // Re-fit kalau window di-resize (rotate device / desktop resize).
-  // invalidateSize() dipanggil dulu karena Leaflet menyimpan ukuran container.
+  // MapLibre sudah menyesuaikan ukuran kanvas sendiri; yang perlu dihitung
+  // ulang cuma zoom-nya supaya semua pin tetap masuk bingkai.
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => {
-      map.invalidateSize();
-      fitAll();
-    }, 200);
+    resizeTimer = setTimeout(() => fitAll(false), 200);
   });
 }
 

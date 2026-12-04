@@ -375,24 +375,25 @@
       .form-success .success-icon svg { animation: none; stroke-dashoffset: 0; }
     }
 
-    /* ── Branch map (Leaflet + ubin OSM) — nested di .branches-section ── */
+    /* ── Branch map (MapLibre GL JS + OpenFreeMap) — nested di .branches-section ── */
     .branches-section { background: var(--white); }
     .branches-section .map-block {
       height: 520px;
       width: 100%;
       background: var(--gray-100); /* fallback selama maps loading */
     }
-    .branches-section .leaflet-container {
+    .branches-section .maplibregl-map {
       font-family: var(--font-sans);
       background: var(--gray-100);
     }
-    /* Basemap Esri World Light Gray sudah abu-abu bersih dari sananya, jadi
-       tidak perlu filter grayscale seperti waktu masih memakai ubin OSM yang
-       penuh warna. Peran styles[] milik Google Maps dulu (saturation -30,
-       lightness +5) sekarang diambil alih oleh basemap-nya sendiri. */
+    /* Gaya Positron sudah abu-abu bersih dari sananya, jadi tidak perlu filter
+       grayscale seperti waktu sempat memakai ubin OSM yang penuh warna. Peran
+       styles[] milik Google Maps dulu (saturation -30, lightness +5) sekarang
+       diambil alih oleh gaya peta itu sendiri. */
+    .branches-section .toffin-map-pin { display: block; cursor: pointer; }
     /* Peringatan gesture ("Gunakan dua jari…" / "Gunakan ctrl + scroll…") —
-       bawaan plugin pakai Roboto 22px, disamakan dengan tipografi situs. */
-    .branches-section .leaflet-container:after {
+       disamakan dengan tipografi situs. */
+    .branches-section .maplibregl-cooperative-gesture-screen {
       font-family: var(--font-sans);
       font-size: 1rem;
       font-weight: 500;
@@ -400,35 +401,33 @@
       padding: 1.5rem;
       background: rgba(13, 13, 13, 0.55);
     }
-    /* Kontrol zoom — netralkan biru bawaan Leaflet */
-    .branches-section .leaflet-bar a {
-      color: var(--gray-700);
-      border-bottom-color: var(--gray-200);
+    /* Kontrol zoom — netralkan chrome bawaan MapLibre */
+    .branches-section .maplibregl-ctrl-group { border-radius: 6px; }
+    .branches-section .maplibregl-ctrl-group button + button {
+      border-top-color: var(--gray-200);
     }
-    .branches-section .leaflet-bar a:hover {
-      background: var(--gray-100);
-      color: var(--black);
-    }
-    /* PENTING: atribusi Esri ini syarat pemakaian basemap-nya — boleh ditata
-       sehalus apa pun, tapi jangan di-display:none atau ditutupi elemen lain. */
-    .branches-section .leaflet-control-attribution {
+    .branches-section .maplibregl-ctrl-group button:hover { background: var(--gray-100); }
+    /* PENTING: atribusi OpenFreeMap / OpenMapTiles / OpenStreetMap ini syarat
+       pemakaian petanya — boleh ditata sehalus apa pun, tapi jangan
+       di-display:none atau ditutupi elemen lain. */
+    .branches-section .maplibregl-ctrl-attrib {
       font-family: var(--font-sans);
+      background: rgba(255, 255, 255, 0.86);
+    }
+    .branches-section .maplibregl-ctrl-attrib-inner {
       font-size: 0.65rem;
       line-height: 1.6;
       color: var(--gray-500);
-      background: rgba(255, 255, 255, 0.86);
-      padding: 2px 8px;
     }
-    .branches-section .leaflet-control-attribution a { color: var(--gray-700); }
+    .branches-section .maplibregl-ctrl-attrib-inner a { color: var(--gray-700); }
 
     /* ══════════════════════════════════════════════════════
        MAP POPUP — Modern editorial card style
-       Leaflet generate wrapper:
-         .leaflet-popup-content-wrapper → container utama
-         .leaflet-popup-content         → inner
-         .leaflet-popup-tip             → tail/arrow pointer
-         .leaflet-popup-close-button    → close button (X)
-       Dipasang lewat opsi className: 'toffin-popup' di bindPopup().
+       MapLibre generate wrapper:
+         .maplibregl-popup-content      → container utama
+         .maplibregl-popup-tip          → tail/arrow pointer
+         .maplibregl-popup-close-button → close button (X)
+       Dipasang lewat opsi className: 'toffin-popup' di new maplibregl.Popup().
     ══════════════════════════════════════════════════════ */
     .map-popup {
       font-family: var(--font-sans);
@@ -489,39 +488,47 @@
       background: var(--black);
     }
     .map-popup-link--primary:hover { background: var(--gray-700); }
-    /* Leaflet mewarnai semua <a> di dalam peta biru lewat `.leaflet-container a`.
+    /* MapLibre mewarnai <a> di dalam popup lewat `.maplibregl-popup-content a`.
        Spesifisitasnya (0,1,1) menang atas `.map-popup-link--*` (0,1,0), jadi
        warna tombol dipulihkan di sini dengan selector yang bobotnya setara. */
     .toffin-popup .map-popup-link--ghost { color: var(--gray-700); }
     .toffin-popup .map-popup-link--ghost:hover { color: var(--black); }
     .toffin-popup .map-popup-link--primary { color: var(--white); }
+    /* MapLibre memindahkan fokus ke tautan pertama begitu popup terbuka — bagus
+       untuk pengguna keyboard, tapi cincin fokus bawaan Chrome biru dan menabrak
+       palet. Fokusnya tetap terlihat, warnanya saja yang diseragamkan. */
+    .toffin-popup .map-popup-link:focus-visible {
+      outline: 2px solid var(--black);
+      outline-offset: 2px;
+    }
 
-    /* ── Override Leaflet container chrome ── */
-    .toffin-popup .leaflet-popup-content-wrapper {
+    /* ── Override MapLibre container chrome ── */
+    .toffin-popup .maplibregl-popup-content {
       padding: 1rem;
       border-radius: 14px;
       background: var(--white);
       color: inherit;
+      font: inherit;
       box-shadow:
         0 24px 48px -8px rgba(0, 0, 0, 0.16),
         0 8px 16px -4px rgba(0, 0, 0, 0.08),
         0 0 0 1px rgba(0, 0, 0, 0.04);
     }
-    /* Default Leaflet: margin 13px 19px + line-height 1.3 — dinolkan supaya
-       padding 1rem di wrapper yang jadi satu-satunya jarak tepi. */
-    .toffin-popup .leaflet-popup-content {
-      margin: 0;
-      line-height: inherit;
-    }
-    /* Tail/arrow — modern: subtle, follows container shadow */
-    .toffin-popup .leaflet-popup-tip {
-      background: var(--white);
-      box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08);
-    }
+    /* Tail/arrow — modern: subtle, follows container shadow.
+       MapLibre menggambarnya sebagai segitiga border, jadi yang diwarnai
+       border-*-color sesuai arah anchor-nya, bukan background. */
+    .toffin-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip { border-bottom-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip { border-top-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip { border-bottom-color: var(--white); }
+    .toffin-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--white); }
     /* Close button (X) — minimal, circular.
-       Logo 18px mulai di top 16px (padding wrapper) → center 25px;
+       Logo 18px mulai di top 16px (padding konten) → center 25px;
        tombol X 24px → top 13px supaya center-nya segaris dengan logo. */
-    .toffin-popup .leaflet-popup-close-button {
+    .toffin-popup .maplibregl-popup-close-button {
       top: 13px;
       right: 13px;
       width: 24px;
@@ -536,7 +543,7 @@
       font: 400 15px/1 var(--font-sans);
       transition: background 0.15s, color 0.15s;
     }
-    .toffin-popup .leaflet-popup-close-button:hover {
+    .toffin-popup .maplibregl-popup-close-button:hover {
       background: var(--gray-200);
       color: var(--black);
     }

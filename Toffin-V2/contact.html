@@ -59,16 +59,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
-  <!-- Leaflet — peta 19 cabang. Dimuat sebelum contact.css supaya override
-       chrome popup di contact.css menang tanpa perlu !important. -->
-  <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
+  <!-- MapLibre GL JS — peta 19 cabang. Dimuat sebelum contact.css supaya
+       override chrome popup di contact.css menang tanpa perlu !important. -->
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css"
+        integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK"
         crossorigin="anonymous" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css"
-        integrity="sha384-IKK988kZjVpx+y4Iqax/6yU7EVQx/sHewAKb/iqDCb9tCtgy25bGk5ZINDla9rgv"
-        crossorigin="anonymous" />
-  <link rel="stylesheet" href="assets/css/contact.css?v=20261204b" />
+  <link rel="stylesheet" href="assets/css/contact.css?v=20261204c" />
 </head>
 <body>
 
@@ -412,14 +409,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- EmailJS SDK — for contact form submission -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<!-- Leaflet + gesture handling — harus di atas toffin-script.js, karena
-     initToffinMap() butuh window.L sudah ada saat DOMContentLoaded. -->
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
+<!-- MapLibre GL JS — harus di atas toffin-script.js, karena initToffinMap()
+     butuh window.maplibregl sudah ada saat DOMContentLoaded. Versi 5.x yang
+     dipakai, bukan 6.x, karena 6 hanya mengirim bundel ESM sedangkan skrip
+     situs ini classic script. -->
+<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"
+        integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL"
         crossorigin="anonymous"></script>
-<script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"
-        integrity="sha384-TqJpQ0URK8MzCC4s3ekivmwQmVfay3oiXhBt/Vl5nViiMrO7+rdFTc5VKDeUuto8"
-        crossorigin="anonymous"></script>
-<script src="assets/js/toffin-script.js?v=20261204b"></script>
+<script src="assets/js/toffin-script.js?v=20261204c"></script>
 </body>
 </html>
