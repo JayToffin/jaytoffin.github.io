@@ -503,18 +503,50 @@
     }
 
     /* ── Override MapLibre container chrome ── */
+    /* Bayangan dipasang sebagai drop-shadow di pembungkusnya, bukan box-shadow
+       di kartunya. Alasannya: ekor popup adalah segitiga border terpisah —
+       box-shadow akan membayangi kotak pembatasnya, bukan bentuk segitiganya,
+       sehingga ekornya tampak seperti paku tipis berhalo yang menggantung
+       lepas dari kartu. drop-shadow mengikuti bentuk nyata, jadi kartu dan
+       ekornya berbagi satu bayangan yang menyambung. */
+    .toffin-popup {
+      filter:
+        drop-shadow(0 16px 32px rgba(13, 13, 13, 0.14))
+        drop-shadow(0 4px 10px rgba(13, 13, 13, 0.07));
+    }
     .toffin-popup .maplibregl-popup-content {
       padding: 1rem;
+      /* MapLibre menyikukan satu sudut untuk anchor diagonal (misal
+         .maplibregl-popup-anchor-top-left). Di desain yang serba membulat itu
+         terlihat seperti kartu rusak, jadi radiusnya dipaksa penuh. Rule ini
+         menang karena contact.css dimuat setelah maplibre-gl.css. */
       border-radius: 14px;
       background: var(--white);
       color: inherit;
       font: inherit;
-      box-shadow:
-        0 24px 48px -8px rgba(0, 0, 0, 0.16),
-        0 8px 16px -4px rgba(0, 0, 0, 0.08),
-        0 0 0 1px rgba(0, 0, 0, 0.04);
+      box-shadow: none;
     }
-    /* Tail/arrow — modern: subtle, follows container shadow.
+    /* Ekor bawaan MapLibre 20×10px — terlalu runcing dan kurus di samping kartu
+       selebar ~290px, terbaca seperti paku yang menggantung. Dilebarkan jadi
+       28×9px supaya terbaca sebagai takik kartu, bukan benda terpisah.
+       Hanya lebarnya (border-width) yang disetel, bukan shorthand `border`:
+       MapLibre memakai `border-bottom: none` untuk menentukan arah segitiga,
+       dan sisi ber-style none lebarnya tetap dihitung nol — jadi arah panahnya
+       tidak berubah. */
+    .toffin-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+      border-width: 9px 14px;
+    }
+    /* Anchor kiri/kanan: segitiganya menyamping, jadi proporsinya dibalik. */
+    .toffin-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip,
+    .toffin-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+      border-width: 14px 9px;
+    }
+    /* Tail/arrow — warnanya mengikuti arah anchor.
        MapLibre menggambarnya sebagai segitiga border, jadi yang diwarnai
        border-*-color sesuai arah anchor-nya, bukan background. */
     .toffin-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip { border-top-color: var(--white); }

@@ -508,6 +508,13 @@ function initToffinMap() {
       offset: PIN_SIZE / 2 + 6, // keluar dari badan pin, bukan menindihnya
       maxWidth: '320px',
       className: 'toffin-popup',
+      // Bawaan MapLibre memindahkan fokus ke tautan pertama begitu popup
+      // terbuka, jadi tombol "Telepon" selalu memakai cincin fokus tiap kali
+      // pin diklik — terlihat seperti tombol salah gaya. Dimatikan karena pin
+      // di peta ini tidak bisa dijangkau keyboard, jadi tidak ada yang hilang.
+      // Pengguna yang menekan Tab ke dalam popup tetap mendapat cincin fokus
+      // lewat :focus-visible di contact.css.
+      focusAfterOpen: false,
     }).setHTML(`
         <article class="map-popup">
           <img class="map-popup-logo" src="assets/img/root/logo-black.png" alt="Toffin" />
