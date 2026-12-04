@@ -572,9 +572,28 @@
       border-radius: 50%;
       background: var(--gray-100);
       color: var(--gray-500);
-      font: 400 15px/1 var(--font-sans);
+      /* Glif "×" bawaan MapLibre adalah huruf: posisinya ditentukan metrik
+         font (baseline, tinggi-x), jadi tidak pernah persis di tengah
+         lingkaran. Teksnya disembunyikan (tetap terbaca screen reader lewat
+         aria-label tombolnya) dan silangnya digambar dari dua garis yang
+         dipusatkan secara geometris. */
+      font-size: 0;
+      line-height: 0;
       transition: background 0.15s, color 0.15s;
     }
+    .toffin-popup .maplibregl-popup-close-button::before,
+    .toffin-popup .maplibregl-popup-close-button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 1.5px;
+      border-radius: 1px;
+      background: currentColor;
+    }
+    .toffin-popup .maplibregl-popup-close-button::before { transform: translate(-50%, -50%) rotate(45deg); }
+    .toffin-popup .maplibregl-popup-close-button::after { transform: translate(-50%, -50%) rotate(-45deg); }
     .toffin-popup .maplibregl-popup-close-button:hover {
       background: var(--gray-200);
       color: var(--black);
