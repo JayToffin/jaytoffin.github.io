@@ -166,22 +166,21 @@
     document.body.appendChild(s);
   });
 
-  // Elemen pin dibungkus satu lapis: MapLibre memasang position:absolute dan
-  // transform di elemen marker, sedangkan .oa-pin butuh position:relative
-  // untuk memusatkan titik dan cincin pulsanya.
+  // Pin berbentuk tetesan (SVG), ujung bawahnya tepat di koordinat.
+  // Dibungkus satu lapis: MapLibre memasang position:absolute dan transform di
+  // elemen marker, sedangkan .oa-pin butuh position:relative untuk menaruh
+  // cincin pulsa workshop di ujung pin.
+  const PIN_SVG = '<svg class="oa-pin-svg" viewBox="0 0 24 32" aria-hidden="true" focusable="false"><path d="M12 1C5.9 1 1 5.9 1 12c0 7.9 11 19 11 19s11-11.1 11-19C23 5.9 18.1 1 12 1z"/><circle cx="12" cy="12" r="4.2"/></svg>';
+  const PIN_SIZE = { workshop: [28, 37], market: [20, 27] };
   const createPin = (primary) => {
-    const size = primary ? 24 : 14;
+    const [w, h] = primary ? PIN_SIZE.workshop : PIN_SIZE.market;
     const wrap = document.createElement('div');
-    wrap.style.width = `${size}px`;
-    wrap.style.height = `${size}px`;
+    wrap.style.width = `${w}px`;
+    wrap.style.height = `${h}px`;
     wrap.style.cursor = 'pointer';
     const pin = document.createElement('span');
     pin.className = primary ? 'oa-pin oa-pin--workshop' : 'oa-pin oa-pin--market';
-    pin.style.width = '100%';
-    pin.style.height = '100%';
-    pin.innerHTML = primary
-      ? '<span class="pin-ring"></span><span class="pin-dot"></span>'
-      : '<span class="pin-dot"></span>';
+    pin.innerHTML = (primary ? '<span class="pin-ring"></span>' : '') + PIN_SVG;
     wrap.appendChild(pin);
     return wrap;
   };
@@ -209,7 +208,8 @@
       const subtitle = loc.primary ? 'Workshop · Officine Allegra' : 'Market presence';
       const popup = new maplibregl.Popup({
         closeButton: false,
-        offset: loc.primary ? 14 : 9,
+        // Popup muncul di atas kepala pin: tinggi pin + sedikit jarak.
+        offset: (loc.primary ? PIN_SIZE.workshop[1] : PIN_SIZE.market[1]) + 4,
         className: 'oa-popup-wrap',
         focusAfterOpen: false,
       }).setHTML(`
@@ -218,7 +218,7 @@
           <h5>${loc.name}${loc.country ? ` <span class="oa-popup-country">· ${loc.country}</span>` : ''}</h5>
           <p>${subtitle}</p>
         </div>`);
-      new maplibregl.Marker({ element: createPin(loc.primary), anchor: 'center' })
+      new maplibregl.Marker({ element: createPin(loc.primary), anchor: 'bottom' })
         .setLngLat([loc.lng, loc.lat])
         .setPopup(popup)
         .addTo(map);

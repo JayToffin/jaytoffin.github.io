@@ -585,58 +585,54 @@
   gap: 8px;
   color: var(--ink-2);
 }
-.legend-item .pin-dot {
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-.legend-item .pin-dot--workshop {
-  background: var(--orange);
-  box-shadow: 0 0 0 3px var(--orange-soft);
-}
-.legend-item .pin-dot--market {
-  width: 8px; height: 8px;
-  background: var(--ink-2);
-}
+.legend-pin { display: inline-flex; }
+.legend-pin .oa-pin-svg { width: 11px; height: 15px; display: block; }
+.legend-pin--workshop .oa-pin-svg path { fill: var(--orange); }
+.legend-pin--market .oa-pin-svg path { fill: var(--ink-2); }
+.legend-pin .oa-pin-svg circle { fill: var(--ivory); }
 
 /* ---------- MapLibre markers (custom) ---------- */
+/* Pin tetesan SVG. Ujung bawahnya adalah titik koordinat (anchor: 'bottom'
+   di contact.js), jadi jangan beri margin/padding yang menggeser bentuknya. */
 .oa-pin {
   position: relative;
   display: block;
+  width: 100%;
+  height: 100%;
 }
-.oa-pin .pin-dot {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--ink-2);
-  display: block;
-}
-.oa-pin--market .pin-dot {
-  width: 8px; height: 8px;
-  background: var(--ink-2);
-  box-shadow: 0 0 0 1.5px var(--ivory);
-}
-.oa-pin--workshop .pin-dot {
-  width: 10px; height: 10px;
-  background: var(--orange);
-  box-shadow: 0 0 0 2px var(--ivory);
+.oa-pin .oa-pin-svg {
+  position: relative;
   z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 2px rgba(29, 29, 27, 0.28));
 }
+.oa-pin .oa-pin-svg path {
+  stroke: var(--ivory);
+  stroke-width: 1.5;
+  paint-order: stroke;
+}
+.oa-pin .oa-pin-svg circle { fill: var(--ivory); }
+.oa-pin--market .oa-pin-svg path { fill: var(--ink-2); }
+.oa-pin--workshop .oa-pin-svg path { fill: var(--orange); }
+/* Cincin pulsa workshop — dipusatkan di ujung pin, tempat koordinatnya. */
 .oa-pin--workshop .pin-ring {
   position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
+  left: 50%;
+  bottom: 0;
   width: 22px; height: 22px;
   border-radius: 50%;
   background: var(--orange);
   opacity: 0.25;
+  transform: translate(-50%, 50%);
   animation: oa-pulse 2.4s ease-out infinite;
 }
 @keyframes oa-pulse {
-  0%   { transform: translate(-50%, -50%) scale(0.6); opacity: 0.45; }
-  70%  { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
-  100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+  0%   { transform: translate(-50%, 50%) scale(0.6); opacity: 0.45; }
+  70%  { transform: translate(-50%, 50%) scale(1.4); opacity: 0; }
+  100% { transform: translate(-50%, 50%) scale(1.4); opacity: 0; }
 }
 
 /* ---------- MapLibre popup (override default styles) ---------- */
