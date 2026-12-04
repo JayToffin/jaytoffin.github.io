@@ -407,8 +407,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<!-- EmailJS SDK — for contact form submission -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- EmailJS SDK — for contact form submission.
+     Versi dipin persis ke 4.4.1, bukan rentang "@4": dengan @4 CDN menyajikan
+     rilis 4.x terbaru yang bisa berubah sendiri kapan saja, dan integrity hash
+     tidak mungkin dipasang untuk berkas yang isinya berubah-ubah. Skrip ini
+     berjalan di halaman yang mengumpulkan nama, telepon, email, dan isi pesan
+     pelanggan — kalau paketnya atau CDN-nya dibobol, data formulir bisa
+     disedot. Dengan integrity, browser menolak menjalankan berkas yang isinya
+     tidak persis sama. 4.4.1 identik byte-per-byte dengan yang selama ini
+     disajikan @4, jadi tidak ada perubahan perilaku.
+     Menaikkan versi berarti mengganti hash-nya juga. -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"
+        integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
+        crossorigin="anonymous"></script>
 <!-- MapLibre GL JS — harus di atas toffin-script.js, karena initToffinMap()
      butuh window.maplibregl sudah ada saat DOMContentLoaded. Versi 5.x yang
      dipakai, bukan 6.x, karena 6 hanya mengirim bundel ESM sedangkan skrip

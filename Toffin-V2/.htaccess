@@ -122,8 +122,44 @@ Options -Indexes
   # Permissions Policy — disable fitur browser yang tidak dipakai
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
 
-  # HSTS — force HTTPS selama 1 tahun (uncomment SETELAH yakin HTTPS jalan stabil)
-  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  # HSTS — force HTTPS selama 1 tahun.
+  # Dicek 4 Des 2026: toffin.id, www, shop, dan insight semuanya melayani HTTPS
+  # dengan benar, jadi includeSubDomains aman. shop.toffin.id malah sudah
+  # mengirim HSTS sendiri.
+  # Sengaja TANPA "preload": pendaftaran preload praktis tidak bisa dibatalkan
+  # (pencabutannya makan waktu berbulan-bulan dan baru sampai ke pengguna lewat
+  # rilis browser berikutnya). Tambahkan "; preload" hanya kalau sudah yakin
+  # seluruh subdomain akan selamanya HTTPS.
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # ── Content-Security-Policy ───────────────────────────────────────
+  # Dipasang dua lapis dengan sengaja.
+  #
+  # (a) Yang DITEGAKKAN di bawah ini hanya berisi directive yang sudah
+  #     diverifikasi tidak memutus apa pun di situs ini:
+  #     - base-uri 'self'     → tidak ada tag <base> di seluruh situs, dan ini
+  #                             menutup serangan injeksi <base> yang membelokkan
+  #                             semua URL relatif ke domain penyerang
+  #     - object-src 'none'   → tidak ada <object>/<embed> sama sekali
+  #     - form-action 'self'  → satu-satunya <form> (contactForm) dikirim lewat
+  #                             JavaScript EmailJS, tanpa atribut action
+  #     - frame-ancestors     → versi modern X-Frame-Options di atas
+  #     Sengaja TIDAK ada default-src/script-src di sini: situs ini memuat GTM,
+  #     Meta Pixel, Clarity, Elfsight, dan Matterport, dan GTM bisa menyuntik
+  #     tag baru kapan saja. Mengunci script-src berarti setiap kali tim
+  #     marketing menambah tag baru, situsnya ikut rusak.
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'"
+
+  # (b) Yang di bawah ini hanya MELAPORKAN, tidak memblokir apa pun. Gunanya
+  #     mengumpulkan kenyataan dulu: buka situs, lihat tab Console, setiap
+  #     pelanggaran tercatat sebagai peringatan "Report Only". Daftar host-nya
+  #     disusun dari penangkapan trafik asli situs live pada 4 Des 2026.
+  #     Kalau setelah beberapa minggu Console bersih, policy ini boleh
+  #     dipindahkan ke header (a) untuk benar-benar ditegakkan.
+  #     'unsafe-inline' dan 'unsafe-eval' terpaksa ada karena GTM dan Meta Pixel
+  #     memang bekerja dengan cara itu — itu sebabnya lapisan ini belum layak
+  #     ditegakkan dan masih berstatus laporan.
+  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net https://*.clarity.ms https://cdn.jsdelivr.net https://unpkg.com https://elfsightcdn.com https://*.elfsightcdn.com https://static.matterport.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://*.adtrafficquality.google https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.emailjs.com https://insight.toffin.id https://tiles.openfreemap.org https://*.clarity.ms https://c.bing.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://ad.doubleclick.net https://googleads.g.doubleclick.net https://www.google.com https://www.google.co.id https://*.adtrafficquality.google https://pagead2.googlesyndication.com https://*.elfsight.com https://*.elfsightcdn.com https://*.matterport.com https://www.facebook.com; worker-src 'self' blob:; frame-src https://www.googletagmanager.com https://my.matterport.com https://www.youtube.com https://www.google.com; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'"
 
   # CORS untuk fonts (jika serve font sendiri)
   <FilesMatch "\.(ttf|otf|woff|woff2)$">
