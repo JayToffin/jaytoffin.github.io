@@ -709,6 +709,237 @@
   }
 }
 
+/* ─── FESTIVAL MAP (komposisi poster, 2026-11-19) ─ */
+.am-map {
+  padding: clamp(4rem, 9vw, 7.5rem) 0;
+  background: var(--am-paper);
+  overflow: hidden;
+}
+/* judul terpusat ala poster + ornamen titik ceri + baris periode */
+.am-map__head {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.am-map__head .am-script {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--am-red);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+.am-map__head .am-title {
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+}
+.am-map__orn {
+  position: relative;
+  display: block;
+  width: 110px;
+  height: 1px;
+  background: rgba(22, 38, 77, 0.3);
+  margin: 1.1rem auto 0.9rem;
+}
+.am-map__orn::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--am-cherry);
+  box-shadow: 0 0 0 3px var(--am-paper);
+}
+.am-map__meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--am-muted);
+}
+/* peta di tengah, daftar 1–8 di kiri (rata kanan, cermin) & 9–16 di kanan */
+.am-map__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr 1fr;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  align-items: center;
+}
+.am-map__fig {
+  margin: 0;
+  position: relative;
+}
+/* bayangan lembut di bawah peta (absolut: tidak menambah tinggi fig,
+   supaya kolom daftar bisa sejajar persis dengan tepi gambar) */
+.am-map__fig::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(22, 38, 77, 0.16), rgba(22, 38, 77, 0) 68%);
+}
+.am-map__fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  mix-blend-mode: multiply;   /* latar krem placeholder menyatu dengan paper */
+  border-radius: 18px;
+}
+/* kolom daftar merentang setinggi peta: entri pertama sejajar tepi atas,
+   entri terakhir sejajar tepi bawah gambar */
+.am-map__col {
+  display: grid;
+  gap: 0.25rem;
+  align-content: space-between;
+  min-width: 0;
+  height: 100%;
+}
+.am-loc {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  text-decoration: none;
+  min-width: 0;
+}
+.am-map__col--l .am-loc {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.am-map__col--l .am-loc__hours {
+  flex-direction: row-reverse;
+}
+.am-loc__num {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--am-navy);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  margin-top: 0.1rem;
+  transition: background 0.25s, transform 0.25s;
+}
+.am-loc:hover .am-loc__num {
+  background: var(--am-red);
+  transform: scale(1.12);
+}
+.am-loc__body {
+  min-width: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+.am-loc__body b {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--am-red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.am-loc__body small {
+  font-size: 0.68rem;
+  color: var(--am-muted);
+}
+.am-loc__hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--am-navy);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.am-loc__hours svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+}
+.am-loc:hover .am-loc__body b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* pemisah putus-putus halus antar entri */
+.am-map__col .am-loc:not(:last-child) {
+  border-bottom: 1px dashed rgba(22, 38, 77, 0.16);
+  padding-bottom: 0.4rem;
+}
+/* reveal berjenjang: entri menyusul satu per satu setelah grid masuk viewport */
+.am-map__grid.am-reveal .am-loc {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.am-map__grid.am-reveal.is-in .am-loc {
+  opacity: 1;
+  transform: none;
+}
+.am-map__col .am-loc:nth-child(1) { transition-delay: 0.05s; }
+.am-map__col .am-loc:nth-child(2) { transition-delay: 0.1s; }
+.am-map__col .am-loc:nth-child(3) { transition-delay: 0.15s; }
+.am-map__col .am-loc:nth-child(4) { transition-delay: 0.2s; }
+.am-map__col .am-loc:nth-child(5) { transition-delay: 0.25s; }
+.am-map__col .am-loc:nth-child(6) { transition-delay: 0.3s; }
+.am-map__col .am-loc:nth-child(7) { transition-delay: 0.35s; }
+.am-map__col .am-loc:nth-child(8) { transition-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .am-map__grid.am-reveal .am-loc {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* hint di bawah baris periode, lebih kecil & samar supaya tidak bersaing dengan meta */
+.am-map__hint {
+  text-align: center;
+  margin-top: 0.55rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--am-muted);
+  opacity: 0.55;
+}
+@media (max-width: 1000px) {
+  .am-map__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .am-map__fig {
+    grid-column: 1 / -1;
+    order: -1;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .am-map__col {
+    height: auto;
+    align-content: start;
+    gap: 1rem;
+  }
+  .am-map__col--l .am-loc {
+    flex-direction: row;
+    text-align: left;
+  }
+  .am-map__col--l .am-loc__hours {
+    flex-direction: row;
+  }
+}
+@media (max-width: 560px) {
+  .am-map__grid {
+    gap: 1rem;
+  }
+  .am-map__col {
+    gap: 0.9rem;
+  }
+}
+
 /* ─── DIGITAL PASSPORT ──────────────────────── */
 .am-passport {
   padding: clamp(4rem, 9vw, 7.5rem) 0;

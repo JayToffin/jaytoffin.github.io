@@ -59,7 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Kaushan+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" />
-  <link rel="stylesheet" href="assets/css/amarena.css?v=20261113d" />
+  <link rel="stylesheet" href="assets/css/amarena.css?v=20261119f" />
 </head>
 
 <body class="am-page">
@@ -223,6 +223,131 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figure class="am-recipe"><img src="assets/img/amarena/recipe-08.webp" width="408" height="452" alt="Gelato Amarena" loading="lazy" /><figcaption><span>Gelato</span><i>Dessert</i></figcaption></figure>
           <figure class="am-recipe"><img src="assets/img/amarena/recipe-09.webp" width="408" height="452" alt="Yoghurt Ice Pops Amarena" loading="lazy" /><figcaption><span>Yoghurt Ice Pops</span><i>Dessert</i></figcaption></figure>
           <figure class="am-recipe"><img src="assets/img/amarena/recipe-10.webp" width="408" height="452" alt="Avocado & Salmon Salad with Amarena" loading="lazy" /><figcaption><span>Avocado &amp; Salmon Salad</span><i>Savoury</i></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FESTIVAL MAP ══
+         Peta lokasi 16 brand, komposisi poster (2026-11-19): daftar mengapit peta, kolom kiri = nomor 1–8,
+         kolom kanan = 9–16. Gambar: assets/img/amarena/festival-map.webp — sementara masih crop dari mockup;
+         ganti dengan ekspor final ilustrasi peta (±800 px, WebP, idealnya latar transparan — blend multiply
+         membuat latar krem placeholder menyatu dengan latar section).
+         Cara mengisi satu entri: ganti @handle, jam buka, dan href ke link Google Maps brand tersebut
+         (mis. https://maps.app.goo.gl/XXXX). Nomor entri harus sama dengan nomor pin di peta —
+         urutan di bawah masih mengikuti logo wall, sesuaikan bila penomoran peta final berbeda. -->
+    <section class="am-map" id="festival-map" data-screen-label="Festival Map">
+      <div class="container">
+        <div class="am-map__head am-reveal">
+          <span class="am-script">Let's Explore</span>
+          <h2 class="am-title">Festival Map</h2>
+          <span class="am-map__orn" aria-hidden="true"></span>
+          <p class="am-map__meta">21 Nov 2026 – 16 Jan 2027 · 16 Brands Across Jakarta</p>
+          <p class="am-map__hint">Tap a location to open it in Google Maps</p>
+        </div>
+        <div class="am-map__grid am-reveal">
+          <div class="am-map__col am-map__col--l">
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=The+Coach+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">1</span>
+              <span class="am-loc__body"><b>The Coach</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Second+Floor+Coffee+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">2</span>
+              <span class="am-loc__body"><b>Second Floor</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Nika+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">3</span>
+              <span class="am-loc__body"><b>Nika</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Knots+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">4</span>
+              <span class="am-loc__body"><b>Knots</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Criollo+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">5</span>
+              <span class="am-loc__body"><b>Criollo</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Bodas+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">6</span>
+              <span class="am-loc__body"><b>Bodas</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Franco+Ristorante+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">7</span>
+              <span class="am-loc__body"><b>Franco</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Natsuka+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">8</span>
+              <span class="am-loc__body"><b>Natsuka</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+          </div>
+          <figure class="am-map__fig">
+            <img src="assets/img/amarena/festival-map.webp" width="800" height="820" alt="Illustrated map of Jakarta showing the 16 Amarena Festival locations" loading="lazy" />
+          </figure>
+          <div class="am-map__col">
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Seba+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">9</span>
+              <span class="am-loc__body"><b>Seba</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Mad+Milk+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">10</span>
+              <span class="am-loc__body"><b>Mad Milk</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Fudgybro+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">11</span>
+              <span class="am-loc__body"><b>Fudgybro</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Casa+Alba+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">12</span>
+              <span class="am-loc__body"><b>Casa Alba</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Caffe+Vergnano+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">13</span>
+              <span class="am-loc__body"><b>Caffè Vergnano</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Nine+Table+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">14</span>
+              <span class="am-loc__body"><b>Nine Table</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Katina+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">15</span>
+              <span class="am-loc__body"><b>Katina</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+            <a class="am-loc" href="https://www.google.com/maps/search/?api=1&amp;query=Bastian+Jakarta" target="_blank" rel="noopener">
+              <span class="am-loc__num">16</span>
+              <span class="am-loc__body"><b>Bastian</b><small>@handle</small>
+                <span class="am-loc__hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>10.00 – 20.00</span>
+              </span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -440,7 +565,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </footer>
 
-  <script src="assets/js/toffin-script.js?v=20261027b" defer></script>
+  <script src="assets/js/toffin-script.js?v=20261204d" defer></script>
   <script>
     // Gentle reveal as elements enter the viewport (no dependencies).
     (function () {
