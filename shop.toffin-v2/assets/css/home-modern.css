@@ -877,3 +877,9 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 	.tf-bcard__label { flex-wrap: wrap; row-gap: 3px; }
 	.tf-bcard__label > span { white-space: nowrap; }
 }
+
+/* Ponsel: "Flash Sale / Berikutnya" selalu dua baris (Rendi 7 Des). Di layar 400px+ judul muat satu baris lalu
+   berdempetan dengan hitung mundur; di 390px sudah patah sendiri, jadi dibuat pasti di semua ponsel. */
+@media (max-width: 575.98px) {
+	.tf-flash__title span { display: block; }
+}

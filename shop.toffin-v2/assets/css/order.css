@@ -287,7 +287,7 @@
 	/* kepala: judul satu baris, keterangan turun ke baris kedua, panah di kanan setinggi keduanya */
 	.tf-odx__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; }
 	.tf-odx__head h2 { white-space: nowrap; }
-	.tf-odx__head small { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+	.tf-odx__head small { grid-column: 1; grid-row: 2; flex-wrap: wrap; padding-left: 26px; }   /* 18px ikon + 8px jarak: sejajar teks judul */
 	.tf-odx__btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0 -6px 0 0; }
 	.tf-odt--live .tf-odl__mapwrap { min-height: 240px; }
 	.tf-odt--live .tf-odl__ibtn { flex: 1 1 0; width: auto; padding: 0 14px; }   /* tanpa tombol "Lacak lengkap": Telepon & Chat berbagi lebar, berlabel */

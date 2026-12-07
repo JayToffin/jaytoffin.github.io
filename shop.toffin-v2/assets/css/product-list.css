@@ -200,3 +200,18 @@
 	.tf-plp__head { flex-basis: 100%; }   /* judul satu baris penuh, tombol Filter + Urutkan di baris berikutnya */
 	.tf-plp__title { font-size: 18px; }
 }
+
+/* Ponsel: baris alat dirapikan (Rendi 7 Des). Dulu Filter + Urutkan menggantung di kanan dengan ruang kosong di kiri.
+   Sekarang keduanya berbagi lebar baris (Filter kiri, Urutkan kanan), dan chip filter aktif jadi satu baris yang
+   bisa digeser sampai tepi layar, tidak menumpuk beberapa baris di atas produk. */
+@media (max-width: 575.98px) {
+	.tf-plp__toolbar { margin-bottom: 10px; }
+	.tf-plp__toolbar .tf-plp__filterbtn { flex: 1 1 0; justify-content: center; margin-left: 0; }
+	.tf-plp__toolbar .tf-sort { flex: 1 1 0; min-width: 0; margin-left: 0; }
+	.tf-plp__toolbar .tf-sort__btn { width: 100%; justify-content: center; }
+	.tf-plp__toolbar .tf-sort__val { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+	.tf-plp__toolbar .tf-sort__menu { left: auto; right: 0; }
+	.tf-plp__active { flex-wrap: nowrap; margin: 0 calc(var(--tf-gutter) * -1) 12px; padding: 0 var(--tf-gutter); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.tf-plp__active::-webkit-scrollbar { display: none; }
+	.tf-plp__active > * { flex: none; }
+}

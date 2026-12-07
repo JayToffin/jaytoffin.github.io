@@ -303,3 +303,9 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 
 /* audit mobile 2026-11-03: tombol chat naik di atas bar sticky (bar 61px + bottom nav 65px) supaya tidak tertimpa */
 /* (aturan pengangkat tombol chat dihapus 2026-12-02: chat sudah disembunyikan di <1200 oleh tf-layout.css) */
+
+/* Ponsel: section Aksesoris & Alternatif selebar section Promo Bundling beranda (Rendi 7 Des).
+   .tf-slider-section memberi padding 16px di dalam .tf-container yang sudah bergutter, jadi isinya menjorok dobel. */
+@media (max-width: 767.98px) {
+	.pd-rel.tf-slider-section { padding-left: 0; padding-right: 0; }
+}
