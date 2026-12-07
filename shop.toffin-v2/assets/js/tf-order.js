@@ -381,7 +381,7 @@
 						'<div class="tf-od__addr"><strong>' + esc(A.name) + '</strong> <span>' + esc(A.phone) + '</span><p>' + esc(A.line) + ', ' + esc(A.city) + '</p></div></div></div>' +
 					'<dl class="tf-od__info">' +
 						'<div><dt>' + ico('i-truck') + ' Ekspedisi</dt><dd><b>' + esc(o.courier.name) + '</b> <span class="tf-od__muted">· ' + esc(o.courier.type) + ' · ' + esc(o.courier.eta) + '</span></dd></div>' +
-						'<div><dt>' + ico('i-package') + (LV ? ' No. booking' : ' No. resi') + '</dt><dd>' + resi + (o.resi && st === 'ship' ? '<a href="' + trackHref() + '" class="tf-co__link">Lacak</a>' : '') + '</dd></div>' +
+						'<div><dt>' + ico('i-package') + (LV ? ' No. booking' : ' No. resi') + '</dt><dd>' + resi + '</dd></div>' +   /* tautan "Lacak" di sini dihapus 7 Des (Rendi): sudah ada di banner & section #od-track */
 						(o.note ? '<div><dt>' + ico('i-note') + ' Catatan</dt><dd>' + esc(o.note) + '</dd></div>' : '') +
 					'</dl>' +
 				'</section>' + trackSection() +
