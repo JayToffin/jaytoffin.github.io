@@ -350,7 +350,8 @@
 		var acts = {
 			unpaid: '<a href="success-checkout.html" class="tf-btn">' + ico('i-lock') + ' Bayar sekarang</a><button type="button" class="tf-od__btn tf-od__btn--danger" data-od-cancel>' + ico('i-ban') + ' Batalkan pesanan</button>',
 			process: '<a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
-			ship: '<a href="' + trackHref() + '" class="tf-btn">' + ico(LV ? 'i-motorbike' : 'i-map-pin') + (LV ? ' Lacak live' : ' Lacak pesanan') + '</a><a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
+			/* dikirim: tanpa tombol Lacak di sini (dihapus 7 Des, Rendi) — lacak sudah ada di banner & section #od-track */
+			ship: '<a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
 			done: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a><a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
 			expired: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>',
 			cancelled: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>'
