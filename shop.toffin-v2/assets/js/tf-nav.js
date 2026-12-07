@@ -277,7 +277,7 @@ document.addEventListener('mouseover', function (e) {
 	var authQ = /[?&]auth=(out|in)\b/.exec(location.search);
 	if (authQ) authSet(authQ[1] === 'in');
 	else if (/[?&]keluar=1/.test(location.search)) authSet(false);
-	else if (/(my-account|detail-pembelian|tracking-order)\.html$/.test(location.pathname)) authSet(true);
+	else if (/(my-account|detail-pembelian)\.html$/.test(location.pathname)) authSet(true);
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-tf-login]');
 		if (!b) return;

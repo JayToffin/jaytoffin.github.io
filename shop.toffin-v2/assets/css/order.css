@@ -168,7 +168,7 @@
 .tf-odl__fit:hover { color: var(--tf-orange-dark); }
 .tf-odl__fit .tf-i { width: 19px; height: 19px; }
 .tf-odl .leaflet-tile-pane { filter: saturate(.3) brightness(1.05) contrast(.95); }   /* peta pucat seperti tracking-order */
-.tf-odl .leaflet-control-attribution { font-size: 10px; }
+.tf-odl .leaflet-control-attribution { font-size: 11px; }
 .tf-odl .leaflet-bottom.leaflet-right { right: 56px; }   /* atribusi tidak tertutup tombol seluruh rute */
 .tf-odl-pin { background: none; border: 0; }
 .tf-odl-pin span { display: grid; place-items: center; width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%; color: #fff; box-shadow: 0 5px 14px rgba(0, 0, 0, .25); }
@@ -293,4 +293,43 @@
 	.tf-odt--live .tf-odl__ibtn { flex: 1 1 0; width: auto; padding: 0 14px; }   /* tanpa tombol "Lacak lengkap": Telepon & Chat berbagi lebar, berlabel */
 	.tf-odt--live .tf-odl__ibtn span { display: inline; }
 	.tf-odt__h { padding: 12px 14px 0; }
+}
+
+/* ---------- keadaan lacak live: cari / jemput / tiba (7 Des 2026, dipindah dari track.css) ---------- */
+.tf-odl__sub { margin: -8px 0 0; color: var(--tf-muted); font-size: 13px; line-height: 1.45; }
+.tf-odl__eta em { display: block; color: var(--tf-muted); font-size: 12px; font-style: normal; font-weight: 600; }
+.tf-odl__left.is-done, .tf-odl__left.is-wait { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tf-odl__left.is-done .tf-i { width: 26px; height: 26px; color: var(--tf-green); }
+.tf-odl__spin { width: 22px; height: 22px; border: 3px solid #fde3c4; border-top-color: var(--tf-orange); border-radius: 50%; animation: tf-odl-spin .9s linear infinite; }
+@keyframes tf-odl-spin { to { transform: rotate(360deg); } }
+.tf-odl--cari .tf-odl__live { color: var(--tf-orange-dark); }
+.tf-odl--cari .tf-odl__live i, .tf-odl--cari .tf-odl__live i::after { background: var(--tf-orange); }
+.tf-odl--cari .tf-odl__bar i { background: linear-gradient(90deg, var(--tf-orange), #fdba74); }
+.tf-odl__search { display: flex; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px dashed var(--tf-line); }
+.tf-odl__search strong { color: var(--tf-ink); font-size: 14px; font-weight: 900; }
+.tf-odl__search p { margin: 2px 0 0; color: var(--tf-muted); font-size: 13px; line-height: 1.45; }
+.tf-odl__radar { position: relative; display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--tf-green-soft); color: var(--tf-green); }
+.tf-odl__radar .tf-i { width: 22px; height: 22px; }
+.tf-odl__radar::before, .tf-odl__radar::after { content: ""; position: absolute; inset: 0; border: 2px solid rgba(22, 163, 74, .45); border-radius: 50%; animation: tf-odl-radar 2s ease-out infinite; }
+.tf-odl__radar::after { animation-delay: 1s; }
+@keyframes tf-odl-radar { from { transform: scale(1); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.tf-odl__proof { padding: 0 18px 16px; border-bottom: 1px solid var(--tf-line); }
+.tf-odl__proof .tf-odt__h { padding: 14px 0 10px; }
+.tf-odl__proof img { display: block; width: 100%; max-width: 420px; aspect-ratio: 16 / 10; border-radius: var(--tf-r-md); object-fit: cover; background: var(--tf-bg-3); }
+.tf-odl__proof dl { max-width: 420px; margin: 10px 0 0; }
+.tf-odl__proof dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px dashed var(--tf-line); font-size: 13px; }
+.tf-odl__proof dt { color: var(--tf-muted); font-weight: 700; }
+.tf-odl__proof dd { margin: 0; color: var(--tf-ink); font-weight: 800; text-align: right; }
+.tf-odl__proof dd span { color: var(--tf-muted); font-weight: 600; }
+.tf-odl__claim { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; padding: 12px 14px; border: 1px solid #fde68a; border-radius: var(--tf-r-md); background: var(--tf-amber-soft); }
+.tf-odl__claim > .tf-i { flex: none; width: 20px; height: 20px; color: var(--tf-amber); }
+.tf-odl__claim p { flex: 1 1 220px; margin: 0; color: #92400e; font-size: 13px; line-height: 1.5; }
+.tf-odl__claim p b { color: #78350f; }
+.tf-odl__claim.is-sent { border-color: var(--tf-line); background: var(--tf-bg-2); }
+.tf-odl__claim.is-sent > .tf-i { color: var(--tf-muted); }
+.tf-odl__claim.is-sent p, .tf-odl__claim.is-sent p b { color: var(--tf-body); }
+@media (max-width: 575.98px) {
+	.tf-odl__proof { padding: 0 14px 14px; }
+	.tf-odl__proof .tf-odt__h { padding-top: 12px; }
+	.tf-odl__claim .tf-btn { flex: 1 1 100%; justify-content: center; }
 }

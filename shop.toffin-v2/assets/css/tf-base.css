@@ -190,7 +190,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
 /* Teks terkecil dinaikkan ke 11px di ponsel (label countdown, label bar kirim, tag diskon/bonus, stub voucher). */
 @media (max-width: 575.98px) {
 	/* awalan html: agar menang dari aturan di CSS halaman yang dimuat setelah tf-base.css */
-	html :is(.tf-home, .tf-fsp) .tf-flash .fs-lbl, html .tf-vc__stub span, html .tf-trk .leaflet-control-attribution { font-size: 11px; }
+	html :is(.tf-home, .tf-fsp) .tf-flash .fs-lbl, html .tf-vc__stub span { font-size: 11px; }
 	html .tf-deliverbar__lbl, html .tf-coi__tag, html .tf-coi__unit .tf-coi__off, html .tf-ship__destt > small, html .tf-fs-cd b, html .tf-pk__var { font-size: 11px; }
 }
 

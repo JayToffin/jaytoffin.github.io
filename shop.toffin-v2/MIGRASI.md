@@ -1360,8 +1360,13 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
       semua tombol/tautan Lacak menggulir ke `#od-track` dan membukanya. "Lihat N riwayat lainnya" kini memakai kelas
       `is-all` (dulu `is-open`, bentrok dengan buka/tutup section).
     - `my-account.html`: dua tautan "Lacak live" → `detail-pembelian.html?so=…#od-track`.
-    - `tracking-order.html`, `tf-track.js`, `track.css` **belum dihapus** tetapi tidak lagi ditautkan dari mana pun.
-      Yang ada di sana dan belum dibawa: keadaan `?st=cari|jemput|tiba` (mencari driver, bukti serah terima berfoto).
+    - **`tracking-order.html`, `tf-track.js`, `track.css` dihapus.** Empat keadaan kurir instan pindah ke
+      `tf-order.js` dan dipilih lewat `?st=`: `cari` (mencari driver, rute abu-abu tanpa penanda driver), `jemput`
+      (driver menuju titik ambil, rute `o.live.approach`), `antar` (bawaan), `tiba` (bukti serah terima berfoto + kartu
+      masa klaim 1x24 jam yang membuka dialog klaim). Riwayat, banner, dan keterangan kepala section ikut keadaan.
+    - **Template bawaan**: `detail-pembelian.html` tanpa `?so=` kini menampilkan pesanan contoh yang sedang dikirim
+      kurir instan (SO/2026/10/0426), supaya section Lacak Pengiriman langsung terlihat. Nomor tak dikenal tetap
+      jatuh ke contoh "Diproses". Banner "Pesanan Sedang Diproses" dihapus (duplikat progres status).
 
 ## Bobot aset lokal `index.html`
 
