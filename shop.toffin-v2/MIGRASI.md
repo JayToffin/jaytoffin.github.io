@@ -1331,6 +1331,23 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     `data-sum-voucher`, preset slider `vouchers`), kunci data JSON/JS (`"voucher": {...}`, `f.voucher`) — supaya mapping Odoo
     dan skrip tetap jalan. Homepage: link "Daftar" di kartu tamu Produk Favorit & Toffin Rewards jadi tombol pil bergaris
     oranye (`.tf-favguest__reg`, `.tf-rguest__reg` di home-modern.css), di ponsel bertumpuk di bawah Masuk selebar tombolnya.
+82. **Buang Google Maps lama + audit mobile ulang** (2026-12-07, Rendi).
+    - Tag `maps.googleapis.com` (berisi API key) dan `js/google-map.js` dihapus dari 15 halaman lama; berkasnya dibuang.
+      Tidak ada halaman yang punya `#map`, jadi skrip itu hanya melempar error. Peta pinpoint tetap `tf-map.js` (tanpa key).
+    - Audit: 25 halaman v2 dirender 390×844 dan 320×640 (Chrome headless, emulasi sentuh): nol error JS, nol scroll
+      horizontal. Tampilan 390 rapi; perbaikan semuanya untuk ponsel sempit (<360px) kecuali disebut lain:
+      (a) `tracking-order`: "Yamaha NMAX · Hitam" menembus tepi kartu driver → boleh turun baris (`track.css`);
+      (b) harga ratusan juta di kartu dua kolom patah jadi "Rp" / "230.000.000" → `.fs-price-new` nowrap, 14px (13px
+      di kartu compact) (`tf-products.css`); (c) bar sticky keranjang: "Lanjut ke Pembayaran (n)" patah dua baris →
+      satu baris 12,5px, total 14px (`cart.css`); (d) kartu bundling beranda: "Mulai dari" + pil hemat tidak lagi
+      memecah kata (`home-modern.css`); (e) kartu paket: "Lihat semua produk" satu baris (`product-bundle.css`);
+      (f) semua ponsel: label stub kupon ("POTONGAN", "CASHBACK") menempel kedua tepi → letter-spacing .02em, padding 6px
+      (`voucher.css`); (g) semua ukuran: keterangan asuransi checkout 10,4px → 11px (`checkout.css`); (h) semua ponsel:
+      ikon WhatsApp di halaman sukses terlempar ke tepi kiri saat teks patah → ikon inline (`success.css`);
+      (i) form profil `my-account`: `autocomplete` name/tel/email + `inputmode=tel`.
+    - Belum: panah slider produk menimpa nama produk di layar sentuh; tanggal contoh flash sale (`flashsale.html`
+      `data-end` 15 Okt 2026) sudah lewat sehingga hitung mundur 00:00:00; tombol jumlah/hapus keranjang 32px;
+      atribut width/height gambar kartu (CLS); `tracking-order` masih memakai tile Esri.
 
 ## Bobot aset lokal `index.html`
 

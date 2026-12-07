@@ -175,7 +175,7 @@
 	.tf-trk__eta strong { font-size: 20px; }
 	.tf-trk__dhead { flex-wrap: wrap; }
 	.tf-trk__veh { display: flex; align-items: center; gap: 8px; flex: 1 1 100%; padding-left: 64px; text-align: left; }
-	.tf-trk__veh small { margin: 0; }
+	.tf-trk__veh small { margin: 0; min-width: 0; white-space: normal; }   /* 320px: "Yamaha NMAX · Hitam" dulu menembus tepi kartu */
 }
 
 /* masa klaim setelah tiba (langkah 47) */

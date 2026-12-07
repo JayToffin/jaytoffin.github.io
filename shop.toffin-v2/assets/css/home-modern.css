@@ -871,3 +871,9 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 @media (max-width: 575.98px) {
 	.tf-home [data-tf-reco-grid] > .tf-product:nth-child(n+7) { display: none; }
 }
+
+/* Ponsel sempit (<360px): baris "Mulai dari" + pil hemat di kartu bundling tidak lagi memecah kata. */
+@media (max-width: 359.98px) {
+	.tf-bcard__label { flex-wrap: wrap; row-gap: 3px; }
+	.tf-bcard__label > span { white-space: nowrap; }
+}

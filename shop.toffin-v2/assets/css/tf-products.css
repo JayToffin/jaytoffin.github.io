@@ -433,3 +433,11 @@
 	.fs-btn { min-height: 40px; }
 }
 .tf-pg__dots:empty { display: none; }   /* galeri belum dibuat (menunggu kartu mendekati layar): jangan tampilkan kapsul dot kosong */
+
+/* Ponsel sempit (<360px, mis. iPhone SE 1 / Android 320): harga ratusan juta di kartu dua kolom
+   dulu patah jadi "Rp" / "230.000.000". Satu baris, sedikit lebih kecil. */
+.fs-price-new { white-space: nowrap; }
+@media (max-width: 359.98px) {
+	.fs-price-new { font-size: 14px; letter-spacing: -.02em; }
+	.tf-cards--compact .fs-price-new { font-size: 13px; }
+}

@@ -293,3 +293,8 @@
 	box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18);
 	outline: none;
 }
+
+/* Ponsel sempit (<360px): "Lihat semua produk" satu baris. */
+@media (max-width: 359.98px) {
+	.tf-pk__isi summary { font-size: 11.5px; white-space: nowrap; }
+}

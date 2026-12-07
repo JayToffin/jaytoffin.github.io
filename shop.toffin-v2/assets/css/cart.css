@@ -252,3 +252,10 @@
 
 /* audit mobile 2026-11-03: tombol chat naik di atas bar sticky keranjang (63px + bottom nav 65px) */
 /* (aturan pengangkat tombol chat dihapus 2026-12-02: chat sudah disembunyikan di <1200 oleh tf-layout.css) */
+
+/* Ponsel sempit (<360px): "Lanjut ke Pembayaran (n)" dulu patah dua baris di bar sticky. */
+@media (max-width: 359.98px) {
+	.tf-cart__sticky { gap: 8px; padding: 10px; }
+	.tf-cart__sticky-total strong { font-size: 14px; }
+	.tf-cart__sticky .tf-btn { padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
+}

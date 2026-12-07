@@ -54,7 +54,8 @@
 	.tf-vp__h { font-size: 16px; }
 	.tf-vp__grid { grid-template-columns: 1fr; gap: 10px; }
 	.tf-vc { min-height: 116px; }
-	.tf-vc__stub { width: 84px; }
+	.tf-vc__stub { width: 84px; padding: 0 6px; }
+	.tf-vc__stub span { letter-spacing: .02em; }   /* 11px di ponsel: "POTONGAN" dulu menempel kedua tepi stub */
 	.tf-vc__stub strong { font-size: 20px; }
 	.tf-vc__body { padding: 12px 12px 10px 14px; }
 	.tf-vc__title { font-size: 14px; }
