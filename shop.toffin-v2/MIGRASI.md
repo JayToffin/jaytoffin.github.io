@@ -1345,9 +1345,14 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
       (`voucher.css`); (g) semua ukuran: keterangan asuransi checkout 10,4px → 11px (`checkout.css`); (h) semua ponsel:
       ikon WhatsApp di halaman sukses terlempar ke tepi kiri saat teks patah → ikon inline (`success.css`);
       (i) form profil `my-account`: `autocomplete` name/tel/email + `inputmode=tel`.
-    - Belum: panah slider produk menimpa nama produk di layar sentuh; tanggal contoh flash sale (`flashsale.html`
-      `data-end` 15 Okt 2026) sudah lewat sehingga hitung mundur 00:00:00; tombol jumlah/hapus keranjang 32px;
-      atribut width/height gambar kartu (CLS); `tracking-order` masih memakai tile Esri.
+    - Putaran kedua (hari yang sama): (j) panah slider produk disembunyikan di layar sentuh (`hover: none` +
+      `pointer: coarse`), dulu menimpa nama produk di kartu kedua; (k) `tf-flash.js` `demoTime()`: tanggal contoh yang
+      sudah lewat diganti hari ini 23.59.59 / lusa 10.00, supaya `flashsale.html` tidak selamanya 00:00:00;
+      (l) keranjang: area ketuk tombol jumlah & hapus diperluas lewat `::before`; (m) sheet Promo/Kategori: label kartu
+      diberi padding kanan; (n) `__m.html` (berkas uji lama) dihapus. Sheet & dialog diperiksa di 390px: Kategori,
+      Promo, Akun, pencarian, pilih alamat, filter, pengiriman, alamat tujuan, kupon, NPWP, hapus barang, batalkan
+      pesanan, klaim, tab Akun saya. Tidak ada yang terpotong atau meluap.
+    - Belum: atribut width/height gambar kartu (CLS); peta lacak di detail pembelian masih memakai tile Esri.
 83. **Lacak pesanan menyatu di detail pembelian** (2026-12-07, usul Rendi). `detail-pembelian.html` kini memuat
     pelacakan lengkap, jadi pembeli tidak pindah halaman:
     - Section **Lacak Pengiriman** (`#od-track`) di bawah kartu pengiriman, hanya saat status Dikirim. Kurir instan

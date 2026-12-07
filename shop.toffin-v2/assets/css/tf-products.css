@@ -441,3 +441,9 @@
 	.fs-price-new { font-size: 14px; letter-spacing: -.02em; }
 	.tf-cards--compact .fs-price-new { font-size: 13px; }
 }
+
+/* Layar sentuh: slider produk digeser dengan jari; panah 40px dulu menimpa nama produk di kartu kedua
+   (beranda, detail produk). Sama dengan hero beranda yang panahnya sudah disembunyikan di ponsel. */
+@media (hover: none) and (pointer: coarse) {
+	.tf-carousel .swiper-button-next, .tf-carousel .swiper-button-prev { display: none !important; }
+}

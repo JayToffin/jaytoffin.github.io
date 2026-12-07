@@ -548,7 +548,7 @@
 .tf-mnav__card { display: flex; align-items: center; gap: 12px; border-radius: var(--tf-r-md); background: #f3f3f0; }
 .tf-mnav__card-img { flex: 0 0 64px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
 .tf-mnav__card-img img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--tf-r-md) 0 0 var(--tf-r-md); }
-.tf-mnav__card-label { color: #343434; font-size: 14px; font-weight: 700; line-height: 1.35; }
+.tf-mnav__card-label { min-width: 0; padding-right: 10px; color: #343434; font-size: 14px; font-weight: 700; line-height: 1.35; }   /* padding kanan: "Toffin for Cafe" dulu menempel tepi kartu */
 
 /* daftar akun */
 .tf-mnav__acc { margin-top: 10px; }

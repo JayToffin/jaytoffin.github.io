@@ -19,8 +19,16 @@
 	function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
 	/* ---------- hitung mundur: satu interval untuk semua .fs-countdown[data-end|data-start] ---------- */
+	/* Contoh: tanggal di markup statis, jadi begitu lewat halaman tampil "berakhir" (00:00:00) selamanya.
+	   Bila waktunya sudah lewat: sesi berjalan dianggap berakhir hari ini 23.59.59, sesi berikutnya mulai lusa 10.00
+	   (sama dengan tf-app.js di beranda). Produksi: jadwal sesi dari Odoo, fungsi ini cukup mengembalikan nilai atribut. */
+	function demoTime(el) {
+		var isEnd = el.hasAttribute('data-end'), t = new Date(el.getAttribute('data-end') || el.getAttribute('data-start')).getTime(), n = new Date();
+		if (isNaN(t) || t > Date.now()) return t;
+		return isEnd ? new Date(n.getFullYear(), n.getMonth(), n.getDate(), 23, 59, 59).getTime() : new Date(n.getFullYear(), n.getMonth(), n.getDate() + 2, 10, 0, 0).getTime();
+	}
 	var cds = [].slice.call(document.querySelectorAll('.fs-countdown[data-end], .fs-countdown[data-start]')).map(function (el) {
-		return { el: el, at: new Date(el.getAttribute('data-end') || el.getAttribute('data-start')).getTime(), isEnd: el.hasAttribute('data-end'),
+		return { el: el, at: demoTime(el), isEnd: el.hasAttribute('data-end'),
 			d: el.querySelector('[data-fs-d]'), h: el.querySelector('[data-fs-h]'), m: el.querySelector('[data-fs-m]'), s: el.querySelector('[data-fs-s]'),
 			panel: (function (b) { return b ? document.getElementById(b.getAttribute('data-fs-banner')) : el.closest('[data-fs-panel]'); }(el.closest('[data-fs-banner]'))), ended: false };   /* banner di luar panel: cari panel lewat data-fs-banner */
 	}).filter(function (c) { return !isNaN(c.at); });

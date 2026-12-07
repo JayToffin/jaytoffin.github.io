@@ -259,3 +259,14 @@
 	.tf-cart__sticky-total strong { font-size: 14px; }
 	.tf-cart__sticky .tf-btn { padding: 0 12px; font-size: 12.5px; white-space: nowrap; }
 }
+
+/* Area ketuk (ponsel): tombol jumlah 32x34 dan ikon hapus 32x32 diperluas lewat ::before tanpa mengubah tampilan.
+   Tombol jumlah hanya ke atas-bawah (kiri-kanannya berimpit dengan isian jumlah). */
+@media (max-width: 575.98px) {
+	.tf-qty { overflow: visible; }
+	.tf-qty button, .tf-ibtn { position: relative; }
+	.tf-qty button:first-child { border-radius: var(--tf-r-md) 0 0 var(--tf-r-md); }
+	.tf-qty button:last-child { border-radius: 0 var(--tf-r-md) var(--tf-r-md) 0; }
+	.tf-qty button::before { content: ""; position: absolute; inset: -6px 0; }
+	.tf-ibtn::before { content: ""; position: absolute; inset: -6px; }
+}
