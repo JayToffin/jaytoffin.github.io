@@ -237,9 +237,9 @@
 				esc(o.courier.name) + ' · ' + (LV && lst === 'tiba' ? 'diterima ' + esc(LV.arrived_t) : esc(o.courier.eta)) + '. ' + (LV ? 'Booking' : 'Resi') + ' <b>' + esc(o.resi) + '</b>',
 				'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm">' + ico('i-map-pin') + (LV && lst !== 'tiba' ? ' Lacak live' : ' Lacak') + '</a>'],
 			expired: ['mute', 'i-ban', 'Pesanan Dibatalkan', 'Pembayaran melewati batas waktu (' + o.deadline_t + '), pesanan dibatalkan otomatis. Tidak ada dana yang ditagih.',
-				'<a href="cart.html" class="tf-btn tf-btn--sm">' + ico('i-shopping-cart') + ' Beli lagi</a>'],
+				'<a href="cart.html" class="tf-btn tf-btn--sm">Beli lagi</a>'],
 			cancelled: ['mute', 'i-ban', 'Pesanan Dibatalkan oleh Anda', 'Dibatalkan ' + esc((o.cancel || {}).at || '') + ' · alasan: ' + esc((o.cancel || {}).reason || '') + '. Tagihan ' + esc(o.pay.method) + ' tidak perlu dibayar; bila sudah terlanjur bayar, dana dikembalikan 3–7 hari kerja.',
-				'<a href="cart.html" class="tf-btn tf-btn--sm">' + ico('i-shopping-cart') + ' Beli lagi</a>']
+				'<a href="cart.html" class="tf-btn tf-btn--sm">Beli lagi</a>']
 		}[st];
 		if (!b) return claimCard();   /* diproses: tanpa banner; selesai: tanpa banner status, tetapi ada kartu masa klaim */
 		return '<div class="tf-od__banner tf-od__banner--' + b[0] + '"><span class="tf-od__bico">' + ico(b[1]) + '</span><div class="tf-od__bt"><strong>' + b[2] + '</strong><p>' + b[3] + '</p></div>' + (b[4] ? '<div class="tf-od__bact">' + b[4] + '</div>' : '') + '</div>';
@@ -352,9 +352,9 @@
 			process: '<a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
 			/* dikirim: tanpa tombol Lacak di sini (dihapus 7 Des, Rendi) — lacak sudah ada di banner & section #od-track */
 			ship: '<a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
-			done: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a><a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
-			expired: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>',
-			cancelled: '<a href="cart.html" class="tf-btn">' + ico('i-shopping-cart') + ' Beli lagi</a>'
+			done: '<a href="cart.html" class="tf-btn">Beli lagi</a><a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',
+			expired: '<a href="cart.html" class="tf-btn">Beli lagi</a>',
+			cancelled: '<a href="cart.html" class="tf-btn">Beli lagi</a>'
 		}[st];
 		return '<div class="tf-co__card tf-sum"><h2 class="tf-sum__title">Rincian Pembayaran</h2>' +
 			'<div class="tf-od__pm"><img src="images/payment/' + o.pay.logo + '.svg" alt=""><span><strong>' + esc(o.pay.method) + '</strong><small>' + (paid ? 'Dibayar ' + o.pay.paid : (st === 'unpaid' ? 'Bayar sebelum ' : st === 'cancelled' ? 'Dibatalkan, batas bayar ' : 'Batas bayar ') + o.deadline_t.replace(' 2026', '').replace(' WIB', '')) + '</small></span></div>' +
