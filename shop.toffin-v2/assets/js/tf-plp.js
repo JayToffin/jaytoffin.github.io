@@ -305,9 +305,15 @@
 	}
 	function renderActive() {
 		var tags = [];
+		/* Filter yang sudah menjadi judul halaman tidak diulang sebagai chip dan tidak dihitung di bubble (Rendi 7 Des):
+		   datang dari menu Kategori → judul "Coffee Machine", dulu masih muncul chip "Coffee Machine" + bubble 1.
+		   Berlaku untuk satu kategori/sub-kategori (judul dari renderContext) dan satu brand dari halaman Brand
+		   (judul "Produk <brand>"). Chip muncul lagi begitu ada filter lain; kembali ke semua produk lewat breadcrumb. */
+		var inTitle = !state.q && state.cats.length === 1;
+		var brandTitle = !state.q && !state.cats.length && state.brands.length === 1 && titleEl && titleEl.textContent === 'Produk ' + state.brands[0];
 		if (state.q) tags.push(['q', '"' + state.q + '"']);
-		state.cats.forEach(function (c) { tags.push(['cat', c.s ? c.s : c.p, c.p + '|' + (c.s || '')]); });
-		state.brands.forEach(function (b) { tags.push(['brand', b]); });
+		if (!inTitle) state.cats.forEach(function (c) { tags.push(['cat', c.s ? c.s : c.p, c.p + '|' + (c.s || '')]); });
+		if (!brandTitle) state.brands.forEach(function (b) { tags.push(['brand', b]); });
 		if (state.min || state.max) tags.push(['price', (state.min ? rupiah(state.min) : 'Rp0') + ' – ' + (state.max ? rupiah(state.max) : '∞')]);
 		activeEl.innerHTML = tags.map(function (t) {
 			return '<button type="button" class="tf-plp__tag" data-tag-type="' + t[0] + '" data-tag-val="' + (t[2] || t[1]).replace(/"/g, '&quot;') + '">' + t[1] + '<svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button>';
