@@ -1348,6 +1348,20 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     - Belum: panah slider produk menimpa nama produk di layar sentuh; tanggal contoh flash sale (`flashsale.html`
       `data-end` 15 Okt 2026) sudah lewat sehingga hitung mundur 00:00:00; tombol jumlah/hapus keranjang 32px;
       atribut width/height gambar kartu (CLS); `tracking-order` masih memakai tile Esri.
+83. **Lacak pesanan menyatu di detail pembelian** (2026-12-07, usul Rendi). `detail-pembelian.html` kini memuat
+    pelacakan lengkap, jadi pembeli tidak pindah halaman:
+    - Section **Lacak Pengiriman** (`#od-track`) di bawah kartu pengiriman, hanya saat status Dikirim. Kurir instan
+      (`o.live`): peta live, perkiraan tiba, progres, driver + Telepon/Chat, lalu riwayat (`o.live.steps`, disalin dari
+      data tracking-order). Kurir reguler (`o.track`): riwayat resi seperti sebelumnya.
+    - Section itu dan **Produk Dipesan** bisa diciutkan/dibuka (`.tf-odx`, fungsi `fold()` di `tf-order.js`): klik kepala
+      kartu, panah membawa `aria-expanded`. Keduanya terbuka saat halaman dimuat; subtotal produk tetap terlihat saat
+      diciutkan. Peta Leaflet dibuat saat section pertama terlihat dan di-`invalidateSize` saat dibuka lagi.
+    - Kartu live besar di atas halaman diganti banner status biasa ("Pesanan Menuju Alamat Anda" + tombol Lacak live);
+      semua tombol/tautan Lacak menggulir ke `#od-track` dan membukanya. "Lihat N riwayat lainnya" kini memakai kelas
+      `is-all` (dulu `is-open`, bentrok dengan buka/tutup section).
+    - `my-account.html`: dua tautan "Lacak live" → `detail-pembelian.html?so=…#od-track`.
+    - `tracking-order.html`, `tf-track.js`, `track.css` **belum dihapus** tetapi tidak lagi ditautkan dari mana pun.
+      Yang ada di sana dan belum dibawa: keadaan `?st=cari|jemput|tiba` (mencari driver, bukti serah terima berfoto).
 
 ## Bobot aset lokal `index.html`
 

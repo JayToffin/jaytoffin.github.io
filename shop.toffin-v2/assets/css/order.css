@@ -154,7 +154,7 @@
 .tf-od__bact .tf-btn--sm { white-space: nowrap; }
 
 /* ---------- lacak live: kurir instan (langkah 76) ---------- */
-.tf-odl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); margin-bottom: 14px; padding: 0; overflow: hidden; }
+.tf-odl { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }   /* sejak 7 Des: isi section #od-track, bukan kartu sendiri */
 .tf-odl__mapwrap { position: relative; min-height: 320px; background: var(--tf-bg-3); }
 .tf-odl__map { position: absolute; inset: 0; z-index: 0; }
 .tf-odl__map.is-off { background: repeating-linear-gradient(45deg, var(--tf-bg-3) 0 14px, #e6e9ed 14px 28px); }
@@ -222,8 +222,8 @@
 .tf-odt__list li { position: relative; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 12px; padding-bottom: 16px; }
 .tf-odt__list li:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 16px; bottom: 0; width: 2px; border-radius: 2px; background: var(--tf-line); }
 .tf-odt__list li.is-more { display: none; }
-.tf-odt.is-open .tf-odt__list li.is-more { display: grid; }
-.tf-odt:not(.is-open) .tf-odt__list li:nth-child(3)::after { display: none; }
+.tf-odt.is-all .tf-odt__list li.is-more { display: grid; }
+.tf-odt:not(.is-all) .tf-odt__list li:nth-child(3)::after { display: none; }
 .tf-odt__dot { width: 14px; height: 14px; margin-top: 3px; border: 3px solid #fff; border-radius: 50%; background: #cbd0d8; box-shadow: 0 0 0 1px var(--tf-line); }
 .tf-odt__list li.is-on .tf-odt__dot { background: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-odt__list strong { display: block; color: var(--tf-body); font-size: 14px; font-weight: 800; line-height: 1.35; }
@@ -233,7 +233,7 @@
 .tf-odt__list li.is-on time { color: var(--tf-orange-dark); }
 .tf-odt__more { display: inline-flex; align-items: center; gap: 6px; margin: 0 18px 4px 44px; padding: 4px 0; border: 0; background: none; color: var(--tf-orange-dark); font-size: 13px; font-weight: 800; }
 .tf-odt__more .tf-i { width: 15px; height: 15px; transition: transform .2s ease; }
-.tf-odt.is-open .tf-odt__more .tf-i { transform: rotate(180deg); }
+.tf-odt.is-all .tf-odt__more .tf-i { transform: rotate(180deg); }
 .tf-odt__src { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; padding: 10px 18px; border-top: 1px solid var(--tf-line); color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-odt__src .tf-i { width: 14px; height: 14px; }
 
@@ -255,4 +255,42 @@
 	.tf-odt__list li > div { grid-column: 2; }
 	.tf-odt__more { margin-left: 40px; }
 	.tf-odt__src { padding: 10px 14px; }
+}
+
+/* ---------- section yang bisa diciutkan: Lacak Pengiriman & Produk Dipesan (7 Des 2026) ----------
+   Kepala kartu jadi pemicu; isi disembunyikan dengan display:none (peta Leaflet di-invalidate saat dibuka lagi).
+   Footer (subtotal produk) tetap terlihat saat diciutkan, supaya ringkasannya tidak hilang. */
+.tf-odx__head { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+.tf-odx:not(.is-open) > .tf-odx__head { border-bottom-color: transparent; }
+.tf-odx:not(.is-open) > .tf-odx__body { display: none; }
+.tf-odx__btn { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: -6px -8px -6px auto; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--tf-muted); }
+.tf-odx__btn::before { content: ""; position: absolute; inset: -6px; }   /* area ketuk 44px */
+.tf-odx__head:hover .tf-odx__btn { background: var(--tf-bg-2); color: var(--tf-ink); }
+.tf-odx__btn .tf-i { width: 18px; height: 18px; transition: transform .2s ease; }
+.tf-odx.is-open > .tf-odx__head .tf-odx__btn .tf-i { transform: rotate(180deg); }
+.tf-odx__head small { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.tf-odx__live { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 900; letter-spacing: .04em; }
+.tf-odx__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tf-green); animation: tf-odl-ping 1.6s ease-out infinite alternate; }
+.tf-odx > .tf-ship__foot { border-radius: 0 0 var(--tf-r-md) var(--tf-r-md); }
+.tf-odx:not(.is-open) > .tf-ship__foot { border-top-color: var(--tf-line); }
+/* lacak live di dalam section: peta di atas, panel di bawah (kolom utama lebih sempit daripada banner lama) */
+.tf-odt--live .tf-odl { grid-template-columns: 1fr; border-bottom: 1px solid var(--tf-line); }
+.tf-odt--live .tf-odl__mapwrap { min-height: 280px; }
+.tf-odl__safe { display: flex; align-items: center; gap: 7px; margin: -2px 0 0; color: var(--tf-muted); font-size: 12px; font-weight: 600; }
+.tf-odl__safe .tf-i { flex: none; width: 15px; height: 15px; color: var(--tf-green); }
+.tf-odt__h { display: flex; align-items: center; gap: 8px; margin: 0; padding: 14px 18px 0; color: var(--tf-ink); font-size: 13px; font-weight: 800; }
+.tf-odt__h .tf-i { width: 16px; height: 16px; color: var(--tf-orange-dark); }
+@media (min-width: 768px) {
+	.tf-odt--live .tf-odl__acts { justify-content: flex-start; }
+}
+@media (max-width: 575.98px) {
+	/* kepala: judul satu baris, keterangan turun ke baris kedua, panah di kanan setinggi keduanya */
+	.tf-odx__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; }
+	.tf-odx__head h2 { white-space: nowrap; }
+	.tf-odx__head small { grid-column: 1; grid-row: 2; flex-wrap: wrap; }
+	.tf-odx__btn { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0 -6px 0 0; }
+	.tf-odt--live .tf-odl__mapwrap { min-height: 240px; }
+	.tf-odt--live .tf-odl__ibtn { flex: 1 1 0; width: auto; padding: 0 14px; }   /* tanpa tombol "Lacak lengkap": Telepon & Chat berbagi lebar, berlabel */
+	.tf-odt--live .tf-odl__ibtn span { display: inline; }
+	.tf-odt__h { padding: 12px 14px 0; }
 }

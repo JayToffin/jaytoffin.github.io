@@ -9,9 +9,11 @@
    resi, catatan), produk (flash sale, isi paket, bonus, diskon),
    rincian pembayaran (pola checkout), faktur pajak, aksi (bayar, lacak, invoice,
    beli lagi). Tanpa jQuery. Tanpa rating produk (fitur rating sudah tidak ada).
-   Dikirim kurir instan (o.live, mis. GoSend): kartu "Lacak live" menggantikan banner —
-   peta mini (Leaflet seperti tf-track.js), perkiraan tiba, progres, driver, tautan lacak lengkap.
-   Dikirim kurir reguler (o.track, mis. JNE): kartu riwayat resi #od-track.
+   Lacak pengiriman menyatu di halaman ini (7 Des 2026, menggantikan tracking-order.html): section
+   #od-track di bawah kartu pengiriman, bisa diciutkan/dibuka (.tf-odx). Kurir instan (o.live, mis.
+   GoSend): peta live (Leaflet), perkiraan tiba, progres, driver, riwayat. Kurir reguler (o.track,
+   mis. JNE): riwayat resi. "Produk Dipesan" juga .tf-odx. Banner "Dikirim" + tombol Lacak
+   menggulir ke #od-track dan membukanya.
    ===================================================================== */
 (function () {
 	'use strict';
@@ -62,14 +64,14 @@
 	   lewat Odoo, diperbarui berkala; kartu hilang begitu status pesanan bukan "Dikirim". */
 	var LV = st === 'ship' ? o.live : null;
 	var sim = { p: LV ? LV.p : 0 };
-	function trackHref() { return LV ? 'tracking-order.html?so=' + encodeURIComponent(o.no) : '#od-track'; }
+	function trackHref() { return '#od-track'; }   /* lacak menyatu di halaman ini */
 	function liveMins() { return Math.max(1, Math.round((1 - sim.p) * LV.mins)); }
 	function liveKm() { return ((1 - sim.p) * LV.km).toFixed(1).replace('.', ','); }
 	function liveCard() {
 		var d = LV.driver, first = d.name.split(' ')[0];
 		var wa = 'https://wa.me/62' + d.phone.replace(/^0/, '') + '?text=' + encodeURIComponent('Halo Pak ' + first + ', saya penerima pesanan Toffin ' + o.no + '.');
 		var phases = ['Dikemas', 'Dapat driver', 'Diambil', 'Tiba'];
-		return '<section class="tf-co__card tf-odl" aria-label="Lacak pengiriman live">' +
+		return '<div class="tf-odl">' +
 			'<div class="tf-odl__mapwrap"><div class="tf-odl__map" data-odl-map><span class="tf-odl__mapload">' + ico('i-map-2') + ' Memuat peta…</span></div>' +
 				'<span class="tf-odl__live"><i></i>LIVE · diperbarui ' + esc(LV.updated) + '</span>' +
 				'<button type="button" class="tf-odl__fit" data-odl-fit aria-label="Lihat seluruh rute">' + ico('i-map-2') + '</button></div>' +
@@ -84,9 +86,9 @@
 					'<div class="tf-odl__dinfo"><strong>' + esc(d.name) + '</strong><small><span class="tf-odl__star">' + ico('i-star') + d.rating.toFixed(1) + '</span> · ' + esc(d.vehicle) + ' ' + esc(d.color) + '</small></div>' +
 					'<span class="tf-odl__plate">' + esc(d.plate) + '</span></div>' +
 				'<div class="tf-odl__acts"><a href="tel:' + esc(d.phone) + '" class="tf-odl__ibtn" aria-label="Telepon driver">' + ico('i-phone') + '<span>Telepon</span></a>' +
-					'<a href="' + wa + '" target="_blank" rel="noopener noreferrer" class="tf-odl__ibtn" aria-label="Chat driver via WhatsApp">' + ico('i-brand-whatsapp') + '<span>Chat</span></a>' +
-					'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm tf-odl__full">Lacak lengkap ' + ico('i-chevron-right') + '</a></div>' +
-			'</div></section>';
+					'<a href="' + wa + '" target="_blank" rel="noopener noreferrer" class="tf-odl__ibtn" aria-label="Chat driver via WhatsApp">' + ico('i-brand-whatsapp') + '<span>Chat</span></a></div>' +
+				'<p class="tf-odl__safe">' + ico('i-shield-check') + ' Pastikan plat nomor sesuai sebelum menerima paket.</p>' +
+			'</div></div>';
 	}
 	var lmap = null, lDriver = null, lDone = null, lLeft = null;
 	function along(path, t) {   /* titik pada polyline di fraksi t (0..1); sama dengan tf-track.js */
@@ -122,8 +124,8 @@
 	function liveOff(el) { el.classList.add('is-off'); el.innerHTML = '<span class="tf-odl__mapload">' + ico('i-map-2') + ' Peta belum bisa dimuat. Perkiraan tiba tetap diperbarui.</span>'; }
 	var liveTimer = null;
 	function liveMap() {
-		var el = $('[data-odl-map]'); if (!el || !LV) return;
-		lmap = null;
+		var el = $('[data-odl-map]'); lmap = null;
+		if (!el || !LV || !OPEN.track) { clearInterval(liveTimer); return; }
 		var go = function () { if (!el.classList.contains('is-off') && document.body.contains(el)) liveInit(el); };
 		if (window.L) go();
 		else {
@@ -144,30 +146,44 @@
 		}, 3000);
 	}
 
-	/* ---------- riwayat resi: kurir reguler (JNE dkk.) ----------
-	   Data contoh o.track (terbaru di atas). Produksi: API pelacakan ekspedisi lewat Odoo. */
-	function trackCard() {
-		if (st !== 'ship' || LV || !o.track || !o.track.length) return '';
-		var T = o.track, MAX = 3;
+	/* ---------- section yang bisa diciutkan (.tf-odx) ----------
+	   Kepala kartu = pemicu (klik di mana saja pada kepala; tombol panah membawa aria-expanded untuk
+	   pembaca layar & keyboard). Pilihan pengguna diingat selama render ulang (OPEN). */
+	var OPEN = { track: true, items: true };
+	function fold(key, attrs, icon, title, meta, body, foot) {
+		var open = OPEN[key];
+		return '<section class="tf-co__card tf-odx' + (open ? ' is-open' : '') + '" data-odx="' + key + '"' + attrs + '>' +
+			'<header class="tf-co__chead tf-odx__head" data-odx-toggle><h2>' + ico(icon) + ' ' + title + '</h2><small>' + meta + '</small>' +
+			'<button type="button" class="tf-odx__btn" aria-expanded="' + open + '" aria-controls="odx-' + key + '" aria-label="' + (open ? 'Ciutkan ' : 'Buka ') + title + '">' + ico('i-chevron-down') + '</button></header>' +
+			'<div class="tf-odx__body" id="odx-' + key + '">' + body + '</div>' + (foot || '') + '</section>';
+	}
+
+	/* ---------- lacak pengiriman: #od-track ----------
+	   Kurir instan: peta live + riwayat o.live.steps. Kurir reguler: riwayat resi o.track (terbaru di atas).
+	   Produksi: API pelacakan kurir/ekspedisi lewat Odoo. */
+	function trackSection() {
+		var T = LV ? LV.steps : o.track;
+		if (st !== 'ship' || !T || !T.length) return '';
+		var MAX = 3;
 		var li = function (t, i) {
 			return '<li class="' + (i === 0 ? 'is-on' : '') + (i >= MAX ? ' is-more' : '') + '"><span class="tf-odt__dot"></span><div><strong>' + esc(t[1]) + '</strong><p>' + esc(t[2]) + '</p></div><time>' + esc(t[0]) + '</time></li>';
 		};
-		return '<section class="tf-co__card tf-odt" id="od-track">' +
-			'<header class="tf-co__chead"><h2>' + ico('i-truck') + ' Riwayat Pengiriman</h2><small>' + esc(o.courier.name) + ' · ' + esc(o.resi) + '</small></header>' +
+		var body = (LV ? liveCard() + '<h3 class="tf-odt__h">' + ico('i-clock') + ' Riwayat Pengiriman</h3>' : '') +
 			'<ol class="tf-odt__list">' + T.map(li).join('') + '</ol>' +
 			(T.length > MAX ? '<button type="button" class="tf-odt__more" data-odt-more aria-expanded="false"><span>Lihat ' + (T.length - MAX) + ' riwayat lainnya</span> ' + ico('i-chevron-down') + '</button>' : '') +
-			'<p class="tf-odt__src">' + ico('i-clock') + ' Diperbarui dari ' + esc(o.courier.name.split(' ')[0]) + ' · ' + esc(T[0][0]) + '</p></section>';
+			'<p class="tf-odt__src">' + ico('i-clock') + ' Diperbarui dari ' + esc(o.courier.name.split(' ')[0]) + ' · ' + esc(LV ? LV.updated + ' WIB' : T[0][0]) + '</p>';
+		var meta = LV ? '<span class="tf-odx__live"><i></i>LIVE</span> Tiba ' + esc(LV.eta) + ' WIB' : esc(o.courier.name) + ' · ' + esc(o.resi);
+		return fold('track', ' id="od-track"', LV ? 'i-motorbike' : 'i-truck', 'Lacak Pengiriman', meta, body).replace('tf-odx', 'tf-odx tf-odt' + (LV ? ' tf-odt--live' : ''));
 	}
 
 	/* ---------- banner per status ---------- */
 	function banner() {
-		if (st === 'ship' && LV) return liveCard();
 		var b = {
 			unpaid: ['warn', 'i-hourglass-high', 'Selesaikan Pembayaran dalam <b class="tf-od__cd" data-od-cd>--:--:--</b>', 'Bayar sebelum ' + o.deadline_t + ' lewat ' + esc(o.pay.method) + '. Pembayaran diproses di halaman Xendit.',
 				'<a href="success-checkout.html" class="tf-btn tf-btn--sm">' + ico('i-lock') + ' Bayar sekarang</a>'],
 			process: ['info', 'i-settings-check', 'Pesanan Sedang Diproses', 'Pesanan disiapkan gudang ' + esc(o.city) + '. Nomor resi muncul setelah barang dikirim.', ''],
-			ship: ['ship', 'i-truck', 'Pesanan dalam Perjalanan', esc(o.courier.name) + ' · ' + esc(o.courier.eta) + '. Resi <b>' + esc(o.resi) + '</b>',
-				'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm">' + ico('i-map-pin') + ' Lacak</a>'],
+			ship: ['ship', LV ? 'i-motorbike' : 'i-truck', LV ? 'Pesanan Menuju Alamat Anda' : 'Pesanan dalam Perjalanan', esc(o.courier.name) + ' · ' + esc(o.courier.eta) + '. ' + (LV ? 'Booking' : 'Resi') + ' <b>' + esc(o.resi) + '</b>',
+				'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm">' + ico('i-map-pin') + (LV ? ' Lacak live' : ' Lacak') + '</a>'],
 			expired: ['mute', 'i-ban', 'Pesanan Dibatalkan', 'Pembayaran melewati batas waktu (' + o.deadline_t + '), pesanan dibatalkan otomatis. Tidak ada dana yang ditagih.',
 				'<a href="cart.html" class="tf-btn tf-btn--sm">' + ico('i-shopping-cart') + ' Beli lagi</a>'],
 			cancelled: ['mute', 'i-ban', 'Pesanan Dibatalkan oleh Anda', 'Dibatalkan ' + esc((o.cancel || {}).at || '') + ' · alasan: ' + esc((o.cancel || {}).reason || '') + '. Tagihan ' + esc(o.pay.method) + ' tidak perlu dibayar; bila sudah terlanjur bayar, dana dikembalikan 3–7 hari kerja.',
@@ -314,10 +330,10 @@
 						'<div><dt>' + ico('i-package') + (LV ? ' No. booking' : ' No. resi') + '</dt><dd>' + resi + (o.resi && st === 'ship' ? '<a href="' + trackHref() + '" class="tf-co__link">Lacak</a>' : '') + '</dd></div>' +
 						(o.note ? '<div><dt>' + ico('i-note') + ' Catatan</dt><dd>' + esc(o.note) + '</dd></div>' : '') +
 					'</dl>' +
-				'</section>' + trackCard() +
-				'<section class="tf-co__card"><header class="tf-co__chead"><h2>' + ico('i-shopping-bag') + ' Produk Dipesan</h2><small>' + sum.count + ' barang</small></header>' +
-					'<div class="tf-ship__items">' + o.items.map(item).join('') + '</div>' +
-					'<footer class="tf-ship__foot"><span>Subtotal produk</span><strong>' + rp(sum.sub) + '</strong></footer></section>' +
+				'</section>' + trackSection() +
+				fold('items', '', 'i-shopping-bag', 'Produk Dipesan', sum.count + ' barang',
+					'<div class="tf-ship__items">' + o.items.map(item).join('') + '</div>',
+					'<footer class="tf-ship__foot"><span>Subtotal produk</span><strong>' + rp(sum.sub) + '</strong></footer>') +
 			'</div><aside class="tf-co__aside">' + payment() + '</aside></div>';
 		tick(); liveMap();
 	}
@@ -332,6 +348,20 @@
 		if (s > 0) cdTimer = setTimeout(tick, 1000);
 	}
 
+	function foldSet(sec, want) {
+		if (!sec) return;
+		var key = sec.getAttribute('data-odx'), open = want === undefined ? !sec.classList.contains('is-open') : want;
+		OPEN[key] = open; sec.classList.toggle('is-open', open);
+		var b = $('.tf-odx__btn', sec); b.setAttribute('aria-expanded', open);
+		b.setAttribute('aria-label', (open ? 'Ciutkan ' : 'Buka ') + $('h2', sec).textContent.trim());
+		if (open && key === 'track' && LV) { if (lmap) { lmap.invalidateSize(); liveFit(); } else liveMap(); }   /* peta dibuat saat pertama terlihat */
+	}
+	function goTrack() {
+		var tk = $('#od-track'); if (!tk) return;
+		foldSet(tk, true);
+		tk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	}
+
 	document.addEventListener('click', function (e) {
 		var c = e.target.closest('[data-od-copy]');
 		if (c) {
@@ -339,16 +369,20 @@
 			if (navigator.clipboard) navigator.clipboard.writeText(c.getAttribute('data-od-copy')).then(done, done); else done();
 			return;
 		}
+		var hd = e.target.closest('[data-odx-toggle]');
+		if (hd && !e.target.closest('a, [data-od-copy]')) { foldSet(hd.closest('[data-odx]')); return; }
+		var lk = e.target.closest('a[href="#od-track"]');
+		if (lk) { e.preventDefault(); goTrack(); return; }
 		if (e.target.closest('[data-od-cancel]')) { openCancel(); return; }
 		if (e.target.closest('[data-odl-fit]')) { liveFit(); return; }
 		var mr = e.target.closest('[data-odt-more]');
-		if (mr) { var lst = mr.closest('.tf-odt'), op = lst.classList.toggle('is-open'); mr.setAttribute('aria-expanded', op); mr.querySelector('span').textContent = op ? 'Sembunyikan' : 'Lihat ' + $$('.is-more', lst).length + ' riwayat lainnya'; return; }
+		if (mr) { var lst = mr.closest('.tf-odt'), op = lst.classList.toggle('is-all');   /* is-open milik buka/tutup section */ mr.setAttribute('aria-expanded', op); mr.querySelector('span').textContent = op ? 'Sembunyikan' : 'Lihat ' + $$('.is-more', lst).length + ' riwayat lainnya'; return; }
 		if (e.target.closest('[data-od-claim]')) { openClaim(); return; }
 		var t = e.target.closest('[data-od-toggle]');
 		if (t) { var it = t.closest('.tf-coi'), open = it.classList.toggle('is-open'); t.setAttribute('aria-expanded', open); t.querySelector('span').textContent = open ? 'Sembunyikan isi paket' : 'Lihat isi paket'; return; }
 	});
 
 	render();
-	if (location.hash === '#od-track') { var tk = $('#od-track'); if (tk) setTimeout(function () { tk.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150); }
+	if (location.hash === '#od-track') setTimeout(goTrack, 150);   /* dari Akun saya › "Lacak live" */
 	if (forceClaim && st === 'done' && !L.claim) setTimeout(openClaim, 300);   /* dari lacak pesanan: tracking-order.html → ?klaim=1 */
 })();
