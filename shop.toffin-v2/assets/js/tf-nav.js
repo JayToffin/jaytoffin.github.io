@@ -104,8 +104,24 @@
 		}
 		doc.body.classList.add('tf-lock');
 	}
+	/* Navigasi bawah: tepat satu item aktif. Item halaman ini (kelas .is-active dari HTML) diberi aria-current="page".
+	   Saat sheet menu dibuka dari Kategori/Promo/Akun, tanda aktif pindah ke item itu; saat sheet ditutup, kembali
+	   ke item halaman (atau tidak ada, mis. di keranjang). Produksi Odoo: .is-active + aria-current dirender server. */
+	var bnItems = null, bnPage = null;
+	function bnInit() {   /* dibaca saat pertama dipakai: <nav> navigasi bawah berada setelah tag skrip ini */
+		if (bnItems) return;
+		bnItems = [].slice.call(doc.querySelectorAll('.tf-bottomnav__item')); bnPage = doc.querySelector('.tf-bottomnav__item.is-active');
+		if (bnPage) bnPage.setAttribute('aria-current', 'page');
+	}
+	if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bnInit); else bnInit();
+	function bnSet(el) { bnInit(); bnItems.forEach(function (it) { it.classList.toggle('is-active', it === el); }); }
+	doc.addEventListener('click', function (e) {
+		var it = e.target.closest('.tf-bottomnav__item[id^="btn-bottom-nav-"]');
+		if (it) { bnSet(it); it.blur(); }
+	});
 	function closeSheet() {
 		if (!sheet) return;
+		bnInit(); bnSet(bnPage);
 		sheet.classList.remove('is-open');
 		sheet.setAttribute('aria-hidden', 'true');
 		if (backdrop) {
