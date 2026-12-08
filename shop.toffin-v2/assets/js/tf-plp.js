@@ -91,6 +91,7 @@
 
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
+	var showBtn = document.querySelector('[data-tf-plp-show]');
 	function apply() {
 		var ql = state.q.toLowerCase();
 		var list = CATALOG.filter(function (p) {
@@ -108,12 +109,17 @@
 		state.list = list; state.shown = 0;
 		grid.innerHTML = '';
 		renderActive(); renderContext();
+		/* Reset di kaki sheet/laci redup selama belum ada filter yang bisa dihapus */
+		var any = !!(state.cats.length || state.brands.length || state.min || state.max);
+		document.querySelectorAll('.tf-filter__apply [data-tf-filter-reset]').forEach(function (r) { r.disabled = !any; });
 		if (!list.length) {
 			grid.innerHTML = '<div class="tf-plp__empty"><strong>Tidak ada produk yang cocok</strong>Coba longgarkan filter atau kata kunci lain.</div>';
 			status.classList.add('is-done'); statusText.textContent = ''; countEl.textContent = '0 produk';
+			if (showBtn) showBtn.textContent = 'Tidak ada produk';
 			return;
 		}
 		countEl.textContent = list.length + ' produk';
+		if (showBtn) showBtn.textContent = 'Tampilkan ' + list.length + ' produk';   /* tombol kaki sheet/drawer filter */
 		loadMore(true);
 	}
 
@@ -362,6 +368,22 @@
 	document.querySelectorAll('[data-tf-plp-close]').forEach(function (b) { b.addEventListener('click', function () { openDrawer(false); }); });
 	backdrop.addEventListener('click', function () { openDrawer(false); });
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openDrawer(false); });
+	/* ponsel: filter berupa bottom sheet; kepala sheet bisa ditarik ke bawah untuk menutup */
+	var fHead = filter.querySelector('.tf-filter__head'), phone = window.matchMedia('(max-width: 575.98px)'), dragY = null, dragD = 0;
+	fHead.addEventListener('touchstart', function (e) {
+		if (!phone.matches || e.target.closest('button')) return;
+		dragY = e.touches[0].clientY; dragD = 0; filter.style.transition = 'none';
+	}, { passive: true });
+	fHead.addEventListener('touchmove', function (e) {
+		if (dragY === null) return;
+		dragD = Math.max(0, e.touches[0].clientY - dragY); filter.style.transform = 'translateY(' + dragD + 'px)';
+	}, { passive: true });
+	function dragEnd() {
+		if (dragY === null) return;
+		dragY = null; filter.style.transition = ''; filter.style.transform = '';
+		if (dragD > 90) openDrawer(false);
+	}
+	fHead.addEventListener('touchend', dragEnd); fHead.addEventListener('touchcancel', dragEnd);
 
 	/* ---------- favorit: sama seperti homepage (tf-app.js), ikon hati diberi .selected ---------- */
 	grid.addEventListener('click', function (e) {

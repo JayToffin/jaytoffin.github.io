@@ -110,7 +110,7 @@
 }
 .tf-sort__btn:hover { border-color: #dcdfe3; box-shadow: var(--tf-shadow-2); }
 .tf-sort.is-open .tf-sort__btn { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .16); }
-.tf-sort__ico { width: 17px; height: 17px; color: var(--tf-orange); }
+.tf-sort__ico { width: 17px; height: 17px; color: var(--tf-ink); }   /* hitam, sama dengan ikon tombol Filter */
 .tf-sort__val { color: var(--tf-ink); font-weight: 800; }
 .tf-sort__chev { width: 15px; height: 15px; transition: transform .22s ease; }
 .tf-sort.is-open .tf-sort__chev { transform: rotate(180deg); }
@@ -183,12 +183,49 @@
 	.tf-filter__box { border: 0; padding: 0; }
 	.tf-filter__close { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-left: 8px; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
 	.tf-filter__close .tf-i { width: 16px; height: 16px; }
+	/* kepala laci/sheet: judul di kiri, tutup (X) di kanan; Reset pindah ke kaki di sebelah tombol utama
+	   (pola Shopee/Lazada), jadi Reset di kepala hanya tampil di sidebar desktop */
+	.tf-filter__head .tf-filter__reset { display: none; }
+	.tf-filter__close { margin-left: 0; margin-right: -4px; }
+	.tf-filter__title { flex: 1 1 auto; padding-left: 30px; text-align: center; }   /* judul di tengah; padding kiri = lebar tombol X supaya benar-benar di tengah */
 	.tf-filter__apply { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--tf-line); width: min(86vw, 360px); }
 	.tf-filter__apply .tf-btn { flex: 1 1 0; justify-content: center; min-height: 44px; }
+	.tf-filter__apply .tf-btn:not(.tf-btn--ghost) { flex: 2 1 0; white-space: nowrap; }
+	.tf-filter__apply .tf-btn--ghost:disabled { opacity: .45; pointer-events: none; }   /* belum ada filter: Reset redup */   /* "Tampilkan N produk" tetap satu baris di laci tablet */
 	.tf-plp__backdrop { position: fixed; inset: 0; z-index: calc(var(--tf-z-drawer) - 10); background: rgba(15, 23, 42, .5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 	.tf-plp__backdrop.is-open { opacity: 1; pointer-events: auto; }
 }
 @media (min-width: 992px) { .tf-filter__close, .tf-plp__backdrop { display: none; } }
+
+/* Ponsel: filter jadi bottom sheet (Rendi 8 Des), bukan laci dari kiri. Tablet 576–991 tetap laci.
+   Sheet selebar layar setinggi 88% layar, kepala menempel (bisa ditarik turun), Brand sebagai chip,
+   harga minimum/maksimum berdampingan, kaki satu tombol "Tampilkan N produk" (teks dari tf-plp.js). */
+@media (max-width: 575.98px) {
+	.tf-filter { top: auto; right: 0; width: auto; height: 88vh; height: 88dvh; border-radius: 18px 18px 0 0; padding: 0 16px calc(78px + env(safe-area-inset-bottom)); transform: translateY(100%); overscroll-behavior: contain; }
+	.tf-filter.is-open { transform: none; }
+	.tf-filter__head { padding: 16px 0 10px; touch-action: none; }   /* tanpa garis pegangan (Rendi 8 Des); kepala tetap bisa ditarik ke bawah */
+	.tf-filter__title { font-size: 17px; line-height: 22px; }
+	.tf-filter__toggle { font-size: 15px; }
+	.tf-filter__opt { padding: 8px 0; }
+	.tf-cat__sub { padding: 7px 0; }
+	.tf-cat__x { width: 36px; height: 36px; }
+	.tf-cat__q { height: 40px; }
+	.tf-filter__more { padding: 8px 0 10px; font-size: 13px; }
+	/* Brand: chip, kotak centang disembunyikan (tetap bisa difokus) */
+	.tf-filter__group.is-open .tf-filter__body--chips { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; }
+	.tf-filter__body--chips .tf-filter__opt { position: relative; min-height: 38px; padding: 7px 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-ink); font-size: 14px; }
+	.tf-filter__body--chips .tf-filter__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+	.tf-filter__body--chips .tf-filter__opt:has(input:checked) { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-weight: 800; }
+	.tf-filter__body--chips .tf-filter__opt:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
+	.tf-filter__body--chips .tf-filter__more { flex: 0 0 100%; padding: 2px 0 0; text-align: left; }
+	/* Harga: dua isian berdampingan */
+	.tf-filter__group.is-open .tf-filter__body--price { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 14px; }
+	.tf-filter__body--price .tf-filter__price, .tf-filter__body--price .tf-filter__price:last-child { height: 42px; margin: 0; }
+	.tf-filter__body--price .tf-filter__rp { width: 36px; }
+	/* kaki: Reset (garis, sepertiga) + tombol utama (dua pertiga) */
+	.tf-filter__apply { width: auto; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+	.tf-filter__apply .tf-btn { min-height: 48px; font-size: 15px; }
+}
 @media (max-width: 767.98px) {
 	.tf-plp__grid { gap: 8px; }   /* jarak antar kartu rapat seperti Tokopedia; tepi kiri-kanan = --tf-gutter 10px */
 }
