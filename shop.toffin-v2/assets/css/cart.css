@@ -175,8 +175,8 @@
 .tf-cart__empty p { margin: 0 0 16px; color: var(--tf-muted); font-size: 14px; }
 
 /* ---------- flash sale (tf-cart.js: .is-fs, .is-limit, .is-fs-ended) ---------- */
-/* label Flash Sale dan hitung mundur dipisah (Rendi 8 Des): label tetap pil merah muda, hitung mundur teks sendiri di sebelahnya; turun ke baris kedua bila sempit */
-.tf-fsrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 6px; }
+/* label Flash Sale dan hitung mundur dipisah (Rendi 8 Des): label tetap pil merah muda, hitung mundur kotak waktu merah tepat di sampingnya, tanpa teks "Berakhir dalam" */
+.tf-fsrow { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
 .tf-fsrow .tf-item__tag { margin-bottom: 0; }
 .tf-item__tag--fs { background: var(--tf-red-soft); color: var(--tf-red-dark); }
 .tf-fs-cd { display: inline-flex; align-items: center; gap: 5px; color: var(--tf-red-dark); font-size: 11px; font-weight: 700; white-space: nowrap; }

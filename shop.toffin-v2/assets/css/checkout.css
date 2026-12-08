@@ -96,7 +96,7 @@
 .tf-coi__tag .tf-i { width: 12px; height: 12px; }
 .tf-coi__tag--fs { background: var(--tf-red-soft); color: var(--tf-red-dark); }
 /* label Flash Sale dan hitung mundur dipisah, sama dengan keranjang (cart.css) */
-.tf-fsrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 5px; }
+.tf-fsrow { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; }
 .tf-fsrow .tf-coi__tag { margin-bottom: 0; }
 .tf-fs-cd { display: inline-flex; align-items: center; gap: 5px; color: var(--tf-red-dark); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .tf-fs-cd b { padding: 1px 5px; border-radius: 4px; background: var(--tf-red); color: #fff; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
