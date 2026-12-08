@@ -195,7 +195,7 @@
 			var left = Math.max(0, Math.round(parseFloat(it.getAttribute('data-fs-end')) - gone));
 			if (left <= 0) { endFs(it); changed = true; return; }
 			min = Math.min(min, left);
-			var cd = $('[data-fs-cd]', it); if (cd) cd.textContent = hms(left);
+			var cd = $('[data-fs-cd] b', it); if (cd) cd.textContent = hms(left);   /* hitung mundur kini di luar label Flash Sale */
 		});
 		var banner = $('[data-co-fsbanner]'), live = $$('[data-co-item].is-fs:not(.is-off)').length;
 		banner.hidden = !live; setText('[data-co-fscount]', live); if (live) setText('[data-co-fscd]', hms(min));
