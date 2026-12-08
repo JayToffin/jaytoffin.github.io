@@ -142,10 +142,43 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 .pd-stickybar__p strong { color: var(--tf-ink); font-size: 16px; font-weight: 900; line-height: 1.1; white-space: nowrap; }
 .pd-stickybar__p span { color: var(--tf-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pd-stickybar .tf-btn { justify-content: center; min-height: 40px; padding: 0 14px; border-radius: var(--tf-r-md); font-size: 13px; box-shadow: none; }
+.pd-stickybar > .tf-btn { flex: none; white-space: nowrap; }   /* "Tambah ke Keranjang" tetap satu baris; kolom harga yang menyusut */
 .pd-stickybar .tf-btn--ghost { border: 1px solid var(--tf-orange); color: var(--tf-orange-dark); }
 .pd-stickybar .tf-i { width: 18px; height: 18px; }
 @media (max-width: 1199.98px) { .pd-stickybar.is-on { display: flex; } }
 @media (min-width: 1200px) { .pd-stickybar { display: none !important; } }
+/* bar bawah saat stok lokal kosong: keterangan produk diganti "Stok Jakarta habis" (merah), tombol jadi "Cek Stok Cabang" (tf-product.js) */
+.pd-stickybar__oos { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 700; white-space: nowrap; }
+.pd-stickybar.is-oos .pd-stickybar__p span { display: none; }
+.pd-stickybar.is-oos .pd-stickybar__oos { display: block; }
+/* sheet stok cabang (dibuka dari bar bawah): pola sama dengan sheet filter daftar produk — judul di tengah, X bulat di kanan, aksi di kaki */
+.pd-bsheet__backdrop { position: fixed; inset: 0; z-index: calc(var(--tf-z-drawer) - 10); background: rgba(15, 23, 42, .5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.pd-bsheet__backdrop.is-open { opacity: 1; pointer-events: auto; }
+.pd-bsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--tf-z-drawer); display: flex; flex-direction: column; max-width: 560px; max-height: 84vh; max-height: 84dvh; margin: 0 auto; border-radius: 18px 18px 0 0; background: #fff; box-shadow: var(--tf-shadow-3); transform: translateY(100%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .28s; }
+.pd-bsheet.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+.pd-bsheet__head { flex: none; display: flex; align-items: center; padding: 16px 16px 10px; }
+.pd-bsheet__title { flex: 1 1 auto; margin: 0; padding-left: 30px; color: #080808; font-size: 17px; font-weight: 800; line-height: 22px; text-align: center; }
+.pd-bsheet__x { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-right: -4px; padding: 0; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
+.pd-bsheet__x .tf-i { width: 16px; height: 16px; }
+.pd-bsheet__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 16px 14px; }
+.pd-bsheet__note { margin: 0 0 12px; color: var(--tf-body); font-size: 13px; line-height: 1.5; }
+.pd-bsheet__note b { color: var(--tf-ink); }
+.pd-bsheet .pd-branch__panel { margin-top: 0; }
+.pd-bsheet .pd-branch__row { padding: 12px 0; }
+.pd-bsheet .pd-stepper--sm { height: 40px; }
+.pd-bsheet .pd-stepper--sm button { width: 40px; }
+.pd-bsheet__foot { flex: none; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--tf-line); }
+.pd-bsheet__sum { display: grid; min-width: 0; margin-right: auto; }
+.pd-bsheet__sum span { color: var(--tf-muted); font-size: 12px; }
+.pd-bsheet__sum b { color: var(--tf-ink); font-size: 16px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+.pd-bsheet__foot .tf-btn { flex: none; justify-content: center; min-height: 48px; padding: 0 18px; font-size: 15px; white-space: nowrap; }
+.pd-bsheet__foot .tf-btn:disabled { opacity: .45; box-shadow: none; cursor: not-allowed; }
+/* ponsel sempit: jumlah + subtotal satu baris di atas, tombol selebar sheet di bawahnya (subtotal ratusan juta tidak terpotong) */
+@media (max-width: 359.98px) {
+	.pd-bsheet__foot { flex-wrap: wrap; gap: 8px; }
+	.pd-bsheet__sum { flex: 0 0 100%; display: flex; align-items: baseline; justify-content: space-between; margin: 0; }
+	.pd-bsheet__foot .tf-btn { flex: 1 1 100%; }
+}
 .pd-gallery__zoom { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 /* hover zoom: lensa menutupi foto utama, menampilkan foto 2,2× mengikuti kursor (desktop) */
 .pd-gallery__lens { position: absolute; inset: 0; z-index: 4; pointer-events: none; background-repeat: no-repeat; background-size: 220% auto; background-color: #fff; }

@@ -94,10 +94,42 @@
 		function local() { var el = root.querySelector('[data-pd-local]'); return el ? +el.getAttribute('data-n') : 99; }
 		function branchQty() { var n = 0; root.querySelectorAll('[data-pd-qty-branch] input').forEach(function (i) { n += parseInt(i.value, 10) || 0; }); return n; }
 		var short = root.querySelector('[data-pd-short]');
+		/* sheet stok cabang + bar bawah saat stok lokal kosong (ponsel/tablet) */
+		var bs = root.querySelector('[data-pd-bsheet]'), bsBack = root.querySelector('.pd-bsheet__backdrop'), bsSlot = bs && bs.querySelector('[data-pd-bsheet-slot]');
+		var bsN = bs && bs.querySelector('[data-pd-bsheet-n]'), bsSub = bs && bs.querySelector('[data-pd-bsheet-sub]'), bsAdd = bs && bs.querySelector('[data-pd-bsheet-add]');
+		var bar = root.querySelector('[data-pd-sticky]'), barBtn = root.querySelector('[data-pd-sticky-btn]'), bsPanel = null, bsHome = null;
+		function syncBar() {   /* stok lokal 0: bar menampilkan "Stok Jakarta habis" + tombol "Cek Stok Cabang" */
+			if (!bar || !barBtn || !bs) return;
+			var oos = local() === 0;
+			bar.classList.toggle('is-oos', oos);
+			if (!barBtn.disabled) barBtn.textContent = oos ? 'Cek Stok Cabang' : 'Tambah ke Keranjang';
+		}
+		function bsOpen(open) {
+			if (!bs) return;
+			if (open && !bsPanel) {   /* panel cabang dipinjam dari kotak beli supaya jumlahnya satu sumber */
+				bsPanel = root.querySelector('.pd-branch__panel'); if (!bsPanel) return;
+				bsHome = bsPanel.parentNode; bsPanel.hidden = false; bsSlot.appendChild(bsPanel);
+			}
+			if (!open && bsPanel) { bsHome.appendChild(bsPanel); bsPanel = null; root.querySelectorAll('[data-pd-branch]').forEach(function (x) { x.setAttribute('aria-expanded', 'true'); }); }
+			bs.classList.toggle('is-open', open); bsBack.classList.toggle('is-open', open);
+			bs.setAttribute('aria-hidden', open ? 'false' : 'true'); document.body.classList.toggle('tf-lock', open);
+			refresh();
+		}
+		if (bs) {
+			root.querySelectorAll('[data-pd-bsheet-close]').forEach(function (x) { x.addEventListener('click', function () { bsOpen(false); }); });
+			document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bs.classList.contains('is-open')) bsOpen(false); });
+			bsAdd.addEventListener('click', function () {
+				var b = branchQty(); if (!b) return;
+				var vn = root.querySelector('[data-pd-varname]'), vtxt = vn && vn.textContent.trim() ? ' · ' + vn.textContent.trim() : '';
+				bsOpen(false); window.tfUI.badge(b);
+				window.tfUI.toast('<b>' + b + ' ×</b> ' + window.tfUI.esc(pname + vtxt) + ' masuk keranjang (dari cabang lain)', { link: { href: 'cart.html', label: 'Lihat keranjang' } });
+			});
+		}
 		function refresh() {
 			var want = parseInt(inp.value, 10) || 0, max = local(), l = Math.min(want, max), b = branchQty(), n = l + b;
 			if (sub) sub.textContent = 'Rp ' + (price() * n).toLocaleString('id-ID');
 			if (tot) { tot.hidden = b === 0; tot.querySelector('[data-pd-total-n]').textContent = n; tot.querySelector('[data-pd-total-local]').textContent = l; tot.querySelector('[data-pd-total-branch]').textContent = b; }
+			if (bsN) bsN.textContent = b + ' unit'; if (bsSub) bsSub.textContent = 'Rp ' + (price() * b).toLocaleString('id-ID'); if (bsAdd) bsAdd.disabled = !b;   /* kaki sheet stok cabang */
 			if (short) { var miss = want - n; short.hidden = miss <= 0; if (miss > 0) short.textContent = miss + ' unit belum terpenuhi dari cabang mana pun. Kurangi jumlah atau tanya tim Toffin.'; }
 		}
 		function showBranch(on) { root.querySelectorAll('.pd-branch').forEach(function (b) { b.hidden = !on; }); }   /* rekomendasi cabang hanya saat jumlah mentok di stok lokal / stok kosong */
@@ -112,7 +144,7 @@
 			if (hint) { hint.hidden = !(max > 0 && atMax); var hn = hint.querySelector('[data-pd-hint-n]'); if (hn) hn.textContent = max; }
 			showBranch(atMax);
 			root.querySelectorAll('[data-pd-local]').forEach(function (el) { el.hidden = !(max > 0 && atMax); });   /* angka stok lokal tampil saat mentok */
-			refresh();
+			syncBar(); refresh();
 		}
 		root.querySelectorAll('[data-pd-qty-branch]').forEach(function (q) { var bi = q.querySelector('input'), mx = +q.getAttribute('data-max') || 99; q.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { bi.value = Math.max(0, Math.min(mx, (parseInt(bi.value, 10) || 0) + parseInt(b.getAttribute('data-q'), 10))); refresh(); }); }); bi.addEventListener('change', function () { bi.value = Math.max(0, Math.min(mx, parseInt(bi.value, 10) || 0)); refresh(); }); });
 		root.addEventListener('change', function (e) { if (e.target.name === 'variant_id') set(parseInt(inp.value, 10)); });
@@ -122,8 +154,9 @@
 		var h1 = root.querySelector('.pd-title h1, h1'), pname = h1 ? h1.textContent.trim() : 'Produk';
 		root.querySelectorAll('[data-pd-cta], .pd-stickybar .tf-btn').forEach(function (btn) {
 			btn.addEventListener('click', function () {
+				if (btn === barBtn && bs && local() === 0) { bsOpen(true); return; }   /* bar bawah saat stok lokal kosong: buka sheet stok cabang */
 				var r = root.querySelector('input[name=variant_id]:checked');
-				if (r && r.getAttribute('data-avail') === 'false') { window.tfUI.toast('Varian <b>' + window.tfUI.esc(r.getAttribute('data-name') || '') + '</b> sedang kosong, pilih varian lain', { kind: 'warn' }); return; }
+				if (r && r.getAttribute('data-avail') === 'false' && !branchQty()) {   /* sudah ambil dari cabang: boleh lanjut */ window.tfUI.toast('Varian <b>' + window.tfUI.esc(r.getAttribute('data-name') || '') + '</b> sedang kosong, pilih varian lain', { kind: 'warn' }); return; }
 				var max = local(), l = Math.min(parseInt(inp.value, 10) || 0, max), b = branchQty(), n = l + b;
 				if (!n) {   /* stok lokal kosong & belum ambil dari cabang: arahkan ke rekomendasi cabang */
 					showBranch(true); root.querySelectorAll('[data-pd-branch]').forEach(function (x) { x.nextElementSibling.hidden = false; x.setAttribute('aria-expanded', 'true'); });

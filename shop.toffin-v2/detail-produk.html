@@ -643,7 +643,18 @@
 <div class="fs-body"><h3 class="fs-product-title"><a href="detail-produk.html">Eversys Cameo C2</a></h3><div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 265.000.000</span></div></div><div class="fs-actions"><a class="fs-btn fs-btn-primary" href="#">+ Keranjang</a></div></div></div></div></div></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div></div></section></div>
 		</div>
 	</div>
-	<div class="pd-stickybar" data-pd-sticky><div class="pd-stickybar__p"><strong>Rp 32.000.000</strong><span>Appia Life 2 Group · <b data-pd-varname>Hitam</b></span></div><button type="button" class="tf-btn">+ Keranjang</button></div>
+	<div class="pd-stickybar" data-pd-sticky><div class="pd-stickybar__p"><strong>Rp 32.000.000</strong><span>Appia Life 2 Group · <b data-pd-varname>Hitam</b></span><em class="pd-stickybar__oos">Stok Jakarta habis</em></div><button type="button" class="tf-btn" data-pd-sticky-btn>Tambah ke Keranjang</button></div>
+	<!-- Sheet stok cabang (ponsel/tablet): dibuka dari bar bawah saat stok lokal kosong (tombol "Cek Stok Cabang").
+	     Isinya panel cabang yang sama dengan kotak beli: tf-product.js memindahkan .pd-branch__panel ke slot ini selama sheet terbuka -->
+	<div class="pd-bsheet__backdrop" data-pd-bsheet-close></div>
+	<div class="pd-bsheet" data-pd-bsheet role="dialog" aria-modal="true" aria-labelledby="pd-bsheet-t" aria-hidden="true">
+		<div class="pd-bsheet__head"><h2 class="pd-bsheet__title" id="pd-bsheet-t">Stok Cabang Lain</h2><button type="button" class="pd-bsheet__x" data-pd-bsheet-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+		<div class="pd-bsheet__body">
+			<p class="pd-bsheet__note">Stok Jakarta untuk varian <b data-pd-varname>Hitam</b> habis. Ambil dari cabang lain: ada tambahan biaya pengiriman dan harga mengikuti cabang masing-masing.</p>
+			<div data-pd-bsheet-slot></div>
+		</div>
+		<div class="pd-bsheet__foot"><div class="pd-bsheet__sum"><span data-pd-bsheet-n>0 unit</span><b data-pd-bsheet-sub>Rp 0</b></div><button type="button" class="tf-btn" data-pd-bsheet-add disabled>Tambah ke Keranjang</button></div>
+	</div>
 </main>
 
 	<footer class="tf-footer">
