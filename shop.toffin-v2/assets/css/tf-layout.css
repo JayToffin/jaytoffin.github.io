@@ -552,35 +552,6 @@
 .tf-mnav__card-img img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--tf-r-md) 0 0 var(--tf-r-md); }
 .tf-mnav__card-label { min-width: 0; padding-right: 10px; color: #343434; font-size: 14px; font-weight: 700; line-height: 1.35; }   /* padding kanan: "Toffin for Cafe" dulu menempel tepi kartu */
 
-/* Layar Kategori (ponsel): rel induk kategori di kiri + grid sub-kategori di kanan (Rendi 8 Des).
-   Menggantikan chip geser + kartu dua kolom. Markup tetap (#mobile-category-chips = rel, #mobile-category-content = kanan);
-   mobile-nav.js menambah kelas .tf-mnav__view--rail pada layarnya. Layar Promo tetap memakai chip. */
-.tf-mnav__section-title a { display: inline-flex; align-items: center; gap: 4px; margin: -8px 0; padding: 8px 0; }   /* judul kategori = tautan ke induknya */
-.tf-mnav__section-title a::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: 1px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); opacity: .55; }
-.tf-mnav__view--rail.is-active { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 14px; align-items: start; }
-.tf-mnav__view--rail .tf-mnav__head { grid-column: 1 / -1; position: sticky; top: 0; z-index: 2; padding: 14px 0; background: #fff; }
-.tf-mnav__view--rail .tf-mnav__chips {
-	position: sticky; top: 69px; flex-direction: column; gap: 0; margin-left: -20px; padding: 0;
-	max-height: calc(100vh - 69px - var(--tf-bottomnav-h)); max-height: calc(100dvh - 69px - var(--tf-bottomnav-h));
-	min-height: calc(100vh - 69px - var(--tf-bottomnav-h)); min-height: calc(100dvh - 69px - var(--tf-bottomnav-h));
-	overflow-x: hidden; overflow-y: auto; background: #f5f5f3;
-}
-.tf-mnav__view--rail .tf-mnav__chip {
-	position: relative; width: 100%; min-height: 56px; padding: 10px 8px 10px 14px; border: 0; border-radius: 0; background: transparent;
-	color: var(--tf-body); font-size: 12px; font-weight: 600; line-height: 1.3; text-align: left; overflow-wrap: anywhere;
-}
-.tf-mnav__view--rail .tf-mnav__chip.is-active { background: #fff; color: var(--tf-orange-dark); font-weight: 800; }
-.tf-mnav__view--rail .tf-mnav__chip.is-active::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--tf-orange); }
-.tf-mnav__view--rail .tf-mnav__content { min-width: 0; padding-top: 16px; }
-.tf-mnav__view--rail .tf-mnav__section { margin-top: 0; }
-.tf-mnav__view--rail .tf-mnav__section-title { font-size: 15px; }
-.tf-mnav__view--rail .tf-mnav__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; }
-.tf-mnav__view--rail .tf-mnav__card { flex-direction: column; align-items: center; gap: 7px; background: transparent; border-radius: 0; }
-.tf-mnav__view--rail .tf-mnav__card-img { flex: none; width: 100%; max-width: 64px; height: auto; aspect-ratio: 1; border-radius: 50%; background: #f3f3f0; overflow: hidden; }
-.tf-mnav__view--rail .tf-mnav__card-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-.tf-mnav__view--rail .tf-mnav__card-label { padding: 0; color: var(--tf-ink); font-size: 12px; font-weight: 600; line-height: 1.3; text-align: center; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-/* ponsel sempit: grid dua kolom supaya nama panjang ("Commercial Espresso Machine") tidak terpotong di tengah kata */
-@media (max-width: 359.98px) { .tf-mnav__view--rail.is-active { grid-template-columns: 88px minmax(0, 1fr); column-gap: 12px; } .tf-mnav__view--rail .tf-mnav__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* daftar akun */
 .tf-mnav__acc { margin-top: 10px; }

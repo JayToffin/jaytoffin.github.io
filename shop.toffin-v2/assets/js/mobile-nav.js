@@ -57,29 +57,53 @@
         }
     ];
 
-    // Kategori: pohon lengkap, sama dengan filter daftar produk (CATS di tf-plp.js). Produksi: dari kategori Odoo.
-    // Induk tanpa sub-kategori ditampilkan sebagai satu ubin dengan namanya sendiri. Foto masih contoh.
-    const CATEGORY_TREE = [
-        ['Beverage Maker', []],
-        ['Coffee Machine', ['Home Espresso Machine', 'Commercial Espresso Machine', 'Fully Automatic Machine', 'Automatic Coffee Brewers', 'Accessories & Parts']],
-        ['Ingredients', ['Sauce', 'Syrup', 'Coffee Beans', 'Bakery Ingredients', 'Pure Extract', 'Concentrate', 'Powder', 'Ancillary', 'Amarena Cherry']],
-        ['Coffee Grinder', ['Manual Grinders', 'Espresso Grinders', 'Accessories & Parts']],
-        ['Water Treatment', []],
-        ['Manual Brew', ['Pour Over', 'Immersion', 'Coffee Press', 'Kettle', 'Server', 'Scale', 'Tea Equipment', 'Cold Brew Coffee', 'Syphon & Beam Heater', 'Paper Filter', 'Accessories & Parts']],
-        ['Gelato & Soft Ice', ['Gelato Machine', 'Soft Ice Machine', 'Gelato Ingredients', 'Soft Ice Ingredients', 'Accessories']],
-        ['Hot Kitchen Equipment', ['Oven', 'Dishwasher', 'Griddle', 'Burner', 'Fryer', 'Pasta Cooker', 'Grill', 'Wok', 'Toaster', 'Other Equipment']],
-        ['Cold Kitchen Equipment', ['Chiller & Freezer', 'Ice Maker', 'Juicer & Blender', 'Pastry Showcase']],
-        ['Other Equipment', ['Sinks & Taps', 'Serveware', 'Cream Dispenser', 'Soda Maker', 'Drink Mixer', 'Food Service', 'Safety', 'Cleaning', 'Utility Refuse']],
-        ['Cleaner', []],
-        ['SMEG', ['Coffee', 'Blender & Juicer', 'Kitchen', 'Bakeware', 'MDA']]
+    const MOBILE_CATEGORY_BROWSER_DATA = [
+        {
+            key: 'coffee', label: 'Coffee', sectionTitle: 'Coffee', viewAllHref: '#',
+            items: [
+                { label: 'Home Espresso Machine', href: '#', image: 'images/product1.png' },
+                { label: 'Capsules', href: '#', image: 'images/product1.png' },
+                { label: 'Drip Coffee', href: '#', image: 'images/product1.png' },
+                { label: 'Cold Brew', href: '#', image: 'images/product1.png' },
+                { label: 'Ready to Drink', href: '#', image: 'images/product1.png' },
+                { label: 'Kopi Luwak', href: '#', image: 'images/product1.png' },
+                { label: 'Green Bean', href: '#', image: 'images/product1.png' }
+            ]
+        },
+        {
+            key: 'tea-beverages', label: 'Tea & Beverages', sectionTitle: 'Tea & Beverages', viewAllHref: '#',
+            items: [
+                { label: 'Syrups', href: 'product-list.html?cat=Syrup', image: 'images/product1.png' },
+                { label: 'Powder', href: 'product-list.html?cat=Powder', image: 'images/product1.png' },
+                { label: 'Tea', href: '#', image: 'images/product1.png' },
+                { label: 'Milk and Dairy', href: '#', image: 'images/product1.png' }
+            ]
+        },
+        {
+            key: 'grinders', label: 'Grinders', sectionTitle: 'Grinders', viewAllHref: '#',
+            items: [
+                { label: 'Electric Grinder', href: '#', image: 'images/product1.png' },
+                { label: 'Manual Grinder', href: '#', image: 'images/product1.png' }
+            ]
+        },
+        {
+            key: 'coffee-machines', label: 'Coffee Machines', sectionTitle: 'Coffee Machines', viewAllHref: '#',
+            items: [
+                { label: 'Home Espresso Machine', href: 'product-list.html', image: 'images/product1.png' },
+                { label: 'Commercial Espresso Machine', href: 'product-list.html?cat=Commercial%20Espresso%20Machine', image: 'images/product1.png' },
+                { label: 'Fully Automatic Machine', href: 'product-list.html?cat=Fully%20Automatic%20Machine', image: 'images/product1.png' },
+                { label: 'Automatic Brewers', href: 'product-list.html?cat=Automatic%20Coffee%20Brewers', image: 'images/product1.png' }
+            ]
+        },
+        {
+            key: 'manual-brew', label: 'Manual Brew', sectionTitle: 'Manual Brew', viewAllHref: '#',
+            items: [
+                { label: 'Dripper', href: '#', image: 'images/product1.png' },
+                { label: 'Server', href: '#', image: 'images/product1.png' },
+                { label: 'Kettle', href: '#', image: 'images/product1.png' }
+            ]
+        }
     ];
-    function catHref(name) { return 'product-list.html?cat=' + encodeURIComponent(name); }
-    const MOBILE_CATEGORY_BROWSER_DATA = CATEGORY_TREE.map(function (c, i) {
-        return {
-            key: 'cat-' + i, label: c[0], sectionTitle: c[0], titleHref: catHref(c[0]),
-            items: (c[1].length ? c[1] : [c[0]]).map(function (s) { return { label: s, href: catHref(s), image: 'images/product1.png' }; })
-        };
-    });
 
     // Generic show view
     function showMobileView(viewKey) {
@@ -130,14 +154,7 @@
 
             const title = document.createElement('h3');
             title.className = 'tf-mnav__section-title';
-            if (section.titleHref) {   /* layar Kategori: judul = tautan ke seluruh induk kategori (tanpa "Lihat semua") */
-                const tl = document.createElement('a');
-                tl.href = section.titleHref;
-                tl.textContent = section.sectionTitle;
-                title.appendChild(tl);
-            } else {
-                title.textContent = section.sectionTitle;
-            }
+            title.textContent = section.sectionTitle;
             header.appendChild(title);
 
             const grid = document.createElement('div');
@@ -347,9 +364,6 @@
     if (views.search.backBtn) {
         views.search.backBtn.addEventListener('click', () => hideMobileView('search'));
     }
-
-    // Layar Kategori: rel induk kategori di kiri + grid sub-kategori 3 kolom di kanan (gaya di tf-layout.css, .tf-mnav__view--rail)
-    categoryView.classList.add('tf-mnav__view--rail');
 
     // Initialize
     renderMobileMenu();
