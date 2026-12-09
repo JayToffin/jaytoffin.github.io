@@ -206,12 +206,15 @@
 .tf-pfopt:hover span { border-color: var(--tf-orange-line); }
 .tf-pfopt input:checked + span { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-pfopt input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .25); }
-.tf-pfdates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; opacity: .55; transition: opacity .15s ease; }
+.tf-pfdates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 12px; opacity: .55; transition: opacity .15s ease; }
 .tf-pfdates.is-on { opacity: 1; }
-.tf-pfdates label { margin: 0; }
+.tf-pfdates label { min-width: 0; margin: 0; }
 .tf-pfdates span { display: block; margin-bottom: 5px; color: var(--tf-muted); font-size: 12px; font-weight: 700; }
-.tf-pfdates input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; }
+/* iOS Safari: input date punya lebar bawaan dan mengabaikan width:100% selama appearance asli aktif,
+   jadi kolom Mulai menimpa kolom Akhir. appearance dimatikan + min-width 0 supaya patuh pada grid. */
+.tf-pfdates input { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; line-height: 40px; text-align: left; height: 42px; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; }
 .tf-pfdates input:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
+.tf-pfdates input::-webkit-date-and-time-value { min-height: 1.2em; text-align: left; }
 .tf-pferr { margin: 8px 0 0; color: var(--tf-red-dark); font-size: 13px; font-weight: 700; }
 .tf-pferr[hidden] { display: none; }
 .tf-dlg--pf .tf-dlg__foot .tf-abtn { flex: 1 1 0; }
