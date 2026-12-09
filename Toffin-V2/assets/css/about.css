@@ -164,6 +164,8 @@
     }
     .award-card h4 { font-size: 0.95rem; margin-bottom: 0.3rem; }
     .award-card p { font-size: 0.82rem; }
+    .award-card p a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .award-card p a:hover { color: var(--orange, #F7941D); }
 
     /* Coverage Map */
     .coverage-section { background: var(--black); color: var(--white); padding: var(--space-3xl) 0; }

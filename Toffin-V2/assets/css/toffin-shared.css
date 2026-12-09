@@ -400,11 +400,17 @@ footer.toffin-footer .footer-brand p {
   margin-top: 1.25rem;
   flex-wrap: wrap;
 }
+.footer-stores a {
+  display: block;
+  border-radius: 6px;
+  transition: opacity 0.2s ease;
+}
+.footer-stores a:hover { opacity: 0.8; }
+.footer-stores a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .footer-stores img {
   height: 38px;
   width: auto;
   display: block;
-  pointer-events: none;
   user-select: none;
 }
 
