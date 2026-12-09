@@ -2887,3 +2887,6 @@ textarea {
   font-weight: 600;
   color: var(--orange);
 }
+
+/* Foto produk berlatar putih di atas panel gading: putihnya dibaur ke warna panel */
+img.on-white { mix-blend-mode: multiply; }
