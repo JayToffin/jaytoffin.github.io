@@ -131,6 +131,8 @@
 .dp-config-swatch--bluenavy { background: linear-gradient(135deg, #1c3868 0%, #0d1f3d 100%); border-color: transparent; }
 .dp-config-swatch--bronzo { background: linear-gradient(135deg, #a87344 0%, #6d4521 100%); border-color: transparent; }
 .dp-config-swatch--inox { background: linear-gradient(135deg, #d8d8d8 0%, #9a9a9a 100%); }
+.dp-config-swatch--lumeblue { background: #1f47e0; border-color: transparent; }
+.dp-config-swatch--lumeyellow { background: #f6d21f; border-color: transparent; }
 .dp-config.is-flagship .dp-config-swatch {
   border-color: rgba(255, 255, 255, 0.25);
 }
