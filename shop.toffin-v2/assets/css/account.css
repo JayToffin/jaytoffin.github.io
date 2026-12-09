@@ -212,9 +212,9 @@
 .tf-pfdates span { display: block; margin-bottom: 5px; color: var(--tf-muted); font-size: 12px; font-weight: 700; }
 /* iOS Safari: input date punya lebar bawaan dan mengabaikan width:100% selama appearance asli aktif,
    jadi kolom Mulai menimpa kolom Akhir. appearance dimatikan + min-width 0 supaya patuh pada grid. */
-.tf-pfdates input { display: block; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; line-height: 40px; text-align: left; height: 42px; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; }
+.tf-pfdates input { display: flex; align-items: center; box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; line-height: normal; text-align: left; height: 42px; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; }
 .tf-pfdates input:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
-.tf-pfdates input::-webkit-date-and-time-value { min-height: 1.2em; text-align: left; }
+.tf-pfdates input::-webkit-date-and-time-value { min-height: 1.2em; margin: 0; line-height: normal; text-align: left; }
 .tf-pferr { margin: 8px 0 0; color: var(--tf-red-dark); font-size: 13px; font-weight: 700; }
 .tf-pferr[hidden] { display: none; }
 .tf-dlg--pf .tf-dlg__foot .tf-abtn { flex: 1 1 0; }
