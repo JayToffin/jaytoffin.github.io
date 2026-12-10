@@ -425,13 +425,15 @@ document.addEventListener('DOMContentLoaded', () => {
 // terbaca crawler dan mesin AI tanpa JavaScript, dan supaya daftar dan peta
 // tidak mungkin berbeda. Fungsi ini hanya membaca daftar itu.
 function readToffinBranches() {
-  return Array.from(document.querySelectorAll('.branch-item[data-lat][data-lng]')).map((el) => {
+  // [data-branch-hq] = kartu Kantor Pusat: membawa pin Jakarta tanpa kartu cabang sendiri.
+  return Array.from(document.querySelectorAll('.branch-item[data-lat][data-lng], [data-branch-hq][data-lat][data-lng]')).map((el) => {
     const contact = el.querySelector('[data-branch-contact]');
     const maps = el.querySelector('[data-branch-maps]');
     return {
       el,
-      name: (el.querySelector('.branch-name') || el).textContent.trim(),
-      address: (el.querySelector('.branch-addr') || {}).textContent || '',
+      isCard: el.classList.contains('branch-item'),
+      name: el.dataset.branchName || (el.querySelector('.branch-name') || el).textContent.trim(),
+      address: ((el.querySelector('.branch-addr, [data-branch-addr]') || {}).textContent || '').replace(/\s+/g, ' ').trim(),
       lat: parseFloat(el.dataset.lat),
       lng: parseFloat(el.dataset.lng),
       contactHref: contact ? contact.getAttribute('href') : '',
@@ -492,24 +494,18 @@ function initToffinMap() {
 
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const branches = readToffinBranches();
-  const listEl = document.querySelector('[data-branch-list]');
   let activeBranch = null;
 
-  // Sorot cabang di daftar. Yang digulir hanya kotak daftarnya, bukan halaman.
-  const setActive = (branch, scrollList) => {
+  // Sorot kartu cabang yang sedang dibuka di peta.
+  const setActive = (branch) => {
     if (activeBranch && activeBranch !== branch) activeBranch.el.classList.remove('is-active');
     activeBranch = branch;
-    if (!branch) return;
-    branch.el.classList.add('is-active');
-    if (scrollList && listEl && listEl.scrollHeight > listEl.clientHeight) {
-      const top = branch.el.getBoundingClientRect().top - listEl.getBoundingClientRect().top + listEl.scrollTop;
-      listEl.scrollTo({ top: Math.max(0, top - 12), behavior: 'smooth' });
-    }
+    if (branch && branch.isCard) branch.el.classList.add('is-active');
   };
 
   // Geser peta ke cabang lalu buka popup-nya.
-  const focusBranch = (branch, scrollList) => {
-    setActive(branch, scrollList);
+  const focusBranch = (branch) => {
+    setActive(branch);
     branches.forEach((b) => { if (b !== branch && b.marker.getPopup().isOpen()) b.marker.togglePopup(); });
     // offset: pin ditaruh sedikit di bawah tengah supaya popup di atasnya tidak terpotong.
     map.flyTo({ center: [branch.lng, branch.lat], zoom: 13, duration: 900, offset: [0, 90] });
@@ -553,21 +549,22 @@ function initToffinMap() {
         </article>
       `);
     // Klik pin → cabang yang sama disorot di daftar.
-    popup.on('open', () => setActive(branch, true));
+    popup.on('open', () => setActive(branch));
 
     branch.marker = new maplibregl.Marker({ element: pin, anchor: 'center' })
       .setLngLat([branch.lng, branch.lat])
       .setPopup(popup)
       .addTo(map);
 
-    // Klik cabang di daftar → peta bergeser ke pinnya. Tautan WhatsApp,
-    // telepon, dan Google Maps di dalam item tetap berjalan seperti biasa.
-    branch.el.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return;
-      focusBranch(branch, false);
-      // Di ponsel peta ada di atas daftar: bawa peta ke layar supaya terlihat.
-      if (window.innerWidth <= 900) mapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    // Tombol "Lihat di Peta" di kartu → halaman naik ke peta, peta bergeser
+    // ke pin cabang itu, popup-nya terbuka.
+    const focusBtn = branch.isCard && branch.el.querySelector('[data-branch-focus]');
+    if (focusBtn) {
+      focusBtn.addEventListener('click', () => {
+        focusBranch(branch);
+        mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
   });
 
   // Buka otomatis dari anchor, mis. /contact#cabang-surabaya (tautan dari
@@ -575,7 +572,7 @@ function initToffinMap() {
   const openFromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));
     const branch = id && branches.find((b) => b.el.id === id);
-    if (branch) focusBranch(branch, true);
+    if (branch) focusBranch(branch);
   };
   map.once('load', openFromHash);
   window.addEventListener('hashchange', openFromHash);
