@@ -175,10 +175,31 @@ A: Hubungi tim sales via telepon, email, atau formulir kontak. Account manager a
 
 Toffin hadir di 19 kota seluruh Indonesia. Dari Medan di utara hingga Lombok di timur. Setiap cabang siap melayani konsultasi, demo produk, atau layanan teknis langsung.
 
-### Daftar Cabang Lengkap
+### Cabang Toffin
 
-| # | Kota | Telepon | Alamat |
-|---|------|---------|--------|
+Satu baris per cabang: nama | alamat | telepon/WhatsApp | jam buka (bila sudah dikonfirmasi) | Google Maps | halaman cabang.
+
+- Toffin Jakarta | Jalan Pluit Permai No.4, RT.1/RW.7, Pluit, Kecamatan Penjaringan, Jakarta Utara, DKI Jakarta 14450 | Telepon +62 21 6669-2940, WhatsApp +62 811-9983-378 | Senin-Jumat 08.30-17.30 | https://maps.google.com/maps?cid=7646615450553468893 | https://www.toffin.id/contact#cabang-jakarta
+- Toffin Bogor | Jl. Villa Duta Raya Jl. Permata No.42, RT.09/RW.14, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143 | WhatsApp +62 811-8495-67 | https://www.google.com/maps/search/?api=1&query=Toffin%20Bogor%20Jl.%20Villa%20Duta%20Raya%20Jl.%20Permata%20No.42%2C%20RT.09%2FRW.14%2C%20Baranangsiang%2C%20Kec.%20Bogor%20Tim.%2C%20Kota%20Bogor%2C%20Jawa%20Barat%2016143 | https://www.toffin.id/contact#cabang-bogor
+- Toffin Bandung | Padjajaran 68C, Bandung, Jawa Barat 40173 | WhatsApp +62 811-2260-056 | Senin-Jumat 09.00-17.00, Sabtu 09.00-13.30 | https://maps.google.com/maps?cid=3566020822527689663 | https://www.toffin.id/contact#cabang-bandung
+- Toffin Cirebon | Jl. Veteran No. 43, Kejaksan, Cirebon, Jawa Barat 45123 | WhatsApp +62 813-9522-7589 | https://www.google.com/maps/search/?api=1&query=Toffin%20Cirebon%20Jl.%20Veteran%20No.%2043%2C%20Kejaksan%2C%20Cirebon%2C%20Jawa%20Barat%2045123 | https://www.toffin.id/contact#cabang-cirebon
+- Toffin Semarang | Jl. Papandayan No.28, RT.06/RW.08, Gajahmungkur, Kec. Gajahmungkur, Kota Semarang, Jawa Tengah 50232 | WhatsApp +62 812-1551-2097 | https://www.google.com/maps/search/?api=1&query=Toffin%20Semarang%20Jl.%20Papandayan%20No.28%2C%20RT.06%2FRW.08%2C%20Gajahmungkur%2C%20Kec.%20Gajahmungkur%2C%20Kota%20Semarang%2C%20Jawa%20Tengah%2050232 | https://www.toffin.id/contact#cabang-semarang
+- Toffin Jogja | Jl. Kranji No.16, Wonorejo, Sariharjo, Kec. Ngaglik, Kabupaten Sleman, DI Yogyakarta 55581 | WhatsApp +62 812-4612-3366 | https://www.google.com/maps/search/?api=1&query=Toffin%20Jogja%20Jl.%20Kranji%20No.16%2C%20Wonorejo%2C%20Sariharjo%2C%20Kec.%20Ngaglik%2C%20Kabupaten%20Sleman%2C%20DI%20Yogyakarta%2055581 | https://www.toffin.id/contact#cabang-jogja
+- Toffin Surabaya | Jl. Tanjung Anom No.16, Genteng, Kec. Genteng, Surabaya, Jawa Timur 60275 | Telepon +62 31 532-3453, WhatsApp +62 851-6102-1600 | https://www.google.com/maps/search/?api=1&query=Toffin%20Surabaya%20Jl.%20Tanjung%20Anom%20No.16%2C%20Genteng%2C%20Kec.%20Genteng%2C%20Surabaya%2C%20Jawa%20Timur%2060275 | https://www.toffin.id/contact#cabang-surabaya
+- Toffin Malang | Ruko Green Sulfat, Residence No.5, Pandanwangi, Kecamatan Blimbing, Kota Malang, Jawa Timur | WhatsApp +62 851-6102-1600 | https://maps.google.com/maps?cid=9753385570555748969 | https://www.toffin.id/contact#cabang-malang
+- Toffin Bali | Jl. Mudu Taki 99, Gatsu Barat, Bali | Telepon +62 361 907-9364, WhatsApp +62 851-5609-8828 | https://www.google.com/maps/search/?api=1&query=Toffin%20Bali%20Jl.%20Mudu%20Taki%2099%2C%20Gatsu%20Barat%2C%20Bali | https://www.toffin.id/contact#cabang-bali
+- Toffin NTB | Jalan Pejanggik No.47C, Cakranegara Barat, Kecamatan Cakranegara, Kota Mataram, Nusa Tenggara Barat 83131 | WhatsApp +62 822-3306-9962 | Senin-Jumat 09.00-16.30, Sabtu 09.00-14.30 | https://maps.google.com/maps?cid=89587812940012165 | https://www.toffin.id/contact#cabang-ntb
+- Toffin Medan | Jalan Pemuda No.24b, A U R, Kecamatan Medan Maimun, Kota Medan, Sumatera Utara 20212 | WhatsApp +62 853-7077-7171 | Senin-Jumat 09.00-17.00, Sabtu 09.00-16.00 | https://maps.google.com/maps?cid=8378845883858863736 | https://www.toffin.id/contact#cabang-medan
+- Toffin Pekanbaru | Jl. Tuanku Tambusai Ujung Komplek Ruko Atria Nangka, Labuh Baru Barat, Kecamatan Payung Sekaki, Kota Pekanbaru, Riau 28292 | WhatsApp +62 811-6909-994 | Senin-Jumat 09.00-17.00, Sabtu 09.00-14.00 | https://maps.google.com/maps?cid=9127570018494728643 | https://www.toffin.id/contact#cabang-pekanbaru
+- Toffin Batam | Komp. Ruko Orchard Walk I Blok D No.19, Kel. Berlian, Kec. Batam, Kepulauan Riau 29464 | WhatsApp +62 853-6253-6655 | https://www.google.com/maps/search/?api=1&query=Toffin%20Batam%20Komp.%20Ruko%20Orchard%20Walk%20I%20Blok%20D%20No.19%2C%20Kel.%20Berlian%2C%20Kec.%20Batam%2C%20Kepulauan%20Riau%2029464 | https://www.toffin.id/contact#cabang-batam
+- Toffin Palembang | Jalan Radial No 18 Ruko PCC Transmart 29B, 23 Ilir, Kec. Bukit Kecil, Kota Palembang, Sumatera Selatan 30129 | WhatsApp +62 877-4463-1358 | Senin-Sabtu 09.00-17.00 | https://maps.google.com/maps?cid=12329859656750337842 | https://www.toffin.id/contact#cabang-palembang
+- Toffin Lampung | Jalan Rasuna Said No.28, Pengajaran, Kecamatan Teluk Betung Utara, Kota Bandar Lampung, Lampung 35212 | Telepon +62 721 560-3083 | https://maps.google.com/maps?cid=11804198879750901980 | https://www.toffin.id/contact#cabang-lampung
+- Toffin Pontianak | Depan Kantor KPU, Jl. Johar (Gedung Hitam) No. 8 8A, Darat Sekip, Kec. Pontianak Kota, Kalimantan Barat 78117 | WhatsApp +62 852-4566-6866 | https://www.google.com/maps/search/?api=1&query=Toffin%20Pontianak%20Depan%20Kantor%20KPU%2C%20Jl.%20Johar%20%28Gedung%20Hitam%29%20No.%208%208A%2C%20Darat%20Sekip%2C%20Kec.%20Pontianak%20Kota%2C%20Kalimantan%20Barat%2078117 | https://www.toffin.id/contact#cabang-pontianak
+- Toffin Banjarmasin | Jl. Ahmad Yani km 8,4 No Rukan 34A, Perumahan Persada Mas Estate, Kab. Banjar, Banjarmasin, Kalimantan Selatan | WhatsApp +62 811-5022-017 | https://www.google.com/maps/search/?api=1&query=Toffin%20Banjarmasin%20Jl.%20Ahmad%20Yani%20km%208%2C4%20No%20Rukan%2034A%2C%20Perumahan%20Persada%20Mas%20Estate%2C%20Kab.%20Banjar%2C%20Banjarmasin%2C%20Kalimantan%20Selatan | https://www.toffin.id/contact#cabang-banjarmasin
+- Toffin Samarinda | Jalan Donald Isaac Panjaitan No.49 C, Sungai Pinang Dalam, Kecamatan Sungai Pinang, Kota Samarinda, Kalimantan Timur 75117 | Telepon +62 541 208-3517, WhatsApp +62 811-5122-017 | https://maps.google.com/maps?cid=4852921143656062499 | https://www.toffin.id/contact#cabang-samarinda
+- Toffin Makassar | Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133 | WhatsApp +62 822-4001-0009 | https://www.google.com/maps/search/?api=1&query=Toffin%20Makassar%20Jl.%20DR.%20Ratulangi%20No.121%2C%20Bonto%20Lebang%2C%20Kec.%20Mamajang%2C%20Kota%20Makassar%2C%20Sulawesi%20Selatan%2090133 | https://www.toffin.id/contact#cabang-makassar
+
+---|------|---------|--------|
 | 1 | Jakarta (HQ) | +62 21 6669-0166 | Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Penjaringan, Jakarta Utara 14450 |
 | 2 | Bogor | +62 811-849-567 | Jl. Villa Duta Raya Jl. Permata No.42, RT.09/RW.14, Baranangsiang, Bogor Timur, Jawa Barat 16143 |
 | 3 | Bandung | +62 891-2260-056 | Jl. Pajajaran No.68C, Pamoyanan, Cicendo, Bandung, Jawa Barat 40173 |
@@ -264,6 +285,6 @@ PT Toffin Indonesia tunduk pada UU 27/2022 (Undang-Undang Perlindungan Data Prib
 - Hosting: Apache shared hosting (Rumahweb cPanel)
 - Analytics: Google Tag Manager + Meta Pixel
 - Form handler: EmailJS (client-side, no backend)
-- Map: Google Maps JavaScript API (untuk peta 19 cabang di /contact)
+- Map: MapLibre GL JS + OpenFreeMap (store locator 19 cabang di /contact)
 - Translator: Elfsight widget
 - SEO: Full Schema.org JSON-LD (LocalBusiness + WebSite + BreadcrumbList + page-specific schemas)

@@ -420,27 +420,26 @@ document.addEventListener('DOMContentLoaded', () => {
 //  gaya apa pun yang mengikuti spesifikasi style MapLibre bisa dipasang.
 //  https://openfreemap.org
 // ════════════════════════════════════════════════════════════════
-const TOFFIN_BRANCHES = [
-  { name: 'Toffin Jakarta',      address: 'Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Kec. Penjaringan, Kota Jakarta Utara, DKI Jakarta 14450', lat: -6.115727592238671, lng: 106.7864420677443, phone: '+62 21 6669-0166' },
-  { name: 'Toffin Bogor',        address: 'Jl. Villa Duta Raya Jl. Permata No.42, RT.09/RW.14, Baranangsiang, Kec. Bogor Tim., Kota Bogor, Jawa Barat 16143', lat: -6.605390335419985, lng: 106.8177477995421, phone: '+62 811-849-567' },
-  { name: 'Toffin Bandung',      address: 'Jl. Pajajaran No.68C, Pamoyanan, Kec. Cicendo, Kota Bandung, Jawa Barat 40173', lat: -6.906186599558803, lng: 107.59635610491048, phone: '+62 891-2260-056' },
-  { name: 'Toffin Cirebon',      address: 'Jl. Veteran No. 43, Kejaksan, Cirebon, Jawa Barat 45123', lat: -6.709789543528458, lng: 108.56093497028672, phone: '+62 813-9522-7589' },
-  { name: 'Toffin Semarang',     address: 'Jl. Papandayan No.28, RT.06/RW.08, Gajahmungkur, Kec. Gajahmungkur, Kota Semarang, Jawa Tengah 50232', lat: -7.012752913433678, lng: 110.40540084575913, phone: '+62 812-1551-2097' },
-  { name: 'Toffin Jogja',        address: 'Jl. Kranji No.16, Wonorejo, Sariharjo, Kec. Ngaglik, Kabupaten Sleman, DI Yogyakarta 55581', lat: -7.732913026323054, lng: 110.3831690702546, phone: '+62 812-4612-3366' },
-  { name: 'Toffin Surabaya',     address: 'Jl. Tanjung Anom No.16, Genteng, Kec. Genteng, Surabaya, Jawa Timur 60275', lat: -7.257295006971162, lng: 112.73667129652691, phone: '+62 31 532-3453' },
-  { name: 'Toffin Malang',       address: 'Ruko Green Sulfat Residence No 5, Jl. Simpang LA Sucipto, Kel. Pandanwangi, Kec. Blimbing, Kota Malang, Jawa Timur', lat: -7.956293206664148, lng: 112.65673714662576, phone: '+62 851-6102-1600' },
-  { name: 'Toffin Bali',         address: 'Jl. Mudu Taki 99, Gatsu Barat, Bali', lat: -8.636510814818966, lng: 115.18234399660805, phone: '+62 361 907-9364' },
-  { name: 'Toffin NTB',          address: 'Jl. Pejanggik No 47 C, Lingkungan Pajang Barat, Mataram, Nusa Tenggara Barat', lat: -8.584183090935, lng: 116.11375124972982, phone: '+62 822-3306-9962' },
-  { name: 'Toffin Medan',        address: 'Jl. Pemuda No.24A, Medan, Sumatera Utara', lat: 3.581727505281227, lng: 98.68221635420402, phone: '+62 853-7077-7171' },
-  { name: 'Toffin Pekanbaru',    address: 'Jl. Tuanku Tambusai / Nangka, Komp. Ruko Atria Nangka Blok A3, Pekanbaru, Riau', lat: 0.500212799643461, lng: 101.4125569677015, phone: '+62 811-6909-994' },
-  { name: 'Toffin Batam',        address: 'Komp. Ruko Orchard Walk I Blok D No.19, Kel. Berlian, Kec. Batam, Kepulauan Riau 29464', lat: 1.1147794693285376, lng: 104.06559391049325, phone: '+62 853-6253-6655' },
-  { name: 'Toffin Palembang',    address: 'Jl. Radial No.18 Ruko Transmart 29B, Palembang, Sumatera Selatan 30134', lat: -2.9873398240530844, lng: 104.7539930288222, phone: '+62 821-6855-1313' },
-  { name: 'Toffin Lampung',      address: 'Jl. Rasuna Said No.28 (Samping Gg. Perkutut), Kel. Pengajaran, Kec. Teluk Betung Utara, Bandar Lampung 35215', lat: -5.429675692573548, lng: 105.25590046773782, phone: '+62 721 560-3083' },
-  { name: 'Toffin Pontianak',    address: 'Depan Kantor KPU, Jl. Johar (Gedung Hitam) No.8 8A, Darat Sekip, Kec. Pontianak Kota, Kalimantan Barat 78117', lat: -0.02658883373979566, lng: 109.33142252883583, phone: '+62 852-4566-6866' },
-  { name: 'Toffin Banjarmasin',  address: 'Jl. Ahmad Yani km 8,4 No Rukan 34A, Perumahan Persada Mas Estate, Kab. Banjar, Banjarmasin, Kalimantan Selatan', lat: -3.3655126363241186, lng: 114.63536445257856, phone: '+62 811-5022-017' },
-  { name: 'Toffin Samarinda',    address: 'Jl. DI Panjaitan RT 07, Kel. Sungai Dalam, Kec. Sungai Pinang, Kota Samarinda, Kalimantan Timur', lat: -0.4677217287803714, lng: 117.17206009654065, phone: '+62 541 208-3517' },
-  { name: 'Toffin Makassar',     address: 'Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133', lat: -5.164973859150786, lng: 119.41901976619326, phone: '+62 822-4001-0009' },
-];
+// Data cabang TIDAK lagi disimpan di sini. Sumbernya daftar HTML di
+// contact.html (.branch-item dengan data-lat / data-lng) supaya alamat cabang
+// terbaca crawler dan mesin AI tanpa JavaScript, dan supaya daftar dan peta
+// tidak mungkin berbeda. Fungsi ini hanya membaca daftar itu.
+function readToffinBranches() {
+  return Array.from(document.querySelectorAll('.branch-item[data-lat][data-lng]')).map((el) => {
+    const contact = el.querySelector('[data-branch-contact]');
+    const maps = el.querySelector('[data-branch-maps]');
+    return {
+      el,
+      name: (el.querySelector('.branch-name') || el).textContent.trim(),
+      address: (el.querySelector('.branch-addr') || {}).textContent || '',
+      lat: parseFloat(el.dataset.lat),
+      lng: parseFloat(el.dataset.lng),
+      contactHref: contact ? contact.getAttribute('href') : '',
+      contactIsWa: !!contact && /wa\.me/.test(contact.getAttribute('href')),
+      mapsHref: maps ? maps.getAttribute('href') : '',
+    };
+  }).filter((b) => !isNaN(b.lat) && !isNaN(b.lng));
+}
 
 // Satu-satunya titik yang perlu diganti kalau pindah penyedia peta.
 const TOFFIN_MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';
@@ -491,9 +490,33 @@ function initToffinMap() {
   const ICON_PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.68A2 2 0 015 .82h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L9.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>';
   const ICON_DIR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>';
 
-  TOFFIN_BRANCHES.forEach((branch) => {
-    const telHref = branch.phone.replace(/[^0-9+]/g, '');
-    const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const branches = readToffinBranches();
+  const listEl = document.querySelector('[data-branch-list]');
+  let activeBranch = null;
+
+  // Sorot cabang di daftar. Yang digulir hanya kotak daftarnya, bukan halaman.
+  const setActive = (branch, scrollList) => {
+    if (activeBranch && activeBranch !== branch) activeBranch.el.classList.remove('is-active');
+    activeBranch = branch;
+    if (!branch) return;
+    branch.el.classList.add('is-active');
+    if (scrollList && listEl && listEl.scrollHeight > listEl.clientHeight) {
+      const top = branch.el.getBoundingClientRect().top - listEl.getBoundingClientRect().top + listEl.scrollTop;
+      listEl.scrollTo({ top: Math.max(0, top - 12), behavior: 'smooth' });
+    }
+  };
+
+  // Geser peta ke cabang lalu buka popup-nya.
+  const focusBranch = (branch, scrollList) => {
+    setActive(branch, scrollList);
+    branches.forEach((b) => { if (b !== branch && b.marker.getPopup().isOpen()) b.marker.togglePopup(); });
+    // offset: pin ditaruh sedikit di bawah tengah supaya popup di atasnya tidak terpotong.
+    map.flyTo({ center: [branch.lng, branch.lat], zoom: 13, duration: 900, offset: [0, 90] });
+    if (!branch.marker.getPopup().isOpen()) branch.marker.togglePopup();
+  };
+
+  branches.forEach((branch) => {
     const shortName = branch.name.replace(/^Toffin\s+/, '');
 
     const pin = document.createElement('img');
@@ -504,40 +527,65 @@ function initToffinMap() {
     pin.title = branch.name;
     pin.className = 'toffin-map-pin';
 
+    const contactBtn = branch.contactHref
+      ? `<a href="${esc(branch.contactHref)}"${branch.contactIsWa ? ' target="_blank" rel="noopener"' : ''} class="map-popup-link map-popup-link--ghost">${ICON_PHONE}<span>${branch.contactIsWa ? 'WhatsApp' : 'Telepon'}</span></a>`
+      : '';
+
     const popup = new maplibregl.Popup({
       offset: PIN_SIZE / 2 + 6, // keluar dari badan pin, bukan menindihnya
       maxWidth: '320px',
       className: 'toffin-popup',
       // Bawaan MapLibre memindahkan fokus ke tautan pertama begitu popup
-      // terbuka, jadi tombol "Telepon" selalu memakai cincin fokus tiap kali
-      // pin diklik — terlihat seperti tombol salah gaya. Dimatikan karena pin
-      // di peta ini tidak bisa dijangkau keyboard, jadi tidak ada yang hilang.
-      // Pengguna yang menekan Tab ke dalam popup tetap mendapat cincin fokus
-      // lewat :focus-visible di contact.css.
+      // terbuka, jadi tombol pertama selalu memakai cincin fokus tiap kali
+      // pin diklik — terlihat seperti tombol salah gaya. Pengguna yang menekan
+      // Tab ke dalam popup tetap mendapat cincin fokus lewat :focus-visible
+      // di contact.css.
       focusAfterOpen: false,
     }).setHTML(`
         <article class="map-popup">
           <img class="map-popup-logo" src="assets/img/root/logo-black.png" alt="Toffin" />
-          <h5 class="map-popup-title">${shortName}</h5>
-          <p class="map-popup-addr">${branch.address}</p>
+          <h5 class="map-popup-title">${esc(shortName)}</h5>
+          <p class="map-popup-addr">${esc(branch.address)}</p>
           <div class="map-popup-actions">
-            <a href="tel:${telHref}" class="map-popup-link map-popup-link--ghost">${ICON_PHONE}<span>Telepon</span></a>
-            <a href="${dirUrl}" target="_blank" rel="noopener" class="map-popup-link map-popup-link--primary">${ICON_DIR}<span>Petunjuk Arah</span></a>
+            ${contactBtn}
+            <a href="${esc(branch.mapsHref)}" target="_blank" rel="noopener" class="map-popup-link map-popup-link--primary">${ICON_DIR}<span>Buka di Maps</span></a>
           </div>
         </article>
       `);
+    // Klik pin → cabang yang sama disorot di daftar.
+    popup.on('open', () => setActive(branch, true));
 
-    new maplibregl.Marker({ element: pin, anchor: 'center' })
+    branch.marker = new maplibregl.Marker({ element: pin, anchor: 'center' })
       .setLngLat([branch.lng, branch.lat])
       .setPopup(popup)
       .addTo(map);
+
+    // Klik cabang di daftar → peta bergeser ke pinnya. Tautan WhatsApp,
+    // telepon, dan Google Maps di dalam item tetap berjalan seperti biasa.
+    branch.el.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      focusBranch(branch, false);
+      // Di ponsel peta ada di atas daftar: bawa peta ke layar supaya terlihat.
+      if (window.innerWidth <= 900) mapEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   });
+
+  // Buka otomatis dari anchor, mis. /contact#cabang-surabaya (tautan dari
+  // Google Business Profile tiap cabang).
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const branch = id && branches.find((b) => b.el.id === id);
+    if (branch) focusBranch(branch, true);
+  };
+  map.once('load', openFromHash);
+  window.addEventListener('hashchange', openFromHash);
 
   // Auto-fit map ke semua marker — adaptif untuk semua viewport (mobile/desktop).
   // Padding lebih besar di mobile supaya marker tepi tidak nempel edge.
   const bounds = new maplibregl.LngLatBounds();
-  TOFFIN_BRANCHES.forEach((b) => bounds.extend([b.lng, b.lat]));
+  branches.forEach((b) => bounds.extend([b.lng, b.lat]));
   const fitAll = (animate) => {
+    if (!branches.length) return;
     const isMobile = window.innerWidth <= 768;
     map.fitBounds(bounds, {
       padding: isMobile
@@ -554,7 +602,7 @@ function initToffinMap() {
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => fitAll(false), 200);
+    resizeTimer = setTimeout(() => { if (!activeBranch) fitAll(false); }, 200);
   });
 }
 
