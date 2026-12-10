@@ -19,7 +19,7 @@ Last updated: 2026-05-22
 
 **Kantor Pusat**:
 - Alamat: Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Kec. Penjaringan, Kota Jakarta Utara, DKI Jakarta 14450
-- Telepon: +62-21-6669-0166
+- Telepon: +62-21-6669-2940
 - Email: info@toffin.id
 - WhatsApp: +62 811-9983-378
 - Jam operasional: Senin–Jumat, 08:30–17:30 WIB (Sabtu–Minggu libur)
@@ -200,7 +200,7 @@ Satu baris per cabang: nama | alamat | telepon/WhatsApp | jam buka (bila sudah d
 - Toffin Makassar | Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133 | WhatsApp +62 822-4001-0009 | https://www.google.com/maps/search/?api=1&query=Toffin%20Makassar%20Jl.%20DR.%20Ratulangi%20No.121%2C%20Bonto%20Lebang%2C%20Kec.%20Mamajang%2C%20Kota%20Makassar%2C%20Sulawesi%20Selatan%2090133 | https://www.toffin.id/contact#cabang-makassar
 
 ---|------|---------|--------|
-| 1 | Jakarta (HQ) | +62 21 6669-0166 | Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Penjaringan, Jakarta Utara 14450 |
+| 1 | Jakarta (HQ) | +62 21 6669-2940 | Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Penjaringan, Jakarta Utara 14450 |
 | 2 | Bogor | +62 811-849-567 | Jl. Villa Duta Raya Jl. Permata No.42, RT.09/RW.14, Baranangsiang, Bogor Timur, Jawa Barat 16143 |
 | 3 | Bandung | +62 891-2260-056 | Jl. Pajajaran No.68C, Pamoyanan, Cicendo, Bandung, Jawa Barat 40173 |
 | 4 | Cirebon | +62 813-9522-7589 | Jl. Veteran No. 43, Kejaksan, Cirebon, Jawa Barat 45123 |
@@ -229,7 +229,7 @@ Untuk konsultasi produk, dukungan teknis, atau pembahasan peluang kemitraan, tim
 **Channel kontak**:
 - Form kontak di https://www.toffin.id/contact
 - Email: info@toffin.id
-- Telepon utama: +62 21 6669-0166 (Jakarta HQ)
+- Telepon utama: +62 21 6669-2940 (Jakarta HQ)
 - WhatsApp: +62 811-9983-378
 
 **Untuk:**
