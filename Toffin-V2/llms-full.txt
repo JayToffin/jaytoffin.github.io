@@ -199,26 +199,6 @@ Satu baris per cabang: nama | alamat | telepon/WhatsApp | jam buka (bila sudah d
 - Toffin Samarinda | Jalan Donald Isaac Panjaitan No.49 C, Sungai Pinang Dalam, Kecamatan Sungai Pinang, Kota Samarinda, Kalimantan Timur 75117 | Telepon +62 541 208-3517, WhatsApp +62 811-5122-017 | https://maps.google.com/maps?cid=4852921143656062499 | https://www.toffin.id/contact#cabang-samarinda
 - Toffin Makassar | Jl. DR. Ratulangi No.121, Bonto Lebang, Kec. Mamajang, Kota Makassar, Sulawesi Selatan 90133 | WhatsApp +62 822-4001-0009 | https://www.google.com/maps/search/?api=1&query=Toffin%20Makassar%20Jl.%20DR.%20Ratulangi%20No.121%2C%20Bonto%20Lebang%2C%20Kec.%20Mamajang%2C%20Kota%20Makassar%2C%20Sulawesi%20Selatan%2090133 | https://www.toffin.id/contact#cabang-makassar
 
----|------|---------|--------|
-| 1 | Jakarta (HQ) | +62 21 6669-2940 | Jl. Pluit Permai No.4, RT.1/RW.7, Pluit, Penjaringan, Jakarta Utara 14450 |
-| 2 | Bogor | +62 811-849-567 | Jl. Villa Duta Raya Jl. Permata No.42, RT.09/RW.14, Baranangsiang, Bogor Timur, Jawa Barat 16143 |
-| 3 | Bandung | +62 891-2260-056 | Jl. Pajajaran No.68C, Pamoyanan, Cicendo, Bandung, Jawa Barat 40173 |
-| 4 | Cirebon | +62 813-9522-7589 | Jl. Veteran No. 43, Kejaksan, Cirebon, Jawa Barat 45123 |
-| 5 | Semarang | +62 812-1551-2097 | Jl. Papandayan No.28, Gajahmungkur, Semarang, Jawa Tengah 50232 |
-| 6 | Jogja (Yogyakarta) | +62 812-4612-3366 | Jl. Kranji No.16, Wonorejo, Sariharjo, Ngaglik, Sleman, DI Yogyakarta 55581 |
-| 7 | Surabaya | +62 31 532-3453 | Jl. Tanjung Anom No.16, Genteng, Surabaya, Jawa Timur 60275 |
-| 8 | Malang | +62 851-6102-1600 | Ruko Green Sulfat Residence No 5, Jl. Simpang LA Sucipto, Pandanwangi, Blimbing, Malang, Jawa Timur |
-| 9 | Bali (Denpasar) | +62 361 907-9364 | Jl. Mudu Taki 99, Gatsu Barat, Bali |
-| 10 | Lombok (Mataram) | +62 822-3306-9962 | Jl. Pejanggik No 47 C, Pajang Barat, Mataram, Nusa Tenggara Barat |
-| 11 | Medan | +62 853-7077-7171 | Jl. Pemuda No.24A, Medan, Sumatera Utara |
-| 12 | Pekanbaru | +62 811-6909-994 | Jl. Tuanku Tambusai / Nangka, Komp. Ruko Atria Nangka Blok A3, Pekanbaru, Riau |
-| 13 | Batam | +62 853-6253-6655 | Komp. Ruko Orchard Walk I Blok D No.19, Berlian, Batam, Kepulauan Riau 29464 |
-| 14 | Palembang | +62 821-6855-1313 | Jl. Radial No.18 Ruko Transmart 29B, Palembang, Sumatera Selatan 30134 |
-| 15 | Lampung | +62 721 560-3083 | Jl. Rasuna Said No.28 (Samping Gg. Perkutut), Pengajaran, Teluk Betung Utara, Bandar Lampung 35215 |
-| 16 | Pontianak | +62 852-4566-6866 | Depan Kantor KPU, Jl. Johar (Gedung Hitam) No.8 8A, Darat Sekip, Pontianak Kota, Kalimantan Barat 78117 |
-| 17 | Banjarmasin | +62 811-5022-017 | Jl. Ahmad Yani km 8,4 No Rukan 34A, Perumahan Persada Mas Estate, Banjar, Banjarmasin, Kalimantan Selatan |
-| 18 | Samarinda | +62 541 208-3517 | Jl. DI Panjaitan RT 07, Sungai Dalam, Sungai Pinang, Samarinda, Kalimantan Timur |
-| 19 | Makassar | +62 822-4001-0009 | Jl. Buru No.14 Lama (40 Baru), Wajo, Makassar 90171, Sulawesi Selatan |
 
 ---
 
