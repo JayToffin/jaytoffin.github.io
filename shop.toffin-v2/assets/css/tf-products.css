@@ -189,7 +189,7 @@
 .tf-product > .tf-product__img { position: relative; display: block; margin: 0; aspect-ratio: 1; overflow: hidden; background: #fff; }
 .tf-product .tf-product__img img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 0; transform: none; }
 /* ikon favorit di kanan atas foto */
-.tf-product > .text .tf-product__fav { position: absolute; top: 11px; right: 11px; z-index: 3; margin: 0; background: transparent; }
+.tf-product > .text .tf-product__fav { position: absolute; top: 8px; right: 8px; z-index: 3; margin: 0; background: transparent; }
 /* label diskon: pil merah di kiri atas foto, hanya angka persen */
 .fs-tag {
 	position: absolute;
@@ -295,11 +295,14 @@
 	}
 }
 
-/* ---------- ikon favorit: hati berisi abu muda, merah saat .selected (tf-app.js / tf-plp.js), 22 px ---------- */
-.tf-product__fav a { display: block; color: #d3d3d3; text-decoration: none; transition: color .15s ease; }
-.tf-product__fav a:hover { color: #b8bdc7; }
-.tf-product__fav a.selected, .tf-product__fav a.selected:hover { color: #ff2d55; }
-.tf-product__fav .tf-i, .tf-product__fav .tf-i--2x { width: 22px; height: 22px; fill: currentColor; stroke: currentColor; stroke-width: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .12)); }
+/* ---------- ikon favorit: hati di dalam lingkaran putih supaya tidak tenggelam di foto produk yang gelap/ramai
+   (feedback Shop 2.0, 14 Des); garis abu, merah berisi saat .selected (tf-app.js / tf-plp.js) ---------- */
+.tf-product__fav a { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: #fff1e2; box-shadow: 0 1px 3px rgba(20, 23, 40, .14); color: var(--tf-orange); text-decoration: none; transition: color .15s ease, background .15s ease, transform .15s ease; }
+.tf-product__fav a:hover { color: #ff2d55; background: #ffe4e9; }
+.tf-product__fav a:active { transform: scale(.92); }
+.tf-product__fav a.selected, .tf-product__fav a.selected:hover { color: #ff2d55; background: #ffe4e9; }
+.tf-product__fav .tf-i, .tf-product__fav .tf-i--2x { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; filter: none; }
+.tf-product__fav a.selected .tf-i { fill: currentColor; }
 
 /* ---------- galeri foto kartu (.tf-pg): geser di foto, dot pagination; init di tf-sliders.js ---------- */
 .tf-pg { position: relative; overflow: hidden; background: #fff; }
@@ -447,3 +450,6 @@
 @media (hover: none) and (pointer: coarse) {
 	.tf-carousel .swiper-button-next, .tf-carousel .swiper-button-prev { display: none !important; }
 }
+
+/* dot pagination galeri foto kartu dihapus (feedback Shop 2.0, 14 Des); foto tetap bisa digeser */
+.tf-pg .tf-pg__dots { display: none !important; }

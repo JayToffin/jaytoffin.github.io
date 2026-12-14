@@ -571,6 +571,8 @@
 					<div class="tf-filter__group is-open">
 						<button type="button" class="tf-filter__toggle" data-tf-filter-toggle aria-expanded="true">Brand <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
 						<div class="tf-filter__body tf-filter__body--chips">
+						<!-- cari brand (feedback Shop 2.0): menyaring opsi yang sudah ada di HTML, termasuk yang tersembunyi di balik "Lihat semua brand" -->
+						<label class="tf-cat__q tf-brand__q"><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Cari brand" aria-label="Cari brand" data-brand-q></label>
 						<label class="tf-filter__opt"><input type="checkbox" data-brand value="Nuova Simonelli"> Nuova Simonelli</label>
 						<label class="tf-filter__opt"><input type="checkbox" data-brand value="Victoria Arduino"> Victoria Arduino</label>
 						<label class="tf-filter__opt"><input type="checkbox" data-brand value="TFN"> TFN</label>
@@ -580,6 +582,7 @@
 						<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Eureka"> Eureka</label>
 						<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="SMEG"> SMEG</label>
 						<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Hario"> Hario</label>
+						<p class="tf-cat__empty" data-brand-empty hidden>Brand tidak ditemukan</p>
 						<button type="button" class="tf-filter__more" data-tf-filter-more>Lihat semua brand</button>
 						</div>
 					</div>

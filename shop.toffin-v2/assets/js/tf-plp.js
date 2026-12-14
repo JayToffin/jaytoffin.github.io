@@ -187,7 +187,7 @@
 	function cssq(v) { return String(v).replace(/"/g, '\\"'); }
 	function escH(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 	var catTree = filter.querySelector('[data-cat-tree]'), catQ = filter.querySelector('[data-cat-q]'), catMore = filter.querySelector('[data-cat-more]'), catEmpty = filter.querySelector('[data-cat-empty]');
-	var CAT_SHOW = 7;
+	var CAT_SHOW = 5;   /* sama dengan Brand: 5 terlihat, sisanya di balik "Lihat semua" (feedback Shop 2.0) */
 	var NCAT = {}, NSUB = {};
 	CATALOG.forEach(function (p) { NCAT[p.cat] = (NCAT[p.cat] || 0) + 1; if (p.sub) NSUB[p.cat + '|' + p.sub] = (NSUB[p.cat + '|' + p.sub] || 0) + 1; });
 	var CHEV = '<svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg>';
@@ -251,6 +251,23 @@
 		catEmpty.hidden = any; catMore.hidden = !!q;
 	}
 	catQ.addEventListener('input', catSearch);
+	/* cari brand: saat mengetik semua brand yang cocok tampil (termasuk yang biasanya tersembunyi); kosong → kembali ke keadaan ringkas/lengkap semula */
+	var brandQ = filter.querySelector('[data-brand-q]'), brandEmpty = filter.querySelector('[data-brand-empty]'), brandMore = filter.querySelector('[data-tf-filter-more]');
+	function brandSearch() {
+		if (!brandQ) return;
+		var q = brandQ.value.trim().toLowerCase(), any = false, expanded = brandMore && brandMore.classList.contains('is-less');
+		filter.querySelectorAll('input[data-brand]').forEach(function (i) {
+			var o = i.closest('.tf-filter__opt');
+			if (!o.hasAttribute('data-base')) o.setAttribute('data-base', o.hidden ? '0' : '1');   /* 1 = termasuk 5 brand awal */
+			var show = q ? i.value.toLowerCase().indexOf(q) > -1 : (o.getAttribute('data-base') === '1' || expanded || i.checked);
+			o.hidden = !show; if (show) any = true;
+			if (!q && show && o.getAttribute('data-base') === '0') o.setAttribute('data-xtra', '');
+		});
+		if (brandEmpty) brandEmpty.hidden = any;
+		if (brandMore) brandMore.hidden = !!q;
+	}
+	filter.querySelectorAll('input[data-brand]').forEach(function (i) { var o = i.closest('.tf-filter__opt'); o.setAttribute('data-base', o.hidden ? '0' : '1'); });   /* catat 5 brand awal sebelum ada interaksi */
+	if (brandQ) brandQ.addEventListener('input', brandSearch);
 	function selectCat(name, only) {   /* dari URL / breadcrumb: pilih induk utuh atau satu sub */
 		var hit = CATS.filter(function (c) { return c[0] === name; })[0];
 		if (only) $$('[data-cat-p], [data-cat-s]').forEach(function (i) { if (i.getAttribute('data-cat-p') === only || i.getAttribute('data-parent') === only) i.checked = false; });
@@ -300,13 +317,17 @@
 			more.textContent = expand ? 'Tampilkan lebih sedikit' : more.getAttribute('data-label');
 		}
 	});
+	/* harga: otomatis tanpa tombol submit — diterapkan saat selesai (change) dan juga 600 ms setelah berhenti mengetik */
+	var priceTimer;
 	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
-		inp.addEventListener('change', function () { syncFromInputs(); apply(); });
+		inp.addEventListener('change', function () { clearTimeout(priceTimer); syncFromInputs(); apply(); });
+		inp.addEventListener('input', function () { clearTimeout(priceTimer); priceTimer = setTimeout(function () { syncFromInputs(); apply(); }, 600); });
 	});
 	function resetAll() {
 		filter.querySelectorAll('input[type="checkbox"]').forEach(function (i) { i.checked = false; });
 		filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (i) { i.value = ''; });
 		if (catQ) { catQ.value = ''; catSearch(); }
+		if (brandQ) { brandQ.value = ''; brandSearch(); }
 		syncParents(); syncFromInputs(); apply();
 	}
 	function renderActive() {
@@ -323,10 +344,14 @@
 		if (state.min || state.max) tags.push(['price', (state.min ? rupiah(state.min) : 'Rp0') + ' – ' + (state.max ? rupiah(state.max) : '∞')]);
 		activeEl.innerHTML = tags.map(function (t) {
 			return '<button type="button" class="tf-plp__tag" data-tag-type="' + t[0] + '" data-tag-val="' + (t[2] || t[1]).replace(/"/g, '&quot;') + '">' + t[1] + '<svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button>';
-		}).join('');
+		}).join('') + (tags.length ? '<button type="button" class="tf-plp__clear" data-tag-clear>Hapus Semua</button>' : '');   /* ada filter aktif: hapus sekaligus (feedback Shop 2.0) */
 		badgeEl.textContent = tags.length ? String(tags.length) : '';
 	}
 	activeEl.addEventListener('click', function (e) {
+		if (e.target.closest('[data-tag-clear]')) {   /* Hapus Semua: seluruh filter + kata kunci pencarian */
+			if (state.q) { state.q = ''; baseTitle = 'Semua Produk'; }
+			resetAll(); return;
+		}
 		var tag = e.target.closest('[data-tag-type]'); if (!tag) return;
 		var type = tag.getAttribute('data-tag-type'), val = tag.getAttribute('data-tag-val');
 		if (type === 'cat') { var pv = val.split('|'); catBoxes(pv[0], pv[1]).forEach(function (i) { i.checked = false; }); syncParents(); }

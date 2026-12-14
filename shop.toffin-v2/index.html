@@ -567,7 +567,7 @@
 			</div>
 		</div>
 
-		<!-- ===== HERO (gambar saja: 3 poster 5:6 berjejer, bisa digeser; ponsel: 1 poster + intipan 18px, dot pagination) ===== -->
+		<!-- ===== HERO (gambar saja: 4 poster 5:6 berjejer, bisa digeser; ponsel: 1 poster + intipan 18px, dot pagination) ===== -->
 		<section class="tf-hero">
 			<div class="tf-container">
 				<div class="tf-hero-wrap">
@@ -714,7 +714,7 @@
 						</div><!-- /.tf-rstates -->
 					</div>
 				</div>
-				<h3 class="tf-wtitle tf-cats__title">Kategori</h3>
+				<h2 class="tf-title tf-cats__title">Kategori</h2>
 				<!-- Kategori (2026-11-13, Rendi): 12 kategori utama (urutan sama dengan shop.toffin.id), semua terlihat tanpa geser -->
 				<nav class="tf-catgrid" aria-label="Kategori produk">
 					<a href="product-list.html?cat=Beverage%20Maker" class="tf-catg"><span class="tf-catg__ico"><img src="images/kategori/beverage-maker.png" alt="" width="128" height="128" loading="lazy"></span><span class="tf-catg__n">Beverage Maker</span></a>
@@ -777,7 +777,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -815,7 +815,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -853,7 +853,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -891,7 +891,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -929,7 +929,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -967,7 +967,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -1005,7 +1005,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -1043,7 +1043,7 @@
 							</div>
 							<div class="swiper-pagination tf-pg__dots"></div>
 						</div>
-						<div class="fs-tag">20%</div>
+						<div class="fs-tag">-20%</div>
 
 						<div class="fs-body">
 							<h3 class="fs-product-title">
@@ -1089,7 +1089,6 @@
 					<div class="tf-flash__glow" aria-hidden="true"></div>
 					<div class="tf-flash__head">
 						<div class="tf-flash__titles">
-							<span class="tf-flash__eyebrow"><svg class="tf-i" aria-hidden="true"><use href="#i-clock"/></svg> Segera hadir</span>
 							<h2 class="tf-flash__title">Flash Sale <span>Berikutnya</span></h2>
 						</div>
 						<div class="tf-flash__right">
@@ -1285,86 +1284,43 @@
 			</div>
 		</section> -->
 
-		<!-- ===== PRODUK BUNDLE ===== -->
-		<!-- ===== PRODUK BUNDLE: satu kartu = satu banner promo bundling (dari backend), dibangun dari KARTU PRODUK
-		     GLOBAL (.tf-product + .fs-body, tf-products.css) supaya gayanya sama. Khas bundle: banner 4:5, foto mini
-		     produk (3 + "+N", 99+ bila sisa > 99), nama promo, "Mulai dari" + hemat terbesar, harga paket termurah. Klik → product-bundle.html (daftar paket + produknya). ===== -->
-		<section class="swiper-container-nav tf-section tf-slider-section tf-bundle-section">
+		<!-- ===== TOFFIN FOR … (2026-12-14, feedback Shop 2.0): menggantikan section Promo Bundling di beranda.
+		     Satu kartu poster 4:5 per segmen, sama dengan daftar di menu Promo → Promo Bulan Ini; klik → halaman paketnya.
+		     Gambar masih contoh; di backend: poster + tautan per segmen. Gaya: .tf-forgrid / .tf-forcard (home-modern.css). ===== -->
+		<section class="tf-section tf-for-section">
 			<div class="tf-container">
 				<div class="tf-head">
 					<div class="tf-head__titles">
-						<h2 class="tf-title">Promo <span>Bundling</span></h2>
+						<h2 class="tf-title">Belanja Sesuai <span>Kebutuhan</span></h2>
 					</div>
 					<a href="product-bundle.html" class="tf-viewall">Lihat semua <svg class="tf-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
 				</div>
-			</div>
-			<div class="tf-container tf-carousel">
-				<div class="swiper tf-bundle-swiper" data-tf-slider="bundles">
-					<div class="swiper-wrapper">
-					<div class="swiper-slide">
-						<div class="tf-product tf-bcard">
-							<a href="product-bundle.html" class="tf-product__img tf-bcard__media"><img class="img-fluid" src="images/va-slider.jpg" alt="Bundle Toffin Business" loading="lazy" width="400" height="500"></a>
-							<div class="fs-body">
-								<div class="tf-bcard__avatars"><img src="images/product-3.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/grinder.jpg" alt="" loading="lazy" width="900" height="1197"><img src="images/product-4.jpg" alt="" loading="lazy" width="800" height="800"><span class="tf-bcard__more" title="12 produk lainnya">+12</span></div>
-								<h3 class="fs-product-title"><a href="product-bundle.html">Bundle Toffin Business</a></h3>
-								<div class="tf-bcard__label"><span>Mulai dari</span><span class="tf-bcard__save">Hemat 10%</span></div>
-								<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 120.000.000</span></div></div>
-								<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="product-bundle.html">Lihat paket</a></div>
-							</div>
-						</div>
-					</div>
-					<div class="swiper-slide">
-						<div class="tf-product tf-bcard">
-							<a href="product-bundle.html" class="tf-product__img tf-bcard__media"><img class="img-fluid" src="images/vbm-slider.jpg" alt="VBM Domobar Series" loading="lazy" width="400" height="500"></a>
-							<div class="fs-body">
-								<div class="tf-bcard__avatars"><img src="images/product-4.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/grinder.jpg" alt="" loading="lazy" width="900" height="1197"><img src="images/product-1.4.jpg" alt="" loading="lazy" width="800" height="800"><span class="tf-bcard__more" title="4 produk lainnya">+4</span></div>
-								<h3 class="fs-product-title"><a href="product-bundle.html">VBM Domobar Series</a></h3>
-								<div class="tf-bcard__label"><span>Mulai dari</span><span class="tf-bcard__save">Hemat 10%</span></div>
-								<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 42.500.000</span></div></div>
-								<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="product-bundle.html">Lihat paket</a></div>
-							</div>
-						</div>
-					</div>
-					<div class="swiper-slide">
-						<div class="tf-product tf-bcard">
-							<a href="product-bundle.html" class="tf-product__img tf-bcard__media"><img class="img-fluid" src="images/hero-eureka-zeus.jpg" alt="Eureka Grinder Set" loading="lazy" width="1145" height="1374"></a>
-							<div class="fs-body">
-								<div class="tf-bcard__avatars"><img src="images/grinder.jpg" alt="" loading="lazy" width="900" height="1197"><img src="images/product-1.5.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/product-8.jpg" alt="" loading="lazy" width="800" height="800"><span class="tf-bcard__more" title="6 produk lainnya">+6</span></div>
-								<h3 class="fs-product-title"><a href="product-bundle.html">Eureka Grinder Set</a></h3>
-								<div class="tf-bcard__label"><span>Mulai dari</span><span class="tf-bcard__save">Hemat 11%</span></div>
-								<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 12.500.000</span></div></div>
-								<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="product-bundle.html">Lihat paket</a></div>
-							</div>
-						</div>
-					</div>
-					<div class="swiper-slide">
-						<div class="tf-product tf-bcard">
-							<a href="product-bundle.html" class="tf-product__img tf-bcard__media"><img class="img-fluid" src="images/hero-dinamica-pro.jpg" alt="Officine Allegra Dinamica" loading="lazy" width="1145" height="1374"></a>
-							<div class="fs-body">
-								<div class="tf-bcard__avatars"><img src="images/product-1.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/grinder.jpg" alt="" loading="lazy" width="900" height="1197"><img src="images/product-1.4.jpg" alt="" loading="lazy" width="800" height="800"><span class="tf-bcard__more" title="5 produk lainnya">+5</span></div>
-								<h3 class="fs-product-title"><a href="product-bundle.html">Officine Allegra Dinamica</a></h3>
-								<div class="tf-bcard__label"><span>Mulai dari</span><span class="tf-bcard__save">Hemat 9%</span></div>
-								<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 98.500.000</span></div></div>
-								<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="product-bundle.html">Lihat paket</a></div>
-							</div>
-						</div>
-					</div>
-					<div class="swiper-slide">
-						<div class="tf-product tf-bcard">
-							<a href="product-bundle.html" class="tf-product__img tf-bcard__media"><img class="img-fluid" src="images/hero-black-sesame-base.jpg" alt="Toffin Beverage Base" loading="lazy" width="1145" height="1374"></a>
-							<div class="fs-body">
-								<div class="tf-bcard__avatars"><img src="images/product-6.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/product-8.jpg" alt="" loading="lazy" width="800" height="800"><img src="images/product-3.jpg" alt="" loading="lazy" width="800" height="800"><span class="tf-bcard__more" title="11 produk lainnya">+11</span></div>
-								<h3 class="fs-product-title"><a href="product-bundle.html">Toffin Beverage Base</a></h3>
-								<div class="tf-bcard__label"><span>Mulai dari</span><span class="tf-bcard__save">Hemat 13%</span></div>
-								<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 4.500.000</span></div></div>
-								<div class="fs-actions"><a class="fs-btn fs-btn-primary" href="product-bundle.html">Lihat paket</a></div>
-							</div>
-						</div>
-					</div>
-					</div>
-				</div>
-				<div class="swiper-button-next"></div>
-				<div class="swiper-button-prev"></div>
+				<nav class="tf-forgrid" aria-label="Belanja sesuai kebutuhan">
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/vbm-slider.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Home</span><span class="tf-forcard__desc">Mesin dan perlengkapan kopi untuk rumah</span></span>
+					</a>
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/hero-dinamica-pro.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Cafe</span><span class="tf-forcard__desc">Paket lengkap untuk kafe dan coffee shop</span></span>
+					</a>
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/va-slider.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Office</span><span class="tf-forcard__desc">Solusi kopi praktis untuk kantor</span></span>
+					</a>
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/hero-black-sesame-base.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Ingredients</span><span class="tf-forcard__desc">Bahan baku minuman dan sirup</span></span>
+					</a>
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/Allegra oven.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Kitchen</span><span class="tf-forcard__desc">Peralatan dapur profesional</span></span>
+					</a>
+					<a href="product-bundle.html" class="tf-forcard">
+						<img src="images/hero-eureka-zeus.jpg" alt="" loading="lazy" width="400" height="500">
+						<span class="tf-forcard__txt"><span class="tf-forcard__eyebrow">Toffin for</span><span class="tf-forcard__name">Gelateria</span><span class="tf-forcard__desc">Mesin gelato dan soft ice</span></span>
+					</a>
+				</nav>
 			</div>
 		</section>
 
@@ -1375,13 +1331,13 @@
 					<h2 class="tf-title">Rekomendasi <span>Produk</span></h2>
 				</div>
 				<div class="tf-tabs" role="tablist" aria-label="Rekomendasi">
-					<button type="button" class="tf-tab is-active" role="tab" aria-selected="true" data-reco="untuk">Untuk Kamu</button>
-					<button type="button" class="tf-tab" role="tab" aria-selected="false" data-reco="terpopuler">Terpopuler</button>
+					<!-- "Untuk Kamu" hanya untuk yang sudah login (data-auth="in", dibuka tf-app.js saat masuk); belum login: mulai dari Terpopuler -->
+					<button type="button" class="tf-tab" role="tab" aria-selected="false" data-reco="untuk" data-auth="in" hidden>Untuk Kamu</button>
+					<button type="button" class="tf-tab is-active" role="tab" aria-selected="true" data-reco="terpopuler">Terpopuler</button>
 					<button type="button" class="tf-tab" role="tab" aria-selected="false" data-reco="terbaru">Terbaru</button>
 					<button type="button" class="tf-tab" role="tab" aria-selected="false" data-reco="promo">Promo</button>
 				</div>
 				<div class="tf-grid" data-tf-reco-grid aria-live="polite"><!-- diisi tf-reco.js sesuai tab --></div>
-				<div class="tf-grid-more"><a href="product-list.html" class="tf-viewall" data-tf-reco-more>Lihat semua produk <svg class="tf-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></div>
 			</div>
 		</section>
 
