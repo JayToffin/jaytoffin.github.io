@@ -1,7 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-sliders.js — SATU tempat untuk semua slider Swiper 11.
-   Pakai: beri elemen .swiper atribut data-tf-slider="<preset>", atau
-   data-tf-pg untuk galeri foto di kartu produk. Panah dicari di
+   Pakai: beri elemen .swiper atribut data-tf-slider="<preset>". Panah dicari di
    pembungkus terdekat (.tf-carousel / .tf-bundle__carousel) atau di dalam
    slider itu sendiri (hero), hanya anak langsung supaya tidak tertukar.
    Konten yang dimuat belakangan (mis. tf-plp.js per batch) cukup memanggil
@@ -52,9 +51,6 @@
 		}
 	};
 
-	/* galeri foto di kartu produk: geser di foto, dot pagination, tanpa panah */
-	var GALLERY = { nested: true, loop: true, speed: 350, threshold: 6 };
-
 	function navFor(el) {
 		/* tombol panah di luar slider: pembungkus [data-tf-slider-wrap] berisi [data-tf-prev] / [data-tf-next] */
 		var wrap = el.closest('[data-tf-slider-wrap]');
@@ -68,23 +64,9 @@
 
 	function assign(a, b) { for (var k in b) a[k] = b[k]; return a; }
 
-	function makeGallery(el) {
-		if (el.swiper) return;
-		new window.Swiper(el, assign({ pagination: { el: el.querySelector('.tf-pg__dots'), clickable: true } }, GALLERY));
-	}
-	var pgObserver = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-		entries.forEach(function (en) {
-			if (!en.isIntersecting) return;
-			pgObserver.unobserve(en.target);
-			en.target.__tfPgWait = false;
-			makeGallery(en.target);
-		});
-	}, { rootMargin: '300px' }) : null;
-
 	function init(root) {
 		if (!window.Swiper) return;
 		root = root || document;
-		/* slider luar dulu, baru galeri foto yang bersarang di dalamnya */
 		root.querySelectorAll('[data-tf-slider]').forEach(function (el) {
 			if (el.swiper) return;
 			var preset = PRESETS[el.getAttribute('data-tf-slider')];
@@ -93,14 +75,6 @@
 			var opts = { navigation: navFor(el) };
 			if (pg) opts.pagination = { el: pg, clickable: true };
 			new window.Swiper(el, assign(opts, preset));
-		});
-		/* galeri kartu dibuat saat kartu mendekati layar (IntersectionObserver), bukan semuanya saat halaman dimuat:
-		   homepage punya puluhan kartu → puluhan Swiper sekaligus memberatkan ponsel (audit 2026-11-06) */
-		root.querySelectorAll('[data-tf-pg]').forEach(function (el) {
-			if (el.swiper || el.__tfPgWait || el.querySelectorAll('.swiper-slide').length < 2) return;
-			if (!pgObserver) return makeGallery(el);
-			el.__tfPgWait = true;
-			pgObserver.observe(el);
 		});
 	}
 

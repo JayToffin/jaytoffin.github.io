@@ -29,9 +29,7 @@
 		var n = esc(p.name), base = o.imgBase || '';
 		return '<div class="tf-product' + (o.soon ? ' is-soon' : '') + '">'
 			+ '<div class="text"><p class="tf-product__fav"><span><a href="#" aria-label="Simpan ke favorit"><svg class="tf-i tf-i--2x" aria-hidden="true"><use href="#i-heart"/></svg></a></span></p></div>'
-			+ '<div class="tf-pg swiper" data-tf-pg><div class="swiper-wrapper">'
-			+ p.imgs.map(function (src, i) { return '<div class="swiper-slide"><a href="' + href + '" class="tf-product__img"><img class="img-fluid" src="' + base + src + '" alt="' + n + ' - foto ' + (i + 1) + '" draggable="false"' + (i ? ' loading="lazy"' : '') + '></a></div>'; }).join('')
-			+ '</div><div class="swiper-pagination tf-pg__dots"></div></div>'
+			+ '<div class="tf-pg"><a href="' + href + '" class="tf-product__img"><img class="img-fluid" src="' + base + p.imgs[0] + '" alt="' + n + '" draggable="false"></a></div>'   /* satu foto saja; galeri geser hanya di halaman detail */
 			+ (o.soon ? '' : off ? '<div class="fs-tag">-' + off + '%</div>' : '')   /* kartu "akan datang" tanpa label Segera (Rendi 2 Des) */
 			+ '<div class="fs-body">'
 			+ '<h3 class="fs-product-title"><a href="' + href + '">' + n + '</a></h3>'
