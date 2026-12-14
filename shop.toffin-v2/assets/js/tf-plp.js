@@ -92,7 +92,12 @@
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
 	var showBtn = document.querySelector('[data-tf-plp-show]');
+	/* desktop: pilihan filter ditampung dulu, baru diterapkan lewat tombol "Terapkan Filter"; laci tablet/ponsel tetap langsung */
+	var desk = window.matchMedia('(min-width: 992px)'), goBtn = document.querySelector('[data-tf-filter-go]');
+	function setDirty(d) { if (goBtn) goBtn.disabled = !d; }
+	function changed() { if (desk.matches && goBtn) setDirty(true); else { syncFromInputs(); apply(); } }
 	function apply() {
+		setDirty(false);
 		var ql = state.q.toLowerCase();
 		var list = CATALOG.filter(function (p) {
 			if (ql && (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.sub).toLowerCase().indexOf(ql) < 0) return false;
@@ -299,12 +304,13 @@
 			$$('[data-cat-s][data-parent="' + cssq(t.getAttribute('data-cat-p')) + '"]').forEach(function (x) { x.checked = t.checked; });
 			syncParents();
 		} else if (t.matches('[data-cat-s]')) syncParents();
-		if (t.matches('input[type="checkbox"]')) { syncFromInputs(); apply(); }
+		if (t.matches('input[type="checkbox"]')) changed();
 	});
 	filter.addEventListener('click', function (e) {
 		var t = e.target.closest('[data-tf-filter-toggle]');
 		if (t) { t.parentElement.classList.toggle('is-open'); return; }
 		if (e.target.closest('[data-tf-filter-reset]')) { resetAll(); return; }
+		if (e.target.closest('[data-tf-filter-go]')) { syncFromInputs(); apply(); return; }
 		var more = e.target.closest('[data-tf-filter-more]');
 		if (more) {   /* toggle: Lihat semua brand ⇄ Tampilkan lebih sedikit; opsi ekstra yang tercentang tetap terlihat saat diringkas */
 			var expand = !more.classList.contains('is-less');
@@ -317,11 +323,12 @@
 			more.textContent = expand ? 'Tampilkan lebih sedikit' : more.getAttribute('data-label');
 		}
 	});
-	/* harga: otomatis tanpa tombol submit — diterapkan saat selesai (change) dan juga 600 ms setelah berhenti mengetik */
+	/* harga: desktop menunggu tombol Terapkan Filter (Enter juga menerapkan); laci tablet/ponsel otomatis 600 ms setelah berhenti mengetik */
 	var priceTimer;
 	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
-		inp.addEventListener('change', function () { clearTimeout(priceTimer); syncFromInputs(); apply(); });
-		inp.addEventListener('input', function () { clearTimeout(priceTimer); priceTimer = setTimeout(function () { syncFromInputs(); apply(); }, 600); });
+		inp.addEventListener('change', function () { clearTimeout(priceTimer); changed(); });
+		inp.addEventListener('input', function () { clearTimeout(priceTimer); if (desk.matches && goBtn) setDirty(true); else priceTimer = setTimeout(changed, 600); });
+		inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(priceTimer); syncFromInputs(); apply(); } });
 	});
 	function resetAll() {
 		filter.querySelectorAll('input[type="checkbox"]').forEach(function (i) { i.checked = false; });
