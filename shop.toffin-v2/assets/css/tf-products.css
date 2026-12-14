@@ -296,13 +296,13 @@
 
 /* ---------- ikon favorit: hati di dalam lingkaran putih supaya tidak tenggelam di foto produk yang gelap/ramai
    (feedback Shop 2.0, 14 Des); garis abu, merah berisi saat .selected (tf-app.js / tf-plp.js) ---------- */
-.tf-product__fav a { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; background: rgba(255, 255, 255, .9); -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); box-shadow: 0 3px 10px rgba(20, 23, 40, .12), 0 1px 2px rgba(20, 23, 40, .06); color: #2b2e35; text-decoration: none; transition: color .2s ease, background .2s ease, box-shadow .2s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.tf-product__fav a { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid rgba(20, 23, 40, .12); border-radius: 50%; background: #fff; color: #2b2e35; text-decoration: none; transition: color .2s ease, border-color .2s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1); }
 .tf-product__fav a:active { transform: scale(.88); }
-.tf-product__fav a.selected, .tf-product__fav a.selected:hover { color: var(--tf-red); background: rgba(255, 255, 255, .92); box-shadow: 0 4px 14px rgba(var(--tf-red-rgb), .22), 0 1px 2px rgba(20, 23, 40, .06); }
+.tf-product__fav a.selected, .tf-product__fav a.selected:hover { color: var(--tf-red); border-color: rgba(var(--tf-red-rgb), .35); }
 .tf-product__fav .tf-i, .tf-product__fav .tf-i--2x { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; filter: none; transition: fill .2s ease; }
 .tf-product__fav a.selected .tf-i { fill: currentColor; animation: tf-fav-pop .38s cubic-bezier(.34, 1.56, .64, 1); }
 @keyframes tf-fav-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.22); } 100% { transform: scale(1); } }
-@media (hover: hover) and (pointer: fine) { .tf-product__fav a:hover { color: var(--tf-red); background: rgba(255, 255, 255, .95); transform: scale(1.08); } }
+@media (hover: hover) and (pointer: fine) { .tf-product__fav a:hover { color: var(--tf-red); border-color: rgba(var(--tf-red-rgb), .35); transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) { .tf-product__fav a, .tf-product__fav a.selected .tf-i { transition: none; animation: none; } }
 
 /* ---------- bingkai foto kartu (.tf-pg): satu foto; galeri geser hanya di halaman detail ---------- */
