@@ -893,17 +893,15 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 
 /* ---------- Belanja Sesuai Kebutuhan (Toffin for Home / Cafe / Office …): kartu poster 4:5 per segmen ---------- */
 .tf-forgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-.tf-forcard { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--tf-r-lg); background: #1c1c1e; color: #fff; text-decoration: none; }
-.tf-forcard img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.32, .72, 0, 1); }
-.tf-forcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 17, 20, 0) 30%, rgba(17, 17, 20, .55) 62%, rgba(17, 17, 20, .92) 100%); }
-.tf-forcard__txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; flex-direction: column; padding: 14px; }
-.tf-forcard__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
-.tf-forcard__name { font-size: 19px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: #fff; }
-.tf-forcard__desc { margin-top: 4px; font-size: 12px; line-height: 1.35; color: rgba(255, 255, 255, .82); }
-.tf-forcard:hover, .tf-forcard:focus { color: #fff; text-decoration: none; }
+.tf-forcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--tf-line); border-radius: var(--tf-r-lg); background: #fff; color: var(--tf-ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.tf-forcard img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tf-bg-2); }
+/* teks di bawah foto, bukan menimpa: aman untuk poster apa pun */
+.tf-forcard__txt { display: flex; flex-direction: column; padding: 10px 12px 12px; }
+.tf-forcard__eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-orange-dark); }
+.tf-forcard__name { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: var(--tf-ink); }
+.tf-forcard:hover, .tf-forcard:focus { color: var(--tf-ink); text-decoration: none; }
 .tf-forcard:focus-visible { outline: 3px solid rgba(var(--tf-orange-rgb), .55); outline-offset: 2px; }
-@media (hover: hover) and (pointer: fine) { .tf-forcard:hover img { transform: scale(1.05); } }
-@media (max-width: 1199.98px) { .tf-forcard__desc { display: none; } .tf-forcard__name { font-size: 17px; } }
-@media (max-width: 991.98px) { .tf-forgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .tf-forcard__desc { display: block; } }
-@media (max-width: 575.98px) { .tf-forgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tf-forcard__txt { padding: 12px; } .tf-forcard__name { font-size: 16px; } .tf-forcard__desc { font-size: 11px; } }
-@media (prefers-reduced-motion: reduce) { .tf-forcard img { transition: none; } }
+@media (hover: hover) and (pointer: fine) { .tf-forcard:hover { transform: translateY(-3px); border-color: var(--tf-orange-line); box-shadow: 0 10px 24px rgba(20, 23, 40, .10); } }
+@media (max-width: 991.98px) { .tf-forgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 575.98px) { .tf-forgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tf-forcard__txt { padding: 8px 10px 10px; } .tf-forcard__name { font-size: 15px; } }
+@media (prefers-reduced-motion: reduce) { .tf-forcard { transition: none; } }
