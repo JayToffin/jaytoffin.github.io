@@ -894,7 +894,7 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 /* ---------- Belanja Sesuai Kebutuhan (Toffin for Home / Cafe / Office …): kartu poster 4:5 per segmen ---------- */
 .tf-forgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .tf-forcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--tf-line); border-radius: var(--tf-r-lg); background: #fff; color: var(--tf-ink); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.tf-forcard img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--tf-bg-2); }
+.tf-forcard img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tf-bg-2); }
 /* teks di bawah foto, bukan menimpa: aman untuk poster apa pun */
 .tf-forcard__txt { display: flex; flex-direction: column; padding: 10px 12px 12px; }
 .tf-forcard__eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-orange-dark); }
