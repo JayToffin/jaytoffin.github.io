@@ -34,7 +34,7 @@ body:not(.is-fs) [data-fs] { display: none !important; }
 .pd-gallery__thumbs .swiper-slide-thumb-active { opacity: 1; border-color: var(--tf-orange); }
 /* judul & harga */
 .pd-brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; color: var(--tf-muted); font-size: 13px; font-weight: 700; text-decoration: none; }
-.pd-brand img { height: 16px; width: auto; }
+.pd-brand img { height: 20px; width: auto; }
 .pd-brand:hover { color: var(--tf-orange-dark); text-decoration: none; }
 .pd-title h1 { margin: 0 0 8px; color: var(--tf-ink); font-size: var(--tf-fs-title); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .pd-meta { display: flex; align-items: center; gap: 6px; color: var(--tf-muted); font-size: 13px; }
@@ -83,7 +83,7 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 .pd-cta .tf-btn:hover { transform: none; box-shadow: none; }
 .pd-cta .tf-btn--ghost { border: 1px solid var(--tf-orange); color: var(--tf-orange-dark); }
 .pd-cta .tf-i { width: 18px; height: 18px; }
-.pd-ask { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--tf-body); font-size: 13px; font-weight: 700; text-decoration: none; }
+.pd-ask { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; color: var(--tf-body); font-size: 13px; font-weight: 700; text-decoration: none; }
 .pd-ask .tf-i { width: 16px; height: 16px; color: var(--tf-green); }
 .pd-ask:hover { color: var(--tf-orange-dark); text-decoration: none; }
 /* rekomendasi cabang (fitur mockup v1): tombol membuka catatan + stok per cabang dengan jumlah sendiri */
@@ -183,7 +183,7 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 /* hover zoom: lensa menutupi foto utama, menampilkan foto 2,2× mengikuti kursor (desktop) */
 .pd-gallery__lens { position: absolute; inset: 0; z-index: 4; pointer-events: none; background-repeat: no-repeat; background-size: 220% auto; background-color: #fff; }
 .pd-gallery__lens[hidden] { display: none; }
-.pd-chip.is-off span { color: var(--tf-muted-2); border-style: dashed; text-decoration: line-through; }
+.pd-chip.is-off span { color: var(--tf-muted-2); border-style: dashed; }
 .pd-chip.is-off input:checked + span { background: var(--tf-bg-2); border-color: #c9ced8; color: var(--tf-muted); }
 .tf-btn[disabled] { opacity: .45; cursor: not-allowed; }
 /* ---- lightbox foto besar ---- */
@@ -231,7 +231,7 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 }
 /* kotak beli: satu urutan tetap di semua keadaan — jumlah → rekomendasi cabang → total/subtotal → Add to cart → tanya */
 .pd-buybox { display: flex; flex-direction: column; }
-.pd-buybox > .pd-buybox__h { order: 1; } .pd-buybox > .pd-buybox__prod { order: 2; } .pd-buybox > .pd-qty { order: 3; }
+.pd-buybox > .pd-buybox__prod { order: 1; } .pd-buybox > .pd-avail { order: 2; } .pd-buybox > .pd-qty { order: 3; }
 .pd-buybox > .pd-branch { order: 4; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--tf-line); }
 .pd-buybox > .pd-total { order: 5; } .pd-buybox > .pd-subtotal { order: 6; } .pd-buybox > .pd-cta { order: 7; } .pd-buybox > .pd-ask { order: 8; }
 .pd-buybox.is-soldout > .pd-qty .pd-stepper { opacity: .4; pointer-events: none; }
@@ -316,8 +316,15 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 .pda-col--rel { grid-column: 1 / 3; grid-row: 2; min-width: 0; }
 .pda-col--rel .pd-rel:first-child { margin-top: 28px; }
 .pd-buybox { position: sticky; top: 84px; padding: 16px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; box-shadow: var(--tf-shadow-1); }
-.pd-buybox__h { margin-bottom: 12px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
-.pd-buybox__prod { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; color: var(--tf-body); font-size: 13px; }
+/* status stok di kotak beli: sudah masuk = "Stok tersedia"; tamu = ajakan masuk untuk cek stok lokasi */
+.pd-avail { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; color: var(--tf-green-dark); font-size: 13px; font-weight: 600; }
+.pd-avail[hidden] { display: none; }
+.pd-buybox > .pd-qty .pd-stepper { margin-left: auto; }   /* Jumlah di kiri, stepper di kanan */
+.pd-avail .tf-i { flex: none; width: 16px; height: 16px; }
+.pd-avail.is-out { color: var(--tf-red-dark); }
+.pd-avail--guest { color: var(--tf-muted); font-weight: 500; }
+.pd-avail--guest a { color: var(--tf-orange-dark); font-weight: 700; }
+.pd-buybox__prod { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: var(--tf-body); font-size: 13px; }
 .pd-buybox__prod img { width: 48px; height: 48px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-sm); object-fit: contain; padding: 4px; }
 .pd-buybox__prod b { color: var(--tf-ink); }
 .pd-subtotal { display: flex; align-items: baseline; justify-content: space-between; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--tf-line); color: var(--tf-muted); font-size: 13px; }

@@ -43,6 +43,7 @@
 		if (main && main.swiper) { var slides = [].slice.call(main.querySelectorAll('.swiper-slide')); var i = slides.findIndex(function (sl) { return sl.getAttribute('data-pid') === pid; }); if (i >= 0) main.swiper.slideTo(i); }
 		var first = root.querySelector('[data-pd-main] .swiper-slide[data-pid="' + pid + '"] img'); if (first) root.querySelectorAll('[data-pd-thumb]').forEach(function (im) { im.src = first.getAttribute('src'); });
 		root.querySelectorAll('[data-pd-buybox], .pdb-buy').forEach(function (box) { box.classList.toggle('is-soldout', !ok); });
+		root.querySelectorAll('[data-pd-avail]').forEach(function (el) { el.classList.toggle('is-out', !ok); el.querySelector('span').textContent = ok ? 'Stok tersedia' : 'Stok habis di lokasimu'; el.querySelector('use').setAttribute('href', ok ? '#i-circle-check' : '#i-alert-circle'); });
 		root.querySelectorAll('[data-pd-local]').forEach(function (el) { el.setAttribute('data-n', ok ? '8' : '0'); el.querySelector('b').textContent = ok ? '8' : '0'; });
 		root.querySelectorAll('[data-pd-qty] input').forEach(function (i) { i.dispatchEvent(new Event('change')); });
 	}); });
