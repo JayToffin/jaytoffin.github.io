@@ -13,7 +13,8 @@
 	/* info kedaluwarsa di kartu flash sale yang sedang berlangsung (tidak di kartu akan datang, Rendi 2026-11-09), sama dengan .pd-perks__exp di detail produk (Rendi 2026-11-06).
 	   Templat: sengaja tampil di semua kartu contoh. Produksi (Odoo): tampilkan HANYA untuk kategori Ingredients,
 	   teks dari masa kedaluwarsa produk */
-	var EXP = '<p class="fs-exp"><svg class="tf-i" aria-hidden="true"><use href="#i-clock"/></svg> Kedaluwarsa 3–6 bulan</p><p class="fs-limit">Max 2 per akun</p>';   /* batas beli flash sale per akun */
+	var EXP = '<p class="fs-exp"><svg class="tf-i" aria-hidden="true"><use href="#i-clock"/></svg> Kedaluwarsa 3–6 bulan</p>';
+	var LIMIT = '<span class="fs-limit">Max 2 per akun</span>';   /* batas beli flash sale per akun: di foto, kiri bawah */
 	var pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -170,7 +171,7 @@
 	}
 
 	/* kartu & skeleton: template bersama window.tfCard (tf-card.js); tanpa bar stok (dihapus 13 Okt atas permintaan Rendi) */
-	function card(p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', extra: EXP }); }
+	function card(p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', extra: EXP, photoTag: LIMIT }); }
 	function skeleton(n) { return window.tfCard.skeleton(n, 'data-fs-skel'); }
 
 	/* ---------- auto-load per 15 (pengganti ?page= produksi) ---------- */
