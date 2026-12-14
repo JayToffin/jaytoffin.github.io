@@ -88,7 +88,7 @@
 .tf-plp__toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .tf-plp__active { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 .tf-plp__active:empty { display: none; }
-.tf-plp__clear { border: 0; background: transparent; padding: 0 6px; color: var(--tf-orange-dark); font: inherit; font-size: 13px; font-weight: 700; line-height: 30px; cursor: pointer; white-space: nowrap; }
+.tf-plp__clear { border: 0; background: transparent; padding: 0 6px; color: #e0322b; font: inherit; font-size: 13px; font-weight: 700; line-height: 30px; cursor: pointer; white-space: nowrap; }
 .tf-plp__clear:hover { text-decoration: underline; }
 .tf-brand__q { flex: 0 0 100%; }
 .tf-plp__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 11px; border: 1px solid var(--tf-orange-line); border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
@@ -255,4 +255,6 @@
 	.tf-plp__active { flex-wrap: nowrap; margin: 0 calc(var(--tf-gutter) * -1) 12px; padding: 0 var(--tf-gutter); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 	.tf-plp__active::-webkit-scrollbar { display: none; }
 	.tf-plp__active > * { flex: none; }
+	/* Hapus Semua menempel di kanan, tidak ikut tergeser bersama chip; latar memudar supaya chip lewat di belakangnya */
+	.tf-plp__clear { position: sticky; right: 0; z-index: 1; margin: 0 calc(var(--tf-gutter) * -1) 0 auto; padding: 0 var(--tf-gutter) 0 22px; background: linear-gradient(90deg, rgba(250, 250, 250, 0), var(--tf-bg-2) 18px); }
 }
