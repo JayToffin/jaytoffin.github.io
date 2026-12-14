@@ -87,14 +87,18 @@
 	.tf-filter__toggle { padding-top: 12px; }
 	.tf-filter__group:not(.is-open) .tf-filter__toggle { padding-bottom: 12px; }
 	.tf-filter__body { padding: 8px 0 4px; }
-	.tf-filter__opt { padding: 3px 0; }
-	.tf-cat__sub { padding: 3px 0; }
+	.tf-filter__opt { padding: 2px 0; }
+	.tf-cat__sub { padding: 2px 0; }
 	.tf-cat__q { height: 30px; margin-bottom: 6px; }
 	.tf-filter__more { padding: 2px 0 6px; }
-	.tf-filter__group.is-open .tf-filter__body--price { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding-bottom: 12px; }
-	.tf-filter__body--price .tf-filter__price, .tf-filter__body--price .tf-filter__price:last-child { height: 34px; margin: 0; }
-	.tf-filter__body--price .tf-filter__rp { display: none; }   /* kolom sempit: awalan Rp pindah ke placeholder supaya angka ratusan juta tetap muat */
-	.tf-filter__body--price .tf-filter__price input { padding: 0 8px; font-size: 12px; }
+	.tf-filter__toggle { font-size: 13px; }
+	.tf-filter__opt { font-size: 12px; }
+	.tf-cat__q input { font-size: 12px; }
+	.tf-filter__more { font-size: 11.5px; }
+	.tf-filter__price { height: 32px; margin-bottom: 8px; }
+	.tf-filter__price:last-child { margin-bottom: 8px; }
+	.tf-filter__rp { width: 36px; font-size: 12px; }
+	.tf-filter__price input { font-size: 12.5px; }
 	.tf-filter__go { padding: 10px 0; }
 	.tf-filter__go .tf-btn { min-height: 36px; }
 }

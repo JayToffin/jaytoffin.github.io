@@ -325,13 +325,6 @@
 	});
 	/* harga: desktop menunggu tombol Terapkan Filter (Enter juga menerapkan); laci tablet/ponsel otomatis 600 ms setelah berhenti mengetik */
 	var priceTimer;
-	/* Desktop: kolom harga berdampingan tanpa blok "Rp", jadi awalannya pindah ke placeholder */
-	function pricePh() {
-		filter.querySelector('[data-price-min]').placeholder = desk.matches ? 'Rp Min' : 'Minimum';
-		filter.querySelector('[data-price-max]').placeholder = desk.matches ? 'Rp Maks' : 'Maksimum';
-	}
-	pricePh();
-	if (desk.addEventListener) desk.addEventListener('change', pricePh); else if (desk.addListener) desk.addListener(pricePh);
 	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
 		inp.addEventListener('change', function () { clearTimeout(priceTimer); changed(); });
 		inp.addEventListener('input', function () { clearTimeout(priceTimer); if (desk.matches && goBtn) setDirty(true); else priceTimer = setTimeout(changed, 600); });
