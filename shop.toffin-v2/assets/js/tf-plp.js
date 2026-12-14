@@ -91,7 +91,6 @@
 
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-	var showBtn = document.querySelector('[data-tf-plp-show]');
 	/* desktop: pilihan filter ditampung dulu, baru diterapkan lewat tombol "Terapkan Filter"; laci tablet/ponsel tetap langsung */
 	var desk = window.matchMedia('(min-width: 992px)'), goBtn = document.querySelector('[data-tf-filter-go]');
 	function setDirty(d) { if (goBtn) goBtn.disabled = !d; }
@@ -120,11 +119,9 @@
 		if (!list.length) {
 			grid.innerHTML = '<div class="tf-plp__empty"><strong>Tidak ada produk yang cocok</strong>Coba longgarkan filter atau kata kunci lain.</div>';
 			status.classList.add('is-done'); statusText.textContent = ''; countEl.textContent = '0 produk';
-			if (showBtn) showBtn.textContent = 'Tidak ada produk';
 			return;
 		}
 		countEl.textContent = list.length + ' produk';
-		if (showBtn) showBtn.textContent = 'Tampilkan ' + list.length + ' produk';   /* tombol kaki sheet/drawer filter */
 		loadMore(true);
 	}
 

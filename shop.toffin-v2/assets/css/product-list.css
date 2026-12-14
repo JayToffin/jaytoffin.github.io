@@ -219,7 +219,7 @@
 	.tf-filter__apply { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--tf-line); width: min(86vw, 360px); }
 	.tf-filter__apply .tf-btn { flex: 1 1 0; justify-content: center; min-height: 44px; }
 	.tf-filter__apply .tf-btn:not(.tf-btn--ghost) { flex: 2 1 0; white-space: nowrap; }
-	.tf-filter__apply .tf-btn--ghost:disabled { opacity: .45; pointer-events: none; }   /* belum ada filter: Reset redup */   /* "Tampilkan N produk" tetap satu baris di laci tablet */
+	.tf-filter__apply .tf-btn--ghost:disabled { opacity: .45; pointer-events: none; }   /* belum ada filter: Reset redup */
 	.tf-plp__backdrop { position: fixed; inset: 0; z-index: calc(var(--tf-z-drawer) - 10); background: rgba(15, 23, 42, .5); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
 	.tf-plp__backdrop.is-open { opacity: 1; pointer-events: auto; }
 }
@@ -227,7 +227,7 @@
 
 /* Ponsel: filter jadi bottom sheet (Rendi 8 Des), bukan laci dari kiri. Tablet 576–991 tetap laci.
    Sheet selebar layar setinggi 88% layar, kepala menempel (bisa ditarik turun), Brand sebagai chip,
-   harga minimum/maksimum berdampingan, kaki satu tombol "Tampilkan N produk" (teks dari tf-plp.js). */
+   harga minimum/maksimum berdampingan, kaki: Reset + "Terapkan Filter". */
 @media (max-width: 575.98px) {
 	.tf-filter { top: auto; right: 0; width: auto; height: 88vh; height: 88dvh; border-radius: 18px 18px 0 0; padding: 0 16px calc(78px + env(safe-area-inset-bottom)); transform: translateY(100%); overscroll-behavior: contain; }
 	.tf-filter.is-open { transform: none; }
