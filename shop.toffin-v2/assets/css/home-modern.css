@@ -897,11 +897,11 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-forcard img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tf-bg-2); }
 /* teks di bawah foto, bukan menimpa: aman untuk poster apa pun */
 .tf-forcard__txt { display: flex; flex-direction: column; padding: 10px 12px 12px; }
-.tf-forcard__eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-orange-dark); }
+.tf-forcard__desc { margin-top: 2px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--tf-body); }
 .tf-forcard__name { font-size: 17px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; color: var(--tf-ink); }
 .tf-forcard:hover, .tf-forcard:focus { color: var(--tf-ink); text-decoration: none; }
 .tf-forcard:focus-visible { outline: 3px solid rgba(var(--tf-orange-rgb), .55); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .tf-forcard:hover { transform: translateY(-3px); border-color: var(--tf-orange-line); box-shadow: 0 10px 24px rgba(20, 23, 40, .10); } }
 @media (max-width: 991.98px) { .tf-forgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
-@media (max-width: 575.98px) { .tf-forgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tf-forcard__txt { padding: 8px 10px 10px; } .tf-forcard__name { font-size: 15px; } }
+@media (max-width: 575.98px) { .tf-forgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tf-forcard__txt { padding: 8px 10px 10px; } .tf-forcard__name { font-size: 15px; } .tf-forcard__desc { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .tf-forcard { transition: none; } }
