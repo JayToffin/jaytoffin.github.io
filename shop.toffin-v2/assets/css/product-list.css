@@ -77,8 +77,8 @@
 .tf-filter__price input { flex: 1 1 auto; min-width: 0; padding: 0 10px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--tf-ink); }
 .tf-filter__price input::placeholder { color: var(--tf-muted-2); }
 .tf-filter__apply { display: none; }   /* hanya di drawer ponsel */
-/* desktop: tombol aksi filter, menempel di bawah panel; aktif setelah ada pilihan yang belum diterapkan */
-.tf-filter__go { position: sticky; bottom: 0; z-index: 1; padding: 10px 0 2px; background: linear-gradient(180deg, rgba(250, 250, 250, 0), var(--tf-bg-2) 10px); }
+/* desktop: tombol aksi filter di dalam kotak filter, menempel di bawah; aktif setelah ada pilihan yang belum diterapkan */
+.tf-filter__go { position: sticky; bottom: 0; z-index: 1; margin-top: -1px; padding: 12px 0; border-top: 1px solid var(--tf-line); background: #fff; border-radius: 0 0 var(--tf-r-sm) var(--tf-r-sm); }
 .tf-filter__go .tf-btn { width: 100%; justify-content: center; min-height: 40px; font-size: 13px; }
 .tf-filter__go .tf-btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
 @media (max-width: 991.98px) { .tf-filter__go { display: none; } }
