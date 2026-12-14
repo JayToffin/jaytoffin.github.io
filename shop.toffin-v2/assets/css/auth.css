@@ -33,7 +33,7 @@ body.au-body { background: var(--tf-bg-2); }
 .au-field__box > .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-muted); }
 .au-field__box input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--tf-ink); font: inherit; font-size: 14px; }
 .au-field__box input::placeholder { color: var(--tf-muted-2); }
-.au-field.is-invalid .au-field__box { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(239, 68, 68, .14); }
+.au-field.is-invalid .au-field__box { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }
 .au-field__err { display: none; margin-top: 5px; color: var(--tf-red-dark); font-size: 12px; font-weight: 600; }
 .au-field.is-invalid .au-field__err { display: block; }
 .au-eye { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: var(--tf-r-sm); background: transparent; color: var(--tf-muted); cursor: pointer; }
@@ -144,7 +144,7 @@ body.au-body { background: var(--tf-bg-2); }
 .au-mapbtn span { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .au-field--map.is-set .au-mapbtn { color: var(--tf-ink); border-color: #cdebd8; background: #f0faf3; }
 .au-field--map.is-set .au-mapbtn .tf-i:first-child { color: var(--tf-green); }
-.au-field--map.is-invalid .au-mapbtn { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(239,68,68,.14); }
+.au-field--map.is-invalid .au-mapbtn { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }
 .au-mapmodal .modal-dialog { max-width: 760px; }
 .au-mapmodal__body { padding: 0 !important; }
 .au-mapframe { position: relative; height: min(62vh, 480px); background: var(--tf-bg-3); overflow: hidden; }

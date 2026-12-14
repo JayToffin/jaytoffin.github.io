@@ -23,11 +23,12 @@
 	--tf-green: #16a34a;
 	--tf-green-dark: #15803d;
 	--tf-green-soft: #e8f7ee;
-	--tf-red: #ef4444;
+	--tf-red: #dc2626;   /* SATU merah untuk diskon, favorit, error, hapus (kontras 4,8:1 di atas putih) */
+	--tf-red-rgb: 220, 38, 38;
 	--tf-red-dark: #b91c1c;
-	--tf-red-soft: #fff1f1;
-	--tf-sale: #d6453d;
-	--tf-sale-soft: #fdecea;
+	--tf-red-soft: #fef2f2;
+	--tf-sale: var(--tf-red);
+	--tf-sale-soft: var(--tf-red-soft);
 	--tf-amber: #d97706;
 	--tf-amber-dark: #b45309;
 	--tf-amber-soft: #fffbeb;

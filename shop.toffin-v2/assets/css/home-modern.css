@@ -103,7 +103,7 @@
 /* kartu kiri: Produk Favorit (2026-11-03) — daftar 3 favorit + tombol Pesan sekali klik; belum login: ajakan masuk */
 .tf-favcard { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .tf-favguest { flex: 1; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 14px 16px; border: 1px dashed #ffc98a; border-radius: var(--tf-r-md); background: linear-gradient(120deg, #fff6ee 0%, #fff 70%); }
-.tf-favguest__ico { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #ffe9e9; color: #ff2d55; }
+.tf-favguest__ico { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--tf-red-soft); color: var(--tf-red); }
 .tf-favguest__ico .tf-i { width: 20px; height: 20px; }
 .tf-favguest__txt strong { display: block; margin-bottom: 2px; color: var(--tf-ink); font-size: 14px; font-weight: 800; line-height: 1.3; }
 .tf-favguest__txt span { display: block; color: var(--tf-muted); font-size: 13px; line-height: 1.4; }
@@ -213,7 +213,7 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-voucher__title { margin: 0; overflow: hidden; color: var(--tf-ink); font-size: 13px; font-weight: 800; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
 .tf-voucher__desc { margin: 0; overflow: hidden; color: var(--tf-muted); font-size: 11px; line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
 .tf-voucher__meta { display: flex; align-items: baseline; gap: 6px; margin: 0; font-size: 11px; line-height: 1.3; white-space: nowrap; }
-.tf-voucher__date { color: #dc2626; font-weight: 700; }
+.tf-voucher__date { color: var(--tf-red); font-weight: 700; }
 .tf-voucher__tnc { color: var(--tf-orange-dark); font-weight: 700; text-decoration: none; }
 .tf-voucher__tnc::before { content: "·"; margin-right: 6px; color: var(--tf-muted); font-weight: 400; }
 .tf-voucher__tnc:hover { color: var(--tf-orange); text-decoration: underline; }

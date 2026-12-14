@@ -88,7 +88,7 @@
 .tf-plp__toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .tf-plp__active { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 14px; }
 .tf-plp__active:empty { display: none; }
-.tf-plp__clear { border: 0; background: transparent; padding: 0 6px; color: #e0322b; font: inherit; font-size: 13px; font-weight: 700; line-height: 30px; cursor: pointer; white-space: nowrap; }
+.tf-plp__clear { border: 0; background: transparent; padding: 0 6px; color: var(--tf-red); font: inherit; font-size: 13px; font-weight: 700; line-height: 30px; cursor: pointer; white-space: nowrap; }
 .tf-plp__clear:hover { text-decoration: underline; }
 .tf-brand__q { flex: 0 0 100%; }
 .tf-plp__tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 11px; border: 1px solid var(--tf-orange-line); border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
