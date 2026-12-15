@@ -177,17 +177,14 @@
 	function renderShips() { SH.forEach(renderShip); }
 
 	/* ---------- flash sale ---------- */
-	var t0 = Date.now(), endedNames = [];
+	var t0 = Date.now();
 	function endFs(it) {
 		var normal = parseInt(it.getAttribute('data-fs-normal'), 10) || parseInt(it.getAttribute('data-price'), 10);
 		it.classList.remove('is-fs'); it.removeAttribute('data-fs-end');
 		it.setAttribute('data-price', normal); it.setAttribute('data-old', '0');
 		$('[data-unit]', it).textContent = rupiah(normal);
 		['[data-old-txt]', '[data-off]', '[data-fs-cd]'].forEach(function (s) { var el = $(s, it); if (el) el.remove(); });
-		var tag = $('[data-fs-tag]', it); tag.classList.add('tf-coi__tag--ended'); $('[data-fs-label]', it).textContent = 'Flash sale berakhir';
-		var note = $('[data-fs-note]', it); note.classList.add('tf-coi__note--warn'); $('[data-fs-note-txt]', it).textContent = 'Sesi sudah berakhir, harga kembali normal.';
-		endedNames.push($('.tf-coi__name', it).textContent);
-		var b = $('[data-co-fsended]'); b.hidden = false; $('[data-co-fsended-list]', b).textContent = endedNames.join(', ');
+		['[data-fs-note]', '.tf-fsrow'].forEach(function (s) { var el = $(s, it); if (el) el.remove(); });   /* sesi habis: baris kembali jadi barang biasa, tanpa keterangan */
 	}
 	function tickFs() {
 		var gone = (Date.now() - t0) / 1000, min = Infinity, changed = false;
@@ -290,7 +287,6 @@
 		setText('[data-sum-voucher]', '−' + rupiah(vAmt)); setText('[data-sum-voucher-lbl]', applied ? 'Kupon ' + applied.code : 'Kupon'); $('[data-sum-voucher-row]').hidden = !vAmt;
 		setText('[data-sum-points]', '−' + rupiah(ptsAmt)); $('[data-sum-points-row]').hidden = !ptsAmt;
 		setText('[data-sum-total]', rupiah(total));
-		var save = disc + vAmt + ptsAmt; setText('[data-sum-save-val]', rupiah(save)); $('[data-sum-save]').hidden = !save;
 		setText('[data-sum-earn]', String(Math.floor((net - vAmt) / 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'));
 		setText('[data-co-headcount]', count + ' barang dari ' + ships.length + ' distributor');
 

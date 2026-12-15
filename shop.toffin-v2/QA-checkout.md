@@ -70,8 +70,8 @@ Setiap distributor dikirim dari gudang berbeda, jadi setiap kartu distributor pu
 
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
-| F1 | Ada barang flash sale | Banner merah dengan jumlah barang dan hitung mundur sesi tercepat. Barang ditandai tag "Flash Sale" dan hitung mundur | Prototipe |
-| F2 | Sesi berakhir saat di checkout (`fsend`) | Tag abu-abu "Flash sale berakhir", harga kembali normal, banner kuning menyebut nama barang, dan total dihitung ulang | Prototipe |
+| F1 | Ada barang flash sale | Banner krem-oranye "N barang flash sale" dengan hitung mundur dan catatan tidak bisa digabung dengan kupon. Barang ditandai tag "Flash Sale" dan hitung mundur | Prototipe |
+| F2 | Sesi berakhir saat di checkout (`fsend`) | Baris kembali jadi barang biasa tanpa keterangan (tag, hitung mundur, dan catatan hilang), harga kembali normal, dan total dihitung ulang | Prototipe |
 | F3 | Voucher dan flash sale | Catatan "Voucher tidak berlaku untuk barang flash sale". Nilai voucher hanya dihitung dari barang non-flash | Prototipe |
 | F4 | Batas pembelian per akun terlampaui, misalnya karena pesanan lain | Server menolak dan menampilkan pesan batas. Jumlah yang diizinkan dipakai, atau pelanggan diminta kembali ke keranjang | Backend |
 | F5 | Kuota flash sale habis sebelum bayar | Perlakuannya sama dengan B4 atau F2, sesuai kebijakan | Backend |

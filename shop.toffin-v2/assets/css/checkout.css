@@ -44,6 +44,11 @@
 .tf-co__banner { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 11px 14px; border: 1px solid #fecaca; border-radius: var(--tf-r-md); background: linear-gradient(100deg, var(--tf-red-soft) 0%, #fff7ed 100%); color: #9f1d1d; font-size: 13px; line-height: 1.45; }
 .tf-co__banner > .tf-i { flex: none; width: 18px; height: 18px; color: var(--tf-red); }
 .tf-co__banner b.tf-cd { display: inline-block; margin-left: 2px; padding: 1px 6px; border-radius: 5px; background: var(--tf-red); color: #fff; font-size: 12px; font-weight: 900; font-variant-numeric: tabular-nums; }
+/* flash sale: krem-oranye (bukan merah), sama dengan kotak di keranjang */
+.tf-co__banner--fs { align-items: flex-start; border-color: var(--tf-orange-line); background: var(--tf-orange-soft); color: #8a4a0b; }
+.tf-co__banner--fs > .tf-i { margin-top: 1px; color: var(--tf-orange-dark); }
+.tf-co__banner--fs strong { font-weight: 800; }
+.tf-co__banner--fs b.tf-cd { margin-left: 4px; background: #8a4a0b; font-size: 11px; font-weight: 800; }
 .tf-co__banner--warn { border-color: #fde68a; background: var(--tf-amber-soft); color: #92400e; }
 .tf-co__banner--warn > .tf-i { color: var(--tf-amber); }
 .tf-co__banner--err { border-color: #fecaca; background: var(--tf-red-soft); color: var(--tf-red-dark); }
@@ -100,13 +105,12 @@
 .tf-fsrow .tf-coi__tag { margin-bottom: 0; }
 .tf-fs-cd { display: inline-flex; align-items: center; gap: 5px; color: var(--tf-red-dark); font-size: 11px; font-weight: 700; white-space: nowrap; }
 .tf-fs-cd b { padding: 1px 5px; border-radius: 4px; background: var(--tf-red); color: #fff; font-size: 11px; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
-.tf-coi__tag--ended { background: var(--tf-bg-3); color: var(--tf-muted); }
 .tf-coi__name { margin: 0; color: var(--tf-ink); font-size: 14px; font-weight: 700; line-height: 1.35; }
 .tf-coi__var { margin: 3px 0 0; color: var(--tf-muted); font-size: 12px; }
 .tf-coi__unit { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 7px; margin: 5px 0 0; font-size: 13px; color: var(--tf-body); }
 .tf-coi__unit > * { white-space: nowrap; }
 .tf-coi__unit s { color: var(--tf-muted-2); font-size: 12px; }
-.tf-coi__unit .tf-coi__off { padding: 1px 5px; border-radius: 4px; background: var(--tf-sale-soft); color: var(--tf-sale); font-size: 11px; font-weight: 800; }
+.tf-coi__unit .tf-coi__off { padding: 2px 7px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 800; }
 .tf-coi.is-fs .tf-coi__unit [data-unit] { color: var(--tf-sale); font-weight: 800; }
 .tf-coi__note { display: flex; align-items: center; gap: 5px; margin: 6px 0 0; font-size: 12px; font-weight: 700; color: var(--tf-muted); }
 .tf-coi__note .tf-i { flex: none; width: 13px; height: 13px; }
@@ -126,7 +130,6 @@
 .tf-cosub p { margin: 0; color: var(--tf-ink); font-size: 13px; font-weight: 700; line-height: 1.35; }
 .tf-cosub small { display: block; margin-top: 1px; color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-cosub__var { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--tf-bg-3); color: var(--tf-ink); font-size: 11px; font-weight: 800; }
-.tf-cosub__free { color: var(--tf-green-dark); font-size: 12px; font-weight: 800; }
 .tf-coi__giftlbl { display: inline-flex; align-items: center; gap: 5px; margin: 2px 0 0; color: var(--tf-green-dark); font-size: 12px; font-weight: 800; }
 .tf-coi__giftlbl .tf-i { width: 13px; height: 13px; }
 
