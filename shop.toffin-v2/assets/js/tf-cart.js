@@ -250,14 +250,14 @@
 		recalc();
 	}
 	function tickFs() {
-		var live = 0, gone = (Date.now() - t0) / 1000;
+		var live = 0, soon = Infinity, gone = (Date.now() - t0) / 1000;
 		$$('.tf-item.is-fs').forEach(function (row) {
 			var left = Math.max(0, Math.round((parseFloat(row.getAttribute('data-fs-end')) || 0) - gone));
 			if (left <= 0) { endFs(row); return; }
 			live++;
 			var txt = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
 			var b = row.querySelector('[data-fs-cd] b'); if (b) b.textContent = txt;
-			setText('[data-sum-fs-cd]', txt);   /* periode flash sale serentak: satu hitung mundur di ringkasan */
+			if (left < soon) { soon = left; setText('[data-sum-fs-cd]', txt); }   /* ringkasan: satu hitung mundur (periode serentak; di data contoh pakai yang paling cepat habis) */
 		});
 		if (!live) clearInterval(fsTimer);
 	}
