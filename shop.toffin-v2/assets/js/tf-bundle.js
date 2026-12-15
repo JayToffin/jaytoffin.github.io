@@ -5,7 +5,7 @@
      ada, paket langsung masuk keranjang (contoh: angka keranjang + notifikasi).
      Alur produksi: POST /apiv2/bundle/cart dengan bundle_id + product_id.
    - Paket > 10 produk: ubin "+N produk lainnya" membuka sisa slide.
-   - Chip brand mesin + urutkan untuk grid kartu.
+   - Tab segmen (Home, Cafe, … = kartu beranda) + urutkan untuk grid kartu.
    Vanilla JS; modal dibuka lewat Bootstrap 4 (jQuery tiruan bundle Odoo).
    ===================================================================== */
 (function () {
@@ -96,12 +96,12 @@
 		});
 	});
 
-	/* ---------- chip brand mesin + urutkan ---------- */
+	/* ---------- tab segmen + urutkan ---------- */
 	var grid = document.querySelector('[data-pk-grid]');
 	if (grid) {
-		var cards = [].slice.call(grid.querySelectorAll('[data-pk-card]')), chips = [].slice.call(document.querySelectorAll('[data-pk-brand]'));
-		var sortEl = document.querySelector('[data-pk-sort]'), countEl = document.querySelector('[data-pk-count]'), brand = '';
-		var empty = document.createElement('p'); empty.className = 'tf-pk-empty'; empty.textContent = 'Belum ada paket untuk brand ini.';
+		var cards = [].slice.call(grid.querySelectorAll('[data-pk-card]')), chips = [].slice.call(document.querySelectorAll('[data-pk-seg]'));
+		var sortEl = document.querySelector('[data-pk-sort]'), countEl = document.querySelector('[data-pk-count]'), seg = '';
+		var empty = document.createElement('p'); empty.className = 'tf-pk-empty'; empty.textContent = 'Belum ada paket untuk segmen ini.';
 		function n(c, k) { return +c.getAttribute('data-' + k); }
 		function render() {
 			var s = sortEl.value, list = cards.slice();
@@ -110,12 +110,15 @@
 			else if (s === 'price_desc') list.sort(function (a, b) { return n(b, 'price') - n(a, 'price'); });
 			else list.sort(function (a, b) { return n(a, 'order') - n(b, 'order'); });
 			var shown = 0;
-			list.forEach(function (c) { var on = !brand || c.getAttribute('data-brand') === brand; c.hidden = !on; if (on) shown++; grid.appendChild(c); });
+			list.forEach(function (c) { var on = !seg || c.getAttribute('data-seg') === seg; c.hidden = !on; if (on) shown++; grid.appendChild(c); });
 			if (!shown) grid.appendChild(empty); else if (empty.parentNode) empty.remove();
 			countEl.textContent = shown;
-			chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-pk-brand') === brand); });
+			chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-pk-seg') === seg); });
 		}
-		chips.forEach(function (c) { c.addEventListener('click', function () { brand = c.getAttribute('data-pk-brand'); render(); }); });
+		chips.forEach(function (c) { c.addEventListener('click', function () { seg = c.getAttribute('data-pk-seg'); render(); }); });
 		sortEl.addEventListener('change', render);
+		/* datang dari kartu segmen beranda: product-bundle.html?seg=cafe langsung membuka tabnya */
+		var want = (/[?&]seg=([^&#]+)/.exec(location.search) || [])[1];
+		if (want && chips.some(function (c) { return c.getAttribute('data-pk-seg') === want; })) { seg = want; render(); }
 	}
 })();
