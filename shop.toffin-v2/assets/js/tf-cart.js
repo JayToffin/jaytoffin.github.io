@@ -74,9 +74,7 @@
 		setText('[data-sum-gross]', rupiah(gross + disc));
 		setText('[data-sum-disc]', '−' + rupiah(disc));
 		setText('[data-sum-total]', rupiah(gross));
-		setText('[data-sum-save-val]', rupiah(disc));
 		setText('[data-sum-cta-count]', count);
-		var save = root.querySelector('[data-sum-save]'); if (save) save.hidden = disc === 0;
 		var fsn = root.querySelector('[data-sum-fs]'); if (fsn) { fsn.hidden = fsCount === 0; setText('[data-sum-fs-count]', fsCount); }
 		$$('[data-sum-cta]').forEach(function (a) { a.setAttribute('aria-disabled', count === 0 ? 'true' : 'false'); });
 		var del = root.querySelector('[data-del-selected]'); if (del) del.disabled = allChecked === 0;
@@ -242,33 +240,29 @@
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
 	function endFs(row) {
 		var normal = parseInt(row.getAttribute('data-fs-normal'), 10) || parseInt(row.getAttribute('data-price'), 10);
-		row.classList.remove('is-fs', 'is-limit'); row.classList.add('is-fs-ended');
+		row.classList.remove('is-fs', 'is-limit');
 		row.setAttribute('data-price', normal); row.setAttribute('data-old', '0');
 		row.querySelector('[data-unit]').textContent = rupiah(normal);
 		['[data-fs-old]', '[data-fs-off]', '[data-fs-cd]'].forEach(function (s) { var el = row.querySelector(s); if (el) el.remove(); });
-		row.querySelector('[data-fs-label]').textContent = 'Flash sale berakhir';
-		row.querySelector('[data-fs-note-txt]').textContent = 'Sesi sudah berakhir, harga kembali normal.';
+		['[data-fs-tag]', '[data-fs-note]'].forEach(function (s) { var el = row.querySelector(s); if (el) el.remove(); });   /* sesi habis: baris kembali jadi barang biasa, tanpa keterangan */
+		var fr = row.querySelector('.tf-fsrow'); if (fr) fr.remove();
 		var qi = row.querySelector('[data-qty]'); if (qi) qi.setAttribute('max', '99');
 		recalc();
-		/* sesi habis saat halaman terbuka → beri tahu (bukan saat muat pertama, yang sudah tampil sebagai label) */
-		if (fsStarted && window.tfUI) {
-			var nm = row.querySelector('.tf-item__name, [data-name], h3, strong'); nm = nm ? nm.textContent.trim() : 'barang flash sale';
-			window.tfUI.toast('Flash sale <b>' + window.tfUI.esc(nm) + '</b> berakhir, harga kembali normal dan total diperbarui', { kind: 'warn', ms: 5000 });
-		}
 	}
-	var fsStarted = false;
 	function tickFs() {
 		var live = 0, gone = (Date.now() - t0) / 1000;
 		$$('.tf-item.is-fs').forEach(function (row) {
 			var left = Math.max(0, Math.round((parseFloat(row.getAttribute('data-fs-end')) || 0) - gone));
 			if (left <= 0) { endFs(row); return; }
 			live++;
-			var b = row.querySelector('[data-fs-cd] b'); if (b) b.textContent = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
+			var txt = pad(Math.floor(left / 3600)) + ':' + pad(Math.floor(left % 3600 / 60)) + ':' + pad(left % 60);
+			var b = row.querySelector('[data-fs-cd] b'); if (b) b.textContent = txt;
+			setText('[data-sum-fs-cd]', txt);   /* periode flash sale serentak: satu hitung mundur di ringkasan */
 		});
 		if (!live) clearInterval(fsTimer);
 	}
 	var fsTimer = setInterval(tickFs, 1000);
-	tickFs(); fsStarted = true;
+	tickFs();
 
 	recalc();
 })();

@@ -72,7 +72,7 @@
 .tf-item__meta { margin: 0; color: var(--tf-muted); font-size: 13px; line-height: 1.5; }
 .tf-item__unit { margin: 6px 0 0; display: flex; align-items: baseline; gap: 8px; font-size: 13px; color: var(--tf-body); }
 .tf-item__unit s { color: var(--tf-muted-2); font-size: 12px; }
-.tf-item__unit .tf-item__off { padding: 2px 6px; border-radius: 5px; background: var(--tf-sale-soft); color: var(--tf-sale); font-size: 11px; font-weight: 800; }
+.tf-item__unit .tf-item__off { padding: 2px 7px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 800; }
 .tf-item__right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 150px; }
 .tf-item__total { color: var(--tf-ink); font-size: 14px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
 .tf-item__act { display: flex; align-items: center; gap: 6px; }
@@ -130,7 +130,6 @@
 .tf-sub__meta { margin: 2px 0 0; color: var(--tf-muted); font-size: 12px; }
 .tf-sub.is-off .tf-sub__thumb img { filter: grayscale(1); opacity: .6; }
 .tf-sub.is-off .tf-sub__name { color: var(--tf-muted-2); }
-.tf-sub__free { color: var(--tf-green-dark); font-size: 13px; font-weight: 800; white-space: nowrap; }
 
 /* ---------- bonus produk gratis (di bawah barang induk) ---------- */
 .tf-gift { grid-column: 2 / -1; margin-top: -2px; padding: 10px 12px 4px; border: 1px dashed #c7e6d1; border-radius: var(--tf-r-md); background: #f4fbf6; }
@@ -156,11 +155,6 @@
 .tf-sum__total span:first-child { color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-sum__total strong { color: var(--tf-ink); font-size: 22px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
 /* "Anda hemat": baris penuh, label kiri + nominal kanan */
-.tf-sum__save { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; margin-top: 10px; padding: 9px 12px; border-radius: var(--tf-r-md); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 13px; font-weight: 700; }
-.tf-sum__save > span { display: inline-flex; align-items: center; gap: 6px; }
-.tf-sum__save .tf-i { width: 16px; height: 16px; }
-.tf-sum__save strong { font-weight: 800; white-space: nowrap; }
-.tf-sum__save[hidden] { display: none; }
 .tf-sum__cta { margin-top: 14px; width: 100%; justify-content: center; min-height: 46px; font-size: 14px; }
 .tf-sum__cta[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 .tf-sum__back { display: block; margin-top: 10px; text-align: center; color: var(--tf-muted); font-size: 13px; font-weight: 700; text-decoration: none; }
@@ -174,7 +168,7 @@
 .tf-cart__empty h2 { margin: 12px 0 4px; color: var(--tf-ink); font-size: 18px; font-weight: 800; }
 .tf-cart__empty p { margin: 0 0 16px; color: var(--tf-muted); font-size: 14px; }
 
-/* ---------- flash sale (tf-cart.js: .is-fs, .is-limit, .is-fs-ended) ---------- */
+/* ---------- flash sale (tf-cart.js: .is-fs, .is-limit) ---------- */
 /* label Flash Sale dan hitung mundur dipisah (Rendi 8 Des): label tetap pil merah muda, hitung mundur kotak waktu merah tepat di sampingnya, tanpa teks "Berakhir dalam" */
 .tf-fsrow { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
 .tf-fsrow .tf-item__tag { margin-bottom: 0; }
@@ -186,16 +180,18 @@
 .tf-item__fs-note .tf-i { flex: none; width: 13px; height: 13px; }
 .tf-item.is-limit .tf-item__fs-note { color: var(--tf-sale); }
 .tf-item.is-limit .tf-item__fs-note [data-fs-note-txt]::after { content: " · batas tercapai"; }
-.tf-item.is-fs-ended .tf-item__tag--fs { background: var(--tf-bg-3); color: var(--tf-muted); }
-.tf-item.is-fs-ended .tf-item__fs-note { color: var(--tf-amber-dark); }
 .tf-qty button:disabled { cursor: not-allowed; }
 /* varian isi paket bundling */
 .tf-sub__price { white-space: nowrap; }
 .tf-sub__var { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 5px; background: var(--tf-bg-3); color: var(--tf-ink); font-size: 11px; font-weight: 700; }
 /* ringkasan: catatan flash sale */
-.tf-sum__fs { display: flex; gap: 7px; margin: 10px 0 0; padding: 9px 11px; border-radius: var(--tf-r-md); background: var(--tf-red-soft); color: #9f1d1d; font-size: 12px; line-height: 1.45; }
+.tf-sum__fs { display: flex; gap: 8px; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--tf-orange-line); border-radius: var(--tf-r-md); background: var(--tf-orange-soft); color: #8a4a0b; font-size: 12px; line-height: 1.45; }
+.tf-sum__fs p { margin: 0; }
+.tf-sum__fs-h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 2px !important; font-size: 13px; }
+.tf-sum__fs-h strong { font-weight: 800; }
+.tf-sum__fs-cd { padding: 1px 7px; border-radius: 5px; background: #8a4a0b; color: #fff; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .tf-sum__fs[hidden] { display: none; }
-.tf-sum__fs .tf-i { flex: none; width: 15px; height: 15px; margin-top: 1px; color: var(--tf-red); }
+.tf-sum__fs .tf-i { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--tf-orange-dark); }
 /* harga satuan tidak dipatah per kata di ponsel */
 .tf-item__unit { flex-wrap: wrap; row-gap: 2px; }
 .tf-item__unit > * { white-space: nowrap; }
