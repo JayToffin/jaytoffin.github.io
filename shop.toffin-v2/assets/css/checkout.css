@@ -130,8 +130,14 @@
 .tf-cosub p { margin: 0; color: var(--tf-ink); font-size: 13px; font-weight: 700; line-height: 1.35; }
 .tf-cosub small { display: block; margin-top: 1px; color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-cosub__var { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: var(--tf-bg-3); color: var(--tf-ink); font-size: 11px; font-weight: 800; }
-.tf-coi__giftlbl { display: inline-flex; align-items: center; gap: 5px; margin: 2px 0 0; color: var(--tf-green-dark); font-size: 12px; font-weight: 800; }
-.tf-coi__giftlbl .tf-i { width: 13px; height: 13px; }
+/* bonus produk: garis hijau tipis di kiri, sama dengan keranjang (cart.css .tf-gift) dan detail produk */
+.tf-coi__subs--gift { gap: 0; padding: 2px 0 2px 14px; border-left: 2px solid #cdebd8; }
+.tf-coi__giftlbl { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--tf-ink); font-size: 13px; font-weight: 800; }
+.tf-coi__giftlbl .tf-i { width: 15px; height: 15px; color: var(--tf-green-dark); }
+.tf-coi__giftlbl b { padding: 1px 8px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 800; }
+.tf-coi__subs--gift .tf-cosub { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; padding: 5px 0; border: 0; border-radius: 0; background: transparent; }
+.tf-coi__subs--gift .tf-cosub img { width: 40px; height: 40px; border: 1px solid var(--tf-line); object-fit: cover; }
+.tf-coi__subs--gift .tf-cosub small { font-weight: 400; }
 
 /* alamat tujuan di kepala kartu */
 .tf-ship__dest { display: flex; align-items: flex-start; gap: 11px; padding: 12px 18px; border-bottom: 1px solid var(--tf-line); background: linear-gradient(90deg, #fffaf3 0%, #fff 70%); }

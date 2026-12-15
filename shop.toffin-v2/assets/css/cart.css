@@ -132,12 +132,14 @@
 .tf-sub.is-off .tf-sub__name { color: var(--tf-muted-2); }
 
 /* ---------- bonus produk gratis (di bawah barang induk) ---------- */
-.tf-gift { grid-column: 2 / -1; margin-top: -2px; padding: 10px 12px 4px; border: 1px dashed #c7e6d1; border-radius: var(--tf-r-md); background: #f4fbf6; }
-.tf-gift__label { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--tf-green-dark); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-.tf-gift__label .tf-i { width: 15px; height: 15px; }
-.tf-gift .tf-sub { border: 0; background: transparent; padding: 6px 0; grid-template-columns: 44px minmax(0, 1fr) auto; }
-.tf-gift .tf-sub + .tf-sub { margin-top: 0; border-top: 1px solid #dcefe2; }
-.tf-gift .tf-sub__thumb { width: 44px; height: 44px; }
+.tf-offgrp .tf-gift { grid-column: 2 / -1; }
+.tf-gift { grid-column: 3 / -1; padding: 2px 0 2px 14px; border-left: 2px solid #cdebd8; }   /* menjorok sejajar nama produk; garis hijau tipis = gaya Bonus Produk di detail produk */
+.tf-gift__label { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; color: var(--tf-ink); font-size: 13px; font-weight: 800; }
+.tf-gift__label .tf-i { width: 15px; height: 15px; color: var(--tf-green-dark); }
+.tf-gift__label b { padding: 1px 8px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 800; }
+.tf-gift .tf-sub { border: 0; background: transparent; padding: 5px 0; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; }
+.tf-gift .tf-sub + .tf-sub { margin-top: 0; }
+.tf-gift .tf-sub__thumb { width: 40px; height: 40px; }
 
 /* ---------- ringkasan belanja ---------- */
 /* Ringkasan belanja/pembayaran BERSAMA (fase E): dipakai cart, checkout, dan detail-pembelian
@@ -232,6 +234,7 @@
 	.tf-cart__title { font-size: 22px; }
 	.tf-cart__bar, .tf-group__head, .tf-group__foot { padding-left: 14px; padding-right: 14px; }
 	.tf-item { grid-template-columns: 20px 72px minmax(0, 1fr); gap: 10px; padding: 14px; }
+	.tf-gift { grid-column: 2 / -1; }   /* ponsel: kolom sempit, kotak bonus mulai dari foto */
 	.tf-item__check { padding-top: 26px; }
 	.tf-item__thumb { width: 72px; height: 72px; }
 	.tf-item__name { font-size: 14px; }
