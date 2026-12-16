@@ -27,7 +27,7 @@ Data contoh untuk pengujian:
 | Kode tidak dikenal | kode apa pun selain di atas |
 | Saldo Toffin Point | 100.000 poin = Rp 100.000 |
 | Batas OVO | Rp 10.000.000 |
-| Biaya admin | Virtual Account Rp 4.000 · Kartu Kredit 2,5% · OVO Rp 0 |
+| Biaya admin | Virtual Account Rp 0 (Rp 4.000 dicoret) · Kartu Kredit 2,5% · OVO Rp 0 |
 | NPWP | Default belum lengkap. NPWP valid = 15 atau 16 digit angka, titik dan strip boleh diketik |
 | Asuransi | 0,2% dari subtotal distributor, dibulatkan ke atas per Rp 100 |
 | Biaya packing | Per distributor: ada mesin, grinder, atau equipment Rp 150.000 (packing kayu), selainnya Rp 10.000 (packing standar). Angka contoh |
@@ -78,12 +78,13 @@ Setiap distributor dikirim dari gudang berbeda, jadi setiap kartu distributor pu
 
 ## 4. Jenis pengiriman dan ekspedisi
 
-Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di bawah barang. Mengetuk baris itu membuka lembar **Metode Pengiriman · Toffin X** dengan dua langkah, seperti di produksi. Pertama pilih jenis pengiriman: Kurir Toffin, Regular, Express, Same Day, atau Cargo. Setelah itu pilih ekspedisi di dalam jenis tersebut, lalu tekan **Simpan pengiriman**.
+Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di bawah barang. Mengetuk baris itu membuka lembar **Metode Pengiriman · Toffin X** dengan dua langkah, seperti di produksi. Pertama pilih jenis pengiriman: Kurir Toffin, Regular, Express, Same Day, atau Cargo. Setelah itu pilih ekspedisi di dalam jenis tersebut (kecuali Kurir Toffin, yang tanpa ekspedisi), lalu tekan **Simpan pengiriman**.
 
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
 | S1 | Belum memilih apa pun | Baris oranye "Pilih Metode Pengiriman". Di lembar, lima pil jenis pengiriman dengan harga "mulai Rp X". Ongkir di ringkasan "–" | Prototipe |
-| S2 | Jenis dengan satu ekspedisi | Ekspedisi langsung terpilih, misalnya Kurir Toffin atau JNE REG, dan "Pilih Metode Pengiriman" langsung aktif | Prototipe |
+| S2 | Kurir Toffin | Tidak ada pilihan ekspedisi, hanya info tiba dan ongkir. "Pilih Metode Pengiriman" langsung aktif | Prototipe |
+| S2b | Jenis dengan satu ekspedisi | Ekspedisi langsung terpilih, misalnya JNE REG, dan "Pilih Metode Pengiriman" langsung aktif | Prototipe |
 | S3 | Jenis dengan beberapa ekspedisi | Daftar ekspedisi muncul dan harus dipilih. "Pilih Metode Pengiriman" terkunci sampai ada pilihan, dan butir "Pilih ekspedisi Toffin X" muncul bila belum | Prototipe |
 | S3b | Lembar ditutup lalu dibuka lagi | Pilihan tetap tersimpan. Baris ringkas menampilkan "Jenis · Ekspedisi", estimasi, dan harga dengan ikon hijau | Prototipe |
 | S4 | Jenis tidak tersedia | Pil abu-abu putus-putus dengan alasan: "Tidak menjangkau alamat ini", "Hanya alamat satu kota dengan gudang", atau "Tidak untuk mesin & barang besar" | Prototipe |
@@ -118,7 +119,7 @@ Metode pembayaran tampil sebagai daftar ringkas berisi tiga baris: Virtual Accou
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
 | M1 | Virtual Account dipilih tanpa bank | Chip BCA, Mandiri, Permata, BRI, dan BNI muncul. Butir "Pilih bank Virtual Account" muncul dan pembayaran terkunci | Prototipe |
-| M2 | Bank dipilih | Baris "Biaya admin · VA Mandiri Rp 4.000" muncul di ringkasan | Prototipe |
+| M2 | Bank dipilih | Baris "Biaya admin · VA Mandiri" muncul di ringkasan dengan Rp 4.000 dicoret menjadi Rp 0, dan tidak menambah total | Prototipe |
 | M3 | Kartu Kredit | "Biaya admin · Kartu Kredit", dihitung 2,5% dari total sebelum poin. Chip bank tersembunyi | Prototipe |
 | M4 | OVO melebihi batas | Baris abu-abu bertuliskan "Total melebihi batas transaksi OVO" | Prototipe |
 | M7 | Pembayaran tertunda atau VA kedaluwarsa di Xendit | Xendit menampilkan instruksi dan batas waktu. Pesanan dibatalkan jika lewat batas | Backend |

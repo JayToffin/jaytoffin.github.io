@@ -7,11 +7,11 @@
    - [data-co-ship]: tiap distributor punya alamat tujuan sendiri (beda gudang,
      strip "Kirim ke" di kepala kartu); pengiriman = satu baris ringkas di
      bawah barang yang membuka lembar pilihan #dlg-ship: jenis (Kurir Toffin/
-     Regular/Express/Same Day/Cargo) lalu ekspedisi; tarif & ketersediaan dari data-ship-cfg + alamat (ADDR dari
+     Regular/Express/Same Day/Cargo) lalu ekspedisi (Kurir Toffin: tanpa pilih ekspedisi); tarif & ketersediaan dari data-ship-cfg + alamat (ADDR dari
      #co-addresses): Kurir Toffin hanya area gudang, Same Day hanya satu
      kota, Express/Same Day tidak untuk mesin berat, tarif ×0,5 bila satu
      wilayah. Asuransi 0,2% subtotal, catatan.
-   - [name=payment] (va | cc | ovo): data-fee "flat:4000" | "pct:2.5", OVO data-max
+   - [name=payment] (va | cc | ovo): data-fee "flat:0" | "pct:2.5", data-fee-old = tarif normal yang dicoret (VA Rp 4.000 → Rp 0), OVO data-max
      (dinonaktifkan bila total melebihi); pembayaran diproses di halaman Xendit;
      Virtual Account wajib memilih bank ([name=vabank], chip di bawah baris).
    - Faktur pajak: sakelar [data-tax-toggle]; NPWP belum lengkap → info +
@@ -164,12 +164,18 @@
 			var price = off ? inf.off : (min === 0 ? 'Gratis' : (inf.list.length > 1 ? 'mulai ' : '') + rupiah(min));
 			return '<label class="tf-stype' + (off ? ' is-disabled' : '') + (sh.type === t.id ? ' is-on' : '') + '"><input type="radio" name="stype-' + s.id + '" value="' + t.id + '"' + (off ? ' disabled' : '') + (sh.type === t.id ? ' checked' : '') + '><strong>' + t.name + '</strong><small' + (min === 0 && !off ? ' class="is-free"' : '') + '>' + price + '</small></label>';
 		}).join('');
-		row.hidden = !sh.type;
+		row.hidden = !sh.type; row.classList.toggle('is-direct', sh.type === 'toffin');
 		var err = $('[data-ship-err]', sel), list = $('[data-ship-couriers]', sel);
 		if (!sh.type) return;
 		if (sh.failed && sh.type !== 'toffin') { list.innerHTML = ''; err.hidden = false; return; }
 		err.hidden = true;
 		var inf = typeInfo(sh, sh.type);
+		list.setAttribute('role', sh.type === 'toffin' ? 'status' : 'radiogroup');
+		if (sh.type === 'toffin') {   /* armada sendiri: tidak ada ekspedisi yang dipilih, cukup info tiba & ongkir */
+			var k = inf.list[0];
+			list.innerHTML = '<div class="tf-ship__direct"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg><span class="tf-radio__t"><strong>' + k.eta + '</strong><em class="' + (k.cost ? '' : 'is-ok') + '">' + k.note + '</em></span><span class="tf-radio__p' + (k.cost ? '' : ' is-free') + '">' + (k.cost ? rupiah(k.cost) : '<s>' + rupiah(k.normal) + '</s>Gratis') + '</span></div>';
+			return;
+		}
 		list.innerHTML = inf.list.map(function (c, i) {
 			var price = c.cost === 0 ? '<span class="tf-radio__p is-free">' + (c.normal ? '<s>' + rupiah(c.normal) + '</s>' : '') + 'Gratis</span>' : '<span class="tf-radio__p">' + rupiah(c.cost) + '</span>';
 			return '<label class="tf-radio"><input type="radio" name="courier-' + s.id + '" value="' + i + '"' + (sh.courier === i ? ' checked' : '') + '><span class="tf-radio__t"><strong>' + c.name + '</strong><small>' + c.eta + '</small>' + (c.note ? '<em class="' + (c.cost ? '' : 'is-ok') + '">' + c.note + '</em>' : '') + '</span>' + price + '</label>';
@@ -277,6 +283,7 @@
 		var pay = $('[name=payment]:checked'), admin = 0, bank = $('[name=vabank]:checked');
 		$$('[data-pm-item]').forEach(function (it) { it.classList.toggle('is-on', !!pay && pay.value === it.getAttribute('data-pm-item')); });
 		if (pay) { var f = pay.getAttribute('data-fee').split(':'); admin = f[0] === 'pct' ? Math.round(base * parseFloat(f[1]) / 100) : +f[1]; }
+		var adminOld = pay ? +pay.getAttribute('data-fee-old') || 0 : 0;   /* biaya admin yang sedang digratiskan: tampil dicoret */
 		setText('[data-sum-admin-lbl]', pay ? 'Biaya admin · ' + (pay.value === 'va' ? 'VA ' + (bank ? bank.getAttribute('data-bank') : '') : pay.getAttribute('data-name')) : 'Biaya admin');
 		var before = base + admin, pts = $('[data-co-points]'), ptsAmt = pts.checked ? Math.min(+pts.getAttribute('data-balance'), before) : 0;
 		var total = before - ptsAmt;
@@ -292,7 +299,7 @@
 		setText('[data-sum-ship]', !chosen ? '–' : (ship ? rupiah(ship) : 'Gratis'));
 		setText('[data-sum-ins]', rupiah(ins)); $('[data-sum-ins-row]').hidden = !ins;
 		setText('[data-sum-pack]', rupiah(pack)); $('[data-sum-pack-row]').hidden = !pack;
-		setText('[data-sum-admin]', rupiah(admin)); $('[data-sum-admin-row]').hidden = !pay;
+		$('[data-sum-admin]').innerHTML = (adminOld > admin ? '<s>' + rupiah(adminOld) + '</s> ' : '') + rupiah(admin); $('[data-sum-admin-row]').hidden = !pay;
 		setText('[data-sum-voucher]', '−' + rupiah(vAmt)); setText('[data-sum-voucher-lbl]', applied ? 'Kupon ' + applied.code : 'Kupon'); $('[data-sum-voucher-row]').hidden = !vAmt;
 		setText('[data-sum-points]', '−' + rupiah(ptsAmt)); $('[data-sum-points-row]').hidden = !ptsAmt;
 		setText('[data-sum-total]', rupiah(total));

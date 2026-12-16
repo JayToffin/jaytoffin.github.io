@@ -212,6 +212,9 @@
 .tf-ship__hint { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; color: var(--tf-orange-dark); font-size: 12px; font-weight: 700; }
 .tf-ship__hint.is-warn { margin: 0; padding: 9px 12px; border-radius: var(--tf-r-md); background: #fef3c7; color: #92400e; }
 .tf-ship__couriers { display: flex; flex-direction: column; gap: 6px; }
+.tf-ship__row.is-direct > .tf-ship__rowhead { display: none; }   /* Kurir Toffin: tanpa pilihan ekspedisi */
+.tf-ship__direct { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-bg-2); }
+.tf-ship__direct > .tf-i { width: 20px; height: 20px; color: var(--tf-orange-dark); }
 .tf-ship__err { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-red-soft); color: var(--tf-red-dark); font-size: 13px; font-weight: 700; }
 .tf-ship__err .tf-i { width: 15px; height: 15px; }
 .tf-ship__err button { margin-left: auto; padding: 0; border: 0; background: none; color: var(--tf-red-dark) !important; font-weight: 800; text-decoration: underline; }
@@ -259,6 +262,8 @@
 .tf-cotip__box { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; width: 250px; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-ink); color: #fff; font-size: 12px; font-style: normal; font-weight: 500; line-height: 1.45; text-align: left; white-space: normal; transform: translateX(-50%); box-shadow: 0 10px 26px rgba(17, 24, 39, .22); opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility .15s ease; }
 .tf-cotip__box::after { content: ""; position: absolute; left: 50%; top: 100%; border: 6px solid transparent; border-top-color: var(--tf-ink); transform: translateX(-50%); }
 .tf-cotip:hover .tf-cotip__box, .tf-cotip:focus-within .tf-cotip__box, .tf-cotip.is-open .tf-cotip__box { opacity: 1; visibility: visible; }
+.tf-sum__row s, .tf-pm__fee s { margin-right: 3px; color: var(--tf-muted); font-weight: 600; }
+.tf-pm__fee b { color: var(--tf-green-dark); font-weight: 800; }
 .tf-sum__row .tf-cotip { margin-left: 2px; }
 
 /* ---------- metode pembayaran (daftar ringkas) ---------- */
