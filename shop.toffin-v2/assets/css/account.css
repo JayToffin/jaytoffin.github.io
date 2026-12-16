@@ -230,6 +230,12 @@
 .tf-hrow__ico .tf-i { width: 18px; height: 18px; }
 .tf-hrow.is-min .tf-hrow__ico { background: var(--tf-red-soft); color: #e5484d; }
 .tf-hrow.is-exp .tf-hrow__ico { background: #fef3c7; color: var(--tf-amber-dark); }
+/* baris yang punya nomor SO = tautan ke detail pembelian */
+a.tf-hrow { color: inherit; text-decoration: none; transition: background .15s ease; }
+a.tf-hrow:hover { background: var(--tf-bg-2); }
+a.tf-hrow:focus-visible { outline: 2px solid var(--tf-orange); outline-offset: -2px; }
+.tf-hrow__so { color: var(--tf-orange-dark); }
+a.tf-hrow:hover .tf-hrow__so { text-decoration: underline; }
 .tf-hrow p { margin: 0; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-hrow small { color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-hrow b { font-size: 14px; font-weight: 900; white-space: nowrap; color: var(--tf-green-dark); }
