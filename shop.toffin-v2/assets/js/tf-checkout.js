@@ -203,12 +203,17 @@
 
 	/* ---------- voucher (contoh; produksi dari server) ---------- */
 	var VOUCHERS = [
-		{ code: 'HEMAT500', title: 'Potongan Rp 500.000', desc: 'Min. belanja Rp 10 juta (di luar flash sale)', calc: function (c) { return c.nonFs >= 10000000 ? 500000 : 0; }, why: 'Belanja non-flash sale belum Rp 10 juta' },
-		{ code: 'MESIN5', title: 'Diskon 5% Mesin & Grinder', desc: 'Maks. Rp 2.500.000, di luar flash sale', calc: function (c) { return Math.min(2500000, Math.round(c.machine * 0.05)); }, why: 'Tidak ada mesin atau grinder non-flash sale' },
-		{ code: 'ONGKIR100', title: 'Potongan Ongkir Rp 100.000', desc: 'Berlaku setelah kurir dipilih', calc: function (c) { return Math.min(100000, c.ship); }, why: 'Pilih kurir dulu' },
+		{ code: 'HEMAT500', title: 'Potongan Rp 500.000', desc: 'Min. belanja Rp 10 juta (di luar flash sale)', calc: function (c) { return c.nonFs >= 10000000 ? 500000 : 0; }, why: 'Belanja non-flash sale belum Rp 10 juta',
+			terms: [{ t: 'Berlaku sampai 31 Desember 2026' }, { t: 'Minimum belanja Rp 10.000.000 untuk barang di luar flash sale', ok: function (c) { return c.nonFs >= 10000000; } }, { t: 'Potongan tidak dihitung dari barang flash sale' }, { t: 'Satu kupon untuk satu pesanan, tidak bisa digabung dengan kupon lain' }] },
+		{ code: 'MESIN5', title: 'Diskon 5% Mesin & Grinder', desc: 'Maks. Rp 2.500.000, di luar flash sale', calc: function (c) { return Math.min(2500000, Math.round(c.machine * 0.05)); }, why: 'Tidak ada mesin atau grinder non-flash sale',
+			terms: [{ t: 'Berlaku sampai 31 Desember 2026' }, { t: 'Ada mesin atau grinder di luar flash sale dalam pesanan', ok: function (c) { return c.machine > 0; } }, { t: 'Diskon 5% dari harga mesin dan grinder, maksimum potongan Rp 2.500.000' }, { t: 'Satu kupon untuk satu pesanan, tidak bisa digabung dengan kupon lain' }] },
+		{ code: 'ONGKIR100', title: 'Potongan Ongkir Rp 100.000', desc: 'Berlaku setelah kurir dipilih', calc: function (c) { return Math.min(100000, c.ship); }, why: 'Pilih kurir dulu',
+			terms: [{ t: 'Berlaku sampai 31 Desember 2026' }, { t: 'Metode pengiriman berbayar sudah dipilih', ok: function (c) { return c.ship > 0; } }, { t: 'Potongan ongkos kirim maksimum Rp 100.000' }, { t: 'Tidak berlaku untuk pengiriman yang sudah gratis ongkir' }] },
 		/* tidak valid selama ada barang flash sale di pesanan; otomatis bisa dipakai setelah sesi flash sale berakhir */
-		{ code: 'TOFFIN10', title: 'Diskon 10% Semua Produk', desc: 'Maks. Rp 1.000.000, tidak bisa digabung flash sale', calc: function (c) { return c.fs ? 0 : Math.min(1000000, Math.round(c.nonFs * 0.1)); }, why: 'Ada produk flash sale di pesanan ini' },
-		{ code: 'OKTOBER', title: 'Promo Oktober 10%', desc: 'Berakhir 10 Okt 2026', expired: true }
+		{ code: 'TOFFIN10', title: 'Diskon 10% Semua Produk', desc: 'Maks. Rp 1.000.000, tidak bisa digabung flash sale', calc: function (c) { return c.fs ? 0 : Math.min(1000000, Math.round(c.nonFs * 0.1)); }, why: 'Ada produk flash sale di pesanan ini',
+			terms: [{ t: 'Berlaku sampai 31 Desember 2026' }, { t: 'Tidak ada barang flash sale dalam pesanan yang sama', ok: function (c) { return !c.fs; } }, { t: 'Diskon 10% dari total belanja, maksimum potongan Rp 1.000.000' }, { t: 'Satu kupon untuk satu pesanan, tidak bisa digabung dengan kupon lain' }] },
+		{ code: 'OKTOBER', title: 'Promo Oktober 10%', desc: 'Berakhir 10 Okt 2026', expired: true,
+			terms: [{ t: 'Berlaku sampai 10 Oktober 2026', ok: function () { return false; } }, { t: 'Diskon 10% untuk semua produk di luar flash sale' }, { t: 'Satu kupon untuk satu pesanan, tidak bisa digabung dengan kupon lain' }] }
 	];
 	var applied = null;
 	function vctx() {
@@ -581,10 +586,12 @@
 	});
 
 	/* voucher */
+	var vMain = $('[data-v-main]'), vDetail = $('[data-v-detail]');
 	var vList = $('[data-v-list]'), vMsg = $('[data-v-msg]'), vForm = $('[data-v-form]'), vInput = $('[data-v-input]');
 	function msg(t, ok) { vMsg.hidden = false; vMsg.textContent = t; vMsg.className = 'tf-vmsg ' + (ok ? 'is-ok' : 'is-err'); }
 	/* daftar kupon dikelompokkan: bisa dipakai dulu (bisa diketuk di mana saja), lalu yang belum bisa + alasannya */
 	function renderVouchers() {
+		vDetail.hidden = true; vMain.hidden = false;   /* selalu kembali ke daftar */
 		var c = vctx();
 		var rows = VOUCHERS.map(function (v) {
 			var amt = v.expired ? 0 : v.calc(c), on = applied && applied.code === v.code;
@@ -597,6 +604,7 @@
 				+ (r.ok ? ' data-v-card="' + v.code + '" role="button" tabindex="0" aria-pressed="' + (r.on ? 'true' : 'false') + '"' : '') + '>'
 				+ '<span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span>'
 				+ '<div><p>' + v.title + '</p><small>' + v.desc + ' · <code>' + v.code + '</code></small>'
+				+ '<button type="button" class="tf-vcard__tnc" data-v-terms="' + v.code + '">S&amp;K</button>'
 				+ (r.amt ? '<strong class="tf-vcard__save">Hemat ' + rupiah(r.amt) + '</strong>' : '')   /* kupon yang belum bisa dipakai tampil tanpa keterangan alasan (revisi 16 Des) */
 				+ '</div>'
 				+ '<button type="button" data-v-code="' + v.code + '"' + (!r.ok ? ' disabled' : '') + ' tabindex="-1">' + (r.on ? 'Lepas' : 'Pakai') + '</button>'
@@ -626,12 +634,34 @@
 		applyCode(code);
 	}
 	vForm.addEventListener('submit', function (e) { e.preventDefault(); applyCode(vInput.value); });
+	/* S&K per kupon: isi dialog berganti ke rincian kupon; syarat yang bisa dicek ditandai terpenuhi/belum */
+	function showTerms(code) {
+		var v = VOUCHERS.filter(function (x) { return x.code === code; })[0]; if (!v) return;
+		var c = vctx(), amt = v.expired ? 0 : v.calc(c), on = applied && applied.code === code, ok = on || amt > 0;
+		vDetail.innerHTML = '<button type="button" class="tf-vterms__back" data-v-back><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-left"/></svg> Semua kupon</button>'
+			+ '<div class="tf-vterms__head"><span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span><div><p>' + v.title + '</p><small>Kode <code>' + v.code + '</code></small></div></div>'
+			+ '<p class="tf-vterms__st ' + (ok ? 'is-ok' : 'is-no') + '">' + (v.expired ? 'Kupon sudah berakhir' : ok ? (on ? 'Sedang dipakai' : 'Bisa dipakai') + (amt ? ' · hemat ' + rupiah(amt) : '') : 'Belum bisa dipakai untuk pesanan ini') + '</p>'
+			+ '<p class="tf-vsec">Syarat &amp; Ketentuan</p><ul class="tf-vterms__list">'
+			+ v.terms.map(function (t) {
+				var st = t.ok ? (t.ok(c) ? 'ok' : 'no') : '';
+				return '<li class="' + (st ? 'is-' + st : '') + '"><span class="tf-vterms__mark" aria-hidden="true">' + (st ? '<svg class="tf-i"><use href="#i-' + (st === 'ok' ? 'check' : 'x') + '"/></svg>' : '') + '</span><span>' + t.t + (st ? '<em>' + (st === 'ok' ? 'Terpenuhi' : 'Belum terpenuhi') + '</em>' : '') + '</span></li>';
+			}).join('') + '</ul>'
+			+ '<button type="button" class="tf-btn tf-vterms__use" data-v-use="' + v.code + '"' + (ok ? '' : ' disabled') + '>' + (on ? 'Lepas Kupon' : ok ? 'Pakai Kupon Ini' : 'Belum Bisa Dipakai') + '</button>';
+		vMain.hidden = true; vDetail.hidden = false;
+		$('[data-v-back]', vDetail).focus(); vDetail.parentNode.scrollTop = 0;
+	}
+	vDetail.addEventListener('click', function (e) {
+		if (e.target.closest('[data-v-back]')) { renderVouchers(); return; }
+		var u = e.target.closest('[data-v-use]'); if (u && !u.disabled) toggleVoucher(u.getAttribute('data-v-use'));
+	});
 	vList.addEventListener('click', function (e) {
+		var tn = e.target.closest('[data-v-terms]'); if (tn) { showTerms(tn.getAttribute('data-v-terms')); return; }
 		var el = e.target.closest('[data-v-code], [data-v-card]'); if (!el || el.disabled) return;
 		toggleVoucher(el.getAttribute('data-v-code') || el.getAttribute('data-v-card'));
 	});
 	vList.addEventListener('keydown', function (e) {
 		if (e.key !== 'Enter' && e.key !== ' ') return;
+		if (e.target.closest('[data-v-terms]')) return;   /* Enter/spasi di tautan S&K: biarkan tombolnya yang bekerja */
 		var el = e.target.closest('[data-v-card]'); if (!el) return;
 		e.preventDefault(); toggleVoucher(el.getAttribute('data-v-card'));
 	});

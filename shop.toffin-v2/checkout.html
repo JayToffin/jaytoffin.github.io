@@ -13,10 +13,10 @@
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 
 	<!-- Stack v2 -->
-	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261216e">
+	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261216f">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/cart.css">
-	<link rel="stylesheet" href="assets/css/checkout.css?v=20261216e">
+	<link rel="stylesheet" href="assets/css/checkout.css?v=20261216f">
 </head>
 
 <body class="tf-co-body">
@@ -290,9 +290,13 @@
 		<div class="tf-dlg__box">
 			<div class="tf-dlg__head"><h3 id="dlg-voucher-t">Kupon &amp; Kode Promo</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<div class="tf-dlg__body">
+				<div data-v-main>
 				<form class="tf-vform" data-v-form novalidate><input type="text" placeholder="Masukkan kode promo" maxlength="20" data-v-input aria-label="Kode promo" autocomplete="off"><button type="submit">Pakai</button></form>
 				<p class="tf-vmsg" data-v-msg hidden></p>
 				<div class="tf-vlist" data-v-list></div>
+				</div>
+				<!-- S&K per kupon: menggantikan isi dialog (bukan popup bertumpuk), diisi tf-checkout.js -->
+				<div class="tf-vterms" data-v-detail hidden></div>
 			</div>
 		</div>
 	</div>
@@ -352,6 +356,6 @@
 	<script src="assets/js/tf-map.js"></script>
 	<script src="assets/js/tf-nav.js"></script>
 	<script src="assets/js/tf-addrform.js"></script>
-	<script src="assets/js/tf-checkout.js?v=20261216e"></script>
+	<script src="assets/js/tf-checkout.js?v=20261216f"></script>
 </body>
 </html>
