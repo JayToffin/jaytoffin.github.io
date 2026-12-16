@@ -238,12 +238,14 @@
 			});
 			$('[data-ship-sub]', s).textContent = rupiah(sn); $('[data-ship-count]', s).textContent = sc;
 			var insFee = Math.ceil(sn * 0.002 / 100) * 100; $('[data-ship-ins-val]', s).textContent = rupiah(insFee);
-			if ($('[data-ship-ins]', s).checked) ins += insFee;
+			var insOn = $('[data-ship-ins]', s).checked; if (insOn) ins += insFee;
+			$('[data-ship-insrow]', s).hidden = !insOn; $('[data-ship-insfoot]', s).textContent = rupiah(insFee);
 			var act = activeItems(s), pk = !act.length ? 0 : act.some(function (it) { return it.hasAttribute('data-machine'); }) ? 150000 : 10000;
 			pack += pk; $('[data-ship-pack]', s).textContent = rupiah(pk);
 			$('[data-ship-pack]', s).title = pk === 150000 ? 'Packing kayu untuk mesin & equipment' : 'Packing standar';
 			var c = courierCost(sh), store = s.getAttribute('data-store');
-			$('[data-ship-cost]', s).textContent = c == null ? '–' : (c ? rupiah(c) : 'Gratis');
+			$('[data-ship-cost]', s).textContent = c == null ? '–' : (c ? rupiah(c) : 'Gratis'); $('[data-ship-cost]', s).classList.toggle('is-free', c === 0);
+			$('[data-ship-total]', s).textContent = rupiah(sn + pk + (c || 0) + (insOn ? insFee : 0));   /* total per pengiriman (gaya struk) */
 			if (c != null) { ship += c; chosen++; }
 			else if (!addrById(sh.addr).pin) shipTodo.push({ t: 'Pinpoint alamat tujuan ' + store, el: s });
 			else if (!sh.type) shipTodo.push({ t: 'Pilih metode pengiriman ' + store, el: s });
