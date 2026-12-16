@@ -34,6 +34,7 @@
 	function $(sel, el) { return (el || document).querySelector(sel); }
 	function rupiah(n) { return 'Rp ' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function setText(sel, txt) { $$(sel).forEach(function (el) { el.textContent = txt; }); }
+	function dots(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
 	function hms(s) { var h = Math.floor(s / 3600); return (h ? pad(h) + ':' : '') + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); }
 
@@ -276,6 +277,11 @@
 		setText('[data-sum-admin-lbl]', pay ? 'Biaya admin · ' + (pay.value === 'va' ? 'VA ' + (bank ? bank.getAttribute('data-bank') : '') : pay.getAttribute('data-name')) : 'Biaya admin');
 		var before = base + admin, pts = $('[data-co-points]'), ptsAmt = pts.checked ? Math.min(+pts.getAttribute('data-balance'), before) : 0;
 		var total = before - ptsAmt;
+		/* Toffin Point: kotak berganti hijau + keterangan poin terpakai dan sisa saldo */
+		var ptsBox = pts.closest('.tf-points'), ptsSm = $('small', ptsBox), bal = +pts.getAttribute('data-balance');
+		if (!ptsSm.hasAttribute('data-def')) ptsSm.setAttribute('data-def', ptsSm.textContent);
+		ptsBox.classList.toggle('is-on', !!ptsAmt);
+		ptsSm.textContent = ptsAmt ? dots(ptsAmt) + ' point dipakai · sisa ' + dots(bal - ptsAmt) + ' point' : ptsSm.getAttribute('data-def');
 
 		setText('[data-sum-count]', count);
 		setText('[data-sum-gross]', rupiah(gross));
@@ -349,6 +355,10 @@
 	});
 	document.addEventListener('change', function (e) {
 		if (e.target.matches('[name=payment], [name=vabank], [data-tax-toggle], [data-co-points], [data-co-agree]')) recalc();
+		if (e.target.matches('[data-co-points]')) {   /* umpan balik saat poin dipakai/dilepas */
+			if (e.target.checked) window.tfUI.toast('<b>' + dots(state.sum.points) + ' Toffin Point</b> dipakai — hemat ' + rupiah(state.sum.points));
+			else window.tfUI.toast('Toffin Point dilepas, saldo kembali utuh', { kind: 'info' });
+		}
 	});
 	root.addEventListener('click', function (e) {
 		var t = e.target.closest('[data-todo]');

@@ -347,6 +347,10 @@
 .tf-cosum__fsnote { display: flex; gap: 6px; margin: 7px 2px 0; color: #9f1d1d; font-size: 12px; line-height: 1.4; }
 .tf-cosum__fsnote .tf-i { flex: none; width: 13px; height: 13px; margin-top: 1px; color: var(--tf-red); }
 .tf-points { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); font-size: 13px; }
+.tf-points { transition: border-color .15s ease, background-color .15s ease; }
+/* poin dipakai: hijau muda, sama dengan kupon terpasang */
+.tf-points.is-on { border-color: #bbe5c8; background: #f0faf3; }
+.tf-points.is-on small { color: var(--tf-green-dark); font-weight: 700; }
 .tf-points > .tf-i { flex: none; width: 20px; height: 20px; color: var(--tf-amber); }
 .tf-points span { min-width: 0; line-height: 1.35; }
 .tf-points strong { display: block; color: var(--tf-ink); font-weight: 800; }
