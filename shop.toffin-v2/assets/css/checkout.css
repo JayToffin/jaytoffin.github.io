@@ -249,7 +249,7 @@
 .tf-ship__frow:not(.tf-ship__frow--sub) > span { display: inline-flex; align-items: center; gap: 4px; }
 .tf-ship__frow > strong { color: var(--tf-ink); font-weight: 800; white-space: nowrap; }
 .tf-ship__frow--sub { color: var(--tf-ink); font-weight: 700; }
-.tf-ship__frow--sub > strong { font-size: 15px; font-weight: 900; }
+.tf-ship__frow--sub > strong { font-weight: 900; }
 /* ikon info + tooltip (hover/fokus di desktop, ketuk di ponsel); pola .pd-tip di detail produk */
 .tf-cotip { position: relative; display: inline-flex; vertical-align: middle; font-weight: 400; }
 .tf-cotip__btn { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--tf-muted) !important; cursor: pointer; }
