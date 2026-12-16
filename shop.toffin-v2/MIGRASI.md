@@ -726,6 +726,10 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     melewatkan OTP. Sekarang: daftar baru → `otp.html?flow=daftar` (langkah Isi data · Kode email · Akun aktif) → login.html?aktif=1;
     Existing User: email terisi otomatis di register.html?existing=1 dan, bila tidak diganti, langsung login.html?aktif=1 tanpa
     OTP kedua (bila email diganti → OTP); lewat OTP → login.html › "Aktivasi pendaftaran" → check-email.html → OTP → aktif.
+    Pesan baru: login.html akun belum aktif (contoh: email berisi "belum") → "Aktifkan sekarang"; register.html email sudah
+    terdaftar (contoh: "aktif" → masuk, "belum" → aktifkan). `?next=` halaman masuk disimpan di `sessionStorage.tfNext` sehingga
+    daftar/aktivasi di tengah checkout kembali ke checkout; tanpa next, akun yang baru aktif masuk ke beranda (`?auth=in`, contoh).
+    Baris "Email sudah tidak bisa diakses? Hubungi Customer Service" di otp.html dihapus.
 
 31. **Keranjang: flash sale + varian isi paket** (2026-10-13, permintaan Rendi; skenario stok antar cabang tidak dibuat
     karena sudah terwakili produk dari beberapa distributor). Item flash sale (`.tf-item.is-fs`, contoh di Toffin Jakarta

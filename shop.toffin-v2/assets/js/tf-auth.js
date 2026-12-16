@@ -5,6 +5,19 @@
    ===================================================================== */
 (function () {
 	'use strict';
+	/* halaman tujuan setelah masuk (login.html?next=checkout.html…) disimpan selama sesi, supaya pengguna yang mendaftar atau
+	   mengaktifkan akun di tengah checkout tetap kembali ke checkout. Hanya path .html di situs sendiri; dibuang bila
+	   halaman masuk dibuka dari luar alur pendaftaran. Produksi: parameter redirect Odoo, divalidasi server. */
+	var NEXT_OK = /^[a-z0-9-]+\.html(\?[^#]*)?$/i;
+	function nextPage() {
+		var n = new URLSearchParams(location.search).get('next');
+		try {
+			if (n && NEXT_OK.test(n)) sessionStorage.setItem('tfNext', n);
+			else if (!/[?&]aktif=1/.test(location.search) && !/\/(login|register|otp|check-email|existing-user)\.html/.test(document.referrer)) sessionStorage.removeItem('tfNext');
+			n = sessionStorage.getItem('tfNext');
+		} catch (err) {}
+		return n && NEXT_OK.test(n) ? n : '';
+	}
 	document.querySelectorAll('[data-au-eye]').forEach(function (b) {
 		b.addEventListener('click', function () {
 			var inp = b.parentElement.querySelector('input'), show = inp.type === 'password';
@@ -21,14 +34,18 @@
 		return ok;
 	}
 	document.querySelectorAll('[data-au-form]').forEach(function (form) {
-		form.addEventListener('input', function (e) { var f = e.target.closest('.au-field'); if (f) f.classList.remove('is-invalid'); form.querySelector('[data-au-alert]').hidden = true; });
+		var next = nextPage(), inactive = form.querySelector('[data-au-alert=inactive]');
+		form.addEventListener('input', function (e) { var f = e.target.closest('.au-field'); if (f) f.classList.remove('is-invalid'); form.querySelector('[data-au-alert]').hidden = true; inactive.hidden = true; });
 		form.addEventListener('submit', function (e) {
 			e.preventDefault(); if (!validate(form)) return;
 			var btn = form.querySelector('.au-submit'); btn.classList.add('is-busy');
-			/* ?next=checkout.html… (sesi berakhir saat bayar): contoh langsung dianggap berhasil dan kembali ke halaman asal.
+			/* contoh: email berisi "belum" = akun belum aktif → ajakan aktivasi, emailnya dibawa ke check-email.html.
+			   Produksi: tampilkan hanya bila kata sandi benar, supaya orang lain tidak bisa menebak email yang terdaftar. */
+			var v = form.querySelector('[name=login]').value.trim();
+			if (/belum/i.test(v)) { try { sessionStorage.setItem('tfActivate', v); } catch (err) {} setTimeout(function () { btn.classList.remove('is-busy'); inactive.hidden = false; }, 900); return; }
+			/* contoh: ada halaman tujuan (sesi berakhir saat bayar) atau akun baru diaktifkan → dianggap berhasil masuk.
 			   Produksi: server memvalidasi, lalu redirect ke next (hanya path di domain sendiri). */
-			var next = new URLSearchParams(location.search).get('next');
-			if (next && /^[a-z0-9-]+\.html(\?[^#]*)?$/i.test(next)) { setTimeout(function () { location.href = next; }, 900); return; }
+			if (next || /[?&]aktif=1/.test(location.search)) { setTimeout(function () { try { sessionStorage.removeItem('tfNext'); } catch (err) {} location.href = next || 'index.html?auth=in'; }, 900); return; }
 			/* contoh: tanpa backend, tampilkan pesan gagal setelah jeda */
 			setTimeout(function () { btn.classList.remove('is-busy'); form.querySelector('[data-au-alert]').hidden = false; }, 900);
 		});
@@ -148,9 +165,9 @@
 	}); });
 	/* validasi & kirim */
 	function bad(f, isBad) { f.classList.toggle('is-invalid', isBad); return isBad; }
-	form.addEventListener('input', function (e) { var f = e.target.closest('.au-field, .au-check'); if (f) f.classList.remove('is-invalid'); form.querySelector('[data-au-alert]').hidden = true; });
+	form.addEventListener('input', function (e) { var f = e.target.closest('.au-field, .au-check'); if (f) f.classList.remove('is-invalid'); form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; }); });
 	form.addEventListener('submit', function (e) {
-		e.preventDefault(); var ok = true, first = null;
+		e.preventDefault(); var ok = true, first = null; form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; });
 		form.querySelectorAll('.au-field').forEach(function (f) {
 			var i = f.querySelector('input,select,textarea'); if (!i || i.disabled || !i.required) { f.classList.remove('is-invalid'); return; }
 			var v = i.value.trim(), isBad = !v || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) || (i.minLength > 0 && v.length < i.minLength) || (i.name === 'npwp' && !/^\d{15,16}$/.test(v));
@@ -168,6 +185,10 @@
 		   check-email.html hanya untuk pengguna yang melewatkan OTP (dari halaman masuk).
 		   Produksi: server yang menentukan (status verifikasi disimpan di sesi server, bukan di klien). */
 		var verified = ctc.verified && em && ctc.email && em.value.trim().toLowerCase() === ctc.email.toLowerCase();
+		/* email sudah terdaftar. Contoh: berisi "belum" = terdaftar tapi belum aktif, berisi "aktif" = sudah aktif (sama dengan check-email.html).
+		   Produksi: jawaban server saat form dikirim. */
+		var dup = verified || !em ? '' : /belum/i.test(em.value) ? 'inactive' : /aktif/i.test(em.value) ? 'active' : '';
+		if (dup) { setTimeout(function () { btn.classList.remove('is-busy'); bad(em.closest('.au-field'), true); form.querySelector('[data-au-alert=' + dup + ']').hidden = false; }, 900); return; }
 		setTimeout(function () { btn.classList.remove('is-busy'); location.href = verified ? 'login.html?aktif=1' : 'otp.html?flow=daftar'; }, 900);
 	});
 }());
