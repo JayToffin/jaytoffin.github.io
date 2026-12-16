@@ -1,6 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-pager.js — pagination bersama (window.tfPager)
-   Dipakai: riwayat Toffin Points & Daftar Belanja (tf-account.js),
+   Dipakai: Daftar Belanja, Favorit, Toffin Points & Daftar Alamat (tf-account.js),
    daftar produk (tf-plp.js), flash sale (tf-flash.js).
    Gaya: .tf-pgn di tf-base.css. Muat sebelum skrip pemakainya.
 

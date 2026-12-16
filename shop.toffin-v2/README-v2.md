@@ -31,7 +31,7 @@ assets/css/tf-products.css  KARTU PRODUK GLOBAL (.product + .fs-*, varian .tf-ca
 assets/css/home-modern.css  khusus homepage
 assets/css/product-list.css tata letak halaman daftar produk (filter, toolbar, grid, skeleton, drawer)
 assets/js/tf-plp.js         daftar produk: katalog contoh, filter, urutkan, pagination, drawer
-assets/js/tf-pager.js       pagination bersama: daftar produk, flash sale, Daftar Belanja & riwayat Toffin Points
+assets/js/tf-pager.js       pagination bersama: daftar produk, flash sale, dan akun (Daftar Belanja, Favorit, Toffin Points, Daftar Alamat)
 assets/css/product-bundle.css tata letak halaman paket bundling
 assets/css/cart.css         tata letak halaman keranjang
 assets/js/tf-bundle.js      paket bundling: isi modal varian dari paket yang diklik, chip navigasi

@@ -68,17 +68,24 @@
 		if (d.id === 'dlg-pin' && pin.back) { var b = pin.back; pin.back = null; setTimeout(b, 0); }   /* Esc di peta: kembali ke form */
 	});
 
+	/* ---------- pagination bersama (tf-pager.js) untuk Daftar Belanja, Favorit, Toffin Points, dan Daftar Alamat ----------
+	   go(n) merender ulang; fokus keyboard dikembalikan ke nomor aktif, lalu layar kembali ke awal daftar */
+	function onPage(nav, list, cur, go) {
+		nav.addEventListener('click', function (e) {
+			var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
+			var to = +b.getAttribute('data-pg'); if (to === cur()) return;
+			go(to);
+			$('.is-on', nav).focus({ preventScroll: true });
+			list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
+	}
+	function clampPage(n, total, per) { return Math.min(Math.max(1, n), Math.max(1, Math.ceil(total / per))); }
+
 	/* ---------- daftar belanja ---------- */
 	var oStatus = 'all', oq = $('[data-osearch]');
-	/* pagination (tf-pager.js): data-per pesanan per halaman; pindah status atau mencari selalu kembali ke halaman 1 */
+	/* data-per pesanan per halaman; pindah status atau mencari selalu kembali ke halaman 1 */
 	var olist = $('[data-olist]'), oPer = +olist.getAttribute('data-per') || 5, oPgn = $('[data-opgn]'), oPage = 1;
-	oPgn.addEventListener('click', function (e) {
-		var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
-		var to = +b.getAttribute('data-pg'); if (to === oPage) return;
-		oPage = to; filterOrders(null, true);
-		$('.is-on', oPgn).focus({ preventScroll: true });
-		olist.scrollIntoView({ behavior: 'smooth', block: 'start' });
-	});
+	onPage(oPgn, olist, function () { return oPage; }, function (n) { oPage = n; filterOrders(null, true); });
 	function filterOrders(st, keep) {
 		if (st) oStatus = st;
 		if (keep !== true) oPage = 1;
@@ -112,15 +119,9 @@
 		if (pf.period === 'custom') return (!pf.from || iso >= pf.from) && (!pf.to || iso <= pf.to);
 		return true;
 	}
-	/* pagination (tf-pager.js): data-per baris per halaman (15); berlaku untuk kedua tab dan hasil filter */
+	/* data-per baris per halaman (15); berlaku untuk kedua tab dan hasil filter */
 	var PER = +plist.getAttribute('data-per') || 15, pgn = $('[data-pgn]'), page = 1;
-	pgn.addEventListener('click', function (e) {
-		var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
-		var to = +b.getAttribute('data-pg'); if (to === page) return;
-		page = to; renderPoints(true);
-		$('.is-on', pgn).focus({ preventScroll: true });   /* tombol dirender ulang: fokus keyboard jangan hilang */
-		plist.scrollIntoView({ behavior: 'smooth', block: 'start' });
-	});
+	onPage(pgn, plist, function () { return page; }, function (n) { page = n; renderPoints(true); });
 	function renderPoints(keep) {   /* keep = pindah halaman; ganti tab/filter selalu kembali ke halaman 1 */
 		var rows = [];
 		if (keep !== true) page = 1;
@@ -165,8 +166,19 @@
 	renderPoints();
 
 	/* ---------- favorit ---------- */
-	function favCount() { var n = $$('[data-favlist] [data-fav]').length; $$('[data-fav-count]').forEach(function (el) { el.textContent = n + ' produk'; }); $('[data-fav-empty]').hidden = !!n; }
-	$('[data-favlist]').addEventListener('click', function (e) {
+	/* data-per produk per halaman (12: habis dibagi 4, 3, dan 2 kolom); setelah dihapus, kartu halaman berikutnya naik mengisi */
+	var fList = $('[data-favlist]'), fPer = +fList.getAttribute('data-per') || 12, fPgn = $('[data-fpgn]'), fPage = 1;
+	onPage(fPgn, fList, function () { return fPage; }, function (n) { fPage = n; favCount(); });
+	function favCount() {
+		var cards = $$('[data-fav]', fList), n = cards.length;
+		fPage = clampPage(fPage, n, fPer);
+		cards.forEach(function (c, i) { c.hidden = Math.floor(i / fPer) + 1 !== fPage; });
+		window.tfPager(fPgn, { total: n, per: fPer, page: fPage, unit: 'produk' });
+		$$('[data-fav-count]').forEach(function (el) { el.textContent = n + ' produk'; });
+		$('[data-fav-empty]').hidden = !!n;
+	}
+	favCount();
+	fList.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-fav-del]'); if (!b) return;
 		e.preventDefault(); e.stopPropagation();
 		var card = b.closest('[data-fav]'), parent = card.parentNode, next = card.nextSibling, name = $('.fs-product-title', card).textContent;
@@ -177,22 +189,28 @@
 	/* ---------- alamat ---------- */
 	var ADDR = JSON.parse($('#acc-addresses').textContent), addrBox = $('[data-addrs]'), editing = null, draftPin = null;
 	var addrQ = $('[data-addr-q]'), addrCount = $('[data-addr-count]');
-	function renderAddrs() {
+	/* data-per alamat per halaman (6 = 3 baris × 2 kolom). to: nomor halaman, atau alamat yang harus terlihat; kosong = tetap di halaman ini */
+	var aPer = +addrBox.getAttribute('data-per') || 6, aPgn = $('[data-apgn]'), aPage = 1;
+	onPage(aPgn, addrBox, function () { return aPage; }, function (n) { renderAddrs(n); });
+	function renderAddrs(to) {
 		ADDR.sort(function (a, b) { return (b.main ? 1 : 0) - (a.main ? 1 : 0); });
 		/* cari: label, nama, telepon, alamat, kota (spasi = semua kata harus cocok) */
 		var words = (addrQ.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
 		var list = ADDR.filter(function (a) { var t = [a.label, a.name, a.phone, a.line, a.city].join(' ').toLowerCase(); return words.every(function (w) { return t.indexOf(w) > -1; }); });
 		addrCount.textContent = words.length ? list.length + ' dari ' + ADDR.length + ' alamat cocok' : ADDR.length + ' alamat tersimpan';
+		if (typeof to === 'number') aPage = to; else if (to && list.indexOf(to) > -1) aPage = Math.floor(list.indexOf(to) / aPer) + 1;
+		aPage = clampPage(aPage, list.length, aPer);
+		window.tfPager(aPgn, { total: list.length, per: aPer, page: aPage, unit: 'alamat' });
 		if (!list.length) { addrBox.innerHTML = '<div class="tf-aaddrs__empty">' + ico('i-map-pin') + '<strong>Alamat Tidak Ditemukan</strong><span>Coba kata kunci lain, misalnya nama outlet atau kota.</span><button type="button" class="tf-alink" data-addr-clear>Hapus pencarian</button></div>'; return; }
-		addrBox.innerHTML = list.map(function (a) {
+		addrBox.innerHTML = list.slice((aPage - 1) * aPer, aPage * aPer).map(function (a) {
 			return '<article class="tf-aaddr' + (a.main ? ' is-main' : '') + '"><div class="tf-aaddr__chips">' + (a.main ? '<span class="tf-abadge tf-abadge--member">' + ico('i-star') + ' Utama</span>' : '') + '<span class="tf-abadge">' + esc(a.label) + '</span></div>' +
 				'<p class="tf-aaddr__name">' + esc(a.name) + ' <span>· ' + esc(a.phone) + '</span></p><p class="tf-aaddr__line">' + esc(a.line) + ', ' + esc(a.city) + '</p>' +
 				(a.pin ? '<p class="tf-aaddr__pin is-ok">' + ico('i-circle-check') + ' Sudah pinpoint</p>' : '<p class="tf-aaddr__pin is-no">' + ico('i-alert-circle') + ' Belum pinpoint · <button type="button" class="tf-alink" data-a-pin="' + a.id + '">Tandai lokasi</button></p>') +
 				'<div class="tf-aaddr__foot"><button type="button" class="tf-alink" data-a-edit="' + a.id + '">Ubah</button>' + (a.main ? '' : '<button type="button" class="tf-alink is-del" data-a-del="' + a.id + '">Hapus</button><button type="button" class="tf-abtn tf-abtn--ghost tf-abtn--sm" data-a-main="' + a.id + '">Jadikan utama</button>') + '</div></article>';
 		}).join('');
 	}
-	addrQ.addEventListener('input', renderAddrs);
-	document.addEventListener('click', function (e) { if (e.target.closest('[data-addr-clear]')) { addrQ.value = ''; renderAddrs(); addrQ.focus(); } });
+	addrQ.addEventListener('input', function () { renderAddrs(1); });
+	document.addEventListener('click', function (e) { if (e.target.closest('[data-addr-clear]')) { addrQ.value = ''; renderAddrs(1); addrQ.focus(); } });
 	function byId(id) { return ADDR.filter(function (a) { return a.id === id; })[0]; }
 	var aForm = $('[data-addr-form]');
 	function setPinBox(p) {
@@ -213,7 +231,7 @@
 		var b;
 		if ((b = e.target.closest('[data-addr-new]'))) { openAddrForm(null); return; }
 		if ((b = e.target.closest('[data-a-edit]'))) { openAddrForm(byId(b.getAttribute('data-a-edit'))); return; }
-		if ((b = e.target.closest('[data-a-main]'))) { var m = byId(b.getAttribute('data-a-main')); ADDR.forEach(function (x) { x.main = x === m; }); renderAddrs(); say('Alamat ' + m.label + ' dijadikan utama'); return; }
+		if ((b = e.target.closest('[data-a-main]'))) { var m = byId(b.getAttribute('data-a-main')); ADDR.forEach(function (x) { x.main = x === m; }); renderAddrs(m); say('Alamat ' + m.label + ' dijadikan utama'); return; }
 		if ((b = e.target.closest('[data-a-del]'))) {   /* konfirmasi lewat dialog universal tfUI */
 			var d = byId(b.getAttribute('data-a-del'));
 			window.tfUI.confirm({
@@ -222,7 +240,7 @@
 				onOk: function () {
 					var i = ADDR.indexOf(d); if (i < 0) return;
 					ADDR.splice(i, 1); renderAddrs();
-					say('Alamat ' + d.label + ' dihapus', function () { ADDR.splice(i, 0, d); renderAddrs(); });
+					say('Alamat ' + d.label + ' dihapus', function () { ADDR.splice(i, 0, d); renderAddrs(d); });
 				}
 			});
 			return;
@@ -243,7 +261,7 @@
 		if (aForm.main.checked) ADDR.forEach(function (x) { x.main = false; });
 		a.main = aForm.main.checked || !!(editing && editing.main) || !ADDR.length;
 		if (!editing) ADDR.push(a);
-		renderAddrs(); closeDlg($('#dlg-addr')); say(editing ? 'Alamat diperbarui' : 'Alamat baru ditambahkan');
+		renderAddrs(a); closeDlg($('#dlg-addr')); say(editing ? 'Alamat diperbarui' : 'Alamat baru ditambahkan');
 	});
 	renderAddrs();
 
