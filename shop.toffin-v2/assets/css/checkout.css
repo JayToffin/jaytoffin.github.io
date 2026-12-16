@@ -156,6 +156,12 @@
 /* satu kotak (metode pengiriman, asuransi, catatan) disorot halus; baris yang belum dipilih cukup ikon oranye muda (revisi 16 Des) */
 .tf-ship__summary:not(.is-done) .tf-ship__sumico { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-ship__box > .tf-ship__select { display: none; }
+/* pembeda: belum dipilih = kotak oranye muda; sudah dipilih = kotak hijau muda + centang di ikon truk (pola kupon terpasang) */
+.tf-ship__box.is-done { border-color: #bbe5c8; background: #f0faf3; }
+.tf-ship__box.is-done .tf-ship__summary, .tf-ship__box.is-done > .tf-ship__row + .tf-ship__row { border-color: #bbe5c8; }
+.tf-ship__box.is-done .tf-ship__summary:hover { background: #e3f5e9; }
+.tf-ship__box.is-done .tf-ship__summary .tf-ship__sumico { position: relative; background: #fff; }
+.tf-ship__summary.is-done .tf-ship__sumico::after { content: ""; position: absolute; top: -6px; right: -6px; width: 17px; height: 17px; border: 2px solid #f0faf3; border-radius: 50%; background: var(--tf-green) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12l5 5l9-10'/></svg>") center/10px no-repeat; }
 .tf-ship__sumico { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--tf-r-sm); background: var(--tf-bg-3); color: var(--tf-muted); }
 .tf-ship__sumico .tf-i { width: 18px; height: 18px; }
 .tf-ship__summary.is-done .tf-ship__sumico { background: var(--tf-green-soft); color: var(--tf-green); }

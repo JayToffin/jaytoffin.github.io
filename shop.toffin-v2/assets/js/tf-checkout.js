@@ -140,7 +140,7 @@
 	function renderSummary(sh) {   /* baris ringkas pengiriman (usulan B) */
 		var a = addrById(sh.addr), t = $('[data-ship-summary-t]', sh.el), pr = $('[data-ship-summary-p]', sh.el), btn = $('[data-ship-summary]', sh.el);
 		var tn = sh.type ? TYPES.filter(function (x) { return x.id === sh.type; })[0].name : '', inf = sh.type ? typeInfo(sh, sh.type) : null, c = inf && inf.list && sh.courier != null ? inf.list[sh.courier] : null;
-		btn.classList.toggle('is-done', !!c);
+		btn.classList.toggle('is-done', !!c); btn.parentNode.classList.toggle('is-done', !!c);   /* kotak ikut berganti hijau saat pengiriman sudah dipilih */
 		if (!a.pin) { t.innerHTML = '<strong class="is-warn">Pinpoint alamat dulu</strong><small>Ongkir dihitung dari lokasi alamat tujuan</small>'; pr.textContent = ''; return; }
 		if (c) { t.innerHTML = '<strong>' + (sh.type === 'toffin' ? c.name : tn + ' · ' + c.name) + '</strong><small>' + c.eta + '</small>'; pr.innerHTML = c.cost ? rupiah(c.cost) : '<span class="is-free">Gratis</span>'; return; }
 		t.innerHTML = sh.type ? '<strong class="is-empty">' + tn + ' · pilih ekspedisi</strong><small>' + (sh.hint || 'Ketuk untuk memilih ekspedisi') + '</small>'
