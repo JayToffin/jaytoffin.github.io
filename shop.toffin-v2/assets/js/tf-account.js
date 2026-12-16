@@ -9,7 +9,7 @@
    - Alamat (data #acc-addresses): cari, tambah / ubah / hapus (konfirmasi) / jadikan utama /
      pinpoint lewat tf-map.js (dialog #dlg-pin).
    - Profil: simpan (validasi); verifikasi ID dua bagian KTP (NIK 16 digit, nama, alamat, foto) &
-     NPWP (16 digit, nama, alamat, foto), minimal satu lengkap; nama hanya huruf & spasi; keadaan per bagian isi / menunggu
+     NPWP (16 digit, nama, alamat, foto), minimal satu lengkap; nama KTP hanya huruf & spasi, nama NPWP boleh angka . & -; keadaan per bagian isi / menunggu
      verifikasi / terverifikasi, tanpa ubah/batal (contoh: ?verif=none|pending|verified|mix);
      pratinjau foto (#dlg-photo); ubah sandi (kirim tautan); hapus akun
      (centang persetujuan dulu).
@@ -414,19 +414,23 @@
 	}
 	function renderVerif() { renderSec('ktp'); renderSec('npwp'); renderOverall(); }
 
-	/* aturan isian (Rendi 2026-12-16): nomor KTP & NPWP hanya angka, tepat 16 digit; nama hanya huruf dan spasi.
+	/* aturan isian (Rendi 2026-12-16): nomor KTP & NPWP hanya angka, tepat 16 digit; nama KTP hanya huruf dan spasi;
+	   nama NPWP juga boleh angka, titik, & dan strip (nama resmi badan usaha, mis. CV Kopi & Teh, PT Kopi 88), minimal satu huruf.
 	   Produksi: validasi yang sama diulang di server. */
-	var NAME_OK = /^[\p{L}\s]+$/u;
+	var NAME_OK = {
+		ktp_name: { re: /^[\p{L}\s]+$/u, msg: 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.' },
+		npwp_name: { re: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u, msg: 'Nama hanya boleh huruf, angka, spasi, titik, &, dan strip.' }
+	};
 	function fldMsg(inp, text) {   /* pesan sementara ({def} = teks bawaan); teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */
 		var em = inp.closest('.tf-afld').querySelector('em');
 		if (!em.hasAttribute('data-def')) em.setAttribute('data-def', em.textContent);
 		em.textContent = text.replace('{def}', em.getAttribute('data-def'));
 	}
-	function nameMsg(inp) { var v = inp.value.trim(), bad = !!v && !NAME_OK.test(v); if (bad) fldMsg(inp, 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.'); return bad; }
+	function nameMsg(inp) { var v = inp.value.trim(), r = NAME_OK[inp.name], bad = !!v && !r.re.test(v); if (bad) fldMsg(inp, /\p{L}/u.test(v) ? r.msg : 'Nama harus berisi huruf.'); return bad; }
 	function numMsg(inp) { var n = inp.value.length, bad = n > 0 && n !== 16; if (bad) fldMsg(inp, 'Baru ' + n + ' digit. {def}'); return bad; }
 	function secCheck(key, mark) {
 		var c = VSEC[key], f = vForm, digits = f[c.no].value.replace(/\D/g, ''), file = f[c.img].files[0], imgOk = file ? f[c.img].getAttribute('data-ok') === '1' : !!(V[key].redo && V[key].redo.keep);
-		var bad = { no: !c.ok(digits), name: !NAME_OK.test(f[c.name].value.trim()), addr: !f[c.addr].value.trim(), img: !imgOk };
+		var bad = { no: !c.ok(digits), name: !NAME_OK[c.name].re.test(f[c.name].value.trim()), addr: !f[c.addr].value.trim(), img: !imgOk };
 		var started = !!(digits || f[c.name].value.trim() || f[c.addr].value.trim() || file), complete = !bad.no && !bad.name && !bad.addr && !bad.img;
 		if (mark && started) { numMsg(f[c.no]); nameMsg(f[c.name]); }
 		if (mark) ['no', 'name', 'addr', 'img'].forEach(function (k) { f[c[k]].closest('.tf-afld').classList.toggle('is-invalid', started && bad[k]); });
@@ -484,7 +488,7 @@
 		var fld = e.target.closest('.tf-afld'); if (fld) { fld.classList.remove('is-invalid'); var em = fld.querySelector('em[data-def]'); if (em) em.textContent = em.getAttribute('data-def'); }
 		var sec = e.target.closest('[data-vsec]'); vErr.hidden = true;
 		if (!secCheck(sec.getAttribute('data-vsec'), false).started) $$('.tf-afld.is-invalid', sec).forEach(function (x) { x.classList.remove('is-invalid'); });   /* bagian dikosongkan lagi: bersihkan tanda */
-		if (/_name$/.test(e.target.name) && nameMsg(e.target)) fld.classList.add('is-invalid');   /* angka/simbol di nama langsung ditandai */
+		if (/_name$/.test(e.target.name) && nameMsg(e.target)) fld.classList.add('is-invalid');   /* karakter yang tidak diizinkan di nama langsung ditandai */
 	});
 	$$('[data-upl] input', vForm).forEach(function (inp) {
 		inp.addEventListener('change', function () {

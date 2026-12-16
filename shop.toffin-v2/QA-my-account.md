@@ -38,7 +38,8 @@ Data contoh untuk pengujian:
 | Kode verifikasi ganti nomor HP | `123456` |
 | Kata sandi untuk hapus akun | `rahasia` |
 | Nomor KTP dan NPWP valid | Tepat 16 digit angka. Selain angka otomatis terbuang saat diketik atau ditempel |
-| Nama KTP dan NPWP valid | Hanya huruf dan spasi, tanpa angka atau simbol |
+| Nama KTP valid | Hanya huruf dan spasi |
+| Nama NPWP valid | Huruf, angka, spasi, titik, `&`, dan strip. Minimal ada satu huruf |
 
 Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data contoh.
 
@@ -163,7 +164,9 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V2 | KTP baru diisi sebagian | Kolom yang kurang ditandai merah, status "Belum lengkap", dan data tidak terkirim | Prototipe | Lolos |
 | V2b | Nomor KTP atau NPWP diketik dengan huruf, titik, atau lebih dari 16 digit | Hanya angka yang masuk dan berhenti di 16 digit. Nomor yang ditempel dengan spasi atau titik dirapikan otomatis | Prototipe | Lolos |
 | V2c | Nomor KTP atau NPWP kurang dari 16 digit | Kolom merah dengan jumlah digit yang sudah terisi saat pindah kolom, dan data tidak terkirim | Prototipe | Lolos |
-| V2d | Nama berisi angka atau simbol, misalnya `Rendi 123` atau `PT. Kopi` | Kolom langsung merah "Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.", dan data tidak terkirim | Prototipe | Lolos |
+| V2d | Nama KTP berisi angka atau simbol, misalnya `Rendi 123` | Kolom langsung merah "Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.", dan data tidak terkirim | Prototipe | Lolos |
+| V2e | Nama NPWP badan usaha, misalnya `PT. Kopi 88` atau `CV Kopi & Teh` | Diterima | Prototipe | Lolos |
+| V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah dengan pesan karakter yang diizinkan atau "Nama harus berisi huruf.", dan data tidak terkirim | Prototipe | Lolos |
 | V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Format harus JPG atau PNG." atau "Ukuran foto lebih dari 2 MB." | Prototipe | Lolos |
 | V4 | Unggah foto yang sesuai | Gambar kecil, nama berkas, dan ukurannya tampil. "Lihat" membuka foto besar | Prototipe | Lolos (selain "Lihat") |
 | V5 | Kirim KTP lengkap tanpa NPWP | Dialog konfirmasi menyebut KTP saja. KTP menjadi "Menunggu verifikasi", NPWP masih bisa diisi | Prototipe | Lolos |
@@ -219,5 +222,5 @@ Urut dari yang paling perlu diperbaiki. Belum ada yang diubah di halaman.
 3. Perlakuan favorit yang stoknya habis atau tidak dijual lagi.
 4. Apakah akun boleh dihapus saat masih ada pesanan berjalan atau point tersisa.
 5. Apakah metode pembayaran utama bisa diganti dari halaman ini.
-6. Nama NPWP badan usaha yang resminya memakai angka atau simbol, misalnya `CV Kopi & Teh` atau `PT Kopi 88`, saat ini ditolak. Apakah perlu dikecualikan.
+6. Nama KTP dengan tanda petik atau titik, misalnya `Ma'ruf` atau `M. Rizki`, saat ini ditolak. Apakah perlu dikecualikan.
 7. Syarat & Ketentuan Toffin Points hanya menyebut pembelian di Toffin App. Apakah pembelian di web juga mendapat point.
