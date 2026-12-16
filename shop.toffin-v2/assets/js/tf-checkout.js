@@ -355,10 +355,6 @@
 	});
 	document.addEventListener('change', function (e) {
 		if (e.target.matches('[name=payment], [name=vabank], [data-tax-toggle], [data-co-points], [data-co-agree]')) recalc();
-		if (e.target.matches('[data-co-points]')) {   /* umpan balik saat poin dipakai/dilepas */
-			if (e.target.checked) window.tfUI.toast('<b>' + dots(state.sum.points) + ' Toffin Point</b> dipakai — hemat ' + rupiah(state.sum.points));
-			else window.tfUI.toast('Toffin Point dilepas, saldo kembali utuh', { kind: 'info' });
-		}
 	});
 	root.addEventListener('click', function (e) {
 		var t = e.target.closest('[data-todo]');
