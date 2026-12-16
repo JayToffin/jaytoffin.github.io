@@ -48,7 +48,7 @@
 	function copyBtn(text, label) { return '<button type="button" class="tf-od__copy" data-od-copy="' + esc(text) + '" data-od-copy-l="' + esc(label) + '" aria-label="Salin ' + esc(label) + '">' + ico('i-copy') + '<span>Salin</span></button>'; }
 
 	/* ---------- progres ---------- */
-	var STEPS = [['i-clipboard-list', 'Pesanan dibuat'], ['i-wallet', 'Pembayaran diterima'], ['i-settings-check', 'Diproses'], ['i-truck', 'Dikirim'], ['i-circle-check', 'Selesai']];
+	var STEPS = [['i-clipboard-list', 'Pesanan terkonfirmasi'], ['i-wallet', 'Pembayaran diterima'], ['i-settings-check', 'Pesanan diproses'], ['i-truck', 'Pesanan dikirim'], ['i-circle-check', 'Pesanan diterima']];
 	var cur = { unpaid: 1, process: 2, ship: 3, done: 4, expired: 1, cancelled: 1 }[st];
 	function steps() {
 		return '<ol class="tf-od__steps' + (st === 'expired' || st === 'cancelled' ? ' is-fail' : '') + '" aria-label="Status pesanan">' + STEPS.map(function (s, i) {

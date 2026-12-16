@@ -116,7 +116,7 @@
 		if (type === 'toffin') {
 			if (!same) return { off: 'Tidak menjangkau alamat ini' };
 			var free = sub >= 500000;
-			return { list: [{ name: 'Kurir Toffin ' + cfg.city, eta: '', cost: free ? 0 : 150000, normal: 150000, note: free ? 'Gratis ongkir, min. belanja Rp 500rb terpenuhi' : 'Tambah ' + rupiah(500000 - sub) + ' untuk gratis ongkir' }] };
+			return { list: [{ name: 'Kurir Toffin ' + cfg.city, eta: '', cost: free ? 0 : 150000, normal: 150000, note: free ? 'Minimum belanja terpenuhi' : 'Tambah ' + rupiah(500000 - sub) + ' untuk gratis ongkir' }] };
 		}
 		if (type === 'sd') {
 			if (a.town !== cfg.city) return { off: 'Hanya alamat satu kota dengan gudang' };
