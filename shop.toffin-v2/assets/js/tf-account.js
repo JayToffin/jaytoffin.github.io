@@ -9,7 +9,7 @@
    - Alamat (data #acc-addresses): cari, tambah / ubah / hapus (konfirmasi) / jadikan utama /
      pinpoint lewat tf-map.js (dialog #dlg-pin).
    - Profil: simpan (validasi); verifikasi ID dua bagian KTP (NIK 16 digit, nama, alamat, foto) &
-     NPWP (15/16 digit, nama, alamat, foto), minimal satu lengkap; keadaan per bagian isi / menunggu
+     NPWP (16 digit, nama, alamat, foto), minimal satu lengkap; nama hanya huruf & spasi; keadaan per bagian isi / menunggu
      verifikasi / terverifikasi, tanpa ubah/batal (contoh: ?verif=none|pending|verified|mix);
      pratinjau foto (#dlg-photo); ubah sandi (kirim tautan); hapus akun
      (centang persetujuan dulu).
@@ -329,7 +329,7 @@
 	var VSEC = {
 		ktp: { label: 'KTP', no: 'ktp_no', name: 'ktp_name', addr: 'ktp_addr', img: 'ktp_img', ok: function (d) { return d.length === 16; },
 			mask: function (d) { return d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } },
-		npwp: { label: 'NPWP', no: 'npwp_no', name: 'npwp_name', addr: 'npwp_addr', img: 'npwp_img', ok: function (d) { return d.length === 15 || d.length === 16; },
+		npwp: { label: 'NPWP', no: 'npwp_no', name: 'npwp_name', addr: 'npwp_addr', img: 'npwp_img', ok: function (d) { return d.length === 16; },
 			mask: function (d) { return d.length === 15 ? d.slice(0, 2) + '.' + d.slice(2, 5) + '.•••.•-•••.' + d.slice(12) : d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } }
 	};
 	var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -347,7 +347,7 @@
 	}
 	var SAMPLE = {
 		ktp: { no: '3171012345678901', name: 'Rendi Bagus', addr: 'Jl. Pluit Permai No. 4, RT.9/RW.4, Pluit, Penjaringan, Jakarta Utara', img: 'ktp-rendi-bagus.jpg', url: mockCard('KTP', 'RENDI BAGUS') },
-		npwp: { no: '012345678901000', name: 'PT Kopi Nusantara', addr: 'Jl. Pluit Permai No. 4, Penjaringan, Jakarta Utara 14450', img: 'npwp-pt-kopi-nusantara.jpg', url: mockCard('NPWP', 'PT KOPI NUSANTARA') }
+		npwp: { no: '0012345678901000', name: 'PT Kopi Nusantara', addr: 'Jl. Pluit Permai No. 4, Penjaringan, Jakarta Utara 14450', img: 'npwp-pt-kopi-nusantara.jpg', url: mockCard('NPWP', 'PT KOPI NUSANTARA') }
 	};
 	var scen = new URLSearchParams(location.search).get('verif') || 'none';
 	var REJECT = {   /* contoh alasan penolakan; produksi: catatan peninjau di Odoo */
@@ -414,10 +414,21 @@
 	}
 	function renderVerif() { renderSec('ktp'); renderSec('npwp'); renderOverall(); }
 
+	/* aturan isian (Rendi 2026-12-16): nomor KTP & NPWP hanya angka, tepat 16 digit; nama hanya huruf dan spasi.
+	   Produksi: validasi yang sama diulang di server. */
+	var NAME_OK = /^[\p{L}\s]+$/u;
+	function fldMsg(inp, text) {   /* pesan sementara ({def} = teks bawaan); teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */
+		var em = inp.closest('.tf-afld').querySelector('em');
+		if (!em.hasAttribute('data-def')) em.setAttribute('data-def', em.textContent);
+		em.textContent = text.replace('{def}', em.getAttribute('data-def'));
+	}
+	function nameMsg(inp) { var v = inp.value.trim(), bad = !!v && !NAME_OK.test(v); if (bad) fldMsg(inp, 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.'); return bad; }
+	function numMsg(inp) { var n = inp.value.length, bad = n > 0 && n !== 16; if (bad) fldMsg(inp, 'Baru ' + n + ' digit. {def}'); return bad; }
 	function secCheck(key, mark) {
 		var c = VSEC[key], f = vForm, digits = f[c.no].value.replace(/\D/g, ''), file = f[c.img].files[0], imgOk = file ? f[c.img].getAttribute('data-ok') === '1' : !!(V[key].redo && V[key].redo.keep);
-		var bad = { no: !c.ok(digits), name: !f[c.name].value.trim(), addr: !f[c.addr].value.trim(), img: !imgOk };
+		var bad = { no: !c.ok(digits), name: !NAME_OK.test(f[c.name].value.trim()), addr: !f[c.addr].value.trim(), img: !imgOk };
 		var started = !!(digits || f[c.name].value.trim() || f[c.addr].value.trim() || file), complete = !bad.no && !bad.name && !bad.addr && !bad.img;
+		if (mark && started) { numMsg(f[c.no]); nameMsg(f[c.name]); }
 		if (mark) ['no', 'name', 'addr', 'img'].forEach(function (k) { f[c[k]].closest('.tf-afld').classList.toggle('is-invalid', started && bad[k]); });
 		if (V[key].state === 'edit') setBadge($('[data-vsec="' + key + '"] [data-vsec-state]'), complete ? 'ok' : started ? 'warn' : '', complete ? 'Lengkap' : started ? 'Belum lengkap' : 'Belum diisi');
 		return { started: started, complete: complete, firstBad: ['no', 'name', 'addr', 'img'].filter(function (k) { return bad[k]; }).map(function (k) { return f[c[k]]; })[0] };
@@ -461,10 +472,19 @@
 		var r = e.target.closest('[data-v-redo]'); if (r) { redo(r.getAttribute('data-v-redo')); return; }
 		var f = e.target.closest('[data-v-photo-form]'); if (f) { e.preventDefault(); var inp = vForm[f.getAttribute('data-v-photo-form')]; var u = inp && (inp._url || (!inp.files[0] && inp._keep && inp._keep.url)); if (u) showPhoto('Foto ' + (inp.name === 'ktp_img' ? 'KTP' : 'NPWP'), u, inp.files[0] ? inp.files[0].name : inp._keep.img); }
 	});
+	$$('input[name$=_no]', vForm).forEach(function (inp) {
+		inp.addEventListener('input', function () {   /* buang selain angka (juga saat menempel nomor berspasi/bertitik), batasi 16 digit, kursor tetap di tempatnya */
+			var v = inp.value, clean = v.replace(/\D/g, '').slice(0, 16); if (clean === v) return;
+			var pos = Math.min(v.slice(0, inp.selectionStart).replace(/\D/g, '').length, clean.length);
+			inp.value = clean; inp.setSelectionRange(pos, pos);
+		});
+		inp.addEventListener('change', function () { if (numMsg(inp)) inp.closest('.tf-afld').classList.add('is-invalid'); });   /* pindah kolom sebelum 16 digit */
+	});
 	vForm.addEventListener('input', function (e) {
 		var fld = e.target.closest('.tf-afld'); if (fld) { fld.classList.remove('is-invalid'); var em = fld.querySelector('em[data-def]'); if (em) em.textContent = em.getAttribute('data-def'); }
 		var sec = e.target.closest('[data-vsec]'); vErr.hidden = true;
 		if (!secCheck(sec.getAttribute('data-vsec'), false).started) $$('.tf-afld.is-invalid', sec).forEach(function (x) { x.classList.remove('is-invalid'); });   /* bagian dikosongkan lagi: bersihkan tanda */
+		if (/_name$/.test(e.target.name) && nameMsg(e.target)) fld.classList.add('is-invalid');   /* angka/simbol di nama langsung ditandai */
 	});
 	$$('[data-upl] input', vForm).forEach(function (inp) {
 		inp.addEventListener('change', function () {
