@@ -214,6 +214,8 @@
 .tf-ship__couriers { display: flex; flex-direction: column; gap: 6px; }
 .tf-ship__row.is-direct > .tf-ship__rowhead { display: none; }   /* Kurir Toffin: tanpa pilihan ekspedisi */
 .tf-ship__direct { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-bg-2); }
+.tf-ship__direct .tf-radio__t em { margin: 0; font-size: 13px; }
+@media (max-width: 575px) { .tf-ship__direct .tf-radio__t em { font-size: 12px; } }
 .tf-ship__direct > .tf-i { width: 20px; height: 20px; color: var(--tf-orange-dark); }
 .tf-ship__err { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-red-soft); color: var(--tf-red-dark); font-size: 13px; font-weight: 700; }
 .tf-ship__err .tf-i { width: 15px; height: 15px; }

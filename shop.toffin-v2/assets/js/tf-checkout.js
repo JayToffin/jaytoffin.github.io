@@ -173,7 +173,7 @@
 		list.setAttribute('role', sh.type === 'toffin' ? 'status' : 'radiogroup');
 		if (sh.type === 'toffin') {   /* armada sendiri: tidak ada ekspedisi yang dipilih, cukup info ongkir */
 			var k = inf.list[0];
-			list.innerHTML = '<div class="tf-ship__direct"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg><span class="tf-radio__t"><strong>' + k.name + '</strong><em class="' + (k.cost ? '' : 'is-ok') + '">' + k.note + '</em></span><span class="tf-radio__p' + (k.cost ? '' : ' is-free') + '">' + (k.cost ? rupiah(k.cost) : '<s>' + rupiah(k.normal) + '</s>Gratis') + '</span></div>';
+			list.innerHTML = '<div class="tf-ship__direct"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg><span class="tf-radio__t"><em class="' + (k.cost ? '' : 'is-ok') + '">' + k.note + '</em></span><span class="tf-radio__p' + (k.cost ? '' : ' is-free') + '">' + (k.cost ? rupiah(k.cost) : '<s>' + rupiah(k.normal) + '</s>Gratis') + '</span></div>';
 			return;
 		}
 		list.innerHTML = inf.list.map(function (c, i) {
