@@ -71,13 +71,14 @@
 		if (!v) n = 0; meter.setAttribute('data-level', n); mtxt.textContent = LBL[n];
 	});
 	/* dari alur Existing User (otp.html → register.html?existing=1): catatan hijau + isi data kontak contoh */
+	var ctc = {};
 	if (/[?&]existing=1/.test(location.search)) {
-		var note = form.parentElement.querySelector('[data-au-existing-note]'), link = form.parentElement.querySelector('a.au-notice'), ctc = {};
+		var note = form.parentElement.querySelector('[data-au-existing-note]'), link = form.parentElement.querySelector('a.au-notice');
 		try { ctc = JSON.parse(sessionStorage.getItem('tfExisting') || '{}'); } catch (err) {}
 		if (note) note.hidden = false; if (link) link.hidden = true;
 		if (ctc.type === 'company') { form.querySelector('[data-au-type][value=company]').checked = true; syncType(); }
 		function set(n, v) { var i = form.querySelector('[name=' + n + ']'); if (i && v) i.value = v; }
-		set(ctc.type === 'company' ? 'name2' : 'name', ctc.name); set('company_name', ctc.company_name); set('mobile', /•/.test(ctc.mobile || '') ? '' : ctc.mobile);   /* nomor tersamar tidak diisi; pengguna mengetik ulang */ set('street', ctc.street); set('zip_code', ctc.zip);
+		set(ctc.type === 'company' ? 'name2' : 'name', ctc.name); set(ctc.type === 'company' ? 'login' : 'login2', ctc.email); set('company_name', ctc.company_name); set('mobile', /•/.test(ctc.mobile || '') ? '' : ctc.mobile);   /* nomor tersamar tidak diisi; pengguna mengetik ulang */ set('street', ctc.street); set('zip_code', ctc.zip);
 	}
 	/* tooltip label */
 	form.querySelectorAll('.au-tip__btn').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.parentElement.classList.toggle('is-open'); }); });
@@ -162,8 +163,12 @@
 		form.querySelector('[data-au-alert]').hidden = ok;
 		if (!ok) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
 		var btn = form.querySelector('.au-submit'); btn.classList.add('is-busy');
-		var em = form.querySelector('[name=login]:not(:disabled), [name=login2]:not(:disabled)'); try { if (em) sessionStorage.setItem('tfActivate', em.value.trim()); } catch (err) {}   /* diisi otomatis di check-email.html */
-		setTimeout(function () { btn.classList.remove('is-busy'); location.href = 'check-email.html'; }, 900);   /* contoh: ke langkah aktivasi */
+		var em = form.querySelector('[name=login]:not(:disabled), [name=login2]:not(:disabled)'); try { if (em) sessionStorage.setItem('tfActivate', em.value.trim()); } catch (err) {}   /* ditampilkan di otp.html; juga mengisi check-email.html & login.html */
+		/* Daftar baru → OTP. Existing User yang emailnya sudah lolos OTP dan tidak diganti → langsung aktif, tanpa OTP kedua.
+		   check-email.html hanya untuk pengguna yang melewatkan OTP (dari halaman masuk).
+		   Produksi: server yang menentukan (status verifikasi disimpan di sesi server, bukan di klien). */
+		var verified = ctc.verified && em && ctc.email && em.value.trim().toLowerCase() === ctc.email.toLowerCase();
+		setTimeout(function () { btn.classList.remove('is-busy'); location.href = verified ? 'login.html?aktif=1' : 'otp.html?flow=daftar'; }, 900);
 	});
 }());
 
@@ -229,15 +234,17 @@
 	if (!form) return;
 	var boxes = Array.prototype.slice.call(form.querySelectorAll('[data-au-otp-boxes] input')), wrap = form.querySelector('[data-au-otp-boxes]'), val = form.querySelector('[data-au-otp-val]');
 	var btn = form.querySelector('.au-submit'), alert = form.querySelector('[data-au-alert]'), resend = form.querySelector('[data-au-otp-resend]'), timer = form.querySelector('[data-au-otp-timer]'), to = form.querySelector('[data-au-otp-to]');
-	var act = /[?&]flow=aktivasi/.test(location.search);   /* alur aktivasi pendaftaran (check-email.html) */
+	var flow = (/[?&]flow=(daftar|aktivasi)/.exec(location.search) || [])[1], act = !!flow;   /* daftar = dari register.html; aktivasi = dari check-email.html; kosong = Existing User */
 	if (act) {
 		var hd = form.querySelector('.au-head');
-		hd.querySelector('.au-eyebrow').textContent = 'Aktivasi pendaftaran';
+		hd.querySelector('.au-eyebrow').textContent = flow === 'daftar' ? 'Pendaftaran' : 'Aktivasi pendaftaran';
 		hd.querySelector('p').innerHTML = 'Kode verifikasi 6 digit sudah kami kirim ke <b data-au-otp-to>nama@email.com</b>. Masukkan kode tersebut untuk mengaktifkan akun Anda.';
 		to = hd.querySelector('[data-au-otp-to]');
-		form.querySelector('.au-steps').innerHTML = '<span class="is-done"><b>1</b><i>Email</i></span><span class="is-on"><b>2</b><i>Kode email</i></span><span><b>3</b><i>Akun aktif</i></span>';
-		var bk = document.querySelector('.au-top__back'); if (bk) bk.setAttribute('href', 'check-email.html');
-		document.title = 'Aktivasi Pendaftaran - Toffin Indonesia';
+		form.querySelector('.au-steps').innerHTML = '<span class="is-done"><b>1</b><i>' + (flow === 'daftar' ? 'Isi data' : 'Email') + '</i></span><span class="is-on"><b>2</b><i>Kode email</i></span><span><b>3</b><i>Akun aktif</i></span>';
+		var bk = document.querySelector('.au-top__back'); if (bk) bk.setAttribute('href', flow === 'daftar' ? 'register.html' : 'check-email.html');
+		/* kembali ke form daftar lewat riwayat, supaya isian yang disimpan browser tidak hilang */
+		if (bk && flow === 'daftar' && /\/register\.html/.test(document.referrer)) bk.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+		document.title = (flow === 'daftar' ? 'Verifikasi Email' : 'Aktivasi Pendaftaran') + ' - Toffin Indonesia';
 		try { var am = sessionStorage.getItem('tfActivate'); if (am && to) to.textContent = am; } catch (err) {}
 	} else {
 		try { var c = JSON.parse(sessionStorage.getItem('tfExisting') || '{}'); if (c.email && to) to.textContent = c.email; } catch (err) {}
@@ -274,7 +281,8 @@
 				wrap.classList.add('is-invalid'); alert.hidden = false; boxes.forEach(function (b) { b.value = ''; }); boxes[0].focus(); btn.disabled = true; return;
 			}
 			clearTimeout(expTimer);
-			location.href = act ? 'login.html?aktif=1' : 'register.html?existing=1';   /* aktivasi: akun aktif → masuk */
+			if (!act) { try { var ok = JSON.parse(sessionStorage.getItem('tfExisting') || '{}'); ok.verified = true; sessionStorage.setItem('tfExisting', JSON.stringify(ok)); } catch (err) {} }   /* register.html tidak meminta OTP kedua */
+			location.href = act ? 'login.html?aktif=1' : 'register.html?existing=1';   /* daftar & aktivasi: akun aktif → masuk */
 		}, 900);
 	});
 	var left = 60, tick;
@@ -292,7 +300,7 @@
 	var form = document.querySelector('[data-au-activate]');
 	if (!form) return;
 	var mail = form.querySelector('[name=email]'), field = mail.closest('.au-field'), alerts = form.querySelectorAll('[data-au-alert]');
-	try { var pre = sessionStorage.getItem('tfActivate'); if (pre) mail.value = pre; } catch (err) {}   /* dari register.html */
+	try { var pre = sessionStorage.getItem('tfActivate'); if (pre) mail.value = pre; } catch (err) {}   /* email pendaftaran terakhir di sesi ini */
 	function hideAlerts() { alerts.forEach(function (a) { a.hidden = true; }); }
 	form.addEventListener('input', function () { field.classList.remove('is-invalid'); hideAlerts(); });
 	form.addEventListener('submit', function (e) {

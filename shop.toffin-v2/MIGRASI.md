@@ -499,7 +499,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     (Enter → Nominatim search, dibatasi Indonesia), "Gunakan lokasi saat ini" (geolocation), "Pilih lokasi ini" menyimpan
     `partner_latitude/longitude` tanpa menampilkan angka; kolom form berubah hijau berisi nama lokasi. Di produksi bisa
     tetap Leaflet/OSM atau diganti Google Maps JS API; batas Nominatim 1 req/detik, cukup untuk form pendaftaran), centang S&K/Privasi, Daftar
-    (contoh → check-email.html), Masuk. Tata letak: kartu lebar 720 px, tiga bagian bernomor, grid 2 kolom (1 kolom
+    (contoh → otp.html?flow=daftar, lihat langkah 30), Masuk. Tata letak: kartu lebar 720 px, tiga bagian bernomor, grid 2 kolom (1 kolom
     di ponsel), header minimal, tanpa footer seperti login. Validasi: kolom merah + ringkasan + gulir ke kolom pertama
     yang salah. CSS/JS ditambahkan ke auth.css & tf-auth.js. Belum di-commit.
     **Existing User** (`existing-user.html` ditulis ulang + `otp.html` baru, 2026-10-12). Alur (revisi Rendi): 1 Cek data →
@@ -722,6 +722,10 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     dan tautan Kembali (→ check-email.html). Kode benar → `login.html?aktif=1` dengan catatan hijau "Akun Anda sudah aktif",
     email terisi, fokus ke kata sandi. Email dari register.html dibawa lewat `sessionStorage.tfActivate` dan terisi otomatis.
     Contoh tanpa backend: email berisi "baru" → alert belum terdaftar; berisi "aktif" → alert sudah aktif; kode 123456.
+    **Koreksi 2026-12-16** (Rendi): form daftar dulu masuk ke check-email.html, padahal halaman itu hanya untuk pengguna yang
+    melewatkan OTP. Sekarang: daftar baru → `otp.html?flow=daftar` (langkah Isi data · Kode email · Akun aktif) → login.html?aktif=1;
+    Existing User: email terisi otomatis di register.html?existing=1 dan, bila tidak diganti, langsung login.html?aktif=1 tanpa
+    OTP kedua (bila email diganti → OTP); lewat OTP → login.html › "Aktivasi pendaftaran" → check-email.html → OTP → aktif.
 
 31. **Keranjang: flash sale + varian isi paket** (2026-10-13, permintaan Rendi; skenario stok antar cabang tidak dibuat
     karena sudah terwakili produk dari beberapa distributor). Item flash sale (`.tf-item.is-fs`, contoh di Toffin Jakarta

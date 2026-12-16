@@ -19,7 +19,8 @@
 	<script src="assets/js/tf-icons.js"></script>
 
 	<!-- ===== Aktivasi pendaftaran (MIGRASI.md langkah 30): menggantikan check-email lama (template Winkel, kotak email + tombol Check).
-	     Pengguna yang sudah mendaftar tapi belum aktif memasukkan email pendaftaran → kode 6 digit dikirim ke email →
+	     Hanya untuk pengguna yang melewatkan OTP setelah mendaftar (tautan di halaman masuk); register.html langsung ke otp.html?flow=daftar.
+	     Pengguna memasukkan email pendaftaran → kode 6 digit dikirim ke email →
 	     otp.html?flow=aktivasi (tampilan sama dengan OTP Existing User) → akun aktif → login.html?aktif=1.
 	     Contoh tanpa backend: email berisi "baru" dianggap belum terdaftar, email berisi "aktif" dianggap sudah aktif. ===== -->
 	<header class="au-top">
@@ -47,7 +48,7 @@
 	<script src="js/jquery.min.js"></script>
 	<script src="js/popper.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
-	<script src="assets/js/tf-auth.js"></script>
+	<script src="assets/js/tf-auth.js?v=20261216q"></script>
 </body>
 
 </html>
