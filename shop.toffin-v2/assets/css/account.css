@@ -172,6 +172,8 @@
 .tf-abal::after { content: ""; position: absolute; right: -40px; bottom: -70px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .12); }
 .tf-abal small { position: relative; display: inline-flex; align-items: center; gap: 6px; color: rgba(255, 255, 255, .85); font-size: 13px; font-weight: 800; }
 .tf-abal small .tf-i { width: 16px; height: 16px; }
+.tf-abal--pt small { gap: 8px; }
+.tf-abal--pt small .tf-i { flex: none; width: 26px; height: 26px; }
 .tf-abal strong { position: relative; display: block; margin: 4px 0 2px; font-size: 32px; font-weight: 900; letter-spacing: -.02em; }
 .tf-abal p { position: relative; margin: 0; color: rgba(255, 255, 255, .85); font-size: 13px; }
 .tf-abal__info { position: absolute; top: 16px; right: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid rgba(255, 255, 255, .35); border-radius: var(--tf-r-pill); background: rgba(255, 255, 255, .14); color: #fff !important; font-size: 12px; font-weight: 800; }
@@ -223,6 +225,7 @@
 .tf-dlg--pf .tf-dlg__foot .tf-abtn { flex: 1 1 0; }
 .tf-hrow { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--tf-line); }
 .tf-hrow:first-child { border-top: 0; }
+.tf-hist > .tf-hrow { margin-top: -1px; }   /* baris pertama yang tampil bisa bukan :first-child (tab/filter): garis atasnya digeser ke luar kartu supaya tidak dobel */
 .tf-hrow__ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--tf-r-md); background: var(--tf-green-soft); color: var(--tf-green); }
 .tf-hrow__ico .tf-i { width: 18px; height: 18px; }
 .tf-hrow.is-min .tf-hrow__ico { background: var(--tf-red-soft); color: #e5484d; }
