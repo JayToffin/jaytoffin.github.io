@@ -70,20 +70,33 @@
 
 	/* ---------- daftar belanja ---------- */
 	var oStatus = 'all', oq = $('[data-osearch]');
-	function filterOrders(st) {
+	/* pagination (tf-pager.js): data-per pesanan per halaman; pindah status atau mencari selalu kembali ke halaman 1 */
+	var olist = $('[data-olist]'), oPer = +olist.getAttribute('data-per') || 5, oPgn = $('[data-opgn]'), oPage = 1;
+	oPgn.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
+		var to = +b.getAttribute('data-pg'); if (to === oPage) return;
+		oPage = to; filterOrders(null, true);
+		$('.is-on', oPgn).focus({ preventScroll: true });
+		olist.scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+	function filterOrders(st, keep) {
 		if (st) oStatus = st;
+		if (keep !== true) oPage = 1;
 		$$('[data-ofilter]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-ofilter') === oStatus); });
-		var q = (oq.value || '').trim().toLowerCase(), shown = 0;
-		$$('[data-olist] [data-order]').forEach(function (o) {
+		var q = (oq.value || '').trim().toLowerCase(), rows = [];
+		$$('[data-order]', olist).forEach(function (o) {
 			var s = o.getAttribute('data-status');
 			var okS = oStatus === 'all' || s === oStatus || (oStatus === 'active' && /unpaid|process|ship/.test(s));
 			var ok = okS && (!q || o.getAttribute('data-q').indexOf(q) > -1);
-			o.hidden = !ok; if (ok) shown++;
+			o.hidden = true; if (ok) rows.push(o);
 		});
-		$('[data-oempty]').hidden = !!shown;
+		rows.slice((oPage - 1) * oPer, oPage * oPer).forEach(function (o) { o.hidden = false; });
+		window.tfPager(oPgn, { total: rows.length, per: oPer, page: oPage, unit: 'pesanan' });
+		$('[data-oempty]').hidden = !!rows.length;
 	}
 	$$('[data-ofilter]').forEach(function (b) { b.addEventListener('click', function () { filterOrders(b.getAttribute('data-ofilter')); }); });
 	oq.addEventListener('input', function () { filterOrders(); });
+	filterOrders();
 
 	/* ---------- toffin points: tab Riwayat / Akan kedaluwarsa + filter (seperti my-account v1) ----------
 	   Filter (dialog #dlg-pt-filter): jenis poin (diperoleh / ditukarkan) + tanggal (hari ini / bulan ini / tahun ini /

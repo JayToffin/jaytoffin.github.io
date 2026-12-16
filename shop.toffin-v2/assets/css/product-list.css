@@ -189,15 +189,6 @@
 
 /* pagination daftar produk; pindah halaman menggulir ke toolbar di bawah header */
 .tf-plp__toolbar { scroll-margin-top: calc(var(--tf-header-h) + 16px); }
-/* sentinel & status auto-load (flashsale.html) */
-.tf-plp__sentinel { height: 1px; }
-.tf-plp__status { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 0 6px; color: var(--tf-muted); font-size: 14px; text-align: center; }
-/* spinner kecil di depan teks saat memuat batch berikutnya */
-.tf-plp__status.is-loading [data-tf-plp-status-text]::before { content: ""; display: inline-block; width: 16px; height: 16px; margin: 0 8px -3px 0; border: 2px solid var(--tf-orange-line); border-top-color: var(--tf-orange); border-radius: 50%; animation: tf-spin .8s linear infinite; }
-@keyframes tf-spin { to { transform: rotate(360deg); } }
-.tf-plp__more { display: none; }
-.tf-plp__status.is-manual .tf-plp__more { display: inline-flex; }
-.tf-plp__status.is-done .tf-plp__more { display: none; }
 
 /* ---------- responsif ---------- */
 @media (max-width: 1199.98px) { .tf-plp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tf-plp__layout { grid-template-columns: 215px minmax(0, 1fr); gap: 20px; } }

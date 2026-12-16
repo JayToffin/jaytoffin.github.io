@@ -2,7 +2,7 @@
    Toffin v2 · tf-flash.js — halaman Flash Sale (flashsale.html).
    Fitur produksi shop.toffin.id/current-flash-sale: hitung mundur, filter
    kategori (cid), urutkan harga (order=price|price_desc), rentang harga,
-   pencarian, tombol Filters, halaman berikutnya (di sini auto-load).
+   pencarian, tombol Filters, halaman berikutnya (?page=, pagination tf-pager.js).
    Panel filter = daftar produk (tf-plp.js): Kategori, Brand, Harga. Tambahan:
    tab sesi "Akan datang" dengan tombol "Ingatkan saya".
    Vanilla JS. Katalog di bawah hanya contoh statis (dibuat skrip rakit).
@@ -56,8 +56,7 @@
 		});
 		document.querySelectorAll('[data-fs-banner]').forEach(function (b) { b.hidden = b.getAttribute('data-fs-banner') !== id; });   /* banner ikut tab */
 		if (push && history.replaceState) history.replaceState(null, '', id === 'fs-next' ? '#akan-datang' : location.pathname + location.search);
-		if (id === 'fs-live' && grid) onScroll();
-		if (id === 'fs-next' && nextPager) nextPager.start();   /* lanjutkan auto-load bila sentinel sudah terlihat */
+		if (id === 'fs-next' && nextPager) nextPager.start();   /* kartu dirender saat tab pertama kali dibuka */
 	}
 	tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.getAttribute('data-fs-tab'), true); }); });
 
@@ -89,44 +88,52 @@
 		});
 	});
 
-	/* ---------- pemuat bertahap umum: skeleton → kartu, lanjut saat sentinel mendekati layar ---------- */
-	function pager(o) {
-		var shown = 0, loading = false, txt = o.status.querySelector('[data-fs-status-text]');
-		function skel(n) { return window.tfCard.skeleton(n, 'data-fs-skel'); }   /* template bersama tf-card.js */
-		function near() { return o.sentinel.offsetParent && o.sentinel.getBoundingClientRect().top - window.innerHeight < 80; }
-		function load(first) {
-			if (loading || shown >= o.list.length) return;
-			loading = true;
-			var next = o.list.slice(shown, shown + o.batch);
-			o.status.classList.remove('is-done'); o.status.classList.add('is-loading'); txt.textContent = 'Memuat produk…';
-			o.grid.insertAdjacentHTML('beforeend', skel(next.length));
-			setTimeout(function () {
-				o.grid.querySelectorAll('[data-fs-skel]').forEach(function (el) { el.remove(); });
-				o.grid.insertAdjacentHTML('beforeend', next.map(o.card).join(''));
-				if (window.tfSliders) window.tfSliders.init(o.grid);
-				shown += next.length; loading = false; o.status.classList.remove('is-loading');
-				if (shown >= o.list.length) { o.status.classList.add('is-done'); txt.textContent = 'Semua ' + o.list.length + ' produk sudah ditampilkan'; }
-				else { txt.textContent = 'Menampilkan ' + shown + ' dari ' + o.list.length + ' produk'; if (near()) load(); }   /* layar tinggi: lanjut tanpa menunggu gulir */
-			}, first ? o.firstDelay : o.delay);
-		}
-		/* utama: IntersectionObserver pada sentinel; cadangan: event scroll (sama dengan sesi berlangsung) */
-		if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (es[0].isIntersecting && shown) load(); }, { rootMargin: '0px 0px 80px 0px' }).observe(o.sentinel);
-		else o.status.classList.add('is-manual');
-		window.addEventListener('scroll', function () { if (shown && near()) load(); }, { passive: true });
-		o.status.querySelector('[data-fs-more]').addEventListener('click', function () { load(); });
-		return { start: function () { if (!shown && !loading) load(true); } };
+	/* ---------- satu halaman grid: skeleton → kartu; dipakai kedua tab. Render lama batal bila halaman/filter berganti saat memuat ---------- */
+	function painter(g, card) {
+		var job = 0;
+		return {
+			stop: function () { job++; },
+			draw: function (rows, wait) {
+				var me = ++job;
+				g.innerHTML = window.tfCard.skeleton(rows.length, 'data-fs-skel');   /* template bersama tf-card.js */
+				setTimeout(function () {   /* jeda kecil meniru permintaan ke server supaya skeleton terlihat */
+					if (me !== job) return;
+					g.innerHTML = rows.map(card).join('');
+					if (window.tfSliders) window.tfSliders.init(g);
+				}, wait);
+			}
+		};
+	}
+	/* klik nomor: go(n) merender ulang, lalu fokus keyboard dikembalikan dan layar kembali ke judul daftar */
+	function onPage(nav, cur, go) {
+		nav.addEventListener('click', function (e) {
+			var b = e.target.closest('[data-pg]');
+			if (!b || b.disabled || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   /* buka di tab baru: biarkan tautannya bekerja */
+			e.preventDefault();
+			var to = +b.getAttribute('data-pg'); if (to === cur()) return;
+			go(to);
+			nav.querySelector('.is-on').focus({ preventScroll: true });
+			nav.parentElement.querySelector('.tf-plp__toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+		});
 	}
 
-	/* ---------- tab akan datang: semua produk tanpa filter, dimuat per 12 saat tab dibuka ---------- */
+	/* ---------- tab akan datang: semua produk tanpa filter, 24 per halaman (habis dibagi 6, 4, 3, dan 2 kolom), dirender saat tab dibuka ---------- */
 	var NEXT = [{"name": "Victoria Arduino Black Eagle Maverick 2 Group", "old": 398000000, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"]}, {"name": "Nuova Simonelli Musica Lux", "old": 38000000, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"]}, {"name": "Eureka Zeus 65 mm", "old": 38500000, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"]}, {"name": "Toffin Espresso Blend 1 kg", "old": 245000, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"]}, {"name": "Furnotel Combi Oven 10 Tray", "old": 89000000, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"]}, {"name": "Toffin Sauce White Chocolate 1.89 L", "old": 255000, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"]}, {"name": "Victoria Arduino Mythos MY75", "old": 62000000, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"]}, {"name": "Nuova Simonelli Appia Life XT 2 Group", "old": 185000000, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"]}, {"name": "Eureka Mignon Libra", "old": 14900000, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"]}, {"name": "TFN Milk Pitcher 600 ml Stainless", "old": 350000, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"]}, {"name": "TFN Knock Box Large", "old": 425000, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"]}, {"name": "Toffin Syrup Hazelnut 750 ml", "old": 135000, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"]}, {"name": "Toffin Syrup Salted Caramel 750 ml", "old": 135000, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"]}, {"name": "Toffin Frappe Base Powder 1 kg", "old": 210000, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"]}, {"name": "TFN Thai Tea Powder 1 kg", "old": 185000, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"]}, {"name": "Bravo Water Softener 12 L", "old": 4600000, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"]}, {"name": "Bravo Filter Cartridge C1100", "old": 1850000, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"]}, {"name": "Hario V60 Drip Set", "old": 520000, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"]}, {"name": "TFN Cold Brew Tower 5 L", "old": 3200000, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"]}, {"name": "TFN Digital Scale Timer 2 kg", "old": 650000, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"]}, {"name": "Bravo Trittico Mini", "old": 185000000, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"]}, {"name": "TFN Soft Serve Machine Twin", "old": 72000000, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"]}, {"name": "TFN Gelato Base Chocolate 2 kg", "old": 395000, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"]}, {"name": "Furnotel Under Counter Chiller 1.5 m", "old": 21000000, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"]}, {"name": "Osion Ice Maker Half Cube 60 kg", "old": 24500000, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"]}, {"name": "Furnotel Induction Wok 5 kW", "old": 16500000, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"]}, {"name": "Rubbermaid Food Box 26 L", "old": 640000, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"]}, {"name": "Rubbermaid Mop Bucket Wringer 33 L", "old": 2100000, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"]}, {"name": "Nuova Simonelli Oscar Mood Red", "old": 27500000, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"]}, {"name": "Victoria Arduino Eagle Tempo 2 Group", "old": 210000000, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"]}];   /* @@NEXT-END@@ */
 	var nextGrid = document.querySelector('[data-fs-next-grid]'), nextPager = null;
 	if (nextGrid) {
-		nextPager = pager({
-			grid: nextGrid, sentinel: document.querySelector('[data-fs-next-sentinel]'), status: document.querySelector('[data-fs-next-status]'),
-			list: NEXT, batch: 12, firstDelay: 500, delay: 900,   /* jeda meniru permintaan ke server supaya skeleton terlihat */
-			/* kartu "Segera": template bersama window.tfCard (tf-card.js) */
-			card: function (p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', soon: true }); }
-		});
+		var nPer = +nextGrid.getAttribute('data-per') || 24, nPage = 0, nPgn = document.querySelector('[data-fs-next-pgn]');
+		/* kartu "Segera": template bersama window.tfCard (tf-card.js) */
+		var nPaint = painter(nextGrid, function (p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', soon: true }); });
+		var nKept = {};   /* kartu halaman yang sudah dibuka disimpan: "Pengingat aktif" & favorit tidak hilang saat pindah halaman */
+		var nGo = function (n) {
+			if (nPage && !nextGrid.querySelector('[data-fs-skel]')) nKept[nPage] = [].slice.call(nextGrid.children);
+			nPage = n;
+			if (nKept[n]) { nPaint.stop(); nextGrid.textContent = ''; nKept[n].forEach(function (c) { nextGrid.appendChild(c); }); }
+			else nPaint.draw(NEXT.slice((n - 1) * nPer, n * nPer), 300);
+			window.tfPager(nPgn, { total: NEXT.length, per: nPer, page: n, unit: 'produk' });
+		};
+		onPage(nPgn, function () { return nPage; }, nGo);
+		nextPager = { start: function () { if (!nPage) nGo(1); } };
 		nextGrid.addEventListener('click', function (e) { var a = e.target.closest('.tf-product__fav a'); if (a) { e.preventDefault(); a.classList.toggle('selected'); } });
 	}
 
@@ -137,14 +144,13 @@
 	if (!grid) return;
 	var DATA = [{"id": 0, "name": "Furnotel 1.2m 3-Layer Japanese Style Refrigerated Deli Case RCD-CL120", "brand": "Furnotel", "cat": "Other Equipment", "sub": "Other Equipment", "old": 50900000, "price": 24670000, "left": 2, "total": 5, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 52}, {"id": 1, "name": "Rubbermaid Storage Cont Round 6qt/5.6l Clr / FG572324CLR", "brand": "Rubbermaid", "cat": "Other Equipment", "sub": "Other Equipment", "old": 156750, "price": 130000, "left": 18, "total": 40, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 17}, {"id": 2, "name": "Osion / HB-40U / Ice Maker Full Cube P/S 40kg/25kg Up-Down", "brand": "Osion", "cat": "Other Equipment", "sub": "Other Equipment", "old": 19800000, "price": 8830000, "left": 3, "total": 6, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"], "off": 55}, {"id": 3, "name": "Rubbermaid Lid Round 2-4qt/2.2-4.4l Yel / FG572200YEL", "brand": "Rubbermaid", "cat": "Other Equipment", "sub": "Other Equipment", "old": 74800, "price": 70000, "left": 30, "total": 50, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"], "off": 6}, {"id": 4, "name": "Nuova Simonelli Appia Life 2 Group", "brand": "Nuova Simonelli", "cat": "Coffee Machine", "sub": "Commercial Espresso Machine", "old": 250000000, "price": 200000000, "left": 3, "total": 10, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"], "off": 20}, {"id": 5, "name": "Nuova Simonelli Oscar Mood", "brand": "Nuova Simonelli", "cat": "Coffee Machine", "sub": "Home Espresso Machine", "old": 27500000, "price": 22550000, "left": 4, "total": 10, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"], "off": 18}, {"id": 6, "name": "Victoria Arduino Eagle One Prima", "brand": "Victoria Arduino", "cat": "Coffee Machine", "sub": "Home Espresso Machine", "old": 165000000, "price": 140250000, "left": 5, "total": 8, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"], "off": 15}, {"id": 7, "name": "Eureka Mignon Specialita 55 mm", "brand": "Eureka", "cat": "Coffee Grinder", "sub": "Coffee Grinder", "old": 11200000, "price": 8400000, "left": 7, "total": 20, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 25}, {"id": 8, "name": "Eureka Atom 75", "brand": "Eureka", "cat": "Coffee Grinder", "sub": "Coffee Grinder", "old": 32000000, "price": 27200000, "left": 2, "total": 6, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 15}, {"id": 9, "name": "Toffin Syrup Caramel 750 ml", "brand": "Toffin", "cat": "Ingredients", "sub": "Ingredients", "old": 135000, "price": 94500, "left": 40, "total": 120, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"], "off": 30}, {"id": 10, "name": "Toffin Syrup Vanilla 750 ml", "brand": "Toffin", "cat": "Ingredients", "sub": "Ingredients", "old": 135000, "price": 99000, "left": 55, "total": 120, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"], "off": 27}, {"id": 11, "name": "Toffin Sauce Chocolate 1.89 L", "brand": "Toffin", "cat": "Ingredients", "sub": "Ingredients", "old": 245000, "price": 183750, "left": 22, "total": 60, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"], "off": 25}, {"id": 12, "name": "Toffin Sauce Caramel 1.89 L", "brand": "Toffin", "cat": "Ingredients", "sub": "Ingredients", "old": 245000, "price": 196000, "left": 9, "total": 60, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"], "off": 20}, {"id": 13, "name": "TFN Chocolate Powder 1 kg", "brand": "TFN", "cat": "Ingredients", "sub": "Ingredients", "old": 190000, "price": 142500, "left": 31, "total": 80, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"], "off": 25}, {"id": 14, "name": "TFN Matcha Powder 500 g", "brand": "TFN", "cat": "Ingredients", "sub": "Ingredients", "old": 320000, "price": 256000, "left": 4, "total": 40, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 20}, {"id": 15, "name": "Toffin Cold Brew Concentrate 1 L", "brand": "Toffin", "cat": "Ingredients", "sub": "Ingredients", "old": 165000, "price": 132000, "left": 15, "total": 50, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 20}, {"id": 16, "name": "TFN Cup Sleeve 12 oz (1.000 pcs)", "brand": "TFN", "cat": "Ingredients", "sub": "Ingredients", "old": 450000, "price": 337500, "left": 12, "total": 30, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"], "off": 25}, {"id": 17, "name": "TFN Gelato Base Fior di Latte 2 kg", "brand": "TFN", "cat": "Gelato & Soft Ice", "sub": "Gelato & Soft Ice", "old": 380000, "price": 304000, "left": 10, "total": 30, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"], "off": 20}, {"id": 18, "name": "TFN Soft Ice Mix Vanilla 1 kg", "brand": "TFN", "cat": "Gelato & Soft Ice", "sub": "Gelato & Soft Ice", "old": 210000, "price": 157500, "left": 26, "total": 60, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"], "off": 25}, {"id": 19, "name": "Furnotel Gas Griddle 600 mm", "brand": "Furnotel", "cat": "Other Equipment", "sub": "Other Equipment", "old": 14800000, "price": 10360000, "left": 2, "total": 4, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"], "off": 30}, {"id": 20, "name": "Furnotel Double Burner Gas Range", "brand": "Furnotel", "cat": "Other Equipment", "sub": "Other Equipment", "old": 9600000, "price": 7680000, "left": 3, "total": 5, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"], "off": 20}, {"id": 21, "name": "Furnotel Electric Fryer 2 x 8 L", "brand": "Furnotel", "cat": "Other Equipment", "sub": "Other Equipment", "old": 7900000, "price": 5530000, "left": 6, "total": 10, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 30}, {"id": 22, "name": "Furnotel Lava Rock Grill 800 mm", "brand": "Furnotel", "cat": "Other Equipment", "sub": "Other Equipment", "old": 12500000, "price": 9375000, "left": 1, "total": 3, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 25}, {"id": 23, "name": "Osion Upright Chiller 2 Pintu", "brand": "Osion", "cat": "Other Equipment", "sub": "Other Equipment", "old": 16900000, "price": 11830000, "left": 2, "total": 6, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"], "off": 30}, {"id": 24, "name": "Rubbermaid Brute Container 121 L", "brand": "Rubbermaid", "cat": "Other Equipment", "sub": "Other Equipment", "old": 1850000, "price": 1480000, "left": 14, "total": 25, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"], "off": 20}, {"id": 25, "name": "Rubbermaid Spray Mop Kit", "brand": "Rubbermaid", "cat": "Other Equipment", "sub": "Other Equipment", "old": 980000, "price": 735000, "left": 8, "total": 20, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"], "off": 25}, {"id": 26, "name": "Rubbermaid Paper Towel Dispenser", "brand": "Rubbermaid", "cat": "Other Equipment", "sub": "Other Equipment", "old": 1150000, "price": 862500, "left": 11, "total": 20, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"], "off": 25}, {"id": 27, "name": "Bravo Trittico Executive 305", "brand": "Bravo", "cat": "Gelato & Soft Ice", "sub": "Gelato & Soft Ice", "old": 320000000, "price": 288000000, "left": 1, "total": 3, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"], "off": 10}, {"id": 28, "name": "TFN Milk Frother Pro 1.2 L", "brand": "TFN", "cat": "Coffee Machine", "sub": "Accessories", "old": 2450000, "price": 1715000, "left": 12, "total": 40, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 30}, {"id": 29, "name": "Bravo Water Treatment Pro 1200", "brand": "Bravo", "cat": "Water Treatment", "sub": "Water Treatment", "old": 8900000, "price": 6675000, "left": 6, "total": 15, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 25}, {"id": 30, "name": "Bravo Filter Cartridge C500", "brand": "Bravo", "cat": "Water Treatment", "sub": "Water Treatment", "old": 1250000, "price": 1000000, "left": 24, "total": 60, "imgs": ["images/product-5.jpg", "images/product-1.2.jpg", "images/product-1.jpg"], "off": 20}, {"id": 31, "name": "Manual Brew Starter Kit V60", "brand": "Toffin", "cat": "Manual Brew", "sub": "Manual Brew", "old": 450000, "price": 337500, "left": 19, "total": 50, "imgs": ["images/product-7.jpg", "images/product-1.4.jpg", "images/product-3.jpg"], "off": 25}, {"id": 32, "name": "TFN Drip Kettle Gooseneck 1 L", "brand": "TFN", "cat": "Manual Brew", "sub": "Manual Brew", "old": 520000, "price": 416000, "left": 4, "total": 25, "imgs": ["images/product-1.1.jpg", "images/product1.png", "images/product-5.jpg"], "off": 20}, {"id": 33, "name": "Nuova Simonelli Prontobar Silent", "brand": "Nuova Simonelli", "cat": "Coffee Machine", "sub": "Fully Automatic Machine", "old": 205000000, "price": 174250000, "left": 1, "total": 3, "imgs": ["images/product-1.3.png", "images/product-2.jpg", "images/product-7.jpg"], "off": 15}, {"id": 34, "name": "TFN Automatic Coffee Brewer 5 L", "brand": "TFN", "cat": "Coffee Machine", "sub": "Automatic Coffee Brewers", "old": 6400000, "price": 4800000, "left": 5, "total": 12, "imgs": ["images/product-1.5.jpg", "images/product-4.jpg", "images/product-1.1.jpg"], "off": 25}, {"id": 35, "name": "TFN Tamper 58 mm Walnut", "brand": "TFN", "cat": "Coffee Machine", "sub": "Accessories", "old": 425000, "price": 340000, "left": 16, "total": 40, "imgs": ["images/product-1.jpg", "images/product-6.jpg", "images/product-1.3.png"], "off": 20}, {"id": 36, "name": "Nuova Simonelli Aurelia Wave 3 Group", "brand": "Nuova Simonelli", "cat": "Coffee Machine", "sub": "Commercial Espresso Machine", "old": 340000000, "price": 289000000, "left": 2, "total": 4, "imgs": ["images/product-3.jpg", "images/product-8.jpg", "images/product-1.5.jpg"], "off": 15}];   /* @@DATA-END@@ */
 
-	var BATCH = 15, armed = false, loading = false;
-	var state = { q: '', cats: [], brands: [], min: 0, max: 0, sort: 'relevan', shown: 0, list: [] };
+	/* 20 per halaman: habis dibagi 5, 4, dan 2 kolom */
+	var PER = +grid.getAttribute('data-per') || 20, pgn = document.querySelector('[data-fs-pgn]'), paint = painter(grid, card);
+	var state = { q: '', cats: [], brands: [], min: 0, max: 0, sort: 'relevan', page: 1, list: [] };
 	var filter = document.querySelector('[data-tf-filter]');
-	var sentinel = document.querySelector('[data-fs-sentinel]'), status = document.querySelector('[data-fs-status]');
-	var statusText = status.querySelector('[data-fs-status-text]'), moreBtn = status.querySelector('[data-fs-more]');
 	var countEl = document.querySelector('[data-fs-count]'), activeEl = document.querySelector('[data-fs-active]'), badgeEl = document.querySelector('[data-fs-badge]');
 
-	function apply() {
+	function apply(keep) {   /* keep = halaman dari URL (muat awal); filter, pencarian & urutan baru selalu mulai dari halaman 1 */
 		var ql = state.q.toLowerCase();
 		var list = DATA.filter(function (p) {
 			if (ql && (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.sub).toLowerCase().indexOf(ql) < 0) return false;
@@ -158,49 +164,35 @@
 		if (s === 'price') list.sort(function (a, b) { return a.price - b.price; });
 		else if (s === 'price_desc') list.sort(function (a, b) { return b.price - a.price; });
 		else if (s === 'diskon') list.sort(function (a, b) { return b.off - a.off; });
-		state.list = list; state.shown = 0;
-		grid.innerHTML = '';
+		state.list = list;
+		if (keep !== true) { state.page = 1; if (new URLSearchParams(location.search).has('page')) history.replaceState(null, '', pageUrl(1)); }
 		renderActive();
 		if (!list.length) {
+			paint.stop();
 			grid.innerHTML = '<div class="tf-plp__empty"><strong>Tidak ada produk flash sale yang cocok</strong>Coba longgarkan filter, atau lihat <a href="#" data-fs-goto-next>flash sale berikutnya</a>.</div>';
-			status.classList.add('is-done'); statusText.textContent = ''; countEl.textContent = '0 produk';
+			window.tfPager(pgn, { total: 0, per: PER, page: 1, unit: 'produk' }); countEl.textContent = '0 produk';
 			return;
 		}
 		countEl.textContent = list.length + ' produk';
-		loadMore(true);
+		renderPage(120);
 	}
 
 	/* kartu & skeleton: template bersama window.tfCard (tf-card.js); tanpa bar stok (dihapus 13 Okt atas permintaan Rendi) */
 	function card(p) { return window.tfCard(p, { href: 'detail-produk-flashsale.html', extra: EXP, photoTag: LIMIT }); }
-	function skeleton(n) { return window.tfCard.skeleton(n, 'data-fs-skel'); }
 
-	/* ---------- auto-load per 15 (pengganti ?page= produksi) ---------- */
-	function loadMore(first) {
-		if (loading || state.shown >= state.list.length) return;
-		loading = true;
-		var next = state.list.slice(state.shown, state.shown + BATCH);
-		status.classList.remove('is-done'); status.classList.add('is-loading'); statusText.textContent = 'Memuat produk…';
-		grid.insertAdjacentHTML('beforeend', skeleton(next.length));
-		setTimeout(function () {
-			grid.querySelectorAll('[data-fs-skel]').forEach(function (el) { el.remove(); });
-			grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
-			if (window.tfSliders) window.tfSliders.init(grid);
-			state.shown += next.length; loading = false; status.classList.remove('is-loading');
-			if (state.shown >= state.list.length) { status.classList.add('is-done'); statusText.textContent = 'Semua ' + state.list.length + ' produk flash sale sudah ditampilkan'; }
-			else statusText.textContent = 'Menampilkan ' + state.shown + ' dari ' + state.list.length + ' produk';
-		}, first ? 120 : 800);   /* jeda meniru permintaan ke server */
+	/* ---------- pagination (tf-pager.js), ?page= seperti produksi dan daftar produk ---------- */
+	function pageUrl(n) {   /* parameter lain (order, q, cat) dipertahankan; halaman 1 tanpa ?page= */
+		var p = new URLSearchParams(location.search); if (n > 1) p.set('page', n); else p.delete('page');
+		var q = p.toString(); return location.pathname + (q ? '?' + q : '');
 	}
-	var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) { if (armed && es[0].isIntersecting) loadMore(); }, { rootMargin: '0px 0px 80px 0px' }) : null;
-	if (io) io.observe(sentinel); else status.classList.add('is-manual');
-	var lastCheck = 0;
-	function onScroll() {
-		armed = true;
-		var now = Date.now(); if (now - lastCheck < 120) return; lastCheck = now;
-		if (sentinel.offsetParent && sentinel.getBoundingClientRect().top - window.innerHeight < 80) loadMore();
+	function urlPage() { return parseInt(new URLSearchParams(location.search).get('page'), 10) || 1; }
+	function renderPage(wait) {
+		state.page = Math.min(Math.max(1, state.page), Math.ceil(state.list.length / PER));
+		paint.draw(state.list.slice((state.page - 1) * PER, state.page * PER), wait);
+		window.tfPager(pgn, { total: state.list.length, per: PER, page: state.page, unit: 'produk', href: pageUrl });
 	}
-	window.addEventListener('scroll', onScroll, { passive: true });
-	window.addEventListener('resize', onScroll);
-	moreBtn.addEventListener('click', function () { armed = true; loadMore(); });
+	onPage(pgn, function () { return state.page; }, function (n) { state.page = n; history.pushState(null, '', pageUrl(n)); renderPage(300); });
+	window.addEventListener('popstate', function () { var n = urlPage(); if (n !== state.page && state.list.length) { state.page = n; renderPage(120); } });
 
 	/* ---------- filter sidebar ---------- */
 	function num(sel) { return parseInt((filter.querySelector(sel).value || '0').replace(/\D/g, ''), 10) || 0; }
@@ -288,5 +280,6 @@
 	if (params.get('cat')) filter.querySelectorAll('input[data-cat]').forEach(function (i) { if (i.value === params.get('cat')) i.checked = true; });
 	if (location.hash === '#akan-datang') showTab('fs-next', false);
 
-	syncSubs(); syncFromInputs(); apply();
+	state.page = urlPage();
+	syncSubs(); syncFromInputs(); apply(true);
 }());
