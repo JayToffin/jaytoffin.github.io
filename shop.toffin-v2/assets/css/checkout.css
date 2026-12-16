@@ -441,26 +441,11 @@
 .tf-vcard .tf-vcard__tnc, .tf-vcard.is-off .tf-vcard__tnc { display: inline-block; margin-top: 4px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--tf-orange-dark) !important; font-size: 12px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tf-vterms__back { display: inline-flex; align-items: center; gap: 4px; margin: -2px 0 12px -4px; padding: 2px 4px; border: 0; background: none; color: var(--tf-orange-dark) !important; font-size: 13px; font-weight: 800; }
 .tf-vterms__back .tf-i { width: 16px; height: 16px; }
-.tf-vterms__head { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; }
-.tf-vterms__head .tf-vcard__ico::after { display: none; }
-.tf-vterms__head p { margin: 0; color: var(--tf-ink); font-size: 15px; font-weight: 900; line-height: 1.3; }
-.tf-vterms__head small { color: var(--tf-muted); font-size: 12px; font-weight: 600; }
-.tf-vterms__head code { color: var(--tf-orange-dark); font-size: 12px; font-weight: 800; }
-.tf-vterms__st { margin: 12px 0 16px; padding: 8px 12px; border-radius: var(--tf-r-md); font-size: 13px; font-weight: 800; }
-.tf-vterms__st.is-ok { background: #f0faf3; color: var(--tf-green-dark); }
-.tf-vterms__st.is-no { background: var(--tf-amber-soft); color: #92400e; }
-.tf-vterms__list { display: flex; flex-direction: column; gap: 9px; margin: 8px 0 16px !important; padding: 0 !important; list-style: none; }
-.tf-vterms__list li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 9px; align-items: start; color: var(--tf-body); font-size: 13px; line-height: 1.45; }
-.tf-vterms__mark { display: grid; place-items: center; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; }
-.tf-vterms__mark:empty::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #c3c7cf; }
-.tf-vterms__mark .tf-i { width: 11px; height: 11px; stroke-width: 3.2; }
-.tf-vterms__list .is-ok .tf-vterms__mark { background: var(--tf-green); color: #fff; }
-.tf-vterms__list .is-no .tf-vterms__mark { background: #f59e0b; color: #fff; }
-.tf-vterms__list em { display: block; font-size: 12px; font-style: normal; font-weight: 800; }
-.tf-vterms__list .is-ok em { color: var(--tf-green-dark); }
-.tf-vterms__list .is-no em { color: var(--tf-amber-dark); }
-.tf-vterms__use { width: 100%; justify-content: center; min-height: 44px; font-size: 14px; }
-.tf-vterms__use:disabled { background: var(--tf-bg-3); color: var(--tf-muted-2) !important; box-shadow: none; transform: none; cursor: not-allowed; }
+/* rincian kupon memakai gaya tiket dan daftar S&K dari voucher.css (.tf-vc, .tf-vd) */
+#dlg-voucher .tf-vc--hero { margin-bottom: 16px; }
+#dlg-voucher .tf-vc--hero:hover { transform: none; box-shadow: none; }
+#dlg-voucher .tf-vc, #dlg-voucher .tf-vc * { box-sizing: border-box; }
+#dlg-voucher .tf-vc .tf-i { flex: none; }
 .tf-vcard em { display: block; margin-top: 3px; color: var(--tf-amber-dark); font-size: 12px; font-style: normal; font-weight: 700; }
 
 /* panel QA (checkout.html?qa=1) */
