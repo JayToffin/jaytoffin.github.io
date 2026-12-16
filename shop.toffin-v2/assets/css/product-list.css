@@ -188,7 +188,6 @@
 @keyframes tf-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* pagination daftar produk; pindah halaman menggulir ke toolbar di bawah header */
-.tf-plp__pgn { margin-top: 22px; }
 .tf-plp__toolbar { scroll-margin-top: calc(var(--tf-header-h) + 16px); }
 /* sentinel & status auto-load (flashsale.html) */
 .tf-plp__sentinel { height: 1px; }
