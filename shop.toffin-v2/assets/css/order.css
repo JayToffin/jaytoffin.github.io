@@ -271,8 +271,8 @@
 .tf-odx__head small { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .tf-odx__live { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 900; letter-spacing: .04em; }
 .tf-odx__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tf-green); animation: tf-odl-ping 1.6s ease-out infinite alternate; }
-.tf-odx > .tf-ship__foot { border-radius: 0 0 var(--tf-r-md) var(--tf-r-md); }
-.tf-odx:not(.is-open) > .tf-ship__foot { border-top-color: var(--tf-line); }
+/* kaki kartu = panel sisipan yang sama dengan checkout; saat diciutkan beri jarak dari kepala kartu */
+.tf-odx:not(.is-open) > .tf-ship__foot { margin-top: 2px; }
 /* lacak live di dalam section: peta di atas, panel di bawah (kolom utama lebih sempit daripada banner lama) */
 .tf-odt--live .tf-odl { grid-template-columns: 1fr; border-bottom: 1px solid var(--tf-line); }
 .tf-odt--live .tf-odl__mapwrap { min-height: 280px; }
@@ -333,3 +333,9 @@
 	.tf-odl__proof .tf-odt__h { padding-top: 12px; }
 	.tf-odl__claim .tf-btn { flex: 1 1 100%; justify-content: center; }
 }
+
+/* baris "Anda hemat" di Rincian Pembayaran (aturannya ikut terhapus saat info hemat dicabut dari checkout) */
+.tf-sum__save { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding: 8px 12px; border-radius: var(--tf-r-md); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 13px; font-weight: 700; }
+.tf-sum__save > span { display: inline-flex; align-items: center; gap: 6px; }
+.tf-sum__save .tf-i { flex: none; width: 15px; height: 15px; }
+.tf-sum__save > strong { font-weight: 900; }
