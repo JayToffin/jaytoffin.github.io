@@ -83,7 +83,7 @@ Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di baw
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
 | S1 | Belum memilih apa pun | Baris oranye "Pilih Metode Pengiriman". Di lembar, lima pil jenis pengiriman dengan harga "mulai Rp X". Ongkir di ringkasan "–" | Prototipe |
-| S2 | Kurir Toffin | Tidak ada pilihan ekspedisi, hanya info tiba dan ongkir. "Pilih Metode Pengiriman" langsung aktif | Prototipe |
+| S2 | Kurir Toffin | Tidak ada pilihan ekspedisi, hanya info ongkir. "Pilih Metode Pengiriman" langsung aktif | Prototipe |
 | S2b | Jenis dengan satu ekspedisi | Ekspedisi langsung terpilih, misalnya JNE REG, dan "Pilih Metode Pengiriman" langsung aktif | Prototipe |
 | S3 | Jenis dengan beberapa ekspedisi | Daftar ekspedisi muncul dan harus dipilih. "Pilih Metode Pengiriman" terkunci sampai ada pilihan, dan butir "Pilih ekspedisi Toffin X" muncul bila belum | Prototipe |
 | S3b | Lembar ditutup lalu dibuka lagi | Pilihan tetap tersimpan. Baris ringkas menampilkan "Jenis · Ekspedisi", estimasi, dan harga dengan ikon hijau | Prototipe |

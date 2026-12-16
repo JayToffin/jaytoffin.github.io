@@ -116,7 +116,7 @@
 		if (type === 'toffin') {
 			if (!same) return { off: 'Tidak menjangkau alamat ini' };
 			var free = sub >= 500000;
-			return { list: [{ name: 'Kurir Toffin ' + cfg.city, eta: 'Tiba 1–4 hari kerja', cost: free ? 0 : 150000, normal: 150000, note: free ? 'Gratis ongkir, min. belanja Rp 500rb terpenuhi' : 'Tambah ' + rupiah(500000 - sub) + ' untuk gratis ongkir' }] };
+			return { list: [{ name: 'Kurir Toffin ' + cfg.city, eta: '', cost: free ? 0 : 150000, normal: 150000, note: free ? 'Gratis ongkir, min. belanja Rp 500rb terpenuhi' : 'Tambah ' + rupiah(500000 - sub) + ' untuk gratis ongkir' }] };
 		}
 		if (type === 'sd') {
 			if (a.town !== cfg.city) return { off: 'Hanya alamat satu kota dengan gudang' };
@@ -143,7 +143,7 @@
 		var tn = sh.type ? TYPES.filter(function (x) { return x.id === sh.type; })[0].name : '', inf = sh.type ? typeInfo(sh, sh.type) : null, c = inf && inf.list && sh.courier != null ? inf.list[sh.courier] : null;
 		btn.classList.toggle('is-done', !!c); btn.parentNode.classList.toggle('is-done', !!c);   /* kotak ikut berganti hijau saat pengiriman sudah dipilih */
 		if (!a.pin) { t.innerHTML = '<strong class="is-warn">Pinpoint alamat dulu</strong><small>Ongkir dihitung dari lokasi alamat tujuan</small>'; pr.textContent = ''; return; }
-		if (c) { t.innerHTML = '<strong>' + (sh.type === 'toffin' ? c.name : tn + ' · ' + c.name) + '</strong><small>' + c.eta + '</small>'; pr.innerHTML = c.cost ? rupiah(c.cost) : '<span class="is-free">Gratis</span>'; return; }
+		if (c) { t.innerHTML = '<strong>' + (sh.type === 'toffin' ? c.name : tn + ' · ' + c.name) + '</strong>' + (c.eta ? '<small>' + c.eta + '</small>' : ''); pr.innerHTML = c.cost ? rupiah(c.cost) : '<span class="is-free">Gratis</span>'; return; }
 		t.innerHTML = sh.type ? '<strong class="is-empty">' + tn + ' · pilih ekspedisi</strong><small>' + (sh.hint || 'Ketuk untuk memilih ekspedisi') + '</small>'
 			: '<strong class="is-empty">Pilih Metode Pengiriman</strong><small>' + (sh.hint || 'Kurir Toffin, Regular, Express, Same Day, atau Cargo') + '</small>';
 		pr.textContent = '';
@@ -171,9 +171,9 @@
 		err.hidden = true;
 		var inf = typeInfo(sh, sh.type);
 		list.setAttribute('role', sh.type === 'toffin' ? 'status' : 'radiogroup');
-		if (sh.type === 'toffin') {   /* armada sendiri: tidak ada ekspedisi yang dipilih, cukup info tiba & ongkir */
+		if (sh.type === 'toffin') {   /* armada sendiri: tidak ada ekspedisi yang dipilih, cukup info ongkir */
 			var k = inf.list[0];
-			list.innerHTML = '<div class="tf-ship__direct"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg><span class="tf-radio__t"><strong>' + k.eta + '</strong><em class="' + (k.cost ? '' : 'is-ok') + '">' + k.note + '</em></span><span class="tf-radio__p' + (k.cost ? '' : ' is-free') + '">' + (k.cost ? rupiah(k.cost) : '<s>' + rupiah(k.normal) + '</s>Gratis') + '</span></div>';
+			list.innerHTML = '<div class="tf-ship__direct"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg><span class="tf-radio__t"><strong>' + k.name + '</strong><em class="' + (k.cost ? '' : 'is-ok') + '">' + k.note + '</em></span><span class="tf-radio__p' + (k.cost ? '' : ' is-free') + '">' + (k.cost ? rupiah(k.cost) : '<s>' + rupiah(k.normal) + '</s>Gratis') + '</span></div>';
 			return;
 		}
 		list.innerHTML = inf.list.map(function (c, i) {
