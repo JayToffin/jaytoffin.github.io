@@ -15,10 +15,10 @@
 	<link rel="stylesheet" href="css/bootstrap.min.css">
 
 	<!-- Stack v2 -->
-	<link rel="stylesheet" href="assets/css/tf-base.css">
+	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261216k">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/tf-products.css">
-	<link rel="stylesheet" href="assets/css/product-list.css">
+	<link rel="stylesheet" href="assets/css/product-list.css?v=20261216k">
 
 </head>
 
@@ -623,13 +623,10 @@
 					</div>
 					<div class="tf-plp__active" data-tf-plp-active aria-label="Filter aktif"></div>
 
-					<!-- Grid 5 kolom; kartu = kartu produk homepage (.tf-product + .fs-*), dirender tf-plp.js per batch 15 saat sentinel mendekati layar -->
-					<div class="tf-plp__grid tf-cards--compact" data-tf-plp-grid aria-live="polite"></div>
-					<div class="tf-plp__sentinel" data-tf-plp-sentinel aria-hidden="true"></div>
-					<div class="tf-plp__status" data-tf-plp-status>
-						<span data-tf-plp-status-text>Memuat produk…</span>
-						<button type="button" class="tf-btn tf-btn--ghost tf-plp__more" data-tf-plp-more>Muat lebih banyak</button>
-					</div>
+					<!-- Grid 5 kolom; kartu = kartu produk homepage (.tf-product + .fs-*), dirender tf-plp.js. data-per = produk per halaman.
+					     Odoo: kartu dirender server, halaman lewat ?page= -->
+					<div class="tf-plp__grid tf-cards--compact" data-tf-plp-grid data-per="40"></div>
+					<nav class="tf-pgn tf-plp__pgn" data-tf-plp-pgn aria-label="Halaman daftar produk" hidden></nav>
 				</section>
 			</div>
 		</div>
@@ -707,8 +704,9 @@
 	<script src="assets/js/mobile-nav.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 	<script src="assets/js/tf-sliders.js"></script>
-	<script src="assets/js/tf-card.js"></script>
-	<script src="assets/js/tf-plp.js"></script>
+	<script src="assets/js/tf-card.js?v=20261216k"></script>
+	<script src="assets/js/tf-pager.js?v=20261216k"></script>
+	<script src="assets/js/tf-plp.js?v=20261216k"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

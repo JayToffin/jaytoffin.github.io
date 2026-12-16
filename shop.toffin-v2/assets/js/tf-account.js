@@ -99,26 +99,8 @@
 		if (pf.period === 'custom') return (!pf.from || iso >= pf.from) && (!pf.to || iso <= pf.to);
 		return true;
 	}
-	/* pagination: data-per baris per halaman (15); berlaku untuk kedua tab dan hasil filter. Nomor diringkas: 1 … 4 5 6 … 12 */
+	/* pagination (tf-pager.js): data-per baris per halaman (15); berlaku untuk kedua tab dan hasil filter */
 	var PER = +plist.getAttribute('data-per') || 15, pgn = $('[data-pgn]'), page = 1;
-	function pgnNums(cur, last) {
-		var out = [], prev = 0;
-		for (var i = 1; i <= last; i++) {
-			if (i !== 1 && i !== last && Math.abs(i - cur) > 1) continue;
-			if (i - prev === 2) out.push(prev + 1); else if (i - prev > 2) out.push(0);   /* 0 = elipsis */
-			out.push(i); prev = i;
-		}
-		return out;
-	}
-	function renderPgn(total, last) {
-		pgn.hidden = last < 2;
-		if (last < 2) { pgn.innerHTML = ''; return; }
-		var arrow = function (to, dir, label, off) { return '<button type="button" class="tf-pgn__b tf-pgn__b--nav" data-pg="' + to + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + '><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-' + dir + '"/></svg></button>'; };
-		pgn.innerHTML = '<p class="tf-pgn__info" aria-live="polite"><b>' + ((page - 1) * PER + 1) + '–' + Math.min(page * PER, total) + '</b> dari ' + total + '<span> transaksi</span></p>' +
-			'<div class="tf-pgn__bar">' + arrow(page - 1, 'left', 'Halaman sebelumnya', page === 1) + '<div class="tf-pgn__seg">' +
-			pgnNums(page, last).map(function (n) { return n ? '<button type="button" class="tf-pgn__b' + (n === page ? ' is-on" aria-current="page' : '') + '" data-pg="' + n + '" aria-label="Halaman ' + n + '">' + n + '</button>' : '<span class="tf-pgn__gap" aria-hidden="true">…</span>'; }).join('') +
-			'</div>' + arrow(page + 1, 'right', 'Halaman berikutnya', page === last) + '</div>';
-	}
 	pgn.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-pg]'); if (!b || b.disabled) return;
 		var to = +b.getAttribute('data-pg'); if (to === page) return;
@@ -133,9 +115,9 @@
 			var h = r.getAttribute('data-h'), ok = ptab === 'exp' ? h === 'exp' : h !== 'exp' && (pf.type === 'all' || h === pf.type) && inPeriod(r.getAttribute('data-date') || '');
 			r.hidden = true; if (ok) rows.push(r);
 		});
-		var shown = rows.length, last = Math.max(1, Math.ceil(shown / PER));
+		var shown = rows.length;
 		rows.slice((page - 1) * PER, page * PER).forEach(function (r) { r.hidden = false; });
-		renderPgn(shown, last);
+		window.tfPager(pgn, { total: shown, per: PER, page: page, unit: 'transaksi' });
 		var n = (pf.type !== 'all' ? 1 : 0) + (pf.period !== 'all' ? 1 : 0), badge = $('[data-pf-badge]'), sum = $('[data-pf-sum]');
 		badge.hidden = !n; badge.textContent = n;
 		$('[data-pf-open]').hidden = ptab === 'exp'; $('[data-pf-open]').classList.toggle('is-on', !!n);

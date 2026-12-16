@@ -1,6 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-plp.js — daftar produk: katalog contoh, filter, urutkan,
-   auto-load per batch (IntersectionObserver), drawer filter di ponsel.
+   pagination 40 per halaman (?page=, tf-pager.js), drawer filter di ponsel.
    Vanilla JS, tanpa jQuery. Katalog di sini hanya contoh statis.
    ===================================================================== */
 (function () {
@@ -77,17 +77,14 @@
 	});
 
 	/* ---------- state ---------- */
-	var BATCH = 20;          /* tampil 20 kartu dulu; sisanya otomatis per 20 saat digulir */
-	var armed = false;       /* batch berikutnya baru boleh dimuat setelah pengguna menggulir */
-	var state = { q: '', cats: [], brands: [], min: 0, max: 0, sort: 'relevan', shown: 0, list: [] };
-	var sentinel = document.querySelector('[data-tf-plp-sentinel]');
-	var status = document.querySelector('[data-tf-plp-status]');
-	var statusText = status.querySelector('[data-tf-plp-status-text]');
-	var moreBtn = status.querySelector('[data-tf-plp-more]');
+	/* 40 per halaman: habis dibagi 5, 4, dan 2 kolom, jadi baris terakhir penuh di desktop, laptop, dan ponsel */
+	var PER = +grid.getAttribute('data-per') || 40;
+	var state = { q: '', cats: [], brands: [], min: 0, max: 0, sort: 'relevan', page: 1, list: [] };
+	var pgn = document.querySelector('[data-tf-plp-pgn]');
 	var countEl = document.querySelector('[data-tf-plp-count]');
 	var activeEl = document.querySelector('[data-tf-plp-active]');
 	var badgeEl = document.querySelector('[data-tf-plp-badge]');
-	var loading = false;
+	var job = 0;   /* penanda render terakhir: render lama dibatalkan bila filter/halaman berganti saat memuat */
 
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
@@ -95,7 +92,7 @@
 	var desk = window.matchMedia('(min-width: 992px)'), goBtn = document.querySelector('[data-tf-filter-go]');
 	function setDirty(d) { if (goBtn) goBtn.disabled = !d; }
 	function changed() { if (desk.matches && goBtn) setDirty(true); else { syncFromInputs(); apply(); } }
-	function apply() {
+	function apply(keep) {   /* keep = halaman dari URL (muat awal / tombol kembali); filter & urutan baru selalu mulai dari halaman 1 */
 		setDirty(false);
 		var ql = state.q.toLowerCase();
 		var list = CATALOG.filter(function (p) {
@@ -110,68 +107,54 @@
 		if (s === 'termurah') list.sort(function (a, b) { return a.price - b.price; });
 		else if (s === 'termahal') list.sort(function (a, b) { return b.price - a.price; });
 		else if (s === 'terbaru') list.sort(function (a, b) { return b.id - a.id; });
-		state.list = list; state.shown = 0;
-		grid.innerHTML = '';
+		state.list = list;
+		if (keep !== true) { state.page = 1; if (new URLSearchParams(location.search).has('page')) history.replaceState(null, '', pageUrl(1)); }
 		renderActive(); renderContext();
 		/* Reset di kaki sheet/laci redup selama belum ada filter yang bisa dihapus */
 		var any = !!(state.cats.length || state.brands.length || state.min || state.max);
 		document.querySelectorAll('.tf-filter__apply [data-tf-filter-reset]').forEach(function (r) { r.disabled = !any; });
 		if (!list.length) {
 			grid.innerHTML = '<div class="tf-plp__empty"><strong>Tidak ada produk yang cocok</strong>Coba longgarkan filter atau kata kunci lain.</div>';
-			status.classList.add('is-done'); statusText.textContent = ''; countEl.textContent = '0 produk';
+			job++; window.tfPager(pgn, { total: 0, per: PER, page: 1, unit: 'produk' }); countEl.textContent = '0 produk';
 			return;
 		}
 		countEl.textContent = list.length + ' produk';
-		loadMore(true);
+		renderPage(120);
 	}
 
 	/* kartu produk & skeleton: template bersama window.tfCard (tf-card.js) */
 	function card(p) { return window.tfCard(p); }
 	function skeleton(n) { return window.tfCard.skeleton(n, 'data-tf-skel'); }
 
-	/* ---------- auto-load ---------- */
-	function loadMore(first) {
-		if (loading || state.shown >= state.list.length) return;
-		loading = true;
-		var next = state.list.slice(state.shown, state.shown + BATCH);
-		status.classList.remove('is-done');
-		status.classList.add('is-loading');
-		statusText.textContent = 'Memuat produk…';
-		grid.insertAdjacentHTML('beforeend', skeleton(Math.min(next.length, BATCH)));
+	/* ---------- pagination ---------- */
+	function pageUrl(n) {   /* parameter lain (cat, brand, q, sort) dipertahankan; halaman 1 tanpa ?page= */
+		var p = new URLSearchParams(location.search); if (n > 1) p.set('page', n); else p.delete('page');
+		var q = p.toString(); return location.pathname + (q ? '?' + q : '');
+	}
+	function renderPage(wait) {
+		var last = Math.max(1, Math.ceil(state.list.length / PER)), me = ++job;
+		state.page = Math.min(Math.max(1, state.page), last);
+		var rows = state.list.slice((state.page - 1) * PER, state.page * PER);
+		grid.innerHTML = skeleton(rows.length);
+		window.tfPager(pgn, { total: state.list.length, per: PER, page: state.page, unit: 'produk', href: pageUrl });
 		/* jeda kecil meniru permintaan ke server supaya skeleton terlihat */
 		setTimeout(function () {
-			grid.querySelectorAll('[data-tf-skel]').forEach(function (el) { el.remove(); });
-			grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
-			if (window.tfSliders) window.tfSliders.init(grid);   /* galeri foto kartu (tf-sliders.js) */
-			state.shown += next.length;
-			loading = false;
-			status.classList.remove('is-loading');
-			if (state.shown >= state.list.length) {
-				status.classList.add('is-done');
-				statusText.textContent = 'Semua ' + state.list.length + ' produk sudah ditampilkan';
-			} else {
-				statusText.textContent = 'Menampilkan ' + state.shown + ' dari ' + state.list.length + ' produk';
-			}
-		}, first ? 120 : 900);   /* jeda meniru permintaan ke server supaya skeleton & status "Memuat" terlihat */
+			if (me !== job) return;
+			grid.innerHTML = rows.map(card).join('');
+			if (window.tfSliders) window.tfSliders.init(grid);
+		}, wait);
 	}
-	var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
-		if (armed && entries[0].isIntersecting) loadMore();
-	}, { rootMargin: '0px 0px 80px 0px' }) : null;   /* tanpa pra-muat jauh: muat saat ujung daftar tiba di layar */
-	if (io) io.observe(sentinel); else status.classList.add('is-manual');
-	/* cadangan: cek geometri sentinel saat gulir/resize (throttle 120 ms). IO kadang terlambat melapor
-	   pada beberapa browser; tanpa IO sama sekali tombol "Muat lebih banyak" tetap tersedia. */
-	var lastCheck = 0;
-	function nearSentinel() { return sentinel.getBoundingClientRect().top - window.innerHeight < 80; }
-	function onScroll() {
-		armed = true;
-		var now = Date.now();
-		if (now - lastCheck < 120) return;   /* throttle sederhana, tanpa rAF */
-		lastCheck = now;
-		if (nearSentinel()) loadMore();
-	}
-	window.addEventListener('scroll', onScroll, { passive: true });
-	window.addEventListener('resize', onScroll);
-	moreBtn.addEventListener('click', function () { armed = true; loadMore(); });
+	pgn.addEventListener('click', function (e) {
+		var a = e.target.closest('[data-pg]');
+		if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   /* buka di tab baru: biarkan tautannya bekerja */
+		e.preventDefault();
+		var to = +a.getAttribute('data-pg'); if (to === state.page) return;
+		state.page = to; history.pushState(null, '', pageUrl(to)); renderPage(300);
+		pgn.querySelector('.is-on').focus({ preventScroll: true });   /* nomor dirender ulang: fokus keyboard jangan hilang */
+		document.querySelector('.tf-plp__toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+	});
+	function urlPage() { return parseInt(new URLSearchParams(location.search).get('page'), 10) || 1; }
+	window.addEventListener('popstate', function () { var n = urlPage(); if (n !== state.page) { state.page = n; renderPage(120); } });
 
 	/* ---------- filter ---------- */
 	var filter = document.querySelector('[data-tf-filter]');
@@ -442,5 +425,5 @@
 	if (urlCat) selectCat(CAT_ALIAS[urlCat] || urlCat);
 
 	/* ---------- mulai ---------- */
-	syncFromInputs(); apply();
+	state.page = urlPage(); syncFromInputs(); apply(true);
 })();

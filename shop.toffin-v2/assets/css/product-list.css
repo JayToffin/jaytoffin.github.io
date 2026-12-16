@@ -2,7 +2,7 @@
    Toffin v2 · product-list.css — halaman daftar produk (product-list.html)
    Tata letak: sidebar filter (≥992 px) + konten; di bawahnya sidebar jadi drawer.
    Grid 5 kolom ≥1200, 4 ≥992, 3 ≥768, 2 di bawahnya. Kartu = kartu produk homepage
-   (.tf-product + .fs-* di tf-products.css). Auto-load: tf-plp.js mengamati .tf-plp__sentinel.
+   (.tf-product + .fs-* di tf-products.css). Pagination 40 per halaman: .tf-pgn (tf-base.css) + tf-pager.js.
    Dimuat sesudah tf-products.css.
    ===================================================================== */
 .tf-plp { font-family: var(--tf-font); color: var(--tf-body); background: var(--tf-bg-2); padding: 18px 0 40px; }
@@ -187,7 +187,10 @@
 .tf-skel__media, .tf-skel__line { background-image: linear-gradient(90deg, var(--tf-bg-3) 0%, var(--tf-bg-2) 40%, var(--tf-bg-3) 80%); background-size: 200% 100%; animation: tf-shimmer 1.2s linear infinite; }
 @keyframes tf-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-/* sentinel & status auto-load */
+/* pagination daftar produk; pindah halaman menggulir ke toolbar di bawah header */
+.tf-plp__pgn { margin-top: 22px; }
+.tf-plp__toolbar { scroll-margin-top: calc(var(--tf-header-h) + 16px); }
+/* sentinel & status auto-load (flashsale.html) */
 .tf-plp__sentinel { height: 1px; }
 .tf-plp__status { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 0 6px; color: var(--tf-muted); font-size: 14px; text-align: center; }
 /* spinner kecil di depan teks saat memuat batch berikutnya */
