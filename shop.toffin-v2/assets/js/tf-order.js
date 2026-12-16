@@ -387,12 +387,7 @@
 				'</section>' + trackSection() +
 				fold('items', '', 'i-shopping-bag', 'Produk Dipesan', sum.count + ' barang',
 					'<div class="tf-ship__items">' + o.items.map(item).join('') + '</div>',
-					'<footer class="tf-ship__foot">' +
-						'<div class="tf-ship__frow tf-ship__frow--sub"><span>Subtotal (' + sum.count + ' barang)</span><strong>' + rp(sum.sub) + '</strong></div>' +
-						'<div class="tf-ship__frow"><span>Ongkos kirim</span><strong' + (f.ship ? '' : ' class="is-free"') + '>' + (f.ship ? rp(f.ship) : 'Gratis') + '</strong></div>' +
-						(f.ins ? '<div class="tf-ship__frow"><span>Asuransi pengiriman</span><strong>' + rp(f.ins) + '</strong></div>' : '') +
-						'<div class="tf-ship__frow"><span>Biaya packing</span><strong>' + rp(f.pack) + '</strong></div>' +
-					'</footer>') +
+					'<footer class="tf-ship__foot"><div class="tf-ship__frow tf-ship__frow--sub tf-ship__frow--only"><span>Subtotal (' + sum.count + ' barang)</span><strong>' + rp(sum.sub) + '</strong></div></footer>') +
 			'</div><aside class="tf-co__aside">' + payment() + '</aside></div>';
 		tick(); liveMap();
 	}

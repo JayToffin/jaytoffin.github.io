@@ -273,6 +273,7 @@
 .tf-odx__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tf-green); animation: tf-odl-ping 1.6s ease-out infinite alternate; }
 /* kaki kartu = panel sisipan yang sama dengan checkout; saat diciutkan beri jarak dari kepala kartu */
 .tf-odx:not(.is-open) > .tf-ship__foot { margin-top: 2px; }
+.tf-ship__frow--only { padding-bottom: 0; border-bottom: 0; }   /* hanya satu baris: tanpa garis pemisah */
 /* lacak live di dalam section: peta di atas, panel di bawah (kolom utama lebih sempit daripada banner lama) */
 .tf-odt--live .tf-odl { grid-template-columns: 1fr; border-bottom: 1px solid var(--tf-line); }
 .tf-odt--live .tf-odl__mapwrap { min-height: 280px; }
