@@ -272,7 +272,9 @@
 .tf-odx__live { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: var(--tf-r-pill); background: var(--tf-green-soft); color: var(--tf-green-dark); font-size: 11px; font-weight: 900; letter-spacing: .04em; }
 .tf-odx__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--tf-green); animation: tf-odl-ping 1.6s ease-out infinite alternate; }
 /* kaki kartu = panel sisipan yang sama dengan checkout; saat diciutkan beri jarak dari kepala kartu */
-.tf-odx:not(.is-open) > .tf-ship__foot { margin-top: 2px; }
+/* kaki kartu = pita selebar kartu, supaya nominal subtotal segaris dengan harga tiap produk (padding sama dengan baris produk) */
+.tf-odx > .tf-ship__foot { margin: 0; padding: 14px 18px; border-top: 1px solid var(--tf-orange-line); border-radius: 0 0 var(--tf-r-md) var(--tf-r-md); }
+.tf-odx:not(.is-open) > .tf-ship__foot { border-top-color: var(--tf-line); }
 .tf-ship__frow--only { padding-bottom: 0; border-bottom: 0; }   /* hanya satu baris: tanpa garis pemisah */
 /* lacak live di dalam section: peta di atas, panel di bawah (kolom utama lebih sempit daripada banner lama) */
 .tf-odt--live .tf-odl { grid-template-columns: 1fr; border-bottom: 1px solid var(--tf-line); }
