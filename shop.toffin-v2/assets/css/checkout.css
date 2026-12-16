@@ -152,12 +152,9 @@
 
 /* baris ringkas pengiriman; pilihan lengkap di lembar #dlg-ship */
 .tf-ship__summary { display: flex; align-items: center; gap: 11px; width: 100%; padding: 13px 14px; border: 0; border-bottom: 1px solid var(--tf-line); border-radius: var(--tf-r-md) var(--tf-r-md) 0 0; background: none; text-align: left; transition: background-color .15s ease; }
-.tf-ship__summary:hover { background: #fffaf3; }
-/* belum dipilih: baris disorot oranye supaya tidak terlewat (revisi 16 Des) */
-.tf-ship__summary:not(.is-done) { border-bottom-color: var(--tf-orange-line); background: var(--tf-orange-soft); box-shadow: inset 0 0 0 1.5px var(--tf-orange); }
-.tf-ship__summary:not(.is-done):hover { background: #ffedd5; }
-.tf-ship__summary:not(.is-done) .tf-ship__sumico { background: var(--tf-orange); color: #fff; }
-.tf-ship__summary:not(.is-done) > .tf-i { color: var(--tf-orange-dark); }
+.tf-ship__summary:hover { background: var(--tf-orange-soft); }
+/* satu kotak (metode pengiriman, asuransi, catatan) disorot halus; baris yang belum dipilih cukup ikon oranye muda (revisi 16 Des) */
+.tf-ship__summary:not(.is-done) .tf-ship__sumico { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
 .tf-ship__box > .tf-ship__select { display: none; }
 .tf-ship__sumico { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--tf-r-sm); background: var(--tf-bg-3); color: var(--tf-muted); }
 .tf-ship__sumico .tf-i { width: 18px; height: 18px; }
@@ -181,7 +178,8 @@
 
 /* blok pengiriman: alamat tujuan → jenis pengiriman → ekspedisi → asuransi & catatan */
 .tf-ship__step { margin-left: auto; padding: 3px 9px; border-radius: var(--tf-r-pill); background: var(--tf-bg-3); color: var(--tf-muted); font-size: 11px; font-weight: 800; white-space: nowrap; }
-.tf-ship__box { margin: 0 18px 16px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fcfcfd; }
+.tf-ship__box { margin: 0 18px 16px; border: 1px solid var(--tf-orange-line); border-radius: var(--tf-r-md); background: #fffaf3; }
+.tf-ship__box .tf-ship__summary, .tf-ship__box > .tf-ship__row + .tf-ship__row { border-color: var(--tf-orange-line); }
 .tf-ship__row { padding: 13px 14px; }
 .tf-ship__row + .tf-ship__row { border-top: 1px solid var(--tf-line); }
 .tf-ship__rowhead { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
