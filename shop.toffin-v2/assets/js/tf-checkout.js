@@ -206,14 +206,16 @@
 		{ code: 'HEMAT500', title: 'Potongan Rp 500.000', desc: 'Min. belanja Rp 10 juta (di luar flash sale)', calc: function (c) { return c.nonFs >= 10000000 ? 500000 : 0; }, why: 'Belanja non-flash sale belum Rp 10 juta' },
 		{ code: 'MESIN5', title: 'Diskon 5% Mesin & Grinder', desc: 'Maks. Rp 2.500.000, di luar flash sale', calc: function (c) { return Math.min(2500000, Math.round(c.machine * 0.05)); }, why: 'Tidak ada mesin atau grinder non-flash sale' },
 		{ code: 'ONGKIR100', title: 'Potongan Ongkir Rp 100.000', desc: 'Berlaku setelah kurir dipilih', calc: function (c) { return Math.min(100000, c.ship); }, why: 'Pilih kurir dulu' },
+		/* tidak valid selama ada barang flash sale di pesanan; otomatis bisa dipakai setelah sesi flash sale berakhir */
+		{ code: 'TOFFIN10', title: 'Diskon 10% Semua Produk', desc: 'Maks. Rp 1.000.000, tidak bisa digabung flash sale', calc: function (c) { return c.fs ? 0 : Math.min(1000000, Math.round(c.nonFs * 0.1)); }, why: 'Ada produk flash sale di pesanan ini' },
 		{ code: 'OKTOBER', title: 'Promo Oktober 10%', desc: 'Berakhir 10 Okt 2026', expired: true }
 	];
 	var applied = null;
 	function vctx() {
-		var nonFs = 0, machine = 0, ship = 0;
-		activeItems().forEach(function (it) { if (it.classList.contains('is-fs')) return; var d = line(it); nonFs += d.net; if (it.hasAttribute('data-machine')) machine += d.net; });
+		var nonFs = 0, machine = 0, ship = 0, fs = 0;
+		activeItems().forEach(function (it) { if (it.classList.contains('is-fs')) { fs++; return; } var d = line(it); nonFs += d.net; if (it.hasAttribute('data-machine')) machine += d.net; });
 		SH.forEach(function (sh) { var c = courierCost(sh); if (c) ship += c; });
-		return { nonFs: nonFs, machine: machine, ship: ship };
+		return { nonFs: nonFs, machine: machine, ship: ship, fs: fs };
 	}
 
 	/* ---------- data barang ---------- */
