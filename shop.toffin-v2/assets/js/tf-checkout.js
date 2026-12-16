@@ -299,7 +299,7 @@
 		if ($('[data-tax-toggle]').checked && !npwp) todo.push({ t: 'Lengkapi NPWP untuk faktur pajak', el: $('#co-payment') });
 		if (!$('[data-co-agree]').checked) todo.push({ t: 'Setujui Syarat & Ketentuan', el: $('[data-co-agree-wrap]') });
 		if (!count) todo.push({ t: 'Tidak ada barang yang bisa dibayar', el: null });
-		state = { todo: todo, total: total, sum: { count: count, gross: gross, disc: disc, ship: ship, ins: ins, pack: pack, admin: admin, voucher: vAmt, vcode: applied ? applied.code : '', points: ptsAmt, total: total, save: save, earn: Math.floor((net - vAmt) / 1000) } };
+		state = { todo: todo, total: total, sum: { count: count, gross: gross, disc: disc, ship: ship, ins: ins, pack: pack, admin: admin, voucher: vAmt, vcode: applied ? applied.code : '', points: ptsAmt, total: total, earn: Math.floor((net - vAmt) / 1000) } };
 		$$('[data-co-pay]').forEach(function (a) { a.setAttribute('aria-disabled', todo.length ? 'true' : 'false'); });
 		renderTodo(false);
 	}
@@ -326,6 +326,7 @@
 				sh.type = t.value; sh.hint = '';
 				var inf = typeInfo(sh, sh.type); sh.courier = inf.list && inf.list.length === 1 ? 0 : null;   /* satu ekspedisi: langsung terpilih */
 				renderShip(sh); recalc();
+				var cur = $('[name="stype-' + s.id + '"]:checked', sh.sel); if (cur) cur.focus();   /* daftar jenis dirender ulang: kembalikan fokus supaya panah keyboard tetap jalan */
 			} else if (t.name === 'courier-' + s.id) { sh.courier = +t.value; renderSummary(sh); recalc(); }
 			updateShipDlg();
 		});

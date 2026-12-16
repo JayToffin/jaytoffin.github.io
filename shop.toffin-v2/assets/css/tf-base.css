@@ -106,8 +106,13 @@
 	padding: 0 var(--tf-gutter);
 }
 
-/* Dipasang ke <body> saat sheet mobile terbuka, mencegah halaman ikut scroll. */
-.tf-lock { overflow: hidden !important; }
+/* Dipasang ke <body> saat sheet mobile atau dialog terbuka, mencegah halaman ikut scroll.
+   Kuncinya di <html>, bukan <body>: html sudah punya overflow-x: clip, jadi overflow body tidak diteruskan
+   ke viewport. overflow: hidden di body hanya menjadikan body wadah gulir sendiri, halaman tetap bisa
+   digulir, dan elemen sticky (header, ringkasan checkout) melompat ke posisi aslinya selama dialog terbuka.
+   scrollbar-gutter: lebar halaman tidak bergeser saat scrollbar klasik hilang. */
+html:has(body.tf-lock) { overflow: hidden !important; scrollbar-gutter: stable; }
+@supports not selector(:has(a)) { .tf-lock { overflow: hidden !important; } }
 
 /* Tombol utama, dipakai konten dan modal. Dipindah dari home-modern.css tanpa perubahan nilai. */
 .tf-btn {

@@ -166,6 +166,8 @@
 .tf-ship__sump .is-free { color: var(--tf-green-dark); }
 .tf-ship__summary > .tf-i { flex: none; width: 16px; height: 16px; color: var(--tf-muted); }
 
+/* menempel di atas (bukan di tengah): daftar ekspedisi muncul setelah jenis dipilih, kotak tumbuh ke bawah tanpa melompat */
+#dlg-ship { align-items: flex-start; padding-top: max(20px, 7vh); padding-top: max(20px, 7dvh); }
 #dlg-ship .tf-dlg__box { max-width: 560px; }
 #dlg-ship .tf-ship__row { padding: 0 0 14px; }
 #dlg-ship .tf-ship__row + .tf-ship__row { padding-top: 14px; }
