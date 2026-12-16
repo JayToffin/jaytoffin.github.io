@@ -15,7 +15,7 @@
      (dinonaktifkan bila total melebihi); pembayaran diproses di halaman Xendit;
      Virtual Account wajib memilih bank ([name=vabank], chip di bawah baris).
    - Faktur pajak: sakelar [data-tax-toggle]; NPWP belum lengkap → info +
-     "Lengkapi NPWP" (dialog #dlg-npwp, 15/16 digit) dan pembayaran terkunci
+     "Lengkapi NPWP" (dialog #dlg-npwp, 16 digit) dan pembayaran terkunci
      selama faktur diminta tanpa NPWP. Contoh: NPWP kosong (QA case=npwp: lengkap).
    - Voucher (VOUCHERS di bawah, contoh) hanya untuk barang non-flash sale.
    - Toffin Point: saldo data-balance (1 poin = Rp 1).
@@ -128,13 +128,15 @@
 		return { list: rates.map(function (r) { return { name: r[0], eta: /^Tiba/.test(r[1]) ? r[1] : 'Estimasi tiba ' + r[1], cost: same ? Math.round(r[2] * 0.5 / 1000) * 1000 : r[2] }; }) };
 	}
 	function courierCost(sh) { if (!sh.type || sh.courier == null) return null; var inf = typeInfo(sh, sh.type); return inf.list && inf.list[sh.courier] ? inf.list[sh.courier].cost : null; }
+	function escAddr(a) { var E = window.tfAddrForm.esc, o = Object.assign({}, a); ['label', 'name', 'phone', 'line', 'city'].forEach(function (k) { o[k] = E(o[k] == null ? '' : o[k]); }); return o; }   /* data alamat = teks asli; di-escape saat dirender */
 	function addrHtml(a, compact) {
+		a = escAddr(a);
 		var pin = a.pin ? '<span class="tf-chip tf-chip--ok"><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg> Sudah pinpoint</span>'
 			: '<span class="tf-chip tf-chip--warn"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg> Belum pinpoint</span>' + (compact ? ' <button type="button" class="tf-co__link" data-pin-addr="' + a.id + '">Tandai lokasi</button>' : '');
 		return '<p class="tf-coaddr__name">' + a.name + ' <span>· ' + a.phone + '</span> <span class="tf-chip">' + a.label + '</span>' + (a.main ? ' <span class="tf-chip tf-chip--main">Utama</span>' : '') + '</p>' +
 			'<p class="tf-coaddr__line">' + a.line + ', ' + a.city + '</p><p class="tf-coaddr__pin">' + pin + '</p>';
 	}
-	function addrShort(a) {   /* ringkas: kepala kartu & blok alamat (usulan C) */
+	function addrShort(a) {   a = escAddr(a);   /* ringkas: kepala kartu & blok alamat (usulan C) */
 		return '<p class="tf-coaddr__name">' + a.name + ' <span class="tf-chip">' + a.label + '</span>' + (a.main ? ' <span class="tf-chip tf-chip--main">Utama</span>' : '') + '</p><p class="tf-coaddr__line">' + a.line + ', ' + a.city + '</p>' +
 			(a.pin ? '' : '<p class="tf-coaddr__pin"><span class="tf-chip tf-chip--warn"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg> Belum pinpoint</span> <button type="button" class="tf-co__link" data-pin-addr="' + a.id + '">Tandai lokasi</button></p>');
 	}
@@ -505,7 +507,7 @@
 				openAddr(addrTarget);   /* kembali ke pemilih dengan alamat baru langsung terpilih */
 				var r = $('[name=address][value="' + a.id + '"]', addrList); if (r) { r.checked = true; syncAddrBtn(); }
 			}
-			window.tfUI.toast('Alamat <b>' + a.label + '</b> tersimpan');
+			window.tfUI.toast('Alamat <b>' + window.tfUI.esc(a.label) + '</b> tersimpan');
 		});
 	})();
 
@@ -561,7 +563,7 @@
 	});
 
 	/* ---------- faktur pajak & NPWP ---------- */
-	var npwp = qa('npwp') ? { name: 'PT Kopi Nusantara', no: '012345678901000', addr: 'Jl. Pluit Permai No. 4, Penjaringan, Jakarta Utara' } : null;   /* contoh: data dari profil pelanggan */
+	var npwp = qa('npwp') ? { name: 'PT Kopi Nusantara', no: '0012345678901000', addr: 'Jl. Pluit Permai No. 4, Penjaringan, Jakarta Utara' } : null;   /* contoh: data dari profil pelanggan */
 	function fmtNpwp(d) { return d.length === 15 ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d)(\d{3})(\d{3})$/, '$1.$2.$3.$4-$5.$6') : d.replace(/(\d{4})(?=\d)/g, '$1 '); }
 	function renderTax() {
 		var on = $('[data-tax-toggle]').checked;
@@ -573,14 +575,15 @@
 	var nForm = $('[data-npwp-form]');
 	document.addEventListener('click', function (e) {   /* isi ulang formulir saat dialog dibuka */
 		if (!e.target.closest('[data-dlg-open="dlg-npwp"]')) return;
-		nForm.npwp_name.value = npwp ? npwp.name : ''; nForm.npwp.value = npwp ? fmtNpwp(npwp.no) : ''; nForm.npwp_addr.value = npwp ? npwp.addr : '';
+		nForm.npwp_name.value = npwp ? npwp.name : ''; nForm.npwp.value = npwp ? npwp.no : ''; nForm.npwp_addr.value = npwp ? npwp.addr : '';
 		$$('.tf-fld', nForm).forEach(function (f) { f.classList.remove('is-invalid'); });
 	}, true);
+	nForm.npwp.addEventListener('input', function () { var c = this.value.replace(/\D/g, '').slice(0, 16); if (c !== this.value) this.value = c; });   /* hanya angka, maks. 16 digit (sama dengan Akun saya) */
 	nForm.addEventListener('input', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
 	$('[data-npwp-upload]').addEventListener('change', function () { $('[data-npwp-file]').textContent = this.files[0] ? this.files[0].name : 'Unggah foto NPWP'; });
 	$('[data-npwp-save]').addEventListener('click', function () {
 		var name = nForm.npwp_name.value.trim(), no = nForm.npwp.value.replace(/\D/g, ''), addr = nForm.npwp_addr.value.trim();
-		var bad = [[nForm.npwp_name, !name], [nForm.npwp, !/^\d{15,16}$/.test(no)], [nForm.npwp_addr, !addr]];
+		var bad = [[nForm.npwp_name, !name], [nForm.npwp, !/^\d{16}$/.test(no)], [nForm.npwp_addr, !addr]];
 		bad.forEach(function (b) { b[0].closest('.tf-fld').classList.toggle('is-invalid', b[1]); });
 		if (bad.some(function (b) { return b[1]; })) { var first = bad.filter(function (b) { return b[1]; })[0][0]; first.focus(); return; }
 		npwp = { name: name, no: no, addr: addr };   /* produksi: simpan ke profil (Odoo res.partner vat) */

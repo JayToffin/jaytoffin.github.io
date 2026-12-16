@@ -32,12 +32,13 @@ Data contoh untuk pengujian:
 | --- | --- |
 | Pesanan | 8 pesanan: 1 belum dibayar, 1 diproses, 2 dikirim, 3 selesai, 1 kedaluwarsa |
 | Favorit | 16 produk |
-| Toffin Points | Saldo 10.000.000. Riwayat 40 transaksi: 29 diperoleh, 11 ditukarkan. Dua baris akan kedaluwarsa |
+| Toffin Points | Saldo 250.000, sama di menu akun, beranda, dan checkout. Riwayat 40 transaksi: 29 diperoleh, 11 ditukarkan. Dua baris akan kedaluwarsa |
 | Tanggal "hari ini" untuk filter point | 15 Oktober 2026, tidak mengikuti tanggal perangkat |
 | Alamat | 10 alamat. Utama: Kantor. Belum pinpoint: Gudang, Outlet Surabaya, Central Kitchen |
 | Kode verifikasi ganti nomor HP | `123456` |
 | Kata sandi untuk hapus akun | `rahasia` |
 | Nomor KTP dan NPWP valid | Tepat 16 digit angka. Selain angka otomatis terbuang saat diketik atau ditempel |
+| Nomor handphone valid | Angka, spasi, strip, dan kurung. Diawali 0, 62, atau +62, panjang 9 sampai 14 digit |
 | Nama KTP valid | Hanya huruf dan spasi |
 | Nama NPWP valid | Huruf, angka, spasi, titik, `&`, dan strip. Minimal ada satu huruf |
 
@@ -55,10 +56,10 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | N2 | Buka tiap URL langsung dan tautan lama di atas | Menu yang sesuai langsung terbuka | Prototipe | Lolos |
 | N3 | URL dengan menu tidak dikenal, misalnya `#ngawur` | Ringkasan yang terbuka | Prototipe | Lolos |
 | N4 | Kartu "Toffin Points" dan "Favorit" di Ringkasan | Membuka menu terkait | Prototipe | – |
-| N5 | Kartu "Pesanan berjalan" | Jumlah di kartu sama dengan jumlah pesanan yang tampil di Daftar Belanja setelah diklik | Prototipe | Gagal (T1) |
+| N5 | Kartu "Pesanan berjalan" | Jumlah di kartu sama dengan jumlah pesanan yang tampil di Daftar Belanja setelah diklik | Prototipe | Lolos |
 | N6 | Pesanan Terakhir | Dua pesanan terbaru tampil. "Lihat semua" membuka Daftar Belanja | Prototipe | – |
 | N7 | Verifikasi ID belum lengkap | Banner kuning "Verifikasi ID Belum Lengkap". Tombolnya membuka Profil & Keamanan dan bergulir ke bagian Verifikasi ID | Prototipe | Lolos |
-| N8 | Keluar dari menu samping | Dialog "Keluar dari Akun?" muncul dulu, sama dengan tombol Keluar di bagian Keamanan | Prototipe | Gagal (T2) |
+| N8 | Keluar dari menu samping | Dialog "Keluar dari Akun?" muncul dulu, sama dengan tombol Keluar di bagian Keamanan | Prototipe | Lolos |
 | N9 | Halaman dibuka tanpa masuk | Diarahkan ke halaman masuk, lalu kembali ke menu yang dituju | Backend | – |
 
 ## 2. Daftar Belanja
@@ -106,7 +107,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | P10 | "Hapus filter" | Kembali ke 40 transaksi dan angka di tombol Filter hilang | Prototipe | Lolos |
 | P11 | Klik transaksi yang punya detail pesanan | Membuka detail pesanan dengan nomor yang sama. Di contoh hanya 5 baris yang punya tautan | Prototipe | Lolos |
 | P12 | "Syarat & ketentuan" | Dialog terbuka dan bisa ditutup dengan ✕, klik latar, atau Esc | Prototipe | Lolos (klik latar) |
-| P13 | Saldo sama dengan di checkout | Angka saldo di akun dan di checkout sama | Prototipe | Gagal (T7) |
+| P13 | Saldo sama dengan di checkout | Angka saldo di akun dan di checkout sama | Prototipe | Lolos |
 | P14 | Point lewat tanggal kedaluwarsa | Saldo berkurang dan riwayat mencatat point yang hangus | Backend | – |
 | P15 | Pesanan dibatalkan atau direfund | Point yang sudah diberikan ditarik kembali dan tercatat di riwayat | Backend | – |
 
@@ -120,8 +121,8 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | A4 | Simpan alamat baru dalam keadaan kosong | 8 kolom wajib ditandai merah dan dialog tetap terbuka. Kode pos tidak wajib | Prototipe | Lolos |
 | A5 | Pilih provinsi, kota, kecamatan, lalu kelurahan | Tiap pilihan membuka daftar berikutnya. Data wilayah contoh hanya Jakarta, Jawa Barat, dan Jawa Timur | Prototipe | Lolos (Jakarta) |
 | A6 | Simpan alamat baru yang lengkap | Alamat tersimpan, pemberitahuan muncul, dan halaman tempat alamat itu berada langsung dibuka | Prototipe | Lolos |
-| A7 | Label atau nama memakai tanda `&`, misalnya `Kopi & Teh` | Tampil persis seperti yang diketik, juga setelah diubah dan disimpan ulang | Prototipe | Gagal (T3) |
-| A8 | Nomor handphone diisi huruf | Ditolak dengan pesan nomor tidak valid | Prototipe | Gagal (T4) |
+| A7 | Label atau nama memakai tanda `&`, misalnya `Kopi & Teh` | Tampil persis seperti yang diketik, juga setelah diubah dan disimpan ulang | Prototipe | Lolos |
+| A8 | Nomor handphone diisi huruf | Ditolak dengan pesan nomor tidak valid | Prototipe | Lolos |
 | A9 | Ubah alamat | Form terisi data lama. Alamat contoh tanpa kecamatan dan kelurahan, misalnya Gudang, harus dilengkapi dulu sebelum bisa disimpan | Prototipe | Lolos |
 | A10 | "Jadikan utama" dari halaman 2 | Alamat pindah ke urutan pertama, halaman 1 terbuka, dan hanya ada satu alamat utama | Prototipe | Lolos |
 | A11 | Hapus alamat | Dialog konfirmasi menyebut label dan nama, lalu pemberitahuan dengan tombol "Batalkan" | Prototipe | Lolos |
@@ -147,12 +148,12 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | # | Skenario | Hasil yang diharapkan | Status | Hasil |
 | --- | --- | --- | --- | --- |
 | R1 | Nama dikosongkan lalu disimpan | Kolom merah "Nama wajib diisi." | Prototipe | Lolos |
-| R2 | Nama diganti lalu disimpan | Pemberitahuan muncul, dan nama baru tampil di kartu profil serta di atas form | Prototipe | Gagal (T5) |
+| R2 | Nama diganti lalu disimpan | Pemberitahuan muncul, dan nama baru tampil di kartu profil serta di atas form | Prototipe | Lolos |
 | R3 | Email | Hanya bisa dibaca, tidak bisa diubah | Prototipe | Lolos |
 | R4 | Nomor HP diganti | Dialog "Verifikasi Nomor Baru" meminta kode 6 digit. Nomor lama tetap dipakai sampai kode benar | Prototipe | Lolos |
 | R5 | Kode kosong atau salah | Pesan "Masukkan 6 digit kode." atau "Kode tidak cocok…", dan dialog tetap terbuka | Prototipe | Lolos |
 | R6 | Kode benar (`123456`) | Dialog tertutup dan muncul "Nomor HP diverifikasi, profil disimpan" | Prototipe | Lolos |
-| R7 | Nomor HP diisi huruf | Ditolak sebelum kode dikirim | Prototipe | Gagal (T4) |
+| R7 | Nomor HP diisi huruf | Ditolak dengan pesan nomor tidak valid, sebelum kode dikirim | Prototipe | Lolos |
 | R8 | Ubah foto dengan JPG/PNG di bawah 2 MB | Foto baru tampil di profil dan kartu samping | Prototipe | – |
 | R9 | Ubah foto dengan format lain atau di atas 2 MB | Pesan "Foto harus JPG/PNG maks. 2 MB" dan foto lama tetap dipakai | Prototipe | – |
 
@@ -176,7 +177,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V9 | Ditolak (`rejected`) | Alasan penolakan, banner merah di Ringkasan, dan tombol "Perbaiki & kirim ulang" di tiap bagian | Prototipe | Lolos |
 | V10 | "Perbaiki & kirim ulang" | Form terisi data lama. Hanya kolom yang bermasalah yang ditandai merah | Prototipe | Lolos |
 | V11 | KTP ditolak karena foto, dikirim ulang tanpa foto baru | Tidak terkirim, kolom foto ditandai merah | Prototipe | Lolos |
-| V12 | NPWP ditolak karena nama, dikirim ulang tanpa mengubah nama | Tidak terkirim, kolom nama tetap merah | Prototipe | Gagal (T6) |
+| V12 | NPWP ditolak karena nama, dikirim ulang tanpa mengubah nama | Tidak terkirim. Kolom nama tetap merah dengan pesan bahwa isian masih sama dengan yang ditolak | Prototipe | Lolos |
 | V13 | Foto dokumen diketuk | Foto besar terbuka dan bisa ditutup dengan Esc | Prototipe | Lolos |
 | V14 | Hasil pemeriksaan tim Toffin | Status berubah dan pengguna menerima email disetujui atau ditolak | Backend | – |
 
@@ -203,17 +204,17 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 
 ## Temuan
 
-Urut dari yang paling perlu diperbaiki. Belum ada yang diubah di halaman.
+Ketujuh temuan sudah diperbaiki dan diuji ulang pada 16 Desember 2026 di Chrome, layar 1300 px.
 
-| # | Temuan | Cara mengulang | Saran |
+| # | Temuan | Cara mengulang | Perbaikan |
 | --- | --- | --- | --- |
-| T1 | Jumlah pesanan berjalan salah. Kartu Ringkasan menulis "3 pesanan" dan menu samping menulis 3, padahal yang tampil 4 (1 belum dibayar, 1 diproses, 2 dikirim) | Klik kartu "Pesanan berjalan" | Hitung angka dari daftar pesanan |
-| T2 | "Keluar" di menu samping langsung ke halaman masuk tanpa konfirmasi, berbeda dengan tombol Keluar lainnya | Klik "Keluar" di menu samping | Pakai dialog konfirmasi yang sama |
-| T3 | Tanda `&` di alamat tampil sebagai `&amp;`, dan bertambah panjang setiap kali alamat disimpan ulang | Tambah alamat dengan label `Kopi & Teh`, lalu ubah dan simpan lagi | Simpan teks asli, ubah karakter khusus hanya saat ditampilkan |
-| T4 | Nomor handphone menerima teks apa pun, termasuk `abc`, di Profil dan Daftar Alamat | Isi nomor dengan `abc`, lalu simpan | Terima angka, spasi, strip, dan awalan +62 saja, dengan panjang minimal |
-| T5 | Nama yang diganti tidak ikut berubah di kartu profil dan di atas form | Ganti nama, lalu simpan | Perbarui semua tempat setelah tersimpan |
-| T6 | NPWP yang ditolak karena nama bisa dikirim ulang tanpa perubahan, sehingga akan ditolak lagi | Buka `?verif=rejected#profil`, klik "Perbaiki & kirim ulang" di NPWP, lalu kirim | Kunci pengiriman sampai kolom yang bermasalah diubah |
-| T7 | Saldo contoh tidak sama: 10.000.000 di akun, 100.000 di checkout | Bandingkan menu Toffin Points dengan checkout | Samakan data contohnya |
+| T1 | Jumlah pesanan berjalan salah. Kartu Ringkasan menulis "3 pesanan" dan menu samping menulis 3, padahal yang tampil 4 (1 belum dibayar, 1 diproses, 2 dikirim) | Klik kartu "Pesanan berjalan" | Angka dihitung dari daftar pesanan |
+| T2 | "Keluar" di menu samping langsung ke halaman masuk tanpa konfirmasi, berbeda dengan tombol Keluar lainnya | Klik "Keluar" di menu samping | Memakai dialog konfirmasi yang sama |
+| T3 | Tanda `&` di alamat tampil sebagai `&amp;`, dan bertambah panjang setiap kali alamat disimpan ulang | Tambah alamat dengan label `Kopi & Teh`, lalu ubah dan simpan lagi | Teks asli yang disimpan, karakter khusus diubah hanya saat ditampilkan. Berlaku juga di checkout dan beranda |
+| T4 | Nomor handphone menerima teks apa pun, termasuk `abc`, di Profil dan Daftar Alamat | Isi nomor dengan `abc`, lalu simpan | Nomor diperiksa sesuai aturan di tabel data contoh. Berlaku juga untuk form alamat di checkout dan beranda |
+| T5 | Nama yang diganti tidak ikut berubah di kartu profil dan di atas form | Ganti nama, lalu simpan | Nama berubah di semua tempat setelah tersimpan, termasuk sapaan di Ringkasan dan inisial |
+| T6 | NPWP yang ditolak karena nama bisa dikirim ulang tanpa perubahan, sehingga akan ditolak lagi | Buka `?verif=rejected#profil`, klik "Perbaiki & kirim ulang" di NPWP, lalu kirim | Pengiriman terkunci sampai kolom yang bermasalah diubah |
+| T7 | Saldo contoh tidak sama: 10.000.000 di akun, 100.000 di checkout | Bandingkan menu Toffin Points dengan checkout | Saldo contoh menjadi 250.000 di semua halaman |
 
 ## Keputusan yang Masih Terbuka
 

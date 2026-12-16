@@ -104,6 +104,13 @@
 	$$('[data-ofilter]').forEach(function (b) { b.addEventListener('click', function () { filterOrders(b.getAttribute('data-ofilter')); }); });
 	oq.addEventListener('input', function () { filterOrders(); });
 	filterOrders();
+	/* angka "Pesanan berjalan" (Ringkasan) & lencana menu dihitung dari daftar: belum dibayar + diproses + dikirim */
+	(function () {
+		var st = $$('[data-order]', olist).map(function (o) { return o.getAttribute('data-status'); });
+		var run = st.filter(function (s) { return /unpaid|process|ship/.test(s); }).length, unpaid = st.filter(function (s) { return s === 'unpaid'; }).length;
+		$('[data-ord-run]').textContent = run + ' pesanan'; $('[data-ord-unpaid]').textContent = unpaid ? unpaid + ' belum dibayar' : 'Semua sudah dibayar';
+		var b = $('[data-ord-badge]'); b.textContent = run; b.hidden = !run;
+	})();
 
 	/* ---------- toffin points: tab Riwayat / Akan kedaluwarsa + filter (seperti my-account v1) ----------
 	   Filter (dialog #dlg-pt-filter): jenis poin (diperoleh / ditukarkan) + tanggal (hari ini / bulan ini / tahun ini /
@@ -297,11 +304,19 @@
 	var pForm = $('[data-prof-form]');
 	pForm.addEventListener('input', function (e) { var f = e.target.closest('.tf-afld'); if (f) f.classList.remove('is-invalid'); });
 	var phone0 = pForm.phone.value.trim();
+	function nameSaved() {   /* nama baru ikut tampil di kartu profil, sapaan Ringkasan, dan menu akun; inisial diperbarui bila belum ada foto */
+		var n = pForm.name.value.trim().replace(/\s+/g, ' '), w = n.split(' '), ini = (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
+		$$('.tf-aprof__name strong, .tf-aprow strong, .tf-acc__who strong').forEach(function (el) { el.textContent = n; });
+		$('#acc-h-ringkasan').textContent = 'Halo, ' + w[0];
+		$$('[data-acc-avatar], [data-prof-avatar], .tf-acc__ava').forEach(function (el) { if (!el.querySelector('img')) el.textContent = ini; });
+	}
 	$('[data-prof-save]').addEventListener('click', function () {
 		var bad = ['name', 'phone'].filter(function (k) { var v = !pForm[k].value.trim(); pForm[k].closest('.tf-afld').classList.toggle('is-invalid', v); return v; });
+		var phone = pForm.phone.value.trim(), pf = pForm.phone.closest('.tf-afld'), pem = $('em', pf);
+		pem.textContent = phone ? 'Nomor tidak valid. Contoh: 0812 3456 7890.' : 'Nomor wajib diisi.';
+		if (phone && !window.tfAddrForm.phoneOk(phone)) { bad.push('phone'); pf.classList.add('is-invalid'); }
 		if (bad.length) { pForm[bad[0]].focus(); return; }
-		var phone = pForm.phone.value.trim();
-		if (phone === phone0) { say('Perubahan profil disimpan'); return; }
+		if (phone === phone0) { nameSaved(); say('Perubahan profil disimpan'); return; }
 		/* nomor HP berubah → kode OTP ke nomor baru (contoh: 123456). Produksi: kirim via WhatsApp/SMS, verifikasi di server */
 		window.tfUI.confirm({
 			title: 'Verifikasi Nomor Baru', icon: 'i-phone', ok: 'Verifikasi & simpan',
@@ -311,7 +326,7 @@
 				var v = body.querySelector('[data-otp]').value.replace(/\D/g, '');
 				if (v.length < 6) { api.error('Masukkan 6 digit kode.'); return false; }
 				if (v !== '123456') { api.error('Kode tidak cocok. Periksa WhatsApp Anda.'); return false; }
-				phone0 = phone; say('Nomor HP diverifikasi, profil disimpan');
+				phone0 = phone; nameSaved(); say('Nomor HP diverifikasi, profil disimpan');
 			}
 		});
 	});
@@ -431,6 +446,9 @@
 	function secCheck(key, mark) {
 		var c = VSEC[key], f = vForm, digits = f[c.no].value.replace(/\D/g, ''), file = f[c.img].files[0], imgOk = file ? f[c.img].getAttribute('data-ok') === '1' : !!(V[key].redo && V[key].redo.keep);
 		var bad = { no: !c.ok(digits), name: !NAME_OK[c.name].re.test(f[c.name].value.trim()), addr: !f[c.addr].value.trim(), img: !imgOk };
+		/* kirim ulang setelah ditolak: isian yang jadi alasan penolakan harus benar-benar diubah */
+		var rd = V[key].redo, same = function (k) { return k === 'no' ? digits === rd.old.no : f[c[k]].value.trim().replace(/\s+/g, ' ') === String(rd.old[k]).trim(); };
+		if (rd) rd.fix.forEach(function (k) { if (k !== 'img' && !bad[k] && same(k)) { bad[k] = true; if (mark) fldMsg(f[c[k]], 'Isian ini masih sama dengan yang ditolak. Perbaiki sesuai alasan penolakan.'); } });
 		var started = !!(digits || f[c.name].value.trim() || f[c.addr].value.trim() || file), complete = !bad.no && !bad.name && !bad.addr && !bad.img;
 		if (mark && started) { numMsg(f[c.no]); nameMsg(f[c.name]); }
 		if (mark) ['no', 'name', 'addr', 'img'].forEach(function (k) { f[c[k]].closest('.tf-afld').classList.toggle('is-invalid', started && bad[k]); });
@@ -455,7 +473,7 @@
 		var keep = fix.indexOf('img') < 0 ? { img: d.img, url: d.url } : null;
 		inp._keep = keep;
 		uplView(inp, keep && keep.url, keep && keep.img, 'Foto sebelumnya');
-		V[k] = { state: 'edit', redo: { reason: v.reason, fix: fix, keep: keep } };
+		V[k] = { state: 'edit', redo: { reason: v.reason, fix: fix, keep: keep, old: d } };
 		renderVerif();
 		['no', 'name', 'addr', 'img'].forEach(function (key) {
 			var fld = f[c[key]].closest('.tf-afld'), bad = fix.indexOf(key) > -1, em = fld.querySelector('em');

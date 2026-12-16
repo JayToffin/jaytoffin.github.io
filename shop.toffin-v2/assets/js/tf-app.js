@@ -286,7 +286,8 @@
 
 	/* --- simpan: perbarui/tambah kartu, lalu kembali ke modal pemilih --- */
 	dlg.querySelector('[data-anf-save]').addEventListener('click', function () {
-		var v = window.tfAddrForm.collect(form); if (!v) return;   /* nilai sudah di-escape modul */
+		var v = window.tfAddrForm.collect(form); if (!v) return;   /* teks asli; esc() di setiap innerHTML */
+		var E = window.tfAddrForm.esc;
 		var line = v.street + ', ' + v.kel + ', ' + v.kec + ', ' + v.city;
 		var pinHtml = draft
 			? '<span class="tf-addr__pin tf-addr__pin--ok"><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg> Sudah pinpoint</span>'
@@ -302,8 +303,8 @@
 			var id = 'alamat-' + Date.now();
 			var html = '<label class="tf-addr" for="' + id + '"' + (draft ? ' data-lat="' + draft.lat + '" data-lng="' + draft.lng + '"' : '') + '>'
 				+ '<input type="radio" class="tf-addr__radio" name="alamat" value="' + id + '" id="' + id + '">'
-				+ '<span class="tf-addr__tag">' + v.label + '</span><span class="tf-addr__name">' + v.name + '</span>'
-				+ '<span class="tf-addr__phone">' + v.phone + '</span><span class="tf-addr__line">' + line + '</span>'
+				+ '<span class="tf-addr__tag">' + E(v.label) + '</span><span class="tf-addr__name">' + E(v.name) + '</span>'
+				+ '<span class="tf-addr__phone">' + E(v.phone) + '</span><span class="tf-addr__line">' + E(line) + '</span>'
 				+ '<span class="tf-addr__foot">' + pinHtml
 				+ '<button type="button" class="tf-addr__act">Ubah Alamat</button><button type="button" class="tf-addr__act tf-addr__act--muted">Hapus</button></span>'
 				+ '<span class="tf-addr__check" aria-hidden="true"><svg class="tf-i"><use href="#i-check"/></svg></span></label>';
@@ -312,7 +313,7 @@
 			document.getElementById(id).checked = true;
 		}
 		closeD(dlg);
-		if (window.tfUI) window.tfUI.toast('Alamat <b>' + v.label + '</b> ' + (editing ? 'diperbarui' : 'tersimpan'));
+		if (window.tfUI) window.tfUI.toast('Alamat <b>' + E(v.label) + '</b> ' + (editing ? 'diperbarui' : 'tersimpan'));
 		editing = null; draft = null;
 		modal(true);
 	});

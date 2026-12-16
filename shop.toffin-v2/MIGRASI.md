@@ -795,7 +795,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Kredit, OVO, Credit Limit Toffin) dengan ikon, keterangan, biaya admin di kanan, alasan bila nonaktif; bank VA
     (BCA/Mandiri/Permata/BRI/BNI) muncul sebagai chip setelah VA dipilih dan wajib dipilih. Di bawahnya sakelar
     "Minta faktur pajak" (seperti desain lama): NPWP belum lengkap → kotak kuning "NPWP belum lengkap" + tombol
-    "Lengkapi NPWP" (dialog #dlg-npwp: nama, nomor 15/16 digit, alamat, foto opsional; tersimpan untuk pesanan
+    "Lengkapi NPWP" (dialog #dlg-npwp: nama, nomor 16 digit, alamat, foto opsional; tersimpan untuk pesanan
     berikutnya) dan pembayaran terkunci selama faktur diminta; NPWP lengkap → kotak hijau nama + NPWP terformat + Ubah.
     QA `case=npwp` = NPWP sudah ada di profil.
     **Credit Limit dihapus (Rendi, 2026-10-14):** metode bayar tinggal Virtual Account (pilih bank), Kartu Kredit, OVO.
@@ -873,7 +873,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Diuji: semua tab, filter & cari pesanan, favorit + batalkan, alamat tambah/hapus/batalkan/utama/pinpoint, profil, sandi,
     hapus akun; desktop 1366 & ponsel 390.
     **Verifikasi ID lengkap (Rendi):** dua bagian berbingkai, **KTP** (No. KTP/NIK 16 digit, Nama sesuai KTP, Alamat sesuai
-    KTP, foto) dan **NPWP** (No. NPWP 15/16 digit, Nama sesuai NPWP, Alamat sesuai NPWP, foto); foto JPG/PNG maks. 2 MB
+    KTP, foto) dan **NPWP** (No. NPWP 16 digit, Nama sesuai NPWP, Alamat sesuai NPWP, foto); foto JPG/PNG maks. 2 MB
     (pesan berbeda untuk format & ukuran). Status per bagian otomatis: Belum diisi / Belum lengkap / Lengkap. Kirim: bagian
     yang mulai diisi wajib lengkap, minimal satu bagian lengkap; berhasil → form terkunci, status "Sedang ditinjau" di
     bagian, kepala kartu, badge profil, dan pengingat Ringkasan disembunyikan. Produksi: simpan ke profil Odoo; data NPWP ini

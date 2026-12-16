@@ -75,17 +75,26 @@
 		refill(form, d);
 	}
 
-	/* validasi + rakit data; null bila ada yang kosong (field pertama yang salah difokuskan) */
+	/* nomor HP/telepon: angka, spasi, strip, kurung; diawali 0, 62, atau +62; 9–14 digit. Dipakai juga di Profil (tf-account.js) */
+	function phoneOk(v) { var n = String(v).replace(/\D/g, ''); return /^\+?[\d\s()-]+$/.test(String(v).trim()) && /^(0|62)/.test(n) && n.length >= 9 && n.length <= 14; }
+
+	/* validasi + rakit data; null bila ada yang kosong / nomor tidak valid (field pertama yang salah difokuskan).
+	   Nilai = teks asli: pemakai WAJIB esc() saat menyisipkannya ke innerHTML. */
 	function collect(form) {
 		var bad = null, req = ['label', 'name', 'phone', 'street', 'prov', 'kab', 'kec', 'kel'];
 		req.forEach(function (k) {
 			var e = el(form, k); if (!e) return;   /* beranda tak punya label/name? tetap ada — jaga-jaga */
-			var ok = e.value.trim();
-			var f = e.closest(fsel(form)); if (f) f.classList.toggle('is-invalid', !ok);
+			var ok = !!e.value.trim(), f = e.closest(fsel(form));
+			if (k === 'phone') {
+				var em = f && f.querySelector('em'); if (em && !em.hasAttribute('data-def')) em.setAttribute('data-def', em.textContent);
+				if (em) em.textContent = ok ? 'Nomor tidak valid. Contoh: 0812 3456 7890.' : em.getAttribute('data-def');
+				ok = ok && phoneOk(e.value);
+			}
+			if (f) f.classList.toggle('is-invalid', !ok);
 			if (!ok && !bad) bad = e;
 		});
 		if (bad) { bad.focus(); return null; }
-		var v = {}; ['label', 'name', 'phone', 'street', 'prov', 'kab', 'kec', 'kel', 'zip'].forEach(function (k) { var e = el(form, k); v[k] = e ? esc(e.value.trim()) : ''; });
+		var v = {}; ['label', 'name', 'phone', 'street', 'prov', 'kab', 'kec', 'kel', 'zip'].forEach(function (k) { var e = el(form, k); v[k] = e ? e.value.trim() : ''; });
 		v.line = v.street + ', ' + v.kel + ', ' + v.kec;
 		v.city = v.kab + ', ' + v.prov + (v.zip ? ' ' + v.zip : '');
 		v.region = REGION[el(form, 'kab').value] || 'jabo';
@@ -93,5 +102,5 @@
 		return v;
 	}
 
-	window.tfAddrForm = { wire: wire, reset: reset, fill: fillForm, collect: collect, esc: esc };
+	window.tfAddrForm = { wire: wire, reset: reset, fill: fillForm, collect: collect, phoneOk: phoneOk, esc: esc };
 })();

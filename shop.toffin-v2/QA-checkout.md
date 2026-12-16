@@ -25,10 +25,10 @@ Data contoh untuk pengujian:
 | Voucher valid | `HEMAT500`, `MESIN5`, `ONGKIR100` |
 | Voucher kedaluwarsa | `OKTOBER` |
 | Kode tidak dikenal | kode apa pun selain di atas |
-| Saldo Toffin Point | 100.000 poin = Rp 100.000 |
+| Saldo Toffin Point | 250.000 poin = Rp 250.000 |
 | Batas OVO | Rp 10.000.000 |
 | Biaya admin | Virtual Account Rp 0 (Rp 4.000 dicoret) · Kartu Kredit 2,5% · OVO Rp 0 |
-| NPWP | Default belum lengkap. NPWP valid = 15 atau 16 digit angka, titik dan strip boleh diketik |
+| NPWP | Default belum lengkap. NPWP valid = tepat 16 digit angka, selain angka otomatis terbuang |
 | Asuransi | 0,2% dari subtotal distributor, dibulatkan ke atas per Rp 100 |
 | Biaya packing | Per distributor: ada mesin, grinder, atau equipment Rp 150.000 (packing kayu), selainnya Rp 10.000 (packing standar). Angka contoh |
 | Alamat tersimpan | Kantor (Jakarta Selatan, utama), Outlet Pluit (Jakarta Utara), Gudang Cileungsi (Bogor, belum pinpoint), Outlet Bandung |
@@ -109,7 +109,7 @@ Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di baw
 | V6 | Syarat gugur setelah voucher terpasang | Tombol menampilkan "Syarat belum terpenuhi", dan nilai voucher menjadi Rp 0 tanpa dilepas | Prototipe |
 | V7 | Lepas voucher | Tombol "Lepas" di dialog mengembalikan total | Prototipe |
 | V8 | Kuota voucher habis atau sudah dipakai | Pesan dari server | Backend |
-| P1 | Pakai Toffin Point | Baris "Toffin Point −Rp 100.000". Poin tidak pernah membuat total negatif | Prototipe |
+| P1 | Pakai Toffin Point | Baris "Toffin Point −Rp 250.000". Poin tidak pernah membuat total negatif | Prototipe |
 | P2 | Poin yang didapat | "Dapat N Toffin Point", dihitung 1 poin per Rp 1.000 belanja setelah voucher. Aturan ini contoh dan perlu dikonfirmasi | Prototipe |
 
 ## 6. Metode pembayaran dan faktur pajak
@@ -127,7 +127,7 @@ Metode pembayaran tampil sebagai daftar ringkas berisi tiga baris: Virtual Accou
 | M9 | Pembayaran lunas di Xendit | Kembali ke success-checkout.html dengan data pesanan yang sama | Backend |
 | T1 | Faktur pajak tidak diminta | Tidak ada info NPWP dan tidak memengaruhi pembayaran | Prototipe |
 | T2 | Faktur diminta, NPWP belum lengkap | Kotak kuning "NPWP belum lengkap" dengan tombol "Lengkapi NPWP". Butir "Lengkapi NPWP untuk faktur pajak" muncul dan pembayaran terkunci sampai NPWP dilengkapi atau sakelar dimatikan | Prototipe |
-| T3 | Lengkapi NPWP dengan data tidak valid | Nama atau alamat kosong, atau NPWP bukan 15/16 digit, menampilkan pesan merah per kolom dan dialog tetap terbuka | Prototipe |
+| T3 | Lengkapi NPWP dengan data tidak valid | Nama atau alamat kosong, atau NPWP bukan 16 digit, menampilkan pesan merah per kolom dan dialog tetap terbuka | Prototipe |
 | T4 | Lengkapi NPWP dengan data valid | Dialog tertutup. Kotak hijau menampilkan nama dan NPWP terformat, misalnya 01.234.567.8-901.000, dengan tautan "Ubah" | Prototipe |
 | T5 | NPWP sudah ada di profil (`npwp`) | Saat sakelar dinyalakan, kotak hijau langsung tampil | Prototipe |
 | T6 | NPWP disimpan ke profil, faktur terkirim ke email | Data tersimpan di Akun saya dan faktur dikirim setelah pembayaran terkonfirmasi | Backend |
