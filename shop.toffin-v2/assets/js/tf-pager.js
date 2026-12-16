@@ -29,10 +29,13 @@
 			if (o.href) return '<a class="tf-pgn__b' + cls + '"' + (off ? ' aria-disabled="true"' : ' href="' + o.href(n).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" data-pg="' + n + '"') + ' aria-label="' + label + '"' + (extra || '') + '>' + inner + '</a>';
 			return '<button type="button" class="tf-pgn__b' + cls + '" data-pg="' + n + '" aria-label="' + label + '"' + (off ? ' disabled' : '') + (extra || '') + '>' + inner + '</button>';
 		}
-		function arrow(n, dir, label, off) { return btn(n, ' tf-pgn__b--nav', label, '<svg class="tf-i" aria-hidden="true"><use href="#i-chevron-' + dir + '"/></svg>', off); }
-		nav.innerHTML = '<p class="tf-pgn__info" aria-live="polite"><b>' + ((page - 1) * o.per + 1) + '–' + Math.min(page * o.per, o.total) + '</b> dari ' + o.total + '<span> ' + o.unit + '</span></p>' +
-			'<div class="tf-pgn__bar">' + arrow(page - 1, 'left', 'Halaman sebelumnya', page === 1) + '<div class="tf-pgn__seg">' +
+		function arrow(n, dir, text, off) {
+			var ic = '<svg class="tf-i" aria-hidden="true"><use href="#i-chevron-' + dir + '"/></svg>', t = '<span>' + text + '</span>';
+			return btn(n, ' tf-pgn__b--nav', 'Halaman ' + text.toLowerCase(), dir === 'left' ? ic + t : t + ic, off);
+		}
+		nav.innerHTML = '<div class="tf-pgn__bar">' + arrow(page - 1, 'left', 'Sebelumnya', page === 1) + '<div class="tf-pgn__seg">' +
 			nums(page, last).map(function (n) { return n ? btn(n, n === page ? ' is-on' : '', 'Halaman ' + n, n, false, n === page ? ' aria-current="page"' : '') : '<span class="tf-pgn__gap" aria-hidden="true">…</span>'; }).join('') +
-			'</div>' + arrow(page + 1, 'right', 'Halaman berikutnya', page === last) + '</div>';
+			'</div>' + arrow(page + 1, 'right', 'Berikutnya', page === last) + '</div>' +
+			'<p class="tf-pgn__info" aria-live="polite"><span>Menampilkan </span>' + ((page - 1) * o.per + 1) + '–' + Math.min(page * o.per, o.total) + ' dari ' + o.total + '<span> ' + o.unit + '</span></p>';
 	};
 })();

@@ -288,21 +288,30 @@ select {
 }
 
 /* ---------- pagination bersama (tf-pager.js): riwayat Toffin Points & daftar produk ----------
-   keterangan di paling kiri; panah bulat dan nomor di kanan; datar tanpa bayangan */
-.tf-pgn { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; }
+   Kapsul putih bercincin tipis: ‹ Sebelumnya · nomor · Berikutnya › di kiri, keterangan di kanan.
+   Halaman aktif = bulatan oranye dengan cincin oranye lembut. Cincin = box-shadow tanpa blur (tanpa bayangan). */
+.tf-pgn { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 16px 4px 4px; padding: 9px 24px 9px 12px; border-radius: var(--tf-r-pill); background: #fff; box-shadow: 0 0 0 1px var(--tf-line), 0 0 0 5px rgba(17, 24, 39, .035); }
 .tf-pgn[hidden] { display: none; }
-.tf-pgn__info { margin: 0; color: var(--tf-muted); font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tf-pgn__info b { color: var(--tf-ink); font-weight: 800; }
-.tf-pgn__bar { display: inline-flex; align-items: center; gap: 6px; }
-.tf-pgn__seg { display: inline-flex; align-items: center; gap: 2px; }
-.tf-pgn__b { position: relative; display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border: 0; border-radius: var(--tf-r-pill); background: none; color: var(--tf-muted); font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; font-variant-numeric: tabular-nums; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.tf-pgn__bar { display: inline-flex; align-items: center; gap: 12px; }
+.tf-pgn__seg { display: inline-flex; align-items: center; gap: 6px; }
+.tf-pgn__b { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 32px; height: 32px; padding: 0 4px; border: 0; border-radius: var(--tf-r-pill); background: none; color: var(--tf-body); font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background .15s ease, color .15s ease; }
 .tf-pgn__b::before { content: ""; position: absolute; inset: -6px -1px; }   /* area ketuk 44px tinggi, tampilan tetap kecil */
 .tf-pgn__b:hover:not(:disabled):not([aria-disabled]):not(.is-on) { color: var(--tf-orange-dark); }
-.tf-pgn__b:focus-visible { outline: 2px solid var(--tf-orange); outline-offset: 1px; }
-.tf-pgn__b.is-on { background: var(--tf-orange); color: #fff; font-weight: 900; cursor: default; }
-.tf-pgn__b--nav { width: 36px; height: 36px; padding: 0; border: 1px solid var(--tf-line); background: #fff; color: var(--tf-ink); }
-.tf-pgn__b--nav:hover:not(:disabled):not([aria-disabled]) { border-color: var(--tf-orange); }
-.tf-pgn__b--nav .tf-i { width: 16px; height: 16px; }
+.tf-pgn__b:focus-visible { outline: 2px solid var(--tf-orange); outline-offset: 2px; }
+.tf-pgn__b.is-on { background: var(--tf-orange); color: #fff; font-weight: 800; box-shadow: 0 0 0 4px rgba(248, 148, 31, .22); cursor: default; }
+.tf-pgn__b.is-on:hover { color: #fff; }
+.tf-pgn__b--nav { padding: 0 8px; }
+.tf-pgn__b--nav .tf-i { flex: none; width: 18px; height: 18px; }
 .tf-pgn__b:disabled, .tf-pgn__b[aria-disabled] { color: var(--tf-muted); opacity: .45; cursor: default; }
 .tf-pgn__gap { width: 18px; color: var(--tf-muted); font-size: 13px; text-align: center; }
-@media (max-width: 575px) { .tf-pgn { gap: 8px; } .tf-pgn__info { font-size: 12px; } .tf-pgn__info span { display: none; } .tf-pgn__bar { gap: 3px; } .tf-pgn__seg { gap: 0; } .tf-pgn__seg .tf-pgn__b:not(.is-on) { min-width: 28px; } .tf-pgn__gap { width: 14px; } }
+.tf-pgn__info { margin: 0; color: var(--tf-body); font-size: 13px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 767.98px) {   /* ponsel & tablet kecil: panah saja, keterangan pendek */
+	.tf-pgn { gap: 6px; padding: 8px 14px 8px 6px; }
+	.tf-pgn__bar { gap: 4px; } .tf-pgn__seg { gap: 1px; }
+	.tf-pgn__b--nav span, .tf-pgn__info span { display: none; }
+	.tf-pgn__b--nav { min-width: 28px; padding: 0; }
+	.tf-pgn__seg .tf-pgn__b:not(.is-on) { min-width: 28px; }
+	.tf-pgn__b.is-on { min-width: 30px; height: 30px; margin: 0 3px; box-shadow: 0 0 0 3px rgba(248, 148, 31, .22); }
+	.tf-pgn__gap { width: 12px; }
+	.tf-pgn__info { font-size: 12px; }
+}
