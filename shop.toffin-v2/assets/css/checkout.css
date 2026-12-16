@@ -243,14 +243,14 @@
 .tf-ship__note input::placeholder { font-size: 13px; }   /* ponsel: aturan anti-zoom iOS memaksa input 16px, placeholder panjang jadi tampak besar (Rendi 2 Des) */
 .tf-ship__note input:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-ship__note span { position: absolute; right: 12px; top: 50%; color: var(--tf-muted-2); font-size: 11px; font-weight: 700; transform: translateY(-50%); }
-/* kaki kartu gaya struk: latar putih, garis putus-putus, baris Subtotal/Packing/Ongkir (+Asuransi bila dipilih), ditutup total per pengiriman */
-.tf-ship__foot { display: flex; flex-direction: column; gap: 6px; margin: 0 18px 16px; padding-top: 12px; border-top: 1px dashed #d6d9de; font-size: 13px; color: var(--tf-muted); }
+/* kaki kartu: panel membulat oranye muda sejajar kotak pengiriman (bukan pita selebar kartu); baris Subtotal/Packing/Ongkir (+Asuransi bila dipilih) */
+.tf-ship__foot { display: flex; flex-direction: column; gap: 6px; margin: 0 18px 16px; padding: 12px 14px; border-radius: var(--tf-r-md); background: var(--tf-orange-soft); font-size: 13px; color: var(--tf-body); }
 .tf-ship__frow { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.tf-ship__frow:not(.tf-ship__frow--sub):not(.tf-ship__frow--tot) > span { display: inline-flex; align-items: center; gap: 4px; }
+.tf-ship__frow:not(.tf-ship__frow--sub) > span { display: inline-flex; align-items: center; gap: 4px; }
 .tf-ship__frow > strong { color: var(--tf-ink); font-weight: 700; white-space: nowrap; }
 .tf-ship__frow > strong.is-free { color: var(--tf-green-dark); }
-.tf-ship__frow--tot { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--tf-line); color: var(--tf-ink); font-weight: 800; }
-.tf-ship__frow--tot > strong { font-size: 15px; font-weight: 900; }
+.tf-ship__frow--sub { padding-bottom: 8px; border-bottom: 1px dashed var(--tf-orange-line); color: var(--tf-ink); font-weight: 800; }
+.tf-ship__frow--sub > strong { font-size: 14px; font-weight: 900; }
 /* ikon info + tooltip (hover/fokus di desktop, ketuk di ponsel); pola .pd-tip di detail produk */
 .tf-cotip { position: relative; display: inline-flex; vertical-align: middle; font-weight: 400; }
 .tf-cotip__btn { display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--tf-muted) !important; cursor: pointer; }

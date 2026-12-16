@@ -245,7 +245,6 @@
 			$('[data-ship-pack]', s).title = pk === 150000 ? 'Packing kayu untuk mesin & equipment' : 'Packing standar';
 			var c = courierCost(sh), store = s.getAttribute('data-store');
 			$('[data-ship-cost]', s).textContent = c == null ? '–' : (c ? rupiah(c) : 'Gratis'); $('[data-ship-cost]', s).classList.toggle('is-free', c === 0);
-			$('[data-ship-total]', s).textContent = rupiah(sn + pk + (c || 0) + (insOn ? insFee : 0));   /* total per pengiriman (gaya struk) */
 			if (c != null) { ship += c; chosen++; }
 			else if (!addrById(sh.addr).pin) shipTodo.push({ t: 'Pinpoint alamat tujuan ' + store, el: s });
 			else if (!sh.type) shipTodo.push({ t: 'Pilih metode pengiriman ' + store, el: s });
