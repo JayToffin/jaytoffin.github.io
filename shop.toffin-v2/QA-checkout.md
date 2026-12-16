@@ -78,13 +78,13 @@ Setiap distributor dikirim dari gudang berbeda, jadi setiap kartu distributor pu
 
 ## 4. Jenis pengiriman dan ekspedisi
 
-Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di bawah barang. Mengetuk baris itu membuka lembar **Pengiriman · Toffin X** dengan dua langkah, seperti di produksi. Pertama pilih jenis pengiriman: Kurir Toffin, Regular, Express, Same Day, atau Cargo. Setelah itu pilih ekspedisi di dalam jenis tersebut, lalu tekan **Simpan pengiriman**.
+Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di bawah barang. Mengetuk baris itu membuka lembar **Metode Pengiriman · Toffin X** dengan dua langkah, seperti di produksi. Pertama pilih jenis pengiriman: Kurir Toffin, Regular, Express, Same Day, atau Cargo. Setelah itu pilih ekspedisi di dalam jenis tersebut, lalu tekan **Simpan pengiriman**.
 
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
-| S1 | Belum memilih apa pun | Baris oranye "Pilih pengiriman". Di lembar, lima pil jenis pengiriman dengan harga "mulai Rp X". Ongkir di ringkasan "–" atau "Rp X (1/3)" | Prototipe |
-| S2 | Jenis dengan satu ekspedisi | Ekspedisi langsung terpilih, misalnya Kurir Toffin atau JNE REG, dan "Simpan pengiriman" langsung aktif | Prototipe |
-| S3 | Jenis dengan beberapa ekspedisi | Daftar ekspedisi muncul dan harus dipilih. "Simpan pengiriman" terkunci sampai ada pilihan, dan butir "Pilih ekspedisi Toffin X" muncul bila belum | Prototipe |
+| S1 | Belum memilih apa pun | Baris oranye "Pilih Metode Pengiriman". Di lembar, lima pil jenis pengiriman dengan harga "mulai Rp X". Ongkir di ringkasan "–" | Prototipe |
+| S2 | Jenis dengan satu ekspedisi | Ekspedisi langsung terpilih, misalnya Kurir Toffin atau JNE REG, dan "Pilih Metode Pengiriman" langsung aktif | Prototipe |
+| S3 | Jenis dengan beberapa ekspedisi | Daftar ekspedisi muncul dan harus dipilih. "Pilih Metode Pengiriman" terkunci sampai ada pilihan, dan butir "Pilih ekspedisi Toffin X" muncul bila belum | Prototipe |
 | S3b | Lembar ditutup lalu dibuka lagi | Pilihan tetap tersimpan. Baris ringkas menampilkan "Jenis · Ekspedisi", estimasi, dan harga dengan ikon hijau | Prototipe |
 | S4 | Jenis tidak tersedia | Pil abu-abu putus-putus dengan alasan: "Tidak menjangkau alamat ini", "Hanya alamat satu kota dengan gudang", atau "Tidak untuk mesin & barang besar" | Prototipe |
 | S5 | Kurir Toffin, minimum belanja terpenuhi | Rp 150.000 dicoret menjadi "Gratis", dengan catatan hijau | Prototipe |

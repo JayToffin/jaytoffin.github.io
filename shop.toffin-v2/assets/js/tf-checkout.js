@@ -144,7 +144,7 @@
 		if (!a.pin) { t.innerHTML = '<strong class="is-warn">Pinpoint alamat dulu</strong><small>Ongkir dihitung dari lokasi alamat tujuan</small>'; pr.textContent = ''; return; }
 		if (c) { t.innerHTML = '<strong>' + (sh.type === 'toffin' ? c.name : tn + ' · ' + c.name) + '</strong><small>' + c.eta + '</small>'; pr.innerHTML = c.cost ? rupiah(c.cost) : '<span class="is-free">Gratis</span>'; return; }
 		t.innerHTML = sh.type ? '<strong class="is-empty">' + tn + ' · pilih ekspedisi</strong><small>' + (sh.hint || 'Ketuk untuk memilih ekspedisi') + '</small>'
-			: '<strong class="is-empty">Pilih pengiriman</strong><small>' + (sh.hint || 'Kurir Toffin, Regular, Express, Same Day, atau Cargo') + '</small>';
+			: '<strong class="is-empty">Pilih Metode Pengiriman</strong><small>' + (sh.hint || 'Kurir Toffin, Regular, Express, Same Day, atau Cargo') + '</small>';
 		pr.textContent = '';
 	}
 	function renderShip(sh) {
@@ -245,7 +245,7 @@
 			$('[data-ship-cost]', s).textContent = c == null ? '–' : (c ? rupiah(c) : 'Gratis');
 			if (c != null) { ship += c; chosen++; }
 			else if (!addrById(sh.addr).pin) shipTodo.push({ t: 'Pinpoint alamat tujuan ' + store, el: s });
-			else if (!sh.type) shipTodo.push({ t: 'Pilih jenis pengiriman ' + store, el: s });
+			else if (!sh.type) shipTodo.push({ t: 'Pilih metode pengiriman ' + store, el: s });
 			else shipTodo.push({ t: 'Pilih ekspedisi ' + store, el: s });
 		});
 		var stockOut = $$('[data-co-item].is-off'), so = $('[data-co-stockout]');
@@ -280,7 +280,7 @@
 		setText('[data-sum-count]', count);
 		setText('[data-sum-gross]', rupiah(gross));
 		setText('[data-sum-disc]', '−' + rupiah(disc)); $('[data-sum-disc-row]').hidden = !disc;
-		setText('[data-sum-ship]', !chosen ? '–' : (ship ? rupiah(ship) : 'Gratis') + (chosen < SH.length ? ' (' + chosen + '/' + SH.length + ')' : ''));
+		setText('[data-sum-ship]', !chosen ? '–' : (ship ? rupiah(ship) : 'Gratis'));
 		setText('[data-sum-ins]', rupiah(ins)); $('[data-sum-ins-row]').hidden = !ins;
 		setText('[data-sum-pack]', rupiah(pack)); $('[data-sum-pack-row]').hidden = !pack;
 		setText('[data-sum-admin]', rupiah(admin)); $('[data-sum-admin-row]').hidden = !pay;
@@ -382,6 +382,13 @@
 		setTimeout(function () { location.href = p.getAttribute('href'); }, 1000);   /* produksi: buat pesanan → halaman instruksi bayar */
 	});
 
+	/* ikon info (.tf-cotip): ketuk untuk buka/tutup, ketuk di luar menutup. Safari tidak memberi fokus ke tombol saat diketuk, jadi tidak cukup :focus-within */
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('.tf-cotip__btn'), cur = b && b.parentNode;
+		$$('.tf-cotip.is-open').forEach(function (t) { if (t !== cur) t.classList.remove('is-open'); });
+		if (cur) { e.preventDefault(); cur.classList.toggle('is-open'); }
+	});
+
 	/* ---------- dialog ---------- */
 	var lastFocus = null;
 	function openDlg(id) { var d = document.getElementById(id); if (!d) return; lastFocus = document.activeElement; d.classList.add('is-open'); document.body.classList.add('tf-lock'); var f = (id === 'dlg-pin' || id === 'dlg-voucher') ? d.querySelector('.tf-dlg__x') : d.querySelector('input:checked, input, button'); if (f) f.focus();   /* peta & kupon: jangan langsung fokus ke isian, keyboard ponsel ikut terbuka */ if (id === 'dlg-voucher') renderVouchers(); }
@@ -394,7 +401,7 @@
 	var shipDlg = null;
 	function openShipDlg(sh) {
 		shipDlg = sh;
-		$('#dlg-ship-t').textContent = 'Pengiriman · ' + sh.el.getAttribute('data-store');
+		$('#dlg-ship-t').textContent = 'Metode Pengiriman · ' + sh.el.getAttribute('data-store');
 		$('[data-dlg-ship-body]').appendChild(sh.sel);
 		updateShipDlg(); openDlg('dlg-ship');
 	}
@@ -416,7 +423,7 @@
 	var addrTarget = null, addrList = $('[data-addr-list]');
 	function openAddr(sh) {
 		addrTarget = sh;
-		$('[data-addr-for]').innerHTML = 'Untuk barang dari <b>' + sh.el.getAttribute('data-store') + '</b>. Tiap distributor bisa dikirim ke alamat berbeda.';
+		$('[data-addr-for]').innerHTML = 'Pesanan tetap dikirim dari <b>' + sh.el.getAttribute('data-store') + '</b>. Ongkos kirim menyesuaikan jarak ke alamat yang dipilih.';
 		addrList.innerHTML = ADDR.map(function (a) {
 			return '<label class="tf-radio"><input type="radio" name="address" value="' + a.id + '"' + (a.id === sh.addr ? ' checked' : '') + '><span class="tf-radio__t">' + addrHtml(a, false) + '</span></label>';
 		}).join('');
@@ -426,7 +433,7 @@
 	}
 	function syncAddrBtn() {   /* alamat belum pinpoint: tombol jadi "Tandai lokasi & pakai" */
 		var r = $('[name=address]:checked', addrList), a = r && addrById(r.value);
-		$('[data-addr-save-t]').textContent = a && !a.pin ? 'Tandai lokasi & pakai' : 'Pakai alamat ini';
+		$('[data-addr-save-t]').textContent = a && !a.pin ? 'Tandai lokasi & pakai' : 'Pilih Alamat';
 	}
 	addrList.addEventListener('change', syncAddrBtn);
 	function applyAddr(id, targets) {
@@ -544,6 +551,7 @@
 		var on = $('[data-tax-toggle]').checked;
 		$('[data-tax-missing]').hidden = !on || !!npwp;
 		$('[data-tax-ok]').hidden = !on || !npwp;
+		$('[data-tax-note]').hidden = !on;
 		if (npwp) { $('[data-tax-name]').textContent = npwp.name; $('[data-tax-npwp]').textContent = fmtNpwp(npwp.no); }
 	}
 	var nForm = $('[data-npwp-form]');
