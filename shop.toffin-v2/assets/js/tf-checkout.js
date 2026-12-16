@@ -599,7 +599,7 @@
 				+ (r.ok ? ' data-v-card="' + v.code + '" role="button" tabindex="0" aria-pressed="' + (r.on ? 'true' : 'false') + '"' : '') + '>'
 				+ '<span class="tf-vcard__ico"><svg class="tf-i" aria-hidden="true"><use href="#i-ticket"/></svg></span>'
 				+ '<div><p>' + v.title + '</p><small>' + v.desc + ' · <code>' + v.code + '</code></small>'
-				+ '<button type="button" class="tf-vcard__tnc" data-v-terms="' + v.code + '">Syarat &amp; Ketentuan</button>'
+				+ '<button type="button" class="tf-vcard__tnc" data-v-terms="' + v.code + '" aria-label="Syarat dan Ketentuan ' + v.code + '">S&amp;K</button>'
 				+ '</div>'
 				+ '<button type="button" data-v-code="' + v.code + '"' + (!r.ok ? ' disabled' : '') + ' tabindex="-1">' + (r.on ? 'Lepas' : 'Pakai') + '</button>'
 				+ '<span class="tf-vcard__check" aria-hidden="true"><svg class="tf-i"><use href="#i-check"/></svg></span></div>';
