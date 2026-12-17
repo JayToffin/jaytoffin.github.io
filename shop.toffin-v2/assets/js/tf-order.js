@@ -315,16 +315,15 @@
 	function item(it, i) {
 		var tag = it.fs ? '<span class="tf-coi__tag tf-coi__tag--fs">' + ico('i-bolt') + ' Harga Flash Sale</span>'
 			: it.bundle ? '<span class="tf-coi__tag">' + ico('i-package') + ' Paket Bundling</span>'
-			: it.gift ? '<span class="tf-coi__tag tf-od__tag--gift">' + ico('i-gift') + ' Dapat bonus</span>'
-			: it.old ? '<span class="tf-coi__tag tf-od__tag--disc">' + ico('i-tag') + ' Diskon</span>' : '';   /* produk biasa: tanpa label */
-		var unit = '<span>' + it.qty + ' ×</span> <span data-unit>' + rp(it.price) + '</span>' + (it.old ? '<s>' + rp(it.old) + '</s><span class="tf-coi__off">' + Math.round((it.old - it.price) * 100 / it.old) + '%</span>' : '');
+			: '';   /* produk lain (termasuk berbonus & diskon): tanpa label (Rendi, 17 Des) */
+		var unit = '<span>' + it.qty + ' ×</span> <span data-unit>' + rp(it.price) + '</span>' + (it.old ? '<s>' + rp(it.old) + '</s><span class="tf-coi__off">Hemat ' + Math.round((it.old - it.price) * 100 / it.old) + '%</span>' : '');
 		var v = it.bundle ? '<p class="tf-coi__var">' + it.bundle.length + ' produk dalam paket</p>' : it.var ? '<p class="tf-coi__var">' + esc(it.var) + '</p>' : '';
 		var toggle = '', subs = '';
 		if (it.bundle) {
 			toggle = '<button type="button" class="tf-coi__toggle" data-od-toggle aria-expanded="false"><span>Lihat isi paket</span> ' + ico('i-chevron-down') + '</button>';
 			subs = '<div class="tf-coi__subs">' + it.bundle.map(function (b) { return '<div class="tf-cosub"><img src="' + b[1] + '" alt="" loading="lazy"><div><p>' + esc(b[0]) + '</p><small>' + (b[2] ? '<span class="tf-cosub__var">' + esc(b[2]) + '</span>' : '') + rp(b[3]) + ' · 1 pcs</small></div></div>'; }).join('') + '</div>';
 		}
-		if (it.gift) subs = '<div class="tf-coi__subs tf-coi__subs--gift"><p class="tf-coi__giftlbl">' + ico('i-gift') + ' Bonus Produk</p>' + it.gift.map(function (g) { return '<div class="tf-cosub"><img src="' + g[1] + '" alt="" loading="lazy"><div><p>' + esc(g[0]) + '</p><small>1 pcs</small></div><span class="tf-cosub__free">Gratis</span></div>'; }).join('') + '</div>';
+		if (it.gift) subs = '<div class="tf-coi__subs tf-coi__subs--gift"><p class="tf-coi__giftlbl">' + ico('i-gift') + ' Bonus Produk</p>' + it.gift.map(function (g) { return '<div class="tf-cosub"><img src="' + g[1] + '" alt="" loading="lazy"><div><p>' + esc(g[0]) + '</p><small>1 pcs</small></div></div>'; }).join('') + '</div>';
 		var href = it.href || 'detail-produk.html';
 		return '<article class="tf-coi' + (it.fs ? ' is-fs' : '') + '"><a href="' + href + '" class="tf-coi__thumb"><img src="' + it.img + '" alt="' + esc(it.name) + '" loading="lazy"></a>' +
 			'<div class="tf-coi__info">' + tag + '<h3 class="tf-coi__name"><a href="' + href + '">' + esc(it.name) + '</a></h3>' + v + '<p class="tf-coi__unit">' + unit + '</p>' + toggle + '</div>' +
@@ -371,7 +370,7 @@
 		$('[data-od-root]', root).innerHTML =
 			'<section class="tf-co__card tf-od__top">' +
 				'<div class="tf-od__head"><div class="tf-od__id"><small>No. pesanan</small><h1><span>' + esc(o.no) + '</span>' + copyBtn(o.no, 'nomor pesanan') + '</h1>' +
-				'<p>Dipesan ' + o.created + ' WIB · Distributor <b>' + esc(o.dist) + '</b></p></div><span class="tf-ostat tf-ostat--' + st + '">' + ST[st] + '</span></div>' +
+				'<p>Dipesan ' + o.created + ' WIB</p></div><span class="tf-ostat tf-ostat--' + st + '">' + ST[st] + '</span></div>' +
 				steps() +
 			'</section>' + banner() +
 			'<div class="tf-co__grid"><div class="tf-co__main">' +

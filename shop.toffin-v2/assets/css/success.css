@@ -52,13 +52,6 @@
 .tf-okbtn:hover { border-color: var(--tf-orange); color: var(--tf-orange-dark) !important; text-decoration: none; }
 .tf-okbtn .tf-i { width: 18px; height: 18px; }
 
-/* bantuan */
-/* ikon ikut mengalir bersama teks: saat teks patah dua baris (ponsel), ikon tetap menempel di awal kalimat,
-   tidak terlempar ke tepi kiri seperti waktu masih flex */
-.tf-okhelp { margin: 18px 0 0; color: var(--tf-muted); font-size: 13px; text-align: center; }
-.tf-okhelp .tf-i { display: inline-block; width: 18px; height: 18px; margin-right: 6px; vertical-align: -4px; color: var(--tf-green); }
-.tf-okhelp a { color: var(--tf-orange-dark); font-weight: 800; }
-
 /* animasi */
 @keyframes tf-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
 @keyframes tf-draw { to { stroke-dashoffset: 0; } }

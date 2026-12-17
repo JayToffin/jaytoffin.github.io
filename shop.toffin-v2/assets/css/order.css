@@ -85,10 +85,6 @@
 .tf-od__mono { font-variant-numeric: tabular-nums; letter-spacing: .03em; }
 .tf-od__muted { color: var(--tf-muted); font-weight: 600; }
 
-/* barang: label jenis (flash sale & paket memakai gaya checkout) */
-.tf-od__tag--gift { background: #ecfdf5 !important; color: #047857 !important; }
-.tf-od__tag--disc { background: var(--tf-red-soft) !important; color: var(--tf-red-dark) !important; }
-
 /* nama barang = tautan ke produk */
 .tf-coi__name a { color: inherit; text-decoration: none; }
 .tf-coi__name a:hover { color: var(--tf-orange-dark); }
