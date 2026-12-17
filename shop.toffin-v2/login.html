@@ -54,18 +54,18 @@
 		<div class="modal-header"><h5 class="modal-title" id="au-reset-title">Atur Ulang Kata Sandi</h5><button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 		<form data-au-reset>
 		<div class="modal-body">
-			<p class="au-modal__p">Masukkan email akun Anda. Kami kirimkan tautan untuk membuat kata sandi baru.</p>
-			<label class="au-field"><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" autocomplete="username" placeholder="nama@perusahaan.com" required></span></label>
+			<p class="au-modal__p" data-au-ask>Masukkan email akun Anda. Kami kirimkan tautan untuk membuat kata sandi baru.</p>
+			<label class="au-field" data-au-ask><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" autocomplete="username" placeholder="nama@perusahaan.com" required></span></label>
 			<div class="au-sent" data-au-sent hidden><svg class="tf-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Tautan terkirim. Periksa kotak masuk (dan folder spam) <b data-au-sent-mail></b>.</span></div>
 		</div>
-		<div class="modal-footer"><button type="button" class="tf-btn tf-btn--ghost" data-dismiss="modal">Batal</button><button type="submit" class="tf-btn">Kirim tautan</button></div>
+		<div class="modal-footer"><button type="button" class="tf-btn tf-btn--ghost" data-dismiss="modal" data-au-ask>Batal</button><button type="submit" class="tf-btn" data-au-ask>Kirim tautan</button><button type="button" class="tf-btn" data-dismiss="modal" data-au-back hidden>Masuk</button></div>
 		</form>
 	</div></div></div>
 
 	<script src="js/jquery.min.js"></script>
 	<script src="js/popper.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
-	<script src="assets/js/tf-auth.js?v=20261216t"></script>
+	<script src="assets/js/tf-auth.js?v=20261217e"></script>
 </body>
 
 </html>

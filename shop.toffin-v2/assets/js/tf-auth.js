@@ -50,11 +50,16 @@
 			setTimeout(function () { btn.classList.remove('is-busy'); form.querySelector('[data-au-alert]').hidden = false; }, 900);
 		});
 	});
+	/* lupa sandi: setelah tautan terkirim, isian & tombolnya diganti satu tombol "Masuk" yang menutup modal (kembali ke form masuk,
+	   email ikut terisi). Dibuka lagi lewat "Lupa sandi?" = mulai dari awal. */
 	document.querySelectorAll('[data-au-reset]').forEach(function (form) {
+		var sent = form.querySelector('[data-au-sent]'), back = form.querySelector('[data-au-back]'), mail = form.querySelector('input');
+		function step(done) { form.querySelectorAll('[data-au-ask]').forEach(function (x) { x.hidden = done; }); sent.hidden = back.hidden = !done; }
+		back.addEventListener('click', function () { var l = document.querySelector('[data-au-form] [name=login]'); if (l) { l.value = mail.value.trim(); l.dispatchEvent(new Event('input', { bubbles: true })); } });
+		document.querySelectorAll('[data-target="#au-reset"]').forEach(function (a) { a.addEventListener('click', function () { form.reset(); mail.closest('.au-field').classList.remove('is-invalid'); step(false); }); });
 		form.addEventListener('submit', function (e) {
 			e.preventDefault(); if (!validate(form)) return;
-			var sent = form.querySelector('[data-au-sent]'); sent.querySelector('[data-au-sent-mail]').textContent = form.querySelector('input').value; sent.hidden = false;
-			form.querySelector('button[type=submit]').disabled = true;
+			sent.querySelector('[data-au-sent-mail]').textContent = mail.value.trim(); step(true); back.focus();
 		});
 	});
 }());
