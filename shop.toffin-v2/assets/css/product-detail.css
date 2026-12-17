@@ -62,12 +62,6 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 .pd-field { margin: 0 0 14px; }
 .pd-field__l { display: block; margin-bottom: 8px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .pd-field__l b { margin-left: 4px; color: var(--tf-muted); font-weight: 600; }
-.pd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.pd-chip input { position: absolute; opacity: 0; pointer-events: none; }
-.pd-chip span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
-.pd-chip:hover span { border-color: rgba(var(--tf-orange-rgb),.5); }
-.pd-chip input:checked + span { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
-.pd-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.25); }
 .pd-qty { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
 .pd-qty .pd-field__l { margin: 0; }
 .pd-stepper { display: inline-flex; align-items: center; height: 40px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); overflow: hidden; }
@@ -183,8 +177,6 @@ body.is-fs .pd-price { background: linear-gradient(100deg, var(--tf-red-soft) 0%
 /* hover zoom: lensa menutupi foto utama, menampilkan foto 2,2× mengikuti kursor (desktop) */
 .pd-gallery__lens { position: absolute; inset: 0; z-index: 4; pointer-events: none; background-repeat: no-repeat; background-size: 220% auto; background-color: #fff; }
 .pd-gallery__lens[hidden] { display: none; }
-.pd-chip.is-off span { color: var(--tf-muted-2); border-style: dashed; }
-.pd-chip.is-off input:checked + span { background: var(--tf-bg-2); border-color: #c9ced8; color: var(--tf-muted); }
 .tf-btn[disabled] { opacity: .45; cursor: not-allowed; }
 /* ---- lightbox foto besar ---- */
 .pd-lb { position: fixed; inset: 0; z-index: var(--tf-z-lightbox); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: rgba(17, 20, 28, .72); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); color: #fff; animation: pd-lb-in .18s ease; }   /* kaca gelap tembus pandang: halaman di belakang tetap terlihat samar */

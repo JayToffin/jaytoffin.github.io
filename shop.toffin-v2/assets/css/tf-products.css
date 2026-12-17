@@ -417,3 +417,13 @@
 }
 
 /* dot pagination galeri foto kartu dihapus (feedback Shop 2.0, 14 Des); foto tetap bisa digeser */
+
+/* ---------- pilihan varian (chip): satu gaya untuk detail produk dan dialog varian paket bundling ---------- */
+.pd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pd-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.pd-chip span { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
+.pd-chip:hover span { border-color: rgba(var(--tf-orange-rgb),.5); }
+.pd-chip input:checked + span { border-color: var(--tf-orange); background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
+.pd-chip input:focus-visible + span { box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb),.25); }
+.pd-chip.is-off span { color: var(--tf-muted-2); border-style: dashed; }
+.pd-chip.is-off input:checked + span { background: var(--tf-bg-2); border-color: #c9ced8; color: var(--tf-muted); }

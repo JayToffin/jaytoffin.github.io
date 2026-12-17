@@ -1396,6 +1396,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
 88. **Urutkan satu komponen: `tf-sort.js` + `tf-sort.css`** (17 Des 2026, Rendi): flash sale dan paket bundling kini memakai dropdown yang sama dengan daftar produk, `<select>` bawaan dihapus.
     Pilihan "Terbaru" hanya di daftar produk; flash sale dan paket memakai "Diskon terbesar" (dulu "Hemat terbesar" di paket).
 89. **Label varian di kartu paket = info, bukan tombol** (17 Des 2026, Rendi): "Pilih varian" (pil putih berikon) menjadi "Pilihan warna" (label abu datar). Varian tetap dipilih di dialog saat menekan + Keranjang.
+90. **Dialog varian paket = chip detail produk** (17 Des 2026, Rendi): `<select>` diganti chip `.pd-chip` (gayanya pindah dari `product-detail.css` ke `tf-products.css`, satu sumber). Baris "nama paket · N produk perlu dipilih variannya" dihapus. Produk dengan satu varian langsung terpilih.
 
 ## Bobot aset lokal `index.html`
 

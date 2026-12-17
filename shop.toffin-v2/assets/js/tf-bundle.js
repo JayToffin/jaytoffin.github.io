@@ -28,7 +28,7 @@
 
 	/* ---------- Add to cart: popup varian bila perlu ---------- */
 	var modal = document.getElementById('bundle-variant');
-	var list = modal && modal.querySelector('[data-bv-list]'), pkgEl = modal && modal.querySelector('[data-bv-pkg]'), form = modal && modal.querySelector('[data-bv-form]');
+	var list = modal && modal.querySelector('[data-bv-list]'), form = modal && modal.querySelector('[data-bv-form]');
 	var current = null;
 	function variantsOf(el) { return (el.getAttribute('data-variants') || '').split('|').filter(Boolean); }
 	document.addEventListener('click', function (e) {
@@ -39,14 +39,15 @@
 		var need = items.filter(function (p) { return variantsOf(p).length; });
 		if (!need.length || !modal) { addToCart(bundle, btn); return; }   /* tanpa varian: langsung masuk keranjang */
 		current = { bundle: bundle, btn: btn };
-		if (pkgEl) pkgEl.innerHTML = '<b>' + esc(((bundle.querySelector('.fs-product-title, .tf-bundle__title') || {}).textContent || '').trim()) + '</b> · ' + need.length + ' produk perlu dipilih variannya';
-		list.innerHTML = items.map(function (p) {
+		list.innerHTML = items.map(function (p, i) {
 			var v = variantsOf(p);
-			return '<div class="bv-item' + (v.length ? ' bv-item--need' : '') + '">'
+			return '<div class="bv-item' + (v.length ? ' bv-item--need' : '') + (v.length === 1 ? ' is-single' : '') + '">'
 				+ '<div class="bv-thumb"><img src="' + p.getAttribute('data-img') + '" alt=""></div>'
 				+ '<div class="bv-info"><p class="bv-name">' + esc(p.getAttribute('data-name')) + '</p>'
 				+ (v.length
-					? '<label class="bv-label"><span>Varian warna</span><select class="bv-select" required><option value="" selected disabled>Pilih varian</option>' + v.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></label><span class="bv-err">Pilih varian warna.</span>'
+					? '<span class="bv-label" id="bv-l' + i + '">Varian Warna</span><div class="pd-chips" role="radiogroup" aria-labelledby="bv-l' + i + '">'
+						+ v.map(function (o) { return '<label class="pd-chip"><input type="radio" name="bv-' + i + '" value="' + esc(o) + '"' + (v.length === 1 ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('')   /* satu pilihan saja: langsung terpilih */
+						+ '</div><span class="bv-err" role="alert">Pilih varian warna.</span>'
 					: '')   /* produk tanpa varian: cukup nama */
 				+ '</div></div>';
 		}).join('');
@@ -56,8 +57,8 @@
 		form.addEventListener('change', function (e) { var it = e.target.closest('.bv-item'); if (it) it.classList.remove('is-invalid'); });
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
-			var bad = [].filter.call(list.querySelectorAll('.bv-select'), function (s) { var no = !s.value; s.closest('.bv-item').classList.toggle('is-invalid', no); return no; });
-			if (bad.length) { bad[0].focus(); bad[0].closest('.bv-item').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+			var bad = [].filter.call(list.querySelectorAll('.bv-item--need'), function (it) { var no = !it.querySelector('input:checked'); it.classList.toggle('is-invalid', no); return no; });
+			if (bad.length) { bad[0].querySelector('input').focus({ preventScroll: true }); bad[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
 			if (window.jQuery) window.jQuery(modal).modal('hide');
 			if (current) addToCart(current.bundle, current.btn);
 		});
