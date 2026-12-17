@@ -39,7 +39,6 @@
 .tf-fsp__search .tf-i { flex: none; width: 16px; height: 16px; color: var(--tf-muted); }
 .tf-fsp__search input { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; outline: 0; background: transparent; color: var(--tf-ink); font: inherit; font-size: 14px; }
 .tf-fsp__search input::placeholder { color: var(--tf-muted-2); }
-.tf-fsp .tf-fsp__search ~ .tf-plp__sort { margin-left: 0; }
 
 .tf-plp__empty a { color: var(--tf-orange-dark); font-weight: 700; }
 
@@ -68,6 +67,8 @@
 	.tf-fsp__search { flex: 1 1 220px; width: auto; }
 	.tf-fsp .tf-fsp__search ~ .tf-plp__filterbtn { margin-left: 0; }
 }
+/* tablet: judul satu baris sendiri, lalu cari + Filter + Urutkan sebaris (dulu Urutkan turun ke kiri dan panelnya terpotong) */
+@media (max-width: 849.98px) { .tf-fsp .tf-plp__head { flex-basis: 100%; } }
 @media (max-width: 767.98px) {
 	.tf-fsp__tabs { gap: 8px; }
 	.tf-fsp__tab { min-height: 50px; padding: 6px 10px; gap: 8px; border-radius: var(--tf-r-md); }
@@ -82,5 +83,5 @@
 	.tf-fsp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 	.tf-fsp__search { flex-basis: 100%; order: 1; }
 	.tf-fsp .tf-plp__filterbtn { order: 2; margin-left: 0; }
-	.tf-fsp .tf-fsp__search ~ .tf-plp__sort { order: 3; margin-left: auto; }   /* Urutkan rata kanan, sebaris dengan Filter */
+	.tf-fsp .tf-sort { order: 3; }   /* sebaris dengan Filter, lebar sama (product-list.css) */
 }

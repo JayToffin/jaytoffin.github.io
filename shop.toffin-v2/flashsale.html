@@ -18,9 +18,10 @@
 	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261216n">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/tf-products.css">
+	<link rel="stylesheet" href="assets/css/tf-sort.css?v=20261217r">
 	<link rel="stylesheet" href="assets/css/home-modern.css">   <!-- bingkai .tf-flash + countdown (sama dengan homepage) -->
-	<link rel="stylesheet" href="assets/css/product-list.css?v=20261216p">   <!-- sidebar filter, toolbar, grid, skeleton, drawer (sama dengan daftar produk) -->
-	<link rel="stylesheet" href="assets/css/flash-page.css?v=20261217q">
+	<link rel="stylesheet" href="assets/css/product-list.css?v=20261217r">   <!-- sidebar filter, toolbar, grid, skeleton, drawer (sama dengan daftar produk) -->
+	<link rel="stylesheet" href="assets/css/flash-page.css?v=20261217r">
 
 </head>
 
@@ -590,14 +591,20 @@
 							<div class="tf-plp__head"><h2 class="tf-plp__title">Produk Flash Sale</h2><span class="tf-plp__count" data-fs-count>37 produk</span></div>
 							<label class="tf-fsp__search"><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Cari di flash sale" aria-label="Cari produk flash sale" data-fs-q></label>
 							<button type="button" class="tf-plp__filterbtn" data-fs-open><svg class="tf-i" aria-hidden="true"><use href="#i-adjustments-horizontal"/></svg> Filter <span class="tf-plp__badge" data-fs-badge></span></button>
-							<label class="tf-plp__sort"><span>Urutkan</span>
-								<select class="tf-plp__select" data-fs-sort aria-label="Urutkan produk">
-									<option value="relevan">Paling sesuai</option>
-									<option value="diskon">Diskon terbesar</option>
-									<option value="price">Harga terendah</option>
-									<option value="price_desc">Harga tertinggi</option>
-								</select>
-							</label>
+							<!-- Urutkan: komponen bersama tf-sort.js + tf-sort.css (sama di semua daftar produk) -->
+							<div class="tf-sort" data-fs-sort>
+								<button type="button" class="tf-sort__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan produk">
+									<svg class="tf-i tf-sort__ico" aria-hidden="true"><use href="#i-arrows-sort"/></svg>
+									<strong class="tf-sort__val" data-sort-val>Paling sesuai</strong>
+									<svg class="tf-i tf-sort__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+								</button>
+								<div class="tf-sort__menu" role="listbox" aria-label="Urutkan produk">
+									<button type="button" class="tf-sort__opt" role="option" aria-selected="true" data-sort="relevan">Paling sesuai <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+									<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="diskon">Diskon terbesar <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+									<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="price">Harga terendah <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+									<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="price_desc">Harga tertinggi <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+								</div>
+							</div>
 						</div>
 						<div class="tf-plp__active" data-fs-active aria-label="Filter aktif"></div>
 
@@ -781,7 +788,8 @@
 	<script src="assets/js/tf-card.js"></script>
 	<script src="assets/js/tf-app.js"></script>
 	<script src="assets/js/tf-pager.js?v=20261216n"></script>
-	<script src="assets/js/tf-flash.js?v=20261217q"></script>
+	<script src="assets/js/tf-sort.js?v=20261217r"></script>
+	<script src="assets/js/tf-flash.js?v=20261217r"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

@@ -100,11 +100,11 @@
 	var grid = document.querySelector('[data-pk-grid]');
 	if (grid) {
 		var cards = [].slice.call(grid.querySelectorAll('[data-pk-card]')), chips = [].slice.call(document.querySelectorAll('[data-pk-seg]'));
-		var sortEl = document.querySelector('[data-pk-sort]'), countEl = document.querySelector('[data-pk-count]'), seg = '';
+		var sorter = window.tfSort(document.querySelector('[data-pk-sort]'), function () { render(); }), countEl = document.querySelector('[data-pk-count]'), seg = '';
 		var empty = document.createElement('p'); empty.className = 'tf-pk-empty'; empty.textContent = 'Belum ada paket untuk segmen ini.';
 		function n(c, k) { return +c.getAttribute('data-' + k); }
 		function render() {
-			var s = sortEl.value, list = cards.slice();
+			var s = sorter.value(), list = cards.slice();
 			if (s === 'save') list.sort(function (a, b) { return n(b, 'save') - n(a, 'save') || n(a, 'price') - n(b, 'price'); });
 			else if (s === 'price') list.sort(function (a, b) { return n(a, 'price') - n(b, 'price'); });
 			else if (s === 'price_desc') list.sort(function (a, b) { return n(b, 'price') - n(a, 'price'); });
@@ -116,7 +116,6 @@
 			chips.forEach(function (c) { c.classList.toggle('is-on', c.getAttribute('data-pk-seg') === seg); });
 		}
 		chips.forEach(function (c) { c.addEventListener('click', function () { seg = c.getAttribute('data-pk-seg'); render(); }); });
-		sortEl.addEventListener('change', render);
 		/* datang dari kartu segmen beranda: product-bundle.html?seg=cafe langsung membuka tabnya */
 		var want = (/[?&]seg=([^&#]+)/.exec(location.search) || [])[1];
 		if (want && chips.some(function (c) { return c.getAttribute('data-pk-seg') === want; })) { seg = want; render(); }

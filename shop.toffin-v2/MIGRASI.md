@@ -1393,6 +1393,8 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Odoo: `t-if` pada baris tab, banner, dan panel sesi berikutnya.
     Filter samping flash sale = daftar produk: pohon kategori + cari, cari brand, tombol "Terapkan Filter" di desktop, "Hapus Semua". Hanya kategori yang punya produk di sesi itu yang tampil. Kategori produk contoh disesuaikan dengan pohon kategori daftar produk.
     Kartu paket: label diskon dan "Pilih varian" memakai jarak atas dan tinggi yang sama dari satu aturan (`product-bundle.css`).
+88. **Urutkan satu komponen: `tf-sort.js` + `tf-sort.css`** (17 Des 2026, Rendi): flash sale dan paket bundling kini memakai dropdown yang sama dengan daftar produk, `<select>` bawaan dihapus.
+    Pilihan "Terbaru" hanya di daftar produk; flash sale dan paket memakai "Diskon terbesar" (dulu "Hemat terbesar" di paket).
 
 ## Bobot aset lokal `index.html`
 

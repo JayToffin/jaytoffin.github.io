@@ -1,0 +1,40 @@
+/* =====================================================================
+   Toffin v2 · tf-sort.css — dropdown "Urutkan", satu komponen untuk semua daftar produk
+   (product-list.html, flashsale.html, product-bundle.html). Logika: assets/js/tf-sort.js.
+   Menggantikan <select> karena menu bawaannya tidak bisa digaya. Panel: kartu putih membulat,
+   muncul dengan animasi turun; opsi aktif oranye gelap + centang.
+   Muat sebelum CSS halaman (product-list.css mengatur lebarnya di ponsel).
+   ===================================================================== */
+.tf-sort { position: relative; margin-left: auto; }
+.tf-sort__btn {
+	display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px 8px 14px;
+	border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff;
+	font: inherit; font-size: 14px; color: var(--tf-muted); white-space: nowrap; cursor: pointer;
+	transition: border-color .18s ease, box-shadow .18s ease;
+}
+.tf-sort__btn:hover { border-color: #dcdfe3; box-shadow: var(--tf-shadow-2); }
+.tf-sort.is-open .tf-sort__btn { border-color: rgba(var(--tf-orange-rgb), .6); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .16); }
+.tf-sort__ico { width: 17px; height: 17px; color: var(--tf-ink); }   /* hitam, sama dengan ikon tombol Filter */
+.tf-sort__val { color: var(--tf-ink); font-weight: 800; }
+.tf-sort__chev { width: 15px; height: 15px; transition: transform .22s ease; }
+.tf-sort.is-open .tf-sort__chev { transform: rotate(180deg); }
+.tf-sort__menu {
+	position: absolute; right: 0; top: calc(100% + 8px); z-index: 120;
+	min-width: 212px; padding: 6px; background: #fff;
+	border: 1px solid var(--tf-line); border-radius: var(--tf-r-md);
+	box-shadow: 0 14px 38px rgba(20, 23, 40, .16);
+	opacity: 0; transform: translateY(-6px) scale(.97); transform-origin: top right;
+	pointer-events: none; visibility: hidden;
+	transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+.tf-sort.is-open .tf-sort__menu { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+.tf-sort__opt {
+	display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+	padding: 10px 12px; border: 0; border-radius: var(--tf-r-sm); background: none;
+	font: inherit; font-size: 14px; font-weight: 600; color: var(--tf-ink); text-align: left; cursor: pointer;
+	transition: background .15s ease, color .15s ease;
+}
+.tf-sort__opt:hover, .tf-sort__opt:focus-visible { background: var(--tf-orange-soft); color: var(--tf-orange-dark); }
+.tf-sort__opt .tf-i { width: 16px; height: 16px; flex: none; color: var(--tf-orange); opacity: 0; transform: scale(.6); transition: opacity .16s ease, transform .16s ease; }
+.tf-sort__opt[aria-selected="true"] { color: var(--tf-orange-dark); font-weight: 800; }
+.tf-sort__opt[aria-selected="true"] .tf-i { opacity: 1; transform: none; }

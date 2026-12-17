@@ -18,7 +18,8 @@
 	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261216n">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/tf-products.css">
-	<link rel="stylesheet" href="assets/css/product-list.css?v=20261216p">
+	<link rel="stylesheet" href="assets/css/tf-sort.css?v=20261217r">
+	<link rel="stylesheet" href="assets/css/product-list.css?v=20261217r">
 
 </head>
 
@@ -539,7 +540,7 @@
 						<!-- judul kategori: diisi dinamis nanti (data-tf-plp-title); jumlah produk diperbarui tf-plp.js -->
 						<div class="tf-plp__head"><h1 class="tf-plp__title" data-tf-plp-title>Semua Produk</h1><span class="tf-plp__count" data-tf-plp-count>60 produk</span></div>
 						<button type="button" class="tf-plp__filterbtn" data-tf-plp-open><svg class="tf-i" aria-hidden="true"><use href="#i-adjustments-horizontal"/></svg> Filter <span class="tf-plp__badge" data-tf-plp-badge></span></button>
-						<!-- Urutkan: dropdown kustom (tf-plp.js), menu <select> bawaan tidak bisa digaya -->
+						<!-- Urutkan: komponen bersama tf-sort.js + tf-sort.css (sama di semua daftar produk) -->
 						<div class="tf-sort" data-tf-plp-sortdd>
 							<button type="button" class="tf-sort__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan produk">
 								<svg class="tf-i tf-sort__ico" aria-hidden="true"><use href="#i-arrows-sort"/></svg>
@@ -639,7 +640,8 @@
 	<script src="assets/js/tf-sliders.js"></script>
 	<script src="assets/js/tf-card.js?v=20261216k"></script>
 	<script src="assets/js/tf-pager.js?v=20261216n"></script>
-	<script src="assets/js/tf-plp.js?v=20261217q"></script>
+	<script src="assets/js/tf-sort.js?v=20261217r"></script>
+	<script src="assets/js/tf-plp.js?v=20261217r"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

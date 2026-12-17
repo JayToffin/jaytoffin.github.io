@@ -16,7 +16,8 @@
 	<link rel="stylesheet" href="assets/css/tf-base.css">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/tf-products.css">
-	<link rel="stylesheet" href="assets/css/product-bundle.css?v=20261217q">
+	<link rel="stylesheet" href="assets/css/tf-sort.css?v=20261217r">
+	<link rel="stylesheet" href="assets/css/product-bundle.css?v=20261217r">
 
 </head>
 
@@ -502,14 +503,20 @@
 			<section class="tf-promo-all" aria-labelledby="all-h">
 				<div class="tf-promo-bar">
 					<h2 class="tf-promo-sec" id="all-h">Semua Paket <span data-pk-count>22</span></h2>
-					<label class="tf-promo-sort"><span>Urutkan</span>
-						<select data-pk-sort aria-label="Urutkan paket">
-							<option value="order">Paling sesuai</option>
-							<option value="save">Hemat terbesar</option>
-							<option value="price">Harga terendah</option>
-							<option value="price_desc">Harga tertinggi</option>
-						</select>
-					</label>
+					<!-- Urutkan: komponen bersama tf-sort.js + tf-sort.css (sama di semua daftar produk) -->
+					<div class="tf-sort" data-pk-sort>
+						<button type="button" class="tf-sort__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan paket">
+							<svg class="tf-i tf-sort__ico" aria-hidden="true"><use href="#i-arrows-sort"/></svg>
+							<strong class="tf-sort__val" data-sort-val>Paling sesuai</strong>
+							<svg class="tf-i tf-sort__chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+						</button>
+						<div class="tf-sort__menu" role="listbox" aria-label="Urutkan paket">
+							<button type="button" class="tf-sort__opt" role="option" aria-selected="true" data-sort="order">Paling sesuai <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+							<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="save">Diskon terbesar <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+							<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="price">Harga terendah <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+							<button type="button" class="tf-sort__opt" role="option" aria-selected="false" data-sort="price_desc">Harga tertinggi <svg class="tf-i" aria-hidden="true"><use href="#i-check"/></svg></button>
+						</div>
+					</div>
 				</div>
 				<!-- tab segmen = enam kartu "Belanja Sesuai Kebutuhan" di beranda (index.html menaut ke ?seg=…). Pembagian paket per segmen masih contoh. -->
 				<div class="tf-promo-chips" role="group" aria-label="Segmen kebutuhan">
@@ -1085,7 +1092,8 @@
 	<script src="assets/js/tf-search.js"></script>
 	<script src="assets/js/mobile-nav.js?v=20261217d"></script>
 	<script src="assets/js/tf-app.js"></script>
-	<script src="assets/js/tf-bundle.js?v=20261217g"></script>
+	<script src="assets/js/tf-sort.js?v=20261217r"></script>
+	<script src="assets/js/tf-bundle.js?v=20261217r"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

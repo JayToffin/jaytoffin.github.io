@@ -362,8 +362,7 @@
 	qEl.addEventListener('input', function () { clearTimeout(qTimer); qTimer = setTimeout(function () { state.q = qEl.value.trim(); apply(); }, 250); });
 
 	/* ---------- urutkan (nilai price / price_desc = parameter order produksi) ---------- */
-	var sortEl = document.querySelector('[data-fs-sort]');
-	sortEl.addEventListener('change', function () { state.sort = sortEl.value; apply(); });
+	var sorter = window.tfSort(document.querySelector('[data-fs-sort]'), function (v) { state.sort = v; apply(); });   /* komponen bersama tf-sort.js */
 
 	/* ---------- drawer filter (ponsel) ---------- */
 	var backdrop = document.querySelector('[data-fs-backdrop]');
@@ -402,7 +401,7 @@
 	/* ---------- parameter URL: ?order=price|price_desc, ?q=, ?cat= (nama kategori atau sub), #akan-datang ---------- */
 	var params = new URLSearchParams(location.search);
 	var order = params.get('order');
-	if (order && sortEl.querySelector('option[value="' + order + '"]')) { sortEl.value = order; state.sort = order; }
+	if (order && sorter.set(order)) state.sort = order;
 	if (params.get('q')) { qEl.value = params.get('q'); state.q = qEl.value.trim(); }
 	if (params.get('cat')) selectCat(params.get('cat'));
 	if (HAS_NEXT && location.hash === '#akan-datang') showTab('fs-next', false);

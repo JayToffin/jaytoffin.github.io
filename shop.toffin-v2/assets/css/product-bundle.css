@@ -111,8 +111,6 @@
 /* bar semua paket: judul + urutkan, lalu chip brand */
 .tf-promo-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .tf-promo-bar .tf-promo-sec { margin: 0; }
-.tf-promo-sort { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--tf-muted); font-size: 14px; white-space: nowrap; }
-.tf-promo-sort select { min-height: 40px; padding: 8px 36px 8px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background-color: #fff;   /* panah: select kanonik tf-base.css */ color: var(--tf-ink); font: inherit; font-size: 14px; font-weight: 700; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .tf-promo-chips { display: flex; gap: 8px; margin: 12px 0 16px; overflow-x: auto; scrollbar-width: none; }
 .tf-promo-chips::-webkit-scrollbar { display: none; }
 .tf-promo-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: border-color .15s ease, background .15s ease, color .15s ease; }
@@ -208,7 +206,6 @@
 @media (max-width: 575.98px) {
 	.tf-promo { padding: 24px 18px 20px; border-radius: var(--tf-r-md); margin-bottom: 20px; }
 	.tf-promo p { font-size: 13px; }
-	.tf-promo-sort span { display: none; }
 }
 
 /* =====================================================================
