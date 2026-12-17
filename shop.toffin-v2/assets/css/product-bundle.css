@@ -181,12 +181,12 @@
 /* murni info, bukan tombol: datar tanpa garis, ikon, atau pil putih; sudutnya sama dengan label diskon. Klik diteruskan ke foto (buka isi paket);
    varian dipilih di dialog saat menekan + Keranjang (Rendi 17 Des 2026, dulu "Pilih varian" berbentuk pil) */
 .tf-pk__var { position: absolute; z-index: 3; border-radius: var(--tf-r-sm); background: #eceef1; color: #4b5563; font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; }
-/* label diskon (kiri) & "Ada varian" (kanan) satu garis: jarak atas dan tinggi dari satu aturan.
+/* label diskon (kiri) & "Pilihan warna" (kanan) satu garis: jarak atas dan tinggi dari satu aturan.
    Ditaruh setelah .tf-pk__var supaya tidak tertimpa (dulu aturan ≥ 768 px kalah urutan, labelnya jadi naik 4 px) */
 .tf-pk .fs-tag, .tf-pk .tf-pk__var { top: 10px; display: inline-flex; align-items: center; box-sizing: border-box; height: 22px; padding: 0 8px; line-height: 1; }
 .tf-pk .fs-tag { left: 10px; }
 .tf-pk .tf-pk__var { right: 10px; }
-@media (max-width: 359.98px) { .tf-pk .fs-tag { left: 8px; } .tf-pk .tf-pk__var { right: 8px; } }
+@media (max-width: 359.98px) { .tf-pk .fs-tag, .tf-pk .tf-pk__var { padding: 0 5px; } .tf-pk .fs-tag { left: 7px; } .tf-pk .tf-pk__var { right: 7px; } }   /* kartu ± 140 px: kedua label tidak bertumpuk */
 @media (min-width: 768px) {
 	.tf-pk .fs-tag, .tf-pk .tf-pk__var { top: 14px; height: 24px; padding: 0 10px; font-size: 12px; }
 	.tf-pk .fs-tag { left: 14px; }

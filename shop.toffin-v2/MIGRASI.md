@@ -1395,7 +1395,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Kartu paket: label diskon dan "Pilih varian" memakai jarak atas dan tinggi yang sama dari satu aturan (`product-bundle.css`).
 88. **Urutkan satu komponen: `tf-sort.js` + `tf-sort.css`** (17 Des 2026, Rendi): flash sale dan paket bundling kini memakai dropdown yang sama dengan daftar produk, `<select>` bawaan dihapus.
     Pilihan "Terbaru" hanya di daftar produk; flash sale dan paket memakai "Diskon terbesar" (dulu "Hemat terbesar" di paket).
-89. **Label varian di kartu paket = info, bukan tombol** (17 Des 2026, Rendi): "Pilih varian" (pil putih berikon) menjadi "Ada varian" (label abu datar). Varian tetap dipilih di dialog saat menekan + Keranjang.
+89. **Label varian di kartu paket = info, bukan tombol** (17 Des 2026, Rendi): "Pilih varian" (pil putih berikon) menjadi "Pilihan warna" (label abu datar). Varian tetap dipilih di dialog saat menekan + Keranjang.
 
 ## Bobot aset lokal `index.html`
 
