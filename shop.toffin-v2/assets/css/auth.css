@@ -50,9 +50,13 @@ body.au-body { background: var(--tf-bg-2); }
 .au-alt a:hover { text-decoration: underline; }
 .au-alt--sub { margin-top: 8px; font-size: 13px; }
 .au-modal__p { margin: 0 0 14px; color: var(--tf-muted); font-size: 14px; line-height: 1.5; }
-.au-sent { display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; padding: 10px 12px; border: 1px solid #cdebd8; border-radius: var(--tf-r-md); background: #f0faf3; color: #166534; font-size: 13px; font-weight: 600; line-height: 1.4; }
+/* tautan terkirim: susunan tengah (sama dengan Ubah Kata Sandi di Akun saya) + satu tombol selebar modal */
+.au-sent { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 0; text-align: center; color: var(--tf-body); font-size: 14px; line-height: 1.5; }
 .au-sent[hidden] { display: none; }
-.au-sent .tf-i { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.au-sent .tf-i { width: 44px; height: 44px; margin-bottom: 2px; color: var(--tf-green); }
+.au-sent strong { color: var(--tf-ink); font-size: 16px; font-weight: 800; }
+.au-sent p { margin: 0; overflow-wrap: anywhere; }
+.modal .modal-footer > .au-sent__btn:not([hidden]) { display: flex; flex: 1 1 100%; justify-content: center; }
 
 /* ===== A · panel kiri + form kanan ===== */
 .au-a { min-height: calc(100vh - 64px - 86px); }

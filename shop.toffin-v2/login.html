@@ -11,7 +11,7 @@
 	<!-- Stack v2 -->
 	<link rel="stylesheet" href="assets/css/tf-base.css">
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
-	<link rel="stylesheet" href="assets/css/auth.css">
+	<link rel="stylesheet" href="assets/css/auth.css?v=20261217f">
 </head>
 
 <body class="au-body">
@@ -56,9 +56,9 @@
 		<div class="modal-body">
 			<p class="au-modal__p" data-au-ask>Masukkan email akun Anda. Kami kirimkan tautan untuk membuat kata sandi baru.</p>
 			<label class="au-field" data-au-ask><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" autocomplete="username" placeholder="nama@perusahaan.com" required></span></label>
-			<div class="au-sent" data-au-sent hidden><svg class="tf-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span>Tautan terkirim. Periksa kotak masuk (dan folder spam) <b data-au-sent-mail></b>.</span></div>
+			<div class="au-sent" data-au-sent hidden><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><strong>Tautan Terkirim</strong><p>Periksa kotak masuk <b data-au-sent-mail></b> (atau folder spam).</p></div>
 		</div>
-		<div class="modal-footer"><button type="button" class="tf-btn tf-btn--ghost" data-dismiss="modal" data-au-ask>Batal</button><button type="submit" class="tf-btn" data-au-ask>Kirim tautan</button><button type="button" class="tf-btn" data-dismiss="modal" data-au-back hidden>Masuk</button></div>
+		<div class="modal-footer"><button type="button" class="tf-btn tf-btn--ghost" data-dismiss="modal" data-au-ask>Batal</button><button type="submit" class="tf-btn" data-au-ask>Kirim tautan</button><button type="button" class="tf-btn au-sent__btn" data-dismiss="modal" data-au-back hidden>Masuk</button></div>
 		</form>
 	</div></div></div>
 
