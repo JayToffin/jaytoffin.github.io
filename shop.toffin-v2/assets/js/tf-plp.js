@@ -79,6 +79,8 @@
 	/* ---------- state ---------- */
 	/* 40 per halaman: habis dibagi 5, 4, dan 2 kolom, jadi baris terakhir penuh di desktop, laptop, dan ponsel */
 	var PER = +grid.getAttribute('data-per') || 40;
+	/* menu Promo (?promo=1): hanya produk dengan harga coret. Produksi: domain server compare_list_price > list_price */
+	var PROMO = new URLSearchParams(location.search).get('promo') === '1';
 	var state = { q: '', cats: [], brands: [], min: 0, max: 0, sort: 'relevan', page: 1, list: [] };
 	var pgn = document.querySelector('[data-tf-plp-pgn]');
 	var countEl = document.querySelector('[data-tf-plp-count]');
@@ -96,6 +98,7 @@
 		setDirty(false);
 		var ql = state.q.toLowerCase();
 		var list = CATALOG.filter(function (p) {
+			if (PROMO && !p.old) return false;
 			if (ql && (p.name + ' ' + p.brand + ' ' + p.cat + ' ' + p.sub).toLowerCase().indexOf(ql) < 0) return false;
 			if (state.cats.length && !state.cats.some(function (c) { return c.p === p.cat && (!c.s || c.s === p.sub); })) return false;
 			if (state.brands.length && state.brands.indexOf(p.brand) < 0) return false;
@@ -269,6 +272,10 @@
 		var ps = state.cats.map(function (c) { return c.p; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
 		var P = ps.length === 1 ? ps[0] : '';
 		var one = P && state.cats.length === 1 && state.cats[0].s ? state.cats[0].s : '';
+		if (PROMO) {   /* judul tetap "Promo"; kategori yang dipilih tampil sebagai chip */
+			if (crumbEl) crumbEl.innerHTML = '<a href="index.html">Beranda</a><span>Promo</span>';
+			return;
+		}
 		if (titleEl) titleEl.textContent = state.q ? baseTitle : P ? (one || P) : baseTitle;
 		if (crumbEl) crumbEl.innerHTML = '<a href="index.html">Beranda</a>' + (P
 			? '<span><a href="product-list.html">Semua Produk</a></span>' + (one ? '<span><a href="product-list.html?cat=' + encodeURIComponent(P) + '" data-crumb-cat="' + escH(P) + '">' + escH(P) + '</a></span><span>' + escH(one) + '</span>' : '<span>' + escH(P) + '</span>')
@@ -323,7 +330,7 @@
 		   datang dari menu Kategori → judul "Coffee Machine", dulu masih muncul chip "Coffee Machine" + bubble 1.
 		   Berlaku untuk satu kategori/sub-kategori (judul dari renderContext) dan satu brand dari halaman Brand
 		   (judul "Produk <brand>"). Chip muncul lagi begitu ada filter lain; kembali ke semua produk lewat breadcrumb. */
-		var inTitle = !state.q && state.cats.length === 1;
+		var inTitle = !PROMO && !state.q && state.cats.length === 1;
 		var brandTitle = !state.q && !state.cats.length && state.brands.length === 1 && titleEl && titleEl.textContent === 'Produk ' + state.brands[0];
 		if (state.q) tags.push(['q', '"' + state.q + '"']);
 		if (!inTitle) state.cats.forEach(function (c) { tags.push(['cat', c.s ? c.s : c.p, c.p + '|' + (c.s || '')]); });
@@ -408,6 +415,12 @@
 	var params = new URLSearchParams(location.search);
 	state.q = (params.get('q') || '').trim();
 	if (state.q && titleEl) titleEl.textContent = 'Hasil untuk "' + state.q + '"';
+	if (PROMO) {
+		if (titleEl && !state.q) titleEl.textContent = 'Promo';
+		document.title = 'Promo - Toffin Indonesia';
+		var ban = document.querySelector('.tf-plp__banner'); if (ban) ban.removeAttribute('href');   /* sudah di halaman tujuannya */
+		document.querySelectorAll('.tf-menu__link[href*="promo=1"]').forEach(function (a) { a.parentElement.classList.add('is-active'); });
+	}
 	var urlBrand = params.get('brand'), urlCat = params.get('cat');
 	if (urlBrand) {
 		var hit = null;
@@ -420,7 +433,7 @@
 			lab.innerHTML = '<input type="checkbox" data-brand value="' + urlBrand.replace(/"/g, '&quot;') + '" checked> ' + urlBrand.replace(/</g, '&lt;');
 			if (more) more.parentNode.insertBefore(lab, more); else filter.appendChild(lab);
 		}
-		if (titleEl && !state.q) titleEl.textContent = 'Produk ' + urlBrand;
+		if (titleEl && !state.q && !PROMO) titleEl.textContent = 'Produk ' + urlBrand;
 	}
 	if (urlCat) selectCat(CAT_ALIAS[urlCat] || urlCat);
 

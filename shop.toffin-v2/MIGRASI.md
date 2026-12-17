@@ -1380,6 +1380,10 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     - **Template bawaan**: `detail-pembelian.html` tanpa `?so=` kini menampilkan pesanan contoh yang sedang dikirim
       kurir instan (SO/2026/10/0426), supaya section Lacak Pengiriman langsung terlihat. Nomor tak dikenal tetap
       jatuh ke contoh "Diproses". Banner "Pesanan Sedang Diproses" dihapus (duplikat progres status).
+84. **Menu Promo tanpa sub menu, arsip menu akun** (2026-12-17, Rendi): mulai tahun depan tidak ada promo bundling bulanan. Promo di header,
+    sheet ponsel, dan navigasi bawah langsung ke `product-list.html?promo=1` = produk harga coret saja (produksi: compare_list_price > list_price).
+    Paket bundling tetap per kebutuhan (For Home, For Cafe, …) di `product-bundle.html` dan section beranda; judul "Italian Select Promo Oktober 2026"
+    menjadi "Belanja Sesuai Kebutuhan". Menu akun: "Toffin AI Assistant" dan "Bantuan & FAQ" diarsipkan (komentar `arsip 17 Des 2026`), halamannya tetap ada.
 
 ## Bobot aset lokal `index.html`
 

@@ -44,15 +44,6 @@
 					<div class="tf-mnav__content" id="mobile-category-content"></div>
 				</div>
 
-				<div class="tf-mnav__view" id="mobile-promotion-browser" hidden>
-					<div class="tf-mnav__head">
-						<button type="button" class="tf-mnav__back" id="mobile-promotion-back" aria-label="Kembali ke menu"><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
-						<div class="tf-mnav__title">Promo</div>
-					</div>
-					<div class="tf-mnav__chips" id="mobile-promotion-chips"></div>
-					<div class="tf-mnav__content" id="mobile-promotion-content"></div>
-				</div>
-
 				<div class="tf-mnav__view" id="mobile-account-browser" hidden>
 					<div class="tf-mnav__head">
 						<button type="button" class="tf-mnav__back" id="mobile-account-back" aria-label="Kembali ke menu"><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
@@ -91,9 +82,9 @@
 							<li class="tf-macc__lbl">Bantuan</li>
 							<li><a href="informasi-pengiriman.html"><svg class="tf-i" aria-hidden="true"><use href="#i-truck"/></svg> Informasi Pengiriman</a></li>
 							<!-- chat dipindah dari bubble mengambang ke sini di ponsel (2026-11-06, Rendi); isi sama dengan panel .tf-chat -->
-							<li><a href="chat-ai.html"><img src="images/AI-logo.png" alt="" class="tf-macc__img" width="24" height="24"> Toffin AI Assistant</a></li>
+							<!-- arsip 17 Des 2026: <li><a href="chat-ai.html"><img src="images/AI-logo.png" alt="" class="tf-macc__img" width="24" height="24"> Toffin AI Assistant</a></li> -->
 							<li><a href="https://wa.me/628119983378" target="_blank" rel="noopener noreferrer"><svg class="tf-i" aria-hidden="true"><use href="#i-brand-whatsapp"/></svg> Chat Customer Service</a></li>
-							<li><a href="faq.html"><svg class="tf-i" aria-hidden="true"><use href="#i-headset"/></svg> Bantuan &amp; FAQ</a></li>
+							<!-- arsip 17 Des 2026: <li><a href="faq.html"><svg class="tf-i" aria-hidden="true"><use href="#i-headset"/></svg> Bantuan &amp; FAQ</a></li> -->
 							<li data-auth="in" hidden><a href="#" class="tf-mnav__acc-danger"><svg class="tf-i" aria-hidden="true"><use href="#i-logout"/></svg> Keluar</a></li>
 						</ul>
 					</div>
@@ -423,65 +414,7 @@
 						</div>
 					</li>
 					<li class="tf-menu__item"><a href="brand.html" class="tf-menu__link">Brand</a></li>
-					<li class="tf-menu__item tf-dd tf-dd--mega">
-						<button type="button" class="tf-menu__link tf-menu__link--dd" data-tf-toggle="dropdown" aria-expanded="false" aria-controls="tf-mega-promotion">Promo</button>
-						<div class="tf-dd__panel tf-mega" id="tf-mega-promotion" aria-label="Promosi">
-								<div class="tf-mega__side" role="tablist" aria-label="Promotion groups">
-									<button class="tf-mega__tab is-active" type="button"
-										data-tf-mega="mega-promo-bundle">Promo Bulan Ini</button>
-									<button class="tf-mega__tab" type="button"
-										data-tf-mega="mega-promo-program">Promotion Program</button>
-								</div>
-
-								<div class="tf-mega__body">
-									<div class="tf-mega__panel is-active" id="mega-promo-bundle">
-										<div class="tf-mega__grid">
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Home"></span>
-												<span class="tf-mega__label">Toffin for Home</span>
-											</a>
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Cafe"></span>
-												<span class="tf-mega__label">Toffin for Cafe</span>
-											</a>
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Office"></span>
-												<span class="tf-mega__label">Toffin for Office</span>
-											</a>
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Ingredients"></span>
-												<span class="tf-mega__label">Toffin for Ingredients</span>
-											</a>
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Kitchen"></span>
-												<span class="tf-mega__label">Toffin for Kitchen</span>
-											</a>
-											<a class="tf-mega__card" href="product-bundle.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Toffin for Gelateria"></span>
-												<span class="tf-mega__label">Toffin for Gelateria</span>
-											</a>
-										</div>
-									</div>
-
-									<div class="tf-mega__panel" id="mega-promo-program">
-										<div class="tf-mega__grid">
-											<a class="tf-mega__card" href="promotion.html">
-												<span class="tf-mega__thumb"><img src="images/product1.png"
-														alt="Promotion"></span>
-												<span class="tf-mega__label">Promo</span>
-											</a>
-										</div>
-									</div>
-								</div>
-							
-						</div>
-					</li>
+					<li class="tf-menu__item"><a href="product-list.html?promo=1" class="tf-menu__link">Promo</a></li>
 				</ul>
 
 				<!-- pencarian lanjutan (tf-search.js): cakupan Semua/Produk/Kategori/Brand, panel hasil, pintasan "/" -->
@@ -528,9 +461,9 @@
 								<a class="tf-acc__item" href="my-account.html#profil"><svg class="tf-i" aria-hidden="true"><use href="#i-user-circle"/></svg> Profil &amp; Keamanan</a>
 							</div>
 							<div class="tf-acc__divider"></div>
-							<a class="tf-acc__item" href="chat-ai.html"><img src="images/AI-logo.png" alt="" class="tf-acc__img" width="18" height="18"> Toffin AI Assistant</a>
+							<!-- arsip 17 Des 2026: <a class="tf-acc__item" href="chat-ai.html"><img src="images/AI-logo.png" alt="" class="tf-acc__img" width="18" height="18"> Toffin AI Assistant</a> -->
 							<a class="tf-acc__item tf-acc__item--wa" href="https://wa.me/628119983378" target="_blank" rel="noopener noreferrer"><svg class="tf-i" aria-hidden="true"><use href="#i-brand-whatsapp"/></svg> Chat Customer Service</a>
-							<a class="tf-acc__item" href="faq.html"><svg class="tf-i" aria-hidden="true"><use href="#i-headset"/></svg> Bantuan &amp; FAQ</a>
+							<!-- arsip 17 Des 2026: <a class="tf-acc__item" href="faq.html"><svg class="tf-i" aria-hidden="true"><use href="#i-headset"/></svg> Bantuan &amp; FAQ</a> -->
 							<a class="tf-acc__item tf-acc__item--danger" href="#" data-auth="in" hidden><svg class="tf-i" aria-hidden="true"><use href="#i-logout"/></svg> Keluar</a>
 						</div>
 					</div>
@@ -572,7 +505,7 @@
 
 	<script src="assets/js/tf-nav.js"></script>
 	<script src="assets/js/tf-search.js"></script>
-	<script src="assets/js/mobile-nav.js"></script>
+	<script src="assets/js/mobile-nav.js?v=20261217d"></script>
 
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
@@ -585,7 +518,7 @@
 			<svg class="tf-i" width="20" height="20"><use href="#i-layout-grid"/></svg>
 			<span>Kategori</span>
 		</a>
-		<a href="#" class="tf-bottomnav__item" id="btn-bottom-nav-promo">
+		<a href="product-list.html?promo=1" class="tf-bottomnav__item">
 			<svg class="tf-i" width="20" height="20"><use href="#i-rosette-discount"/></svg>
 			<span>Promo</span>
 		</a>

@@ -2,10 +2,9 @@
     const mobileMenuRoot = document.getElementById('mobile-nav-menu');
     const mainView = document.getElementById('mobile-nav-main-view');
     const categoryView = document.getElementById('mobile-category-browser');
-    const promotionView = document.getElementById('mobile-promotion-browser');
     const accountView = document.getElementById('mobile-account-browser');
 
-    if (!mobileMenuRoot || !mainView || !categoryView || !promotionView || !accountView) return;
+    if (!mobileMenuRoot || !mainView || !categoryView || !accountView) return;
 
     const views = {
         'category': { 
@@ -13,12 +12,6 @@
             chips: document.getElementById('mobile-category-chips'), 
             content: document.getElementById('mobile-category-content'), 
             backBtn: document.getElementById('mobile-category-back') 
-        },
-        'promotion': { 
-            view: promotionView, 
-            chips: document.getElementById('mobile-promotion-chips'), 
-            content: document.getElementById('mobile-promotion-content'), 
-            backBtn: document.getElementById('mobile-promotion-back') 
         },
         'account': { 
             view: accountView, 
@@ -34,27 +27,7 @@
         { label: 'Beranda', href: 'index.html' },
         { label: 'Kategori', action: 'open-category-browser' },
         { label: 'Brand', href: 'brand.html' },
-        { label: 'Promo', action: 'open-promotion-browser' }
-    ];
-
-    const MOBILE_PROMOTION_BROWSER_DATA = [
-        {
-            key: 'product-bundle', label: 'Product Bundle', sectionTitle: 'Product Bundle',
-            items: [
-                { label: 'Toffin for Home', href: 'product-bundle.html', image: 'images/product1.png' },
-                { label: 'Toffin for Cafe', href: 'product-bundle.html', image: 'images/product1.png' },
-                { label: 'Toffin for Office', href: 'product-bundle.html', image: 'images/product1.png' },
-                { label: 'Toffin for Ingredients', href: 'product-bundle.html', image: 'images/product1.png' },
-                { label: 'Toffin for Kitchen', href: 'product-bundle.html', image: 'images/product1.png' },
-                { label: 'Toffin for Gelateria', href: 'product-bundle.html', image: 'images/product1.png' }
-            ]
-        },
-        {
-            key: 'promotion-program', label: 'Promo Program', sectionTitle: 'Promotion Program',
-            items: [
-                { label: 'Promo', href: 'promotion.html', image: 'images/product1.png' }
-            ]
-        }
+        { label: 'Promo', href: 'product-list.html?promo=1' }   // tanpa sub menu (17 Des 2026): langsung ke produk harga coret
     ];
 
     const MOBILE_CATEGORY_BROWSER_DATA = [
@@ -304,14 +277,6 @@
             return;
         }
 
-        const promotionTrigger = event.target.closest('[data-mobile-action="open-promotion-browser"]');
-        if (promotionTrigger) {
-            event.preventDefault();
-            event.stopPropagation();
-            showMobileView('promotion');
-            return;
-        }
-
         const button = event.target.closest('.tf-mnav__toggle');
         if (!button) return;
 
@@ -340,7 +305,6 @@
     document.addEventListener('click', function (e) {
         const triggers = [
             { id: '#btn-bottom-nav-category', view: 'category' },
-            { id: '#btn-bottom-nav-promo', view: 'promotion' },
             { id: '#btn-bottom-nav-account', view: 'account' },
             { id: '#btn-open-mobile-search', view: 'search' }
         ];
@@ -368,6 +332,5 @@
     // Initialize
     renderMobileMenu();
     renderBrowserData(MOBILE_CATEGORY_BROWSER_DATA, 'category');
-    renderBrowserData(MOBILE_PROMOTION_BROWSER_DATA, 'promotion');
 
 })();
