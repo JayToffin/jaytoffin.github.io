@@ -31,11 +31,11 @@
 		a = a || {};
 		var prov = el(form, 'prov'), kab = el(form, 'kab'), kec = el(form, 'kec'), kel = el(form, 'kel');
 		var dKab = REG[prov.value] || {};
-		fill(kab, Object.keys(dKab), prov.value ? 'Pilih kota / kabupaten' : 'Pilih provinsi dulu', a.kab);
+		fill(kab, Object.keys(dKab), 'Pilih kota', a.kab);
 		var dKec = dKab[kab.value] || {};
-		fill(kec, Object.keys(dKec), kab.value ? 'Pilih kecamatan' : 'Pilih kota dulu', a.kec);
+		fill(kec, Object.keys(dKec), 'Pilih kecamatan', a.kec);
 		var dKel = dKec[kec.value] || [];
-		fill(kel, dKel, kec.value ? 'Pilih kelurahan' : 'Pilih kecamatan dulu', a.kel);
+		fill(kel, dKel, 'Pilih kelurahan', a.kel);
 	}
 
 	function wire(form) {
