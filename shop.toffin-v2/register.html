@@ -36,9 +36,9 @@
 			<div class="au-card au-card--wide">
 				<div class="au-head">
 					<h1>Buat Akun Toffin</h1>
-					<p>Satu akun untuk belanja, lacak pesanan, Toffin Rewards, dan layanan servis. Sudah punya akun? <a href="login.html">Masuk</a></p>
+					<p>Sudah punya akun? <a href="login.html">Masuk</a></p>
 				</div>
-				<a href="existing-user.html" class="au-notice"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg><span><strong>Pernah berbelanja di Toffin?</strong> Pilih <b>Existing User</b> untuk mengaktifkan akun yang sudah ada tanpa mendaftar ulang.</span><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+				<a href="existing-user.html" class="au-notice"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg><span><strong>Pernah berbelanja di Toffin?</strong> Aktifkan akun yang sudah ada tanpa perlu mendaftar ulang.</span><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
 				<div class="au-notice au-notice--ok" data-au-existing-note hidden><svg class="tf-i" aria-hidden="true"><use href="#i-circle-check"/></svg><span><strong>Kontak terverifikasi.</strong> Data dari cabang sudah kami isi. Lengkapi sisanya dan buat kata sandi untuk mengaktifkan akun.</span></div>
 
 				<form class="au-form" novalidate data-au-register>
@@ -60,7 +60,7 @@
 
 						</div>
 						<div class="au-grid">
-							<label class="au-field"><span class="au-field__l">No. handphone<span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Untuk konfirmasi pesanan via WhatsApp.</span></span></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-phone"/></svg><input type="tel" name="mobile" autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx" required></span></label>
+							<label class="au-field"><span class="au-field__l">No. handphone<span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Pastikan nomor handphone dapat dihubungi jika ada kendala dalam pemesanan.</span></span></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-phone"/></svg><input type="tel" name="mobile" autocomplete="tel" inputmode="tel" placeholder="08xx xxxx xxxx" required></span></label>
 						</div>
 					</section>
 
@@ -69,12 +69,12 @@
 						<div class="au-grid">
 							<label class="au-field au-field--full au-field--area"><span class="au-field__l">Alamat</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><textarea name="street" rows="2" placeholder="Nama jalan, nomor, RT/RW, patokan" required></textarea></span></label>
 							<label class="au-field au-field--select"><span class="au-field__l">Provinsi</span><span class="au-field__box"><select name="state_id" required data-au-prov><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Bali">Bali</option><option value="Bangka Belitung">Bangka Belitung</option><option value="Banten">Banten</option><option value="Bengkulu">Bengkulu</option><option value="Gorontalo">Gorontalo</option><option value="Jakarta">Jakarta</option><option value="Jambi">Jambi</option><option value="Jawa Barat">Jawa Barat</option><option value="Jawa Tengah">Jawa Tengah</option><option value="Jawa Timur">Jawa Timur</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Kepulauan Riau">Kepulauan Riau</option><option value="Lampung">Lampung</option><option value="Maluku">Maluku</option><option value="Maluku Utara">Maluku Utara</option><option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option><option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option><option value="Papua">Papua</option><option value="Papua Barat">Papua Barat</option><option value="Riau">Riau</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Sulawesi Utara">Sulawesi Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Yogyakarta">Yogyakarta</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-							<label class="au-field au-field--select"><span class="au-field__l">Kota / Kabupaten</span><span class="au-field__box"><select name="kabupaten_id" required disabled data-au-kab><option value="">Pilih provinsi dulu</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-							<label class="au-field au-field--select"><span class="au-field__l">Kecamatan</span><span class="au-field__box"><select name="kecamatan_id" required disabled data-au-kec><option value="">Pilih kota dulu</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
-							<label class="au-field au-field--select"><span class="au-field__l">Kelurahan</span><span class="au-field__box"><select name="kelurahan_id" required disabled data-au-kel><option value="">Pilih kecamatan dulu</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+							<label class="au-field au-field--select"><span class="au-field__l">Kota / Kabupaten</span><span class="au-field__box"><select name="kabupaten_id" required disabled data-au-kab><option value="">Pilih kota</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+							<label class="au-field au-field--select"><span class="au-field__l">Kecamatan</span><span class="au-field__box"><select name="kecamatan_id" required disabled data-au-kec><option value="">Pilih kecamatan</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
+							<label class="au-field au-field--select"><span class="au-field__l">Kelurahan</span><span class="au-field__box"><select name="kelurahan_id" required disabled data-au-kel><option value="">Pilih kelurahan</option></select><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></span></label>
 							<label class="au-field "><span class="au-field__l">Kode pos</span><span class="au-field__box"><input type="text" name="zip_code" inputmode="numeric" maxlength="5" placeholder="5 digit"></span></label>
 							<div class="au-field au-field--map" data-au-map>
-								<span class="au-field__l">Tandai lokasi <span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Titik peta membantu kurir dan teknisi menemukan alamat Anda dengan tepat.</span></span></span>
+								<span class="au-field__l">Tandai lokasi <span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Titik peta membantu team kami menemukan alamat Anda dengan tepat.</span></span></span>
 								<button type="button" class="au-mapbtn" data-toggle="modal" data-target="#au-map"><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-au-map-status>Pilih titik di peta</span><svg class="tf-i" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
 								<input type="hidden" name="partner_latitude"><input type="hidden" name="partner_longitude">
 							</div>
@@ -125,7 +125,7 @@
 	<script src="js/popper.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
 	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-	<script src="assets/js/tf-auth.js?v=20261217g"></script>
+	<script src="assets/js/tf-auth.js?v=20261217h"></script>
 </body>
 
 </html>

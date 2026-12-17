@@ -116,8 +116,8 @@ var tfAuErr = (function () {
 	var REG = { 'Jakarta': { 'Jakarta Utara': { 'Penjaringan': ['Pluit', 'Penjaringan', 'Kapuk Muara'], 'Kelapa Gading': ['Kelapa Gading Barat', 'Kelapa Gading Timur'] }, 'Jakarta Selatan': { 'Kebayoran Baru': ['Senayan', 'Gunung', 'Melawai'] } }, 'Jawa Barat': { 'Bandung': { 'Coblong': ['Dago', 'Lebak Gede'], 'Sukajadi': ['Pasteur', 'Sukawarna'] }, 'Bogor': { 'Bogor Tengah': ['Pabaton', 'Sempur'] } }, 'Jawa Timur': { 'Surabaya': { 'Gubeng': ['Airlangga', 'Gubeng'], 'Tegalsari': ['Tegalsari', 'Kedungdoro'] } } };
 	var prov = form.querySelector('[data-au-prov]'), kab = form.querySelector('[data-au-kab]'), kec = form.querySelector('[data-au-kec]'), kel = form.querySelector('[data-au-kel]');
 	function fill(sel, items, first) { sel.innerHTML = '<option value="">' + first + '</option>' + items.map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join(''); sel.disabled = !items.length; }
-	prov.addEventListener('change', function () { var d = REG[prov.value] || {}; fill(kab, Object.keys(d), Object.keys(d).length ? 'Pilih kota / kabupaten' : 'Pilih provinsi dulu'); fill(kec, [], 'Pilih kota dulu'); fill(kel, [], 'Pilih kecamatan dulu'); });
-	kab.addEventListener('change', function () { var d = (REG[prov.value] || {})[kab.value] || {}; fill(kec, Object.keys(d), 'Pilih kecamatan'); fill(kel, [], 'Pilih kecamatan dulu'); });
+	prov.addEventListener('change', function () { var d = REG[prov.value] || {}; fill(kab, Object.keys(d), 'Pilih kota'); fill(kec, [], 'Pilih kecamatan'); fill(kel, [], 'Pilih kelurahan'); });
+	kab.addEventListener('change', function () { var d = (REG[prov.value] || {})[kab.value] || {}; fill(kec, Object.keys(d), 'Pilih kecamatan'); fill(kel, [], 'Pilih kelurahan'); });
 	kec.addEventListener('change', function () { var d = ((REG[prov.value] || {})[kab.value] || {})[kec.value] || []; fill(kel, d, 'Pilih kelurahan'); });
 	/* kekuatan sandi */
 	var pw = form.querySelector('[data-au-strength]'), meter = form.querySelector('[data-au-meter]'), mtxt = form.querySelector('[data-au-meter-txt]');
