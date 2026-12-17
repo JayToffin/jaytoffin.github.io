@@ -30,7 +30,8 @@
 .tf-fsp__tab.is-on { border-color: var(--tf-orange); background: #fffaf3; box-shadow: inset 0 0 0 1px var(--tf-orange); }
 .tf-fsp__tab.is-on .tf-fsp__tab-ico { background: var(--tf-orange); color: #fff; }
 .tf-fsp__tab[data-fs-tab="fs-live"] .tf-fsp__tab-ico::after { content: ""; position: absolute; top: -3px; right: -3px; width: 9px; height: 9px; border: 2px solid #fff; border-radius: 50%; background: var(--tf-red); animation: tfBlink 1.2s steps(1, end) infinite; }
-.tf-fsp__panel[hidden] { display: none; }
+.tf-fsp__panel[hidden], .tf-fsp__tabs[hidden] { display: none; }
+.tf-fsp__tabs[hidden] + .tf-fsp__panel { padding-top: 10px; }   /* tanpa baris tab: daftar tidak menempel ke banner */
 
 /* toolbar: pencarian di dalam flash sale (kolom "Search..." produksi) */
 .tf-fsp__search { display: flex; align-items: center; gap: 8px; width: 260px; min-height: 40px; margin: 0 0 0 auto; padding: 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; transition: border-color .15s ease, box-shadow .15s ease; }

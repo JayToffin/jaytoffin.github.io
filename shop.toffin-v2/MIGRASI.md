@@ -1389,6 +1389,10 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Markup `data-val="<jenis>"` + `data-val-name`; daftar jenis ada di kepala berkas. Nama orang tanpa angka (langsung terbuang saat diketik); nama KTP huruf, spasi, titik, petik, strip; nama penerima boleh angka dan `&` (bisa nama toko);
     nama NPWP boleh angka; alamat minimal 10 karakter; kode pos 5 digit (boleh kosong); kata sandi baru minimal 8 karakter berisi huruf dan angka.
     Odoo: aturan yang sama wajib diulang di server (klien hanya membantu pengguna).
+87. **Flash sale: tab & filter; bundle: label varian** (17 Des 2026, Rendi): baris tab sesi hanya tampil bila ada sesi berikutnya (ada = dua tab, tidak ada = tanpa tab, `#akan-datang` diabaikan, tautan "flash sale berikutnya" di keadaan kosong ikut hilang). Pratinjau: `flashsale.html?upcoming=0`.
+    Odoo: `t-if` pada baris tab, banner, dan panel sesi berikutnya.
+    Filter samping flash sale = daftar produk: pohon kategori + cari, cari brand, tombol "Terapkan Filter" di desktop, "Hapus Semua". Hanya kategori yang punya produk di sesi itu yang tampil. Kategori produk contoh disesuaikan dengan pohon kategori daftar produk.
+    Kartu paket: label diskon dan "Pilih varian" memakai jarak atas dan tinggi yang sama dari satu aturan (`product-bundle.css`).
 
 ## Bobot aset lokal `index.html`
 

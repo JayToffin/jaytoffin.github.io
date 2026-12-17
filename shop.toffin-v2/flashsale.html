@@ -20,7 +20,7 @@
 	<link rel="stylesheet" href="assets/css/tf-products.css">
 	<link rel="stylesheet" href="assets/css/home-modern.css">   <!-- bingkai .tf-flash + countdown (sama dengan homepage) -->
 	<link rel="stylesheet" href="assets/css/product-list.css?v=20261216p">   <!-- sidebar filter, toolbar, grid, skeleton, drawer (sama dengan daftar produk) -->
-	<link rel="stylesheet" href="assets/css/flash-page.css">
+	<link rel="stylesheet" href="assets/css/flash-page.css?v=20261217q">
 
 </head>
 
@@ -528,8 +528,10 @@
 				</div>
 			</div>
 
-			<!-- tab sesi di bawah banner (tf-flash.js; #akan-datang membuka tab kedua) -->
-			<div class="tf-fsp__tabs" role="tablist" aria-label="Sesi flash sale">
+			<!-- tab sesi di bawah banner (tf-flash.js; #akan-datang membuka tab kedua).
+			     Tampil hanya bila ada sesi berikutnya: ada = kedua tab, tidak ada = baris tab tidak tampil sama sekali.
+			     Odoo: t-if pada baris tab ini, banner fs-next, dan panel #fs-next. Pratinjau: flashsale.html?upcoming=0 -->
+			<div class="tf-fsp__tabs" data-fs-tabs role="tablist" aria-label="Sesi flash sale">
 				<button type="button" class="tf-fsp__tab is-on" role="tab" id="tab-live" aria-controls="fs-live" aria-selected="true" data-fs-tab="fs-live"><span class="tf-fsp__tab-ico"><svg class="tf-i" aria-hidden="true"><use href="#i-bolt"/></svg></span><span class="tf-fsp__tab-t"><strong>Sedang berlangsung</strong><small>37 produk</small></span></button>
 				<button type="button" class="tf-fsp__tab" role="tab" id="tab-next" aria-controls="fs-next" aria-selected="false" data-fs-tab="fs-next"><span class="tf-fsp__tab-ico"><svg class="tf-i" aria-hidden="true"><use href="#i-clock"/></svg></span><span class="tf-fsp__tab-t"><strong>Akan datang</strong><small>Mulai 17 Okt, 10.00 WIB · 30 produk</small></span></button>
 			</div>
@@ -547,44 +549,40 @@
 						<div class="tf-filter__group is-open">
 							<button type="button" class="tf-filter__toggle" data-tf-filter-toggle aria-expanded="true">Kategori <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
 							<div class="tf-filter__body">
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Coffee Machine" value="Coffee Machine"> Coffee Machine<span class="tf-filter__n">8</span></label>
-							<label class="tf-filter__opt tf-filter__sub" data-parent="Coffee Machine" hidden><input type="checkbox" data-cat="Home Espresso Machine" value="Home Espresso Machine"> Home Espresso Machine<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt tf-filter__sub" data-parent="Coffee Machine" hidden><input type="checkbox" data-cat="Commercial Espresso Machine" value="Commercial Espresso Machine"> Commercial Espresso Machine<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt tf-filter__sub" data-parent="Coffee Machine" hidden><input type="checkbox" data-cat="Fully Automatic Machine" value="Fully Automatic Machine"> Fully Automatic Machine<span class="tf-filter__n">1</span></label>
-							<label class="tf-filter__opt tf-filter__sub" data-parent="Coffee Machine" hidden><input type="checkbox" data-cat="Automatic Coffee Brewers" value="Automatic Coffee Brewers"> Automatic Coffee Brewers<span class="tf-filter__n">1</span></label>
-							<label class="tf-filter__opt tf-filter__sub" data-parent="Coffee Machine" hidden><input type="checkbox" data-cat="Accessories" value="Accessories"> Accessories<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Coffee Grinder" value="Coffee Grinder"> Coffee Grinder<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Ingredients" value="Ingredients"> Ingredients<span class="tf-filter__n">8</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Water Treatment" value="Water Treatment"> Water Treatment<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Manual Brew" value="Manual Brew"> Manual Brew<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Gelato &amp; Soft Ice" value="Gelato &amp; Soft Ice"> Gelato &amp; Soft Ice<span class="tf-filter__n">3</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-cat="Other Equipment" value="Other Equipment"> Other Equipment<span class="tf-filter__n">12</span></label>
+							<!-- sama dengan daftar produk: pohon kategori dirender tf-flash.js, hanya kategori yang punya produk di sesi ini -->
+							<label class="tf-cat__q"><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Cari kategori" aria-label="Cari kategori" data-cat-q></label>
+							<div class="tf-cat" data-cat-tree></div>
+							<p class="tf-cat__empty" data-cat-empty hidden>Kategori tidak ditemukan</p>
+							<button type="button" class="tf-filter__more" data-cat-more>Lihat semua kategori</button>
 							</div>
 						</div>
 						<div class="tf-filter__group is-open">
 							<button type="button" class="tf-filter__toggle" data-tf-filter-toggle aria-expanded="true">Brand <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-							<div class="tf-filter__body">
-							<label class="tf-filter__opt"><input type="checkbox" data-brand value="TFN"> TFN<span class="tf-filter__n">9</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Toffin"> Toffin<span class="tf-filter__n">6</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Furnotel"> Furnotel<span class="tf-filter__n">5</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Rubbermaid"> Rubbermaid<span class="tf-filter__n">5</span></label>
-							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Nuova Simonelli"> Nuova Simonelli<span class="tf-filter__n">4</span></label>
-							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Bravo"> Bravo<span class="tf-filter__n">3</span></label>
-							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Eureka"> Eureka<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Osion"> Osion<span class="tf-filter__n">2</span></label>
-							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Victoria Arduino"> Victoria Arduino<span class="tf-filter__n">1</span></label>
+							<div class="tf-filter__body tf-filter__body--chips">
+							<label class="tf-cat__q tf-brand__q"><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg><input type="search" placeholder="Cari brand" aria-label="Cari brand" data-brand-q></label>
+							<label class="tf-filter__opt"><input type="checkbox" data-brand value="TFN"> TFN</label>
+							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Toffin"> Toffin</label>
+							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Furnotel"> Furnotel</label>
+							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Rubbermaid"> Rubbermaid</label>
+							<label class="tf-filter__opt"><input type="checkbox" data-brand value="Nuova Simonelli"> Nuova Simonelli</label>
+							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Bravo"> Bravo</label>
+							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Eureka"> Eureka</label>
+							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Osion"> Osion</label>
+							<label class="tf-filter__opt" hidden><input type="checkbox" data-brand value="Victoria Arduino"> Victoria Arduino</label>
+							<p class="tf-cat__empty" data-brand-empty hidden>Brand tidak ditemukan</p>
 							<button type="button" class="tf-filter__more" data-tf-filter-more>Lihat semua brand</button>
 							</div>
 						</div>
 						<div class="tf-filter__group is-open">
 							<button type="button" class="tf-filter__toggle" data-tf-filter-toggle aria-expanded="true">Harga <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-							<div class="tf-filter__body">
-								<label class="tf-filter__price"><span class="tf-filter__rp">Rp</span><input type="text" inputmode="numeric" placeholder="Harga Minimum" aria-label="Harga minimum" data-price-min></label>
-								<label class="tf-filter__price"><span class="tf-filter__rp">Rp</span><input type="text" inputmode="numeric" placeholder="Harga Maksimum" aria-label="Harga maksimum" data-price-max></label>
+							<div class="tf-filter__body tf-filter__body--price">
+								<label class="tf-filter__price"><span class="tf-filter__rp">Rp</span><input type="text" inputmode="numeric" placeholder="Minimum" aria-label="Harga minimum" data-price-min></label>
+								<label class="tf-filter__price"><span class="tf-filter__rp">Rp</span><input type="text" inputmode="numeric" placeholder="Maksimum" aria-label="Harga maksimum" data-price-max></label>
 							</div>
 						</div>
+						<div class="tf-filter__go"><button type="button" class="tf-btn" data-tf-filter-go disabled>Terapkan Filter</button></div>
 						</div><!-- /.tf-filter__box -->
-						<div class="tf-filter__apply"><button type="button" class="tf-btn tf-btn--ghost" data-tf-filter-reset>Reset</button><button type="button" class="tf-btn" data-fs-close>Terapkan</button></div>
+						<div class="tf-filter__apply"><button type="button" class="tf-btn tf-btn--ghost" data-tf-filter-reset>Reset</button><button type="button" class="tf-btn" data-fs-close>Terapkan Filter</button></div>
 					</aside>
 
 					<section class="tf-plp__content tf-slider-section" aria-label="Produk flash sale">
@@ -783,7 +781,7 @@
 	<script src="assets/js/tf-card.js"></script>
 	<script src="assets/js/tf-app.js"></script>
 	<script src="assets/js/tf-pager.js?v=20261216n"></script>
-	<script src="assets/js/tf-flash.js?v=20261217i"></script>
+	<script src="assets/js/tf-flash.js?v=20261217q"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

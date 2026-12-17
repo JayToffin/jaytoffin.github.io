@@ -95,7 +95,6 @@
 	function setDirty(d) { if (goBtn) goBtn.disabled = !d; }
 	function changed() { if (desk.matches && goBtn) setDirty(true); else { syncFromInputs(); apply(); } }
 	function apply(keep) {   /* keep = halaman dari URL (muat awal / tombol kembali); filter & urutan baru selalu mulai dari halaman 1 */
-		setDirty(false);
 		var ql = state.q.toLowerCase();
 		var list = CATALOG.filter(function (p) {
 			if (PROMO && !p.old) return false;
@@ -162,6 +161,7 @@
 	/* ---------- filter ---------- */
 	var filter = document.querySelector('[data-tf-filter]');
 	function syncFromInputs() {
+		setDirty(false);   /* di sini, bukan di apply(): mengganti urutan tidak boleh mematikan tombol saat masih ada pilihan yang belum diterapkan */
 		state.cats = catSelection();
 		state.brands = [].map.call(filter.querySelectorAll('input[data-brand]:checked'), function (i) { return i.value; });
 		state.min = parseInt((filter.querySelector('[data-price-min]').value || '0').replace(/\D/g, ''), 10) || 0;
