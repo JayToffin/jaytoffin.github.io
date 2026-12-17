@@ -315,3 +315,10 @@ select {
 	.tf-pgn__gap { width: 12px; }
 	.tf-pgn__info { font-size: 12px; }
 }
+
+/* isian otomatis (autofill): browser memaksa latar biru/kuning yang tidak bisa ditimpa biasa. Pergantian warnanya ditunda
+   (transition), jadi kolom tetap putih. Tidak memakai box-shadow supaya cincin fokus & merah tetap tampil. */
+input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+	-webkit-text-fill-color: var(--tf-ink); caret-color: var(--tf-ink);
+	transition: background-color 0s linear 600000s, color 0s linear 600000s;
+}
