@@ -332,7 +332,7 @@
 
 	/* ---------- rincian pembayaran ---------- */
 	function payment() {
-		var paid = st !== 'unpaid' && st !== 'expired';
+		var paid = st !== 'unpaid' && st !== 'expired' && st !== 'cancelled';   /* hanya pesanan belum dibayar yang bisa dibatalkan di sini */
 		var row = function (l, v, cls) { return '<div class="tf-sum__row' + (cls ? ' ' + cls : '') + '"><span>' + l + '</span><span>' + v + '</span></div>'; };
 		var rows = row('Total harga (' + sum.count + ' barang)', rp(sum.gross)) +
 			(sum.disc ? row('Diskon produk', '−' + rp(sum.disc), 'is-disc') : '') +
@@ -355,7 +355,7 @@
 			expired: '<a href="cart.html" class="tf-btn">Beli lagi</a>',
 			cancelled: '<a href="cart.html" class="tf-btn">Beli lagi</a>'
 		}[st];
-		return '<div class="tf-co__card tf-sum"><h2 class="tf-sum__title">Rincian Pembayaran</h2>' +
+		return '<div class="tf-co__card tf-sum"><h2 class="tf-sum__title">Ringkasan Pembayaran</h2>' +
 			'<div class="tf-od__pm"><img src="images/payment/' + o.pay.logo + '.svg" alt=""><span><strong>' + esc(o.pay.method) + '</strong><small>' + (paid ? 'Dibayar ' + o.pay.paid : (st === 'unpaid' ? 'Bayar sebelum ' : st === 'cancelled' ? 'Dibatalkan, batas bayar ' : 'Batas bayar ') + o.deadline_t.replace(' 2026', '').replace(' WIB', '')) + '</small></span></div>' +
 			'<div class="tf-sum__rows">' + rows + '</div>' +
 			'<div class="tf-sum__total"><span>' + (paid ? 'Total dibayar' : 'Total tagihan') + '</span><strong>' + rp(sum.total) + '</strong></div>' +
