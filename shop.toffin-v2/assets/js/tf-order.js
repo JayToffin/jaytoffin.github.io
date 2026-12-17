@@ -1,6 +1,6 @@
 /* =====================================================================
    Toffin v2 · tf-order.js — halaman Detail pesanan (detail-pembelian.html)
-   Data: <script id="od-data"> (alamat, NPWP, pesanan contoh); pesanan dipilih
+   Data: tf-order-data.js (alamat, NPWP, pesanan contoh); pesanan dipilih
    lewat ?so=… (tautan dari Akun saya › Daftar Belanja & success-checkout).
    Nomor tak dikenal → contoh "Diproses" dengan nomor tsb. Produksi: sale.order Odoo.
    Isi: kepala (No. SO + salin, tanggal, distributor, status, progres 5 langkah),
@@ -26,7 +26,7 @@
 	function num(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function rp(n) { return 'Rp ' + num(n); }
 
-	var DATA = JSON.parse($('#od-data').textContent);
+	var DATA = window.tfOrderData;
 	var so = new URLSearchParams(location.search).get('so');
 	var o = DATA.orders.filter(function (x) { return x.no === so; })[0];
 	/* tanpa ?so= → pesanan contoh yang sedang dikirim kurir instan, supaya template langsung menampilkan section
@@ -343,7 +343,7 @@
 			(f.voucher ? row('Kupon <b class="tf-od__code">' + esc(f.voucher.code) + '</b>', '−' + rp(f.voucher.amt), 'is-disc') : '') +
 			(f.points ? row('Toffin Point', '−' + rp(f.points), 'is-disc') : '');
 		var save = sum.disc + (f.voucher ? f.voucher.amt : 0) + f.points;
-		var tax = o.tax ? '<div class="tf-od__tax">' + ico('i-file-invoice') + '<span><strong>Faktur Pajak</strong><small>' + esc(DATA.tax.name) + ' · NPWP ' + DATA.tax.npwp + '</small><em>' +
+		var tax = o.tax ? '<div class="tf-od__tax">' + ico('i-file-invoice') + '<span><strong>Faktur Pajak</strong><small>' + esc(DATA.tax.name) + ' · NPWP ' + DATA.tax.npwp.slice(0, 4) + ' •••• •••• ' + DATA.tax.npwp.slice(12) + '</small><em>' +
 			(st === 'done' ? 'Sudah dikirim ke email' : paid ? 'Dikirim ke email setelah pesanan selesai' : st === 'unpaid' ? 'Diterbitkan setelah pembayaran' : 'Tidak diterbitkan') + '</em></span></div>' : '';
 		var earn = (st === 'expired' || st === 'cancelled') ? '' : '<p class="tf-cosum__earn">' + ico('i-tpoint') + (st === 'done' ? ' <b>' + num(sum.earn) + '</b> Toffin Point sudah masuk ke akun' : ' Dapat <b>' + num(sum.earn) + '</b> Toffin Point setelah pesanan selesai') + '</p>';
 		var acts = {

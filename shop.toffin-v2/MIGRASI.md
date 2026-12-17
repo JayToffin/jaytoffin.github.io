@@ -902,7 +902,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     selesai tanpa banner (status sudah di kepala; Beli lagi di rincian pembayaran), kedaluwarsa (dibatalkan otomatis + Beli lagi); kartu pengiriman (nama distributor, alamat & penerima, ekspedisi,
     No. resi + Salin, catatan); produk dipesan; rincian pembayaran (metode + logo bank +
     tanggal bayar / batas bayar, total harga, diskon, ongkir, asuransi, packing, admin, voucher, Toffin Point, total, hemat, poin didapat),
-    faktur pajak (NPWP), aksi per status (Bayar, Lacak pesanan, Unduh invoice → `invoice.html?so=`, Beli lagi), bantuan WA
+    faktur pajak (NPWP), aksi per status (Bayar, Lacak pesanan, Unduh invoice → `invoice.html?so=` (dirombak 17 Des: A4 bahasa Indonesia, data bersama `tf-order-data.js`, Unduh PDF lewat dialog cetak), Beli lagi), bantuan WA
     berisi nomor pesanan. **Rating produk dihapus** (fitur rating sudah tidak ada; popup rating lama tidak dibawa). Pesanan dipilih lewat `?so=` (tautan dari Daftar Belanja & success-checkout); contoh:
     `SO/2026/10/0421` belum dibayar, `0398` diproses (**semua jenis produk**: paket bundling, produk dengan bonus,
     flash sale, diskon, produk biasa; + voucher, Toffin Point, asuransi, faktur pajak), `0377` dikirim (bonus, voucher),
