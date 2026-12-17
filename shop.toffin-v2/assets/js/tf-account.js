@@ -104,11 +104,9 @@
 	$$('[data-ofilter]').forEach(function (b) { b.addEventListener('click', function () { filterOrders(b.getAttribute('data-ofilter')); }); });
 	oq.addEventListener('input', function () { filterOrders(); });
 	filterOrders();
-	/* angka "Pesanan berjalan" (Ringkasan) & lencana menu dihitung dari daftar: belum dibayar + diproses + dikirim */
+	/* lencana menu Daftar Belanja dihitung dari daftar: belum dibayar + diproses + dikirim */
 	(function () {
-		var st = $$('[data-order]', olist).map(function (o) { return o.getAttribute('data-status'); });
-		var run = st.filter(function (s) { return /unpaid|process|ship/.test(s); }).length, unpaid = st.filter(function (s) { return s === 'unpaid'; }).length;
-		$('[data-ord-run]').textContent = run + ' pesanan'; $('[data-ord-unpaid]').textContent = unpaid ? unpaid + ' belum dibayar' : 'Semua sudah dibayar';
+		var run = $$('[data-order]', olist).filter(function (o) { return /unpaid|process|ship/.test(o.getAttribute('data-status')); }).length;
 		var b = $('[data-ord-badge]'); b.textContent = run; b.hidden = !run;
 	})();
 
@@ -451,10 +449,10 @@
 		var lbl = inp.closest('[data-upl]'), isK = inp.name === 'ktp_img';
 		var old = lbl.querySelector('.tf-aupl__thumb'); if (old) old.remove();
 		var icon = lbl.querySelector('.tf-i'); if (icon) icon.style.display = url ? 'none' : '';
-		lbl.classList.toggle('is-set', !!url);
+		lbl.classList.toggle('is-set', !!url); lbl.parentNode.querySelector('[data-upl-act]').hidden = !url;   /* ikon ganti & hapus hanya saat ada foto */
 		if (url) lbl.insertAdjacentHTML('afterbegin', '<img class="tf-aupl__thumb" src="' + url + '" alt="">');
 		lbl.querySelector('strong').textContent = url ? name : 'Unggah foto ' + (isK ? 'KTP' : 'NPWP');
-		lbl.querySelector('small').innerHTML = url ? meta + ' · <a href="#" data-v-photo-form="' + inp.name + '">Lihat</a> · ketuk untuk mengganti' : (isK ? 'JPG/PNG maks. 2 MB, foto jelas' : 'Kartu NPWP / SKT, JPG/PNG maks. 2 MB');
+		lbl.querySelector('small').innerHTML = url ? meta + ' · <a href="#" data-v-photo-form="' + inp.name + '">Lihat</a>' : (isK ? 'JPG/PNG maks. 2 MB' : 'Kartu NPWP / SKT, JPG/PNG maks. 2 MB');
 	}
 	/* ditolak → form terisi data lama, isian bermasalah ditandai dengan alasannya */
 	function redo(k) {
@@ -510,6 +508,15 @@
 			vErr.hidden = true; secCheck(inp.closest('[data-vsec]').getAttribute('data-vsec'), false);
 		});
 	});
+	/* ikon di kotak foto: pensil = pilih foto lain, tempat sampah = kosongkan (termasuk foto lama saat kirim ulang) */
+	vForm.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-upl-edit], [data-upl-del]'); if (!b) return;
+		var inp = b.closest('.tf-aupl').querySelector('input[type=file]');
+		if (b.hasAttribute('data-upl-edit')) { inp.click(); return; }
+		var sec = inp.closest('[data-vsec]').getAttribute('data-vsec');
+		inp._keep = null; if (V[sec].redo) V[sec].redo.keep = null;
+		inp.value = ''; inp.dispatchEvent(new Event('change', { bubbles: true }));
+	});
 	verifBtn.addEventListener('click', function () {
 		var keys = ['ktp', 'npwp'].filter(function (k) { return V[k].state === 'edit'; });
 		var r = {}; keys.forEach(function (k) { r[k] = secCheck(k, true); });
@@ -541,17 +548,34 @@
 	document.addEventListener('click', function (e) {
 		if (!e.target.closest('[data-pass-open]')) return;
 		e.preventDefault();
-		var sent = false;
+		var mail = 'rendi@toffin.com', sent = false, tick;
 		window.tfUI.confirm({
 			title: 'Ubah Kata Sandi', icon: 'i-mail', cancel: false, ok: 'Kirim tautan',
-			html: '<p>Kami kirim tautan untuk membuat kata sandi baru ke email Anda.</p>'
-				+ '<label class="tf-afld"><span>Email</span><input type="email" value="rendi@toffin.com" readonly></label>',
+			text: 'Kami akan mengirimkan tautan untuk membuat kata sandi baru ke email berikut.',
+			html: '<label class="tf-afld"><span>Email</span><input type="email" value="' + mail + '" readonly></label>',
 			onOk: function (body, h) {
-				if (sent) return;   /* langkah 2: tombol "Selesai" menutup dialog */
+				if (sent) { clearInterval(tick); return; }   /* langkah 2: tombol "Selesai" menutup dialog */
+				var box = body.closest('.tf-udlg__box');
 				h.button.disabled = true; h.button.textContent = 'Mengirim…';
-				setTimeout(function () {
-					body.innerHTML = '<div class="tf-asent"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><strong>Tautan terkirim</strong><p>Periksa kotak masuk <b>rendi@toffin.com</b> (atau folder spam). Tautan berlaku 1 jam.</p></div>';
-					h.button.disabled = false; h.button.textContent = 'Selesai'; sent = true;
+				setTimeout(function () {   /* judul dan teks dialog yang sama diganti, bukan ditumpuk di bawahnya */
+					box.querySelector('[data-ud-title]').textContent = 'Tautan Terkirim';
+					box.querySelector('[data-ud-text]').innerHTML = 'Periksa kotak masuk <b>' + mail + '</b> (atau folder spam). Tautan berlaku 1 jam.';
+					body.innerHTML = '<p class="tf-aresend" aria-live="polite">Belum menerima email? <button type="button" data-resend></button></p>';
+					h.button.disabled = false; h.button.textContent = 'Selesai'; h.button.focus(); sent = true;
+					var re = body.querySelector('[data-resend]');
+					function wait() {   /* jeda 60 detik antar pengiriman, sama dengan halaman kode email */
+						var left = 60; re.disabled = true; re.textContent = 'Kirim ulang (' + left + ')'; clearInterval(tick);
+						tick = setInterval(function () {
+							if (!document.body.contains(re)) { clearInterval(tick); return; }
+							left--; re.textContent = left > 0 ? 'Kirim ulang (' + left + ')' : 'Kirim ulang';
+							if (left <= 0) { re.disabled = false; clearInterval(tick); }
+						}, 1000);
+					}
+					re.addEventListener('click', function () {   /* produksi: minta tautan baru, tautan lama tidak berlaku lagi */
+						box.querySelector('[data-ud-text]').innerHTML = 'Tautan baru sudah dikirim ke <b>' + mail + '</b>. Pakai tautan di email terakhir, berlaku 1 jam.';
+						wait();
+					});
+					wait();
 				}, 900);
 				return false;
 			}
@@ -564,9 +588,9 @@
 		e.preventDefault();
 		window.tfUI.confirm({
 			title: 'Hapus Akun?', danger: true, icon: 'i-alert-circle', ok: 'Hapus akun',
-			html: '<div class="tf-adanger"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Tindakan ini permanen. Riwayat pesanan, alamat, dan Toffin Points akan terhapus dan tidak bisa dikembalikan.</span></div>'
+			html: '<div class="tf-adanger">Akun Anda akan dihapus permanen. Riwayat pesanan, alamat, dan Toffin Rewards tidak dapat diakses lagi. Point dan kupon yang tersisa akan hangus.</div>'
 				+ '<label class="tf-afld"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"></label>'
-				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan ingin menghapus akun ini</label>',
+				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan setuju untuk menghapus akun ini.</label>',
 			onOk: function (body, h) {
 				var pass = body.querySelector('[data-del-pass]'), agree = body.querySelector('[data-del-agree]');
 				if (!pass.value) { h.error('Kata sandi wajib diisi.'); pass.focus(); return false; }
@@ -578,14 +602,12 @@
 			}
 		});
 	});
-	/* hapus metode pembayaran: dialog konfirmasi, lalu toast dengan Batalkan */
-	$$('[data-pay-del]').forEach(function (b) { b.addEventListener('click', function () {
-		var row = b.closest('.tf-apay__row'), name = row.querySelector('strong').textContent, sub = row.querySelector('small').textContent;
-		window.tfUI.confirm({
-			title: 'Hapus Metode Pembayaran?', danger: true, icon: 'i-trash', ok: 'Hapus',
-			text: '<b>' + window.tfUI.esc(name) + '</b><br>' + window.tfUI.esc(sub) + '<br>Anda bisa menambahkannya lagi saat checkout.',
-			onOk: function () { var p = row.parentNode, n = row.nextSibling; row.remove(); say('Kartu dihapus', function () { p.insertBefore(row, n); }); }
-		});
+	/* metode pembayaran: hanya nomor Virtual Account (kartu kredit tidak disimpan). Salin nomor tanpa spasi */
+	$$('[data-va-copy]').forEach(function (b) { b.addEventListener('click', function () {
+		var no = b.getAttribute('data-va-copy');
+		function ok() { b.textContent = 'Tersalin'; say('Nomor Virtual Account disalin'); setTimeout(function () { b.textContent = 'Salin'; }, 1800); }
+		function old() { var i = document.createElement('textarea'); i.value = no; i.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(i); i.select(); try { if (document.execCommand('copy')) ok(); } catch (err) { /* nomor tetap bisa disalin manual */ } i.remove(); b.focus(); }
+		if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(no).then(ok, old); else old();
 	}); });
 	/* ubah foto profil: pilih berkas → pratinjau di avatar */
 	var photoBtn = $('[data-prof-photo]'), photoInp = $('[data-prof-photo-input]'), avatar = $('[data-prof-avatar]');

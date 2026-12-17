@@ -235,7 +235,7 @@
 			ship: ['ship', LV ? 'i-motorbike' : 'i-truck',
 				!LV ? 'Pesanan dalam Perjalanan' : { cari: 'Mencari Driver Terdekat', jemput: 'Driver Menuju Lokasi Pengambilan', antar: 'Pesanan Menuju Alamat Anda', tiba: 'Pesanan Tiba' }[lst],
 				esc(o.courier.name) + ' · ' + (LV && lst === 'tiba' ? 'diterima ' + esc(LV.arrived_t) : esc(o.courier.eta)) + '. ' + (LV ? 'Booking' : 'Resi') + ' <b>' + esc(o.resi) + '</b>',
-				'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm">' + ico('i-map-pin') + (LV && lst !== 'tiba' ? ' Lacak live' : ' Lacak') + '</a>'],
+				'<a href="' + trackHref() + '" class="tf-btn tf-btn--sm">' + ico('i-map-pin') + ' Lacak' + '</a>'],
 			expired: ['mute', 'i-ban', 'Pesanan Dibatalkan', 'Pembayaran melewati batas waktu (' + o.deadline_t + '), pesanan dibatalkan otomatis. Tidak ada dana yang ditagih.',
 				'<a href="cart.html" class="tf-btn tf-btn--sm">Beli lagi</a>'],
 			cancelled: ['mute', 'i-ban', 'Pesanan Dibatalkan oleh Anda', 'Dibatalkan ' + esc((o.cancel || {}).at || '') + ' · alasan: ' + esc((o.cancel || {}).reason || '') + '. Tagihan ' + esc(o.pay.method) + ' tidak perlu dibayar; bila sudah terlanjur bayar, dana dikembalikan 3–7 hari kerja.',

@@ -56,7 +56,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | N2 | Buka tiap URL langsung dan tautan lama di atas | Menu yang sesuai langsung terbuka | Prototipe | Lolos |
 | N3 | URL dengan menu tidak dikenal, misalnya `#ngawur` | Ringkasan yang terbuka | Prototipe | Lolos |
 | N4 | Kartu "Toffin Points" dan "Favorit" di Ringkasan | Membuka menu terkait | Prototipe | – |
-| N5 | Kartu "Pesanan berjalan" | Jumlah di kartu sama dengan jumlah pesanan yang tampil di Daftar Belanja setelah diklik | Prototipe | Lolos |
+| N5 | Kartu "Kupon" | Membuka halaman Kupon. Jumlahnya sama dengan kupon belanja di halaman itu | Prototipe | Lolos |
 | N6 | Pesanan Terakhir | Dua pesanan terbaru tampil. "Lihat semua" membuka Daftar Belanja | Prototipe | – |
 | N7 | Verifikasi ID belum lengkap | Banner kuning "Verifikasi ID Belum Lengkap". Tombolnya membuka Profil & Keamanan dan bergulir ke bagian Verifikasi ID | Prototipe | Lolos |
 | N8 | Keluar dari menu samping | Dialog "Keluar dari Akun?" muncul dulu, sama dengan tombol Keluar di bagian Keamanan | Prototipe | Lolos |
@@ -74,7 +74,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | B6 | Cari nama produk atau distributor, misalnya `eureka` atau `surabaya` | Hanya pesanan yang cocok, huruf besar atau kecil tidak berpengaruh | Prototipe | Lolos |
 | B7 | Tidak ada hasil | Pesan "Tidak ada pesanan" dan pagination hilang | Prototipe | Lolos |
 | B8 | "Lihat detail" | Membuka `detail-pembelian.html` dengan nomor pesanan yang sama | Prototipe | Lolos (tautan) |
-| B9 | "Lacak" atau "Lacak live" pada pesanan dikirim | Membuka detail pesanan langsung di bagian pelacakan | Prototipe | Lolos (tautan) |
+| B9 | "Lacak" pada pesanan dikirim | Membuka detail pesanan langsung di bagian pelacakan | Prototipe | Lolos (tautan) |
 | B10 | "Bayar sekarang" pada pesanan belum dibayar | Membuka pembayaran Xendit untuk pesanan itu | Backend | – |
 | B11 | "Beli lagi" | Barang pesanan itu masuk ke keranjang. Di prototipe hanya membuka keranjang | Backend | – |
 | B12 | Batas waktu bayar terlewat | Status berubah menjadi "Kedaluwarsa" tanpa tindakan pengguna | Backend | – |
@@ -137,11 +137,9 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 
 | # | Skenario | Hasil yang diharapkan | Status | Hasil |
 | --- | --- | --- | --- | --- |
-| M1 | Buka Metode Pembayaran | Virtual Account BCA bertanda "Utama" tanpa tombol hapus, dan kartu Visa dengan tombol "Hapus" | Prototipe | Lolos |
-| M2 | Hapus kartu | Dialog konfirmasi, lalu pemberitahuan "Kartu dihapus" dengan tombol "Batalkan" | Prototipe | Lolos |
-| M3 | "Batalkan" setelah menghapus | Kartu kembali ke posisinya | Prototipe | Lolos |
-| M4 | Belum pernah membayar | Keadaan kosong dengan penjelasan bahwa metode tersimpan setelah checkout | Backend | – |
-| M5 | Kartu sudah kedaluwarsa | Kartu ditandai dan tidak bisa dipilih di checkout | Backend | – |
+| M1 | Buka Metode Pembayaran | Nama bank dan nomor Virtual Account tampil, tanpa tombol "Utama" atau "Hapus", tanpa kartu kredit | Prototipe | Lolos |
+| M2 | "Salin" di nomor Virtual Account | Nomor tersalin tanpa spasi, muncul "Nomor Virtual Account disalin" | Prototipe | – |
+| M4 | Belum punya nomor Virtual Account | Keadaan kosong dengan penjelasan bahwa nomor tampil setelah pembayaran pertama lewat Virtual Account | Backend | – |
 
 ## 7. Profil
 
@@ -170,6 +168,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah "Nama sesuai NPWP tidak valid.", dan data tidak terkirim | Prototipe | Lolos |
 | V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Foto tidak valid." | Prototipe | Lolos |
 | V4 | Unggah foto yang sesuai | Gambar kecil, nama berkas, dan ukurannya tampil. "Lihat" membuka foto besar | Prototipe | Lolos (selain "Lihat") |
+| V4b | Ikon pensil dan tempat sampah setelah foto diunggah | Pensil membuka pilihan berkas. Tempat sampah mengosongkan kotak, dan foto wajib diunggah lagi sebelum dikirim | Prototipe | Lolos |
 | V5 | Kirim KTP lengkap tanpa NPWP | Dialog konfirmasi menyebut KTP saja. KTP menjadi "Menunggu verifikasi", NPWP masih bisa diisi | Prototipe | Lolos |
 | V6 | Sedang menunggu (`pending`) | Data terkunci, nomor disamarkan, banner di Ringkasan hilang, dan tombol kirim tidak ada | Prototipe | Lolos |
 | V7 | Terverifikasi (`verified`) | Tanda hijau di kartu profil dan kedua bagian | Prototipe | Lolos |
@@ -185,8 +184,9 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 
 | # | Skenario | Hasil yang diharapkan | Status | Hasil |
 | --- | --- | --- | --- | --- |
-| K1 | Ubah kata sandi | "Kirim tautan" menampilkan "Tautan terkirim" dengan masa berlaku 1 jam. "Selesai" menutup dialog | Prototipe (UI), Backend (email) | Lolos (UI) |
-| K2 | Keluar | Dialog "Keluar dari Akun?" dengan pilihan "Tetap masuk" dan "Keluar" | Prototipe | Lolos |
+| K1 | Ubah kata sandi | "Kirim tautan" mengganti judul dialog menjadi "Tautan Terkirim" dengan masa berlaku 1 jam. "Selesai" menutup dialog | Prototipe (UI), Backend (email) | Lolos (UI) |
+| K1b | Email tidak diterima | "Kirim ulang" aktif setelah 60 detik. Setelah diklik, teks berubah dan hitungan mulai lagi | Prototipe (UI), Backend (email) | Lolos (UI) |
+| K2 | Keluar | Dialog "Keluar dari Akun?" dengan pilihan "Batal" dan "Keluar" | Prototipe | Lolos |
 | K3 | Hapus akun tanpa kata sandi, tanpa centang, atau dengan sandi salah | Pesan sesuai kesalahannya, dialog tetap terbuka, dan akun tidak terhapus | Prototipe | Lolos |
 | K4 | Hapus akun dengan sandi benar (`rahasia`) dan centang | Tombol menjadi "Menghapus…", lalu kembali ke beranda dalam keadaan keluar | Prototipe (UI), Backend (data) | Lolos (UI) |
 | K5 | Hapus akun saat masih ada pesanan berjalan | Ditolak atau diberi peringatan, sesuai kebijakan | Backend, perlu keputusan | – |
@@ -218,10 +218,10 @@ Ketujuh temuan sudah diperbaiki dan diuji ulang pada 16 Desember 2026 di Chrome,
 
 ## Keputusan yang Masih Terbuka
 
-1. Apakah Daftar Belanja perlu tombol status "Berjalan". Saat dibuka dari kartu "Pesanan berjalan", daftar memang tersaring, tetapi tidak ada tombol status yang disorot.
+1. ~~Tombol status "Berjalan" di Daftar Belanja.~~ Tidak berlaku lagi, kartu "Pesanan berjalan" sudah diganti kartu Kupon (17 Des 2026).
 2. Apakah pesanan kedaluwarsa perlu tombol "Lihat detail". Saat ini hanya ada "Beli lagi".
 3. Perlakuan favorit yang stoknya habis atau tidak dijual lagi.
 4. Apakah akun boleh dihapus saat masih ada pesanan berjalan atau point tersisa.
-5. Apakah metode pembayaran utama bisa diganti dari halaman ini.
+5. Apakah nomor Virtual Account tetap untuk tiap pelanggan atau berbeda untuk tiap pesanan. Halaman Metode Pembayaran hanya masuk akal kalau nomornya tetap.
 6. Nama KTP dengan tanda petik atau titik, misalnya `Ma'ruf` atau `M. Rizki`, saat ini ditolak. Apakah perlu dikecualikan.
 7. Syarat & Ketentuan Toffin Points hanya menyebut pembelian di Toffin App. Apakah pembelian di web juga mendapat point.

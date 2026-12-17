@@ -1404,6 +1404,11 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Odoo: markup kartu sama untuk semua paket (daftar `li` di `.tf-pk__isi`), skrip menghitung sendiri. Kartu "Paket Buka Kafe Lengkap" (14 produk) hanya CONTOH, hapus saat data asli masuk.
 93. **Tab "Untuk Kamu" hanya setelah login** (17 Des 2026, Rendi): di beranda, pengunjung yang belum login melihat Terpopuler (kini 10 produk) / Terbaru / Promo. Setelah masuk, "Untuk Kamu" muncul paling kiri dan langsung terbuka.
     Odoo: render tab itu hanya bila ada sesi.
+94. **Sisa feedback Shop 2.0** (17 Des 2026): Akun saya dan Detail Belanja.
+    Ringkasan: kartu "Pesanan berjalan" → "Kupon" (ke `voucher.html`); "Lacak live" → "Lacak". Metode Pembayaran: hanya nomor Virtual Account + Salin, kartu kredit tidak disimpan, tombol Utama/Hapus dibuang.
+    Verifikasi ID: teks dan contoh isian baru (contoh isian NPWP di `checkout.html` dan `register.html` disamakan), ikon ganti & hapus foto (`data-upl-edit`, `data-upl-del`).
+    Dialog: Ubah Kata Sandi → "Tautan Terkirim" di dialog yang sama + kirim ulang setelah 60 detik; Keluar (tombol "Batal"); Hapus Akun (teks baru). "Warna:" → "Varian Warna:" di data pesanan, invoice, dan 3 email.
+    Odoo: nomor VA harus datang dari Xendit per pelanggan (fixed VA); contoh di mockup rekaan.
 
 ## Bobot aset lokal `index.html`
 
