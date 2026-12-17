@@ -37,7 +37,7 @@
 	function by(key, desc) { return function (a, b) { return desc ? b[key] - a[key] : a[key] - b[key]; }; }
 	var LISTS = {
 		untuk:      function () { return [0, 1, 2, 3, 6, 7, 9, 12, 14, 4].map(function (i) { return P[i]; }); },   /* campuran, 10 */
-		terpopuler: function () { return P.slice().sort(by('sold', true)).slice(0, 5); },                       /* terjual terbanyak, 5 */
+		terpopuler: function () { return P.slice().sort(by('sold', true)).slice(0, 10); },                      /* terjual terbanyak, 10: tab pertama untuk yang belum login */
 		terbaru:    function () { return P.slice().sort(by('age')).slice(0, 8); },                               /* 8 */
 		promo:      function () { return P.filter(function (p) { return p.old; }).slice(0, 7); }                 /* hanya diskon, 7 */
 	};
@@ -66,4 +66,17 @@
 	tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-reco')); }); });
 	var first = tabs.filter(function (t) { return t.classList.contains('is-active'); })[0] || tabs[0];
 	show(first.getAttribute('data-reco'));
+
+	/* "Untuk Kamu" hanya untuk yang sudah login: tampil = langsung dibuka; disembunyikan saat sedang aktif = pindah ke tab pertama yang terlihat.
+	   Produksi: template Odoo merender tab ini hanya bila ada sesi, dengan is-active. */
+	var mine = tabs.filter(function (t) { return t.getAttribute('data-reco') === 'untuk'; })[0];
+	if (mine && window.MutationObserver) {
+		var was = mine.hidden;
+		new MutationObserver(function () {
+			if (mine.hidden === was) return;
+			was = mine.hidden;
+			if (!was) show('untuk');
+			else if (mine.classList.contains('is-active')) show(tabs.filter(function (t) { return !t.hidden; })[0].getAttribute('data-reco'));
+		}).observe(mine, { attributes: true, attributeFilter: ['hidden'] });
+	}
 })();

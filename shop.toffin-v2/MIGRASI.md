@@ -1402,6 +1402,8 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
 92. **Paket berisi banyak produk** (17 Des 2026, Rendi): mulai 10 produk (`MANY` di `tf-bundle.js`), foto, judul, dan tautan "Lihat 14 produk" membuka pop up "Isi Paket" (`#bundle-items`: dua kolom di desktop, satu di ponsel, harga paket + "+ Keranjang" di kaki). Di bawah 10 tetap panel di dalam kartu. Tinggi kartu tidak berubah.
     Dialog varian: produk yang harus dipilih tampil paling atas; di paket 10 produk atau lebih, sisanya dilipat jadi "N produk lain di paket ini".
     Odoo: markup kartu sama untuk semua paket (daftar `li` di `.tf-pk__isi`), skrip menghitung sendiri. Kartu "Paket Buka Kafe Lengkap" (14 produk) hanya CONTOH, hapus saat data asli masuk.
+93. **Tab "Untuk Kamu" hanya setelah login** (17 Des 2026, Rendi): di beranda, pengunjung yang belum login melihat Terpopuler (kini 10 produk) / Terbaru / Promo. Setelah masuk, "Untuk Kamu" muncul paling kiri dan langsung terbuka.
+    Odoo: render tab itu hanya bila ada sesi.
 
 ## Bobot aset lokal `index.html`
 
