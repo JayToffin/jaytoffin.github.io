@@ -1409,7 +1409,7 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Verifikasi ID: teks dan contoh isian baru (contoh isian NPWP di `checkout.html` dan `register.html` disamakan), ikon ganti & hapus foto (`data-upl-edit`, `data-upl-del`).
     Dialog: Ubah Kata Sandi → "Tautan Terkirim" di dialog yang sama + kirim ulang setelah 60 detik; Keluar (tombol "Batal"); Hapus Akun (teks baru). "Warna:" → "Varian Warna:" di data pesanan, invoice, dan 3 email.
     Odoo: nomor VA harus datang dari Xendit per pelanggan (fixed VA); contoh di mockup rekaan.
-95. **Istilah "Points"** (17 Des 2026, Rendi): semua teks yang tampil memakai "Toffin Points" / "points", termasuk email, invoice, checkout, dan beranda. Pengecualian: "1 Point = Rp1". Nama kelas, id, dan kunci data tidak berubah.
+95. **Istilah "point"** (17 Des 2026, Rendi): teks yang tampil memakai "point" ("Toffin Point", "250.000 point"), bukan "poin". Tulisan yang sudah "Toffin Points" dibiarkan.
 
 ## Bobot aset lokal `index.html`
 

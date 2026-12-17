@@ -25,7 +25,7 @@ Data contoh untuk pengujian:
 | Voucher valid | `HEMAT500`, `MESIN5`, `ONGKIR100` |
 | Voucher kedaluwarsa | `OKTOBER` |
 | Kode tidak dikenal | kode apa pun selain di atas |
-| Saldo Toffin Points | 250.000 poin = Rp 250.000 |
+| Saldo Toffin Point | 250.000 poin = Rp 250.000 |
 | Batas OVO | Rp 10.000.000 |
 | Biaya admin | Virtual Account Rp 0 (Rp 4.000 dicoret) · Kartu Kredit 2,5% · OVO Rp 0 |
 | NPWP | Default belum lengkap. NPWP valid = tepat 16 digit angka, selain angka otomatis terbuang |
@@ -97,7 +97,7 @@ Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di baw
 | S10 | Catatan untuk distributor | Penghitung 0/200, berhenti di 200 karakter | Prototipe |
 | S11 | Asuransi wajib untuk mesin, jika kebijakan menghendaki | Kotak asuransi tercentang dan terkunci | Backend, perlu keputusan |
 
-## 5. Voucher dan Toffin Points
+## 5. Voucher dan Toffin Point
 
 | # | Skenario | Hasil yang diharapkan | Status |
 | --- | --- | --- | --- |
@@ -109,8 +109,8 @@ Di setiap kartu distributor, pengiriman tampil sebagai satu baris ringkas di baw
 | V6 | Syarat gugur setelah voucher terpasang | Tombol menampilkan "Syarat belum terpenuhi", dan nilai voucher menjadi Rp 0 tanpa dilepas | Prototipe |
 | V7 | Lepas voucher | Tombol "Lepas" di dialog mengembalikan total | Prototipe |
 | V8 | Kuota voucher habis atau sudah dipakai | Pesan dari server | Backend |
-| P1 | Pakai Toffin Points | Baris "Toffin Points −Rp 250.000". Poin tidak pernah membuat total negatif | Prototipe |
-| P2 | Poin yang didapat | "Dapat N Toffin Points", dihitung 1 poin per Rp 1.000 belanja setelah voucher. Aturan ini contoh dan perlu dikonfirmasi | Prototipe |
+| P1 | Pakai Toffin Point | Baris "Toffin Point −Rp 250.000". Poin tidak pernah membuat total negatif | Prototipe |
+| P2 | Poin yang didapat | "Dapat N Toffin Point", dihitung 1 poin per Rp 1.000 belanja setelah voucher. Aturan ini contoh dan perlu dikonfirmasi | Prototipe |
 
 ## 6. Metode pembayaran dan faktur pajak
 
@@ -156,7 +156,7 @@ Metode pembayaran tampil sebagai daftar ringkas berisi tiga baris: Virtual Accou
 ## Keputusan yang masih terbuka
 
 1. Besaran biaya admin per metode, besaran biaya packing (per distributor, per barang, atau per berat), dan apakah biaya kartu kredit ditanggung pelanggan.
-2. Rumus Toffin Points yang didapat dan apakah poin boleh digabung dengan voucher.
+2. Rumus Toffin Point yang didapat dan apakah poin boleh digabung dengan voucher.
 3. Apakah asuransi wajib untuk mesin.
 4. Apakah pesanan boleh dibayar tanpa faktur jika NPWP belum lengkap (prototipe: boleh, asal sakelar faktur dimatikan), dan apakah foto NPWP wajib.
 5. Apakah satu pesanan boleh memakai lebih dari satu voucher, misalnya voucher produk ditambah voucher ongkir.

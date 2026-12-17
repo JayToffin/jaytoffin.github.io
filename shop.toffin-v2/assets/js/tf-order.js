@@ -342,11 +342,11 @@
 			row('Biaya packing', rp(f.pack)) +
 			(f.admin ? row('Biaya admin', rp(f.admin)) : '') +
 			(f.voucher ? row('Kupon <b class="tf-od__code">' + esc(f.voucher.code) + '</b>', '−' + rp(f.voucher.amt), 'is-disc') : '') +
-			(f.points ? row('Toffin Points', '−' + rp(f.points), 'is-disc') : '');
+			(f.points ? row('Toffin Point', '−' + rp(f.points), 'is-disc') : '');
 		var save = sum.disc + (f.voucher ? f.voucher.amt : 0) + f.points;
 		var tax = o.tax ? '<div class="tf-od__tax">' + ico('i-file-invoice') + '<span><strong>Faktur Pajak</strong><small>' + esc(DATA.tax.name) + ' · NPWP ' + DATA.tax.npwp.slice(0, 4) + ' •••• •••• ' + DATA.tax.npwp.slice(12) + '</small><em>' +
 			(st === 'done' ? 'Sudah dikirim ke email' : paid ? 'Dikirim ke email setelah pesanan selesai' : st === 'unpaid' ? 'Diterbitkan setelah pembayaran' : 'Tidak diterbitkan') + '</em></span></div>' : '';
-		var earn = (st === 'expired' || st === 'cancelled') ? '' : '<p class="tf-cosum__earn">' + ico('i-tpoint') + (st === 'done' ? ' <b>' + num(sum.earn) + '</b> Toffin Points sudah masuk ke akun' : ' Dapat <b>' + num(sum.earn) + '</b> Toffin Points setelah pesanan selesai') + '</p>';
+		var earn = (st === 'expired' || st === 'cancelled') ? '' : '<p class="tf-cosum__earn">' + ico('i-tpoint') + (st === 'done' ? ' <b>' + num(sum.earn) + '</b> Toffin Point sudah masuk ke akun' : ' Dapat <b>' + num(sum.earn) + '</b> Toffin Point setelah pesanan selesai') + '</p>';
 		var acts = {
 			unpaid: '<a href="success-checkout.html" class="tf-btn">' + ico('i-lock') + ' Bayar sekarang</a><button type="button" class="tf-od__btn tf-od__btn--danger" data-od-cancel>' + ico('i-ban') + ' Batalkan pesanan</button>',
 			process: '<a href="invoice.html?so=' + encodeURIComponent(o.no) + '" class="tf-od__btn">' + ico('i-download') + ' Unduh invoice</a>',

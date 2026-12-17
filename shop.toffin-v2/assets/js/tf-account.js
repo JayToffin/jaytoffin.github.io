@@ -115,7 +115,7 @@
 	   pilih tanggal sendiri). Berlaku untuk tab Riwayat; tanggal dibaca dari data-date tiap baris. */
 	var plist = $('[data-plist]'), PT_TODAY = plist.getAttribute('data-today'), ptab = 'hist';
 	var pf = { type: 'all', period: 'all', from: '', to: '' }, pfForm = $('[data-pf-form]');
-	var PF_T = { plus: 'Points diperoleh', min: 'Points ditukarkan' }, PF_P = { today: 'Hari ini', month: 'Bulan ini', year: 'Tahun ini' };
+	var PF_T = { plus: 'Point diperoleh', min: 'Point ditukarkan' }, PF_P = { today: 'Hari ini', month: 'Bulan ini', year: 'Tahun ini' };
 	function fmtD(iso) { var d = iso.split('-'); return +d[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'][+d[1] - 1] + ' ' + d[0]; }
 	function inPeriod(iso) {
 		if (pf.period === 'today') return iso === PT_TODAY;
@@ -588,7 +588,7 @@
 		e.preventDefault();
 		window.tfUI.confirm({
 			title: 'Hapus Akun?', danger: true, icon: 'i-alert-circle', ok: 'Hapus akun',
-			html: '<div class="tf-adanger">Akun Anda akan dihapus permanen. Riwayat pesanan, alamat, dan Toffin Rewards tidak dapat diakses lagi. Points dan kupon yang tersisa akan hangus.</div>'
+			html: '<div class="tf-adanger">Akun Anda akan dihapus permanen. Riwayat pesanan, alamat, dan Toffin Rewards tidak dapat diakses lagi. Point dan kupon yang tersisa akan hangus.</div>'
 				+ '<label class="tf-afld"><span>Masukkan kata sandi untuk konfirmasi</span><input type="password" name="del_pass" data-del-pass autocomplete="current-password" placeholder="Kata sandi akun"></label>'
 				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan setuju untuk menghapus akun ini.</label>',
 			onOk: function (body, h) {
