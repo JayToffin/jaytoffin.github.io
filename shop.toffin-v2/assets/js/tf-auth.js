@@ -88,6 +88,15 @@
 		var v = pw.value, n = 0; if (v.length >= 8) n++; if (/[A-Z]/.test(v)) n++; if (/\d/.test(v)) n++; if (/[^\w\s]/.test(v)) n++;
 		if (!v) n = 0; meter.setAttribute('data-level', n); mtxt.textContent = LBL[n];
 	});
+	/* konfirmasi sandi: bar terisi selama ketikan masih sama, merah begitu ada yang berbeda, hijau penuh bila cocok */
+	var cf = form.querySelector('[data-au-confirm]'), same = form.querySelector('[data-au-same]'), stxt = form.querySelector('[data-au-same-txt]');
+	function syncSame() {
+		var a = pw.value, b = cf.value, st = !b ? '' : a === b ? 'ok' : a.indexOf(b) === 0 ? 'part' : 'diff';
+		same.setAttribute('data-level', !b ? 0 : st === 'ok' ? 4 : Math.max(1, Math.min(3, Math.floor(4 * b.length / (a.length || 1)))));
+		same.setAttribute('data-same', st);
+		stxt.textContent = { '': 'Ketik ulang kata sandi yang sama.', ok: 'Kata sandi cocok.', part: 'Sejauh ini sama, lanjutkan.', diff: a ? 'Belum sama.' : 'Isi kata sandi dulu.' }[st];
+	}
+	pw.addEventListener('input', syncSame); cf.addEventListener('input', syncSame); syncSame();
 	/* dari alur Existing User (otp.html → register.html?existing=1): catatan hijau + isi data kontak contoh */
 	var ctc = {};
 	if (/[?&]existing=1/.test(location.search)) {

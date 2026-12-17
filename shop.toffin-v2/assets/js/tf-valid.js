@@ -9,7 +9,7 @@
      ktpname   huruf & spasi                     (nama sesuai KTP)
      person    huruf, spasi, titik, petik, strip (nama orang)
      nonkorp   = person, tanpa PT/CV/Tbk/Bank    (nama Virtual Account)
-     recipient = person, boleh &                 (penerima, bisa nama usaha)
+     recipient huruf, angka, . , ' & ( ) / -     (penerima, bisa nama toko/outlet)
      company   huruf, angka, spasi, titik, &, -  (nama sesuai NPWP)
      label · address · phone · email · zip · nik · npwp · newpass · confirm
      req (asal terisi) · pick (<select>) · code (kode promo, dibersihkan saja)
@@ -21,7 +21,7 @@
 	var NAME = {
 		ktpname: { re: /^[\p{L}\s]+$/u, msg: 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.' },
 		person: { re: /^[\p{L}\s.'’-]+$/u, msg: 'Nama hanya boleh huruf, spasi, titik, petik, dan strip, tanpa angka.' },
-		recipient: { re: /^[\p{L}\s.'’&-]+$/u, msg: 'Nama hanya boleh huruf, spasi, titik, petik, &, dan strip, tanpa angka.' },
+		recipient: { re: /^(?=.*\p{L})[\p{L}\d\s.,'’&()\/-]+$/u, msg: 'Nama hanya boleh huruf, angka, dan tanda baca umum.' },
 		company: { re: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u, msg: 'Nama hanya boleh huruf, angka, spasi, titik, &, dan strip.' }
 	};
 	NAME.nonkorp = NAME.person;
