@@ -451,7 +451,7 @@
 		var icon = lbl.querySelector('.tf-i'); if (icon) icon.style.display = url ? 'none' : '';
 		lbl.classList.toggle('is-set', !!url); lbl.parentNode.querySelector('[data-upl-act]').hidden = !url;   /* ikon ganti & hapus hanya saat ada foto */
 		if (url) lbl.insertAdjacentHTML('afterbegin', '<img class="tf-aupl__thumb" src="' + url + '" alt="">');
-		lbl.querySelector('strong').textContent = url ? name : 'Unggah foto ' + (isK ? 'KTP' : 'NPWP');
+		lbl.querySelector('strong').textContent = url ? name : 'Unggah foto ' + (isK ? 'KTP' : 'NPWP'); lbl.querySelector('strong').title = url ? name : '';   /* nama panjang terpotong: lengkapnya di title */
 		lbl.querySelector('small').innerHTML = url ? meta + ' · <a href="#" data-v-photo-form="' + inp.name + '">Lihat</a>' : (isK ? 'JPG/PNG maks. 2 MB' : 'Kartu NPWP / SKT, JPG/PNG maks. 2 MB');
 	}
 	/* ditolak → form terisi data lama, isian bermasalah ditandai dengan alasannya */

@@ -168,6 +168,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah "Nama sesuai NPWP tidak valid.", dan data tidak terkirim | Prototipe | Lolos |
 | V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Foto tidak valid." | Prototipe | Lolos |
 | V4 | Unggah foto yang sesuai | Gambar kecil, nama berkas, dan ukurannya tampil. "Lihat" membuka foto besar | Prototipe | Lolos (selain "Lihat") |
+| V4c | Unggah foto dengan nama berkas sangat panjang, misalnya foto dari WhatsApp | Nama dipotong dengan "…", lebar form tidak berubah, dan ikon tetap terlihat | Prototipe | Lolos |
 | V4b | Ikon pensil dan tempat sampah setelah foto diunggah | Pensil membuka pilihan berkas. Tempat sampah mengosongkan kotak, dan foto wajib diunggah lagi sebelum dikirim | Prototipe | Lolos |
 | V5 | Kirim KTP lengkap tanpa NPWP | Dialog konfirmasi menyebut KTP saja. KTP menjadi "Menunggu verifikasi", NPWP masih bisa diisi | Prototipe | Lolos |
 | V6 | Sedang menunggu (`pending`) | Data terkunci, nomor disamarkan, banner di Ringkasan hilang, dan tombol kirim tidak ada | Prototipe | Lolos |

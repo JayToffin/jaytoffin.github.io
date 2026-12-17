@@ -302,8 +302,8 @@ a.tf-hrow:hover .tf-hrow__so { text-decoration: underline; }
 .tf-aver__sec legend .tf-abadge .tf-i { width: 12px; height: 12px; color: currentColor; }   /* ikon badge ikut warna status (hijau/kuning/merah) */
 .tf-aver__sec legend small { color: var(--tf-muted); font-size: 12px; font-weight: 600; }
 .tf-aver__sec legend .tf-abadge { margin-left: auto; white-space: nowrap; }
-.tf-aver .tf-aupl { grid-template-columns: 1fr; margin: 0; }
-.tf-aver .tf-aform { grid-template-columns: 1fr; gap: 10px; }
+.tf-aver .tf-aupl { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.tf-aver .tf-aform { grid-template-columns: minmax(0, 1fr); gap: 10px; }   /* minmax(0): nama berkas foto yang panjang dipotong "…", tidak melebarkan form */
 .tf-aver .tf-afld textarea { min-height: 46px; height: 64px; resize: vertical; }
 .tf-aver .tf-aupl label { height: 46px; padding: 0 12px; gap: 10px; border-radius: var(--tf-r-md); }
 .tf-aver .tf-aupl .tf-i { width: 22px; height: 22px; }
@@ -426,7 +426,7 @@ a.tf-hrow:hover .tf-hrow__so { text-decoration: underline; }
 	.tf-aaddrs { grid-template-columns: 1fr; }
 		.tf-abal strong { font-size: 27px; }
 	.tf-abal__info span { display: none; }
-	.tf-aform, .tf-aupl { grid-template-columns: 1fr; }
+	.tf-aform, .tf-aupl { grid-template-columns: minmax(0, 1fr); }
 	.tf-aver { grid-template-columns: 1fr; }
 	.tf-aver__sec { padding: 12px; }
 	.tf-aver__sec legend { flex-wrap: wrap; }
