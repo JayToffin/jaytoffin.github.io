@@ -6,9 +6,8 @@
 
    Markup: data-val="<jenis>" data-val-name="Nama penerima" pada isian,
    tambah data-val-opt bila boleh kosong. Jenis:
-     ktpname   = person                          (nama sesuai KTP, mis. Moh. Rizki, Ma'ruf)
+     ktpname   = person                          (nama sesuai KTP & nama non-korporat, mis. Moh. Rizki, Ma'ruf)
      person    huruf, spasi, titik, petik, strip (nama orang; angka langsung dibuang)
-     nonkorp   bebas, hanya angka yang dibuang   (nama Virtual Account)
      recipient huruf, angka, . , ' & ( ) / -     (penerima, bisa nama toko/outlet)
      company   huruf, angka, spasi, titik, &, -  (nama sesuai NPWP)
      label · address · phone · email · zip · nik · npwp · newpass · confirm
@@ -25,7 +24,7 @@
 	};
 	NAME.ktpname = NAME.person;
 	var TEXT = /^[\p{L}\d\s.,:;'’"“”&()\/#+@_!?°–—-]+$/u;   /* label & alamat: tanpa < > { } dan simbol lain */
-	var MAX = { ktpname: 60, person: 60, nonkorp: 60, recipient: 60, company: 100, address: 200, email: 100, phone: 20 };
+	var MAX = { ktpname: 60, person: 60, recipient: 60, company: 100, address: 200, email: 100, phone: 20 };
 	var CLEAN = {
 		person: function (v) { return v.replace(/\d/g, ''); },   /* nama orang: angka tidak bisa diketik */
 		phone: function (v) { return v.replace(/[^\d\s()+-]/g, ''); },
@@ -33,7 +32,7 @@
 		nik: function (v) { return v.replace(/\D/g, '').slice(0, 16); },
 		code: function (v) { return v.replace(/[^a-z0-9-]/gi, ''); }
 	};
-	CLEAN.npwp = CLEAN.nik; CLEAN.ktpname = CLEAN.nonkorp = CLEAN.person;
+	CLEAN.npwp = CLEAN.nik; CLEAN.ktpname = CLEAN.person;
 
 	/* nomor HP/telepon: angka, spasi, strip, kurung; diawali 0, 62, atau +62; 9–14 digit; bukan satu angka berulang */
 	function phoneOk(v) { var s = String(v).trim(), n = s.replace(/\D/g, ''); return /^\+?[\d\s()-]+$/.test(s) && /^(0|62)/.test(n) && n.length >= 9 && n.length <= 14 && !/^(\d)\1+$/.test(n); }
