@@ -293,7 +293,7 @@
 		var ptsBox = pts.closest('.tf-points'), ptsSm = $('small', ptsBox), bal = +pts.getAttribute('data-balance');
 		if (!ptsSm.hasAttribute('data-def')) ptsSm.setAttribute('data-def', ptsSm.textContent);
 		ptsBox.classList.toggle('is-on', !!ptsAmt);
-		ptsSm.textContent = ptsAmt ? dots(ptsAmt) + ' point dipakai · sisa ' + dots(bal - ptsAmt) + ' point' : ptsSm.getAttribute('data-def');
+		ptsSm.textContent = ptsAmt ? dots(ptsAmt) + ' points dipakai · sisa ' + dots(bal - ptsAmt) + ' points' : ptsSm.getAttribute('data-def');
 
 		setText('[data-sum-count]', count);
 		setText('[data-sum-gross]', rupiah(gross));

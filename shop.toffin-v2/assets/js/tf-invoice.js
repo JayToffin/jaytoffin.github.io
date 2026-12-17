@@ -68,7 +68,7 @@
 				(f.pack ? row('Biaya packing', rp(f.pack)) : '') +
 				(f.admin ? row('Biaya admin', rp(f.admin)) : '') +
 				(f.voucher ? row('Kupon ' + esc(f.voucher.code), '−' + rp(f.voucher.amt), 'is-disc') : '') +
-				(f.points ? row('Toffin Point', '−' + rp(f.points), 'is-disc') : '') +
+				(f.points ? row('Toffin Points', '−' + rp(f.points), 'is-disc') : '') +
 				row(paid ? 'Total dibayar' : 'Total tagihan', rp(sum.total), 'is-total') + '</dl></div>' +
 		'<footer class="inv-end">Invoice ini dibuat otomatis oleh sistem Toffin. Pertanyaan soal pesanan: WhatsApp +62 811-9983-378.</footer>';
 
