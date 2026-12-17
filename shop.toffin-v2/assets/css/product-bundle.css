@@ -216,6 +216,7 @@
 .tf-modal--bv .modal-body { max-height: min(66vh, 560px); overflow-y: auto; }
 .bv-sub {
 	margin: -4px 0 14px;
+	text-align: center;
 	color: var(--tf-muted);
 	font-size: 13px;
 	line-height: 1.5;
@@ -268,11 +269,13 @@
 .bv-item .pd-chip { margin: 0; }   /* label Bootstrap: buang margin bawah */
 /* popup varian: pilihan = chip varian detail produk (.pd-chip, tf-products.css); item yang wajib dipilih, kesalahan */
 .bv-item:not(.bv-item--need) .bv-name { margin: 0; }   /* tanpa varian: hanya nama, rata tengah dengan foto */
-.bv-item--need:not(.is-single) .bv-name::after { content: "Wajib pilih"; margin-left: 8px; padding: 1px 7px; border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 11px; font-weight: 800; vertical-align: 1px; }
+.bv-item--need:not(.is-single) .bv-name::after { content: "Wajib pilih"; display: inline-block; white-space: nowrap; padding: 1px 7px; border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 11px; font-weight: 800; vertical-align: 1px; }
 .bv-err { display: none; margin-top: 5px; color: var(--tf-red-dark); font-size: 12px; font-weight: 600; }
 .bv-item.is-invalid .pd-chip span { border-color: var(--tf-red); }
 .bv-item.is-invalid .bv-err { display: block; }
-.tf-modal--bv .modal-footer { gap: 8px; }
+.tf-modal--bv .modal-footer { flex-wrap: nowrap; gap: 10px; }
+.tf-modal--bv .modal-footer .tf-btn { flex: 1 1 0; box-sizing: border-box; min-width: 0; padding: 8px 12px; border: 1px solid transparent; white-space: nowrap; }
+.tf-modal--bv .modal-footer .tf-btn--ghost { border-color: var(--tf-line); }   /* dua tombol sama lebar memenuhi baris */
 .tf-modal--bv .modal-footer .tf-btn .tf-i { width: 17px; height: 17px; }
 
 /* Ponsel sempit (<360px): "Lihat semua produk" satu baris. */

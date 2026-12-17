@@ -43,7 +43,7 @@
 			var v = variantsOf(p);
 			return '<div class="bv-item' + (v.length ? ' bv-item--need' : '') + (v.length === 1 ? ' is-single' : '') + '">'
 				+ '<div class="bv-thumb"><img src="' + p.getAttribute('data-img') + '" alt=""></div>'
-				+ '<div class="bv-info"><p class="bv-name">' + esc(p.getAttribute('data-name')) + '</p>'
+				+ '<div class="bv-info"><p class="bv-name">' + esc(p.getAttribute('data-name')) + ' </p>'
 				+ (v.length
 					? '<span class="bv-label" id="bv-l' + i + '">Varian Warna</span><div class="pd-chips" role="radiogroup" aria-labelledby="bv-l' + i + '">'
 						+ v.map(function (o) { return '<label class="pd-chip"><input type="radio" name="bv-' + i + '" value="' + esc(o) + '"' + (v.length === 1 ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; }).join('')   /* satu pilihan saja: langsung terpilih */
