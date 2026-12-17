@@ -338,6 +338,7 @@
 .tf-fld.is-invalid em { display: block; }
 .tf-upload { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 14px; border: 1px dashed #d6d9de; border-radius: var(--tf-r-md); background: var(--tf-bg-2); cursor: pointer; }
 .tf-upload:hover { border-color: var(--tf-orange); }
+.tf-fld.is-invalid .tf-upload { border-color: var(--tf-red); background: var(--tf-red-soft); }
 .tf-upload > .tf-i { flex: none; width: 22px; height: 22px; color: var(--tf-orange-dark); }
 .tf-upload strong { display: block; color: var(--tf-ink); font-size: 13px; font-weight: 800; word-break: break-all; }
 .tf-upload small { color: var(--tf-muted); font-size: 12px; font-weight: 600; }

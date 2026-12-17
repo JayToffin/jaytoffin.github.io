@@ -40,8 +40,8 @@
 	<div class="au-head"><h1>Masuk</h1><p>Selamat datang kembali. Masuk untuk melanjutkan belanja, melihat pesanan, dan Toffin Rewards.</p></div>
 	<div class="au-alert" data-au-alert hidden role="alert"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Email atau kata sandi salah. Coba lagi atau atur ulang kata sandi.</span></div>
 	<div class="au-alert" data-au-alert="inactive" hidden role="alert"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Akun ini belum aktif karena emailnya belum diverifikasi. <a href="check-email.html">Aktifkan sekarang</a>.</span></div>
-	<label class="au-field"><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="login" autocomplete="username" inputmode="email" placeholder="nama@perusahaan.com" required></span></label>
-	<label class="au-field"><span class="au-field__l">Kata sandi<a href="#" class="au-field__aside" data-toggle="modal" data-target="#au-reset">Lupa sandi?</a></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" name="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required data-au-pass><button type="button" class="au-eye" data-au-eye aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="tf-i" aria-hidden="true"><use href="#i-eye"/></svg></button></span></label>
+	<label class="au-field"><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="login" data-val="email" data-val-name="Alamat email" autocomplete="username" inputmode="email" placeholder="nama@perusahaan.com" required></span></label>
+	<label class="au-field"><span class="au-field__l">Kata sandi<a href="#" class="au-field__aside" data-toggle="modal" data-target="#au-reset">Lupa sandi?</a></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-lock"/></svg><input type="password" name="password" data-val="req" data-val-name="Kata sandi" autocomplete="current-password" placeholder="Masukkan kata sandi" required data-au-pass><button type="button" class="au-eye" data-au-eye aria-label="Tampilkan kata sandi" aria-pressed="false"><svg class="tf-i" aria-hidden="true"><use href="#i-eye"/></svg></button></span></label>
 	<label class="au-check"><input type="checkbox" name="remember" checked><span>Ingat saya di perangkat ini</span></label>
 	<button type="submit" class="tf-btn au-submit">Masuk <svg class="tf-i" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
 	<p class="au-alt">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
@@ -55,7 +55,7 @@
 		<form data-au-reset novalidate>
 		<div class="modal-body">
 			<p class="au-modal__p" data-au-ask>Masukkan email akun Anda. Kami kirimkan tautan untuk membuat kata sandi baru.</p>
-			<label class="au-field" data-au-ask><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" autocomplete="username" placeholder="nama@perusahaan.com" required></span></label>
+			<label class="au-field" data-au-ask><span class="au-field__l">Alamat email</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="email" data-val="email" data-val-name="Alamat email" autocomplete="username" placeholder="nama@perusahaan.com" required></span></label>
 			<div class="au-sent" data-au-sent hidden><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><strong>Tautan Terkirim</strong><p>Periksa kotak masuk <b data-au-sent-mail></b> (atau folder spam).</p></div>
 		</div>
 		<div class="modal-footer"><button type="button" class="tf-btn tf-btn--ghost" data-dismiss="modal" data-au-ask>Batal</button><button type="submit" class="tf-btn" data-au-ask>Kirim tautan</button><button type="button" class="tf-btn au-sent__btn" data-dismiss="modal" data-au-back hidden>Masuk</button></div>
@@ -65,7 +65,8 @@
 	<script src="js/jquery.min.js"></script>
 	<script src="js/popper.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
-	<script src="assets/js/tf-auth.js?v=20261217h"></script>
+	<script src="assets/js/tf-valid.js?v=20261217i"></script>
+	<script src="assets/js/tf-auth.js?v=20261217i"></script>
 </body>
 
 </html>

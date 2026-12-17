@@ -314,7 +314,7 @@
 	var priceTimer;
 	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
 		inp.addEventListener('change', function () { clearTimeout(priceTimer); changed(); });
-		inp.addEventListener('input', function () { clearTimeout(priceTimer); if (desk.matches && goBtn) setDirty(true); else priceTimer = setTimeout(changed, 600); });
+		inp.addEventListener('input', function () { var n = inp.value.replace(/[^\d.]/g, ''); if (n !== inp.value) inp.value = n; clearTimeout(priceTimer); if (desk.matches && goBtn) setDirty(true); else priceTimer = setTimeout(changed, 600); });
 		inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { clearTimeout(priceTimer); syncFromInputs(); apply(); } });
 	});
 	function resetAll() {

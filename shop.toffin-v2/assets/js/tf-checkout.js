@@ -576,16 +576,17 @@
 	document.addEventListener('click', function (e) {   /* isi ulang formulir saat dialog dibuka */
 		if (!e.target.closest('[data-dlg-open="dlg-npwp"]')) return;
 		nForm.npwp_name.value = npwp ? npwp.name : ''; nForm.npwp.value = npwp ? npwp.no : ''; nForm.npwp_addr.value = npwp ? npwp.addr : '';
-		$$('.tf-fld', nForm).forEach(function (f) { f.classList.remove('is-invalid'); });
+		$$('.tf-fld', nForm).forEach(function (f) { window.tfValid.show(f, ''); });
 	}, true);
-	nForm.npwp.addEventListener('input', function () { var c = this.value.replace(/\D/g, '').slice(0, 16); if (c !== this.value) this.value = c; });   /* hanya angka, maks. 16 digit (sama dengan Akun saya) */
-	nForm.addEventListener('input', function (e) { var f = e.target.closest('.tf-fld'); if (f) f.classList.remove('is-invalid'); });
-	$('[data-npwp-upload]').addEventListener('change', function () { $('[data-npwp-file]').textContent = this.files[0] ? this.files[0].name : 'Unggah foto NPWP'; });
+	window.tfValid.wire(nForm);   /* aturan & pesan isian: tf-valid.js */
+	$('[data-npwp-upload]').addEventListener('change', function () {
+		var f = this.files[0], err = f ? window.tfValid.photo(f) : ''; window.tfValid.show(this.closest('.tf-fld'), err);
+		if (err) this.value = '';
+		$('[data-npwp-file]').textContent = f && !err ? f.name : 'Unggah foto NPWP';
+	});
 	$('[data-npwp-save]').addEventListener('click', function () {
 		var name = nForm.npwp_name.value.trim(), no = nForm.npwp.value.replace(/\D/g, ''), addr = nForm.npwp_addr.value.trim();
-		var bad = [[nForm.npwp_name, !name], [nForm.npwp, !/^\d{16}$/.test(no)], [nForm.npwp_addr, !addr]];
-		bad.forEach(function (b) { b[0].closest('.tf-fld').classList.toggle('is-invalid', b[1]); });
-		if (bad.some(function (b) { return b[1]; })) { var first = bad.filter(function (b) { return b[1]; })[0][0]; first.focus(); return; }
+		var bad = window.tfValid.validate(nForm); if (bad) { bad.focus(); return; }
 		npwp = { name: name, no: no, addr: addr };   /* produksi: simpan ke profil (Odoo res.partner vat) */
 		closeDlg($('#dlg-npwp')); recalc();
 	});
@@ -637,6 +638,7 @@
 		}
 		applyCode(code);
 	}
+	window.tfValid.wire(vForm);   /* kode promo: huruf, angka, strip */
 	vForm.addEventListener('submit', function (e) { e.preventDefault(); applyCode(vInput.value); });
 	/* S&K per kupon: isi dialog berganti ke Detail Kupon, tampilan dan teksnya sama dengan voucher.html (tf-voucher.js):
 	   tiket (nilai, judul, keterangan, tanggal berakhir) + "Syarat dan Ketentuan Kupon". Produksi: teks S&K dari server, satu sumber dengan halaman Kupon. */

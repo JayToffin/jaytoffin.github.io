@@ -3,37 +3,6 @@
    validasi ringan, status sibuk tombol, modal lupa sandi. Tanpa jQuery
    (modal dibuka Bootstrap lewat data-toggle). Pengiriman nyata = backend.
    ===================================================================== */
-/* ---------- pesan salah per kolom (dipakai semua form di berkas ini) ----------
-   Kalimat seragam dengan form alamat, NPWP, dan profil: kosong = "… wajib diisi." / "Pilih …."; salah format = cara memperbaikinya.
-   Validasi bawaan browser dimatikan lewat novalidate di <form>. */
-var tfAuErr = (function () {
-	'use strict';
-	var NAMES = { name: 'Nama sesuai KTP', company_name: 'Nama sesuai NPWP', name2: 'Nama non-korporat', mobile: 'Nomor handphone', street: 'Alamat', password: 'Kata sandi', confirm_password: 'Konfirmasi sandi' };
-	var PICK = { state_id: 'Pilih provinsi.', kabupaten_id: 'Pilih kota / kabupaten.', kecamatan_id: 'Pilih kecamatan.', kelurahan_id: 'Pilih kelurahan.' };
-	/* nomor HP: aturan sama dengan phoneOk di tf-addrform.js (berkas itu tidak dimuat di halaman masuk/daftar) */
-	function phoneOk(v) { var n = v.replace(/\D/g, ''); return /^\+?[\d\s()-]+$/.test(v) && /^(0|62)/.test(n) && n.length >= 9 && n.length <= 14; }
-	/* pesan untuk satu isian; '' = benar. pass = isi kata sandi (untuk kolom konfirmasi) */
-	function message(i, pass) {
-		var v = /password/.test(i.name) ? i.value : i.value.trim();   /* kata sandi dibandingkan apa adanya, termasuk spasi */
-		if (i.name === 'npwp') return /^\d{16}$/.test(v) ? '' : 'No. NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.';
-		if (!v) return PICK[i.name] || (i.type === 'email' ? 'Alamat email' : NAMES[i.name] || 'Kolom ini') + ' wajib diisi.';
-		if (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Email tidak valid. Contoh: nama@email.com.';
-		if (i.name === 'mobile' && !phoneOk(v)) return 'Nomor tidak valid. Contoh: 0812 3456 7890.';
-		if (i.minLength > 0 && v.length < i.minLength) return 'Kata sandi minimal ' + i.minLength + ' karakter.';
-		if (i.hasAttribute('data-au-confirm') && v !== pass) return 'Konfirmasi sandi tidak sama.';
-		return '';
-	}
-	/* tandai / bersihkan kolom; teks '' = bersih. Mengembalikan true bila salah */
-	function mark(f, text) {
-		var i = f.querySelector('input:not([type=hidden]),select,textarea'), em = f.querySelector('.au-field__err');
-		f.classList.toggle('is-invalid', !!text);
-		if (i) { if (text) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); }
-		if (text) { if (!em) { em = document.createElement('span'); em.className = 'au-field__err'; f.appendChild(em); } em.textContent = text; }
-		return !!text;
-	}
-	return { message: message, mark: mark };
-}());
-
 (function () {
 	'use strict';
 	/* halaman tujuan setelah masuk (login.html?next=checkout.html…) disimpan selama sesi, supaya pengguna yang mendaftar atau
@@ -56,17 +25,12 @@ var tfAuErr = (function () {
 			b.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
 		});
 	});
-	function validate(form) {
-		var first = null;
-		form.querySelectorAll('.au-field').forEach(function (f) {
-			var inp = f.querySelector('input'); if (tfAuErr.mark(f, tfAuErr.message(inp)) && !first) first = inp;
-		});
-		if (first) first.focus();
-		return !first;
-	}
+	/* aturan & pesan isian: tf-valid.js */
+	function validate(form) { var first = window.tfValid.validate(form); if (first) first.focus(); return !first; }
 	document.querySelectorAll('[data-au-form]').forEach(function (form) {
 		var next = nextPage(), inactive = form.querySelector('[data-au-alert=inactive]');
-		form.addEventListener('input', function (e) { var f = e.target.closest('.au-field'); if (f) tfAuErr.mark(f, ''); form.querySelector('[data-au-alert]').hidden = true; inactive.hidden = true; });
+		form.addEventListener('input', function () { form.querySelector('[data-au-alert]').hidden = true; inactive.hidden = true; });
+		window.tfValid.wire(form);
 		form.addEventListener('submit', function (e) {
 			e.preventDefault(); if (!validate(form)) return;
 			var btn = form.querySelector('.au-submit'); btn.classList.add('is-busy');
@@ -87,8 +51,8 @@ var tfAuErr = (function () {
 		var sent = form.querySelector('[data-au-sent]'), back = form.querySelector('[data-au-back]'), mail = form.querySelector('input');
 		function step(done) { form.querySelectorAll('[data-au-ask]').forEach(function (x) { x.hidden = done; }); sent.hidden = back.hidden = !done; }
 		back.addEventListener('click', function () { var l = document.querySelector('[data-au-form] [name=login]'); if (l) { l.value = mail.value.trim(); l.dispatchEvent(new Event('input', { bubbles: true })); } });
-		document.querySelectorAll('[data-target="#au-reset"]').forEach(function (a) { a.addEventListener('click', function () { form.reset(); tfAuErr.mark(mail.closest('.au-field'), ''); step(false); }); });
-		mail.addEventListener('input', function () { tfAuErr.mark(mail.closest('.au-field'), ''); });
+		document.querySelectorAll('[data-target="#au-reset"]').forEach(function (a) { a.addEventListener('click', function () { form.reset(); window.tfValid.show(mail.closest('.au-field'), ''); step(false); }); });
+		window.tfValid.wire(form);
 		form.addEventListener('submit', function (e) {
 			e.preventDefault(); if (!validate(form)) return;
 			sent.querySelector('[data-au-sent-mail]').textContent = mail.value.trim(); step(true); back.focus();
@@ -110,8 +74,6 @@ var tfAuErr = (function () {
 		});
 	}
 	form.querySelectorAll('[data-au-type]').forEach(function (r) { r.addEventListener('change', syncType); }); syncType();
-	/* NPWP: hanya angka, maks. 16 digit (sama dengan Akun saya & checkout) */
-	form.querySelector('[name=npwp]').addEventListener('input', function () { var c = this.value.replace(/\D/g, '').slice(0, 16); if (c !== this.value) this.value = c; });
 	/* wilayah berantai (contoh data; di backend dari Odoo) */
 	var REG = { 'Jakarta': { 'Jakarta Utara': { 'Penjaringan': ['Pluit', 'Penjaringan', 'Kapuk Muara'], 'Kelapa Gading': ['Kelapa Gading Barat', 'Kelapa Gading Timur'] }, 'Jakarta Selatan': { 'Kebayoran Baru': ['Senayan', 'Gunung', 'Melawai'] } }, 'Jawa Barat': { 'Bandung': { 'Coblong': ['Dago', 'Lebak Gede'], 'Sukajadi': ['Pasteur', 'Sukawarna'] }, 'Bogor': { 'Bogor Tengah': ['Pabaton', 'Sempur'] } }, 'Jawa Timur': { 'Surabaya': { 'Gubeng': ['Airlangga', 'Gubeng'], 'Tegalsari': ['Tegalsari', 'Kedungdoro'] } } };
 	var prov = form.querySelector('[data-au-prov]'), kab = form.querySelector('[data-au-kab]'), kec = form.querySelector('[data-au-kec]'), kel = form.querySelector('[data-au-kel]');
@@ -203,16 +165,14 @@ var tfAuErr = (function () {
 		mapBox.classList.add('is-set'); mapBox.classList.remove('is-invalid'); mapStatus.textContent = cur.name;
 	}); });
 	/* validasi & kirim */
-	var bad = tfAuErr.mark;
-	form.addEventListener('input', function (e) { var f = e.target.closest('.au-field, .au-check'); if (f) { if (f.classList.contains('au-check')) f.classList.remove('is-invalid'); else bad(f, ''); } form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; }); });
+	var bad = window.tfValid.show;
+	window.tfValid.wire(form);
+	form.addEventListener('input', function (e) { var c = e.target.closest('.au-check'); if (c) c.classList.remove('is-invalid'); form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; }); });
 	form.addEventListener('submit', function (e) {
-		e.preventDefault(); var ok = true, first = null; form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; });
-		form.querySelectorAll('.au-field').forEach(function (f) {
-			var i = f.querySelector('input,select,textarea'); if (!i || i.disabled || !i.required) { bad(f, ''); return; }
-			if (bad(f, tfAuErr.message(i, pw.value))) { ok = false; first = first || f; }
-		});
+		e.preventDefault(); form.querySelectorAll('[data-au-alert]').forEach(function (a) { a.hidden = true; });
+		var wrong = window.tfValid.validate(form), ok = !wrong, first = wrong && wrong.closest('.au-field');
 		/* tandai lokasi wajib */
-		if (bad(mapBox, form.querySelector('[name=partner_latitude]').value ? '' : 'Lokasi di peta wajib ditandai.')) { ok = false; first = first || mapBox; }
+		if (bad(mapBox, form.querySelector('[name=partner_latitude]').value ? '' : 'Lokasi di peta wajib ditandai.')) { ok = false; if (!first || (first.compareDocumentPosition(mapBox) & 2)) first = mapBox; }   /* peta di atas kolom salah lain: peta yang dituju */
 		var agree = form.querySelector('[data-au-agree]'), agreeBox = agree.closest('.au-check'); agreeBox.classList.toggle('is-invalid', !agree.checked); if (!agree.checked) { ok = false; first = first || agreeBox; }
 		form.querySelector('[data-au-alert]').hidden = ok;
 		if (!ok) { var fi = first.querySelector('input:not([type=hidden]),select,textarea,.au-mapbtn'); if (fi) fi.focus({ preventScroll: true }); first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
@@ -240,7 +200,8 @@ var tfAuErr = (function () {
 	/* tooltip label (sama dengan daftar) */
 	form.querySelectorAll('.au-tip__btn').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); b.parentElement.classList.toggle('is-open'); }); });
 	document.addEventListener('click', function () { form.querySelectorAll('.au-tip.is-open').forEach(function (t) { t.classList.remove('is-open'); }); });
-	form.addEventListener('input', function () { tfAuErr.mark(field, ''); branchBox.classList.remove('is-invalid'); alert.hidden = true; });
+	form.addEventListener('input', function () { branchBox.classList.remove('is-invalid'); alert.hidden = true; });
+	window.tfValid.wire(form);
 	form.addEventListener('change', function () { branchBox.classList.remove('is-invalid'); alert.hidden = true; });
 	function show(step2) {
 		form.hidden = step2; matches.hidden = !step2;
@@ -249,7 +210,7 @@ var tfAuErr = (function () {
 	form.addEventListener('submit', function (e) {
 		e.preventDefault();
 		var v = mail.value.trim(), picked = form.querySelector('[name=instance_id]:checked');
-		var badMail = tfAuErr.mark(field, tfAuErr.message(mail));
+		var badMail = window.tfValid.show(field, window.tfValid.message(mail));
 		branchBox.classList.toggle('is-invalid', !picked);
 		if (badMail) mail.focus();
 		if (badMail || !picked) return;
@@ -361,10 +322,11 @@ var tfAuErr = (function () {
 	var mail = form.querySelector('[name=email]'), field = mail.closest('.au-field'), alerts = form.querySelectorAll('[data-au-alert]');
 	try { var pre = sessionStorage.getItem('tfActivate'); if (pre) mail.value = pre; } catch (err) {}   /* email pendaftaran terakhir di sesi ini */
 	function hideAlerts() { alerts.forEach(function (a) { a.hidden = true; }); }
-	form.addEventListener('input', function () { tfAuErr.mark(field, ''); hideAlerts(); });
+	form.addEventListener('input', hideAlerts);
+	window.tfValid.wire(form);
 	form.addEventListener('submit', function (e) {
 		e.preventDefault(); hideAlerts();
-		var v = mail.value.trim(), badMail = tfAuErr.mark(field, tfAuErr.message(mail));
+		var v = mail.value.trim(), badMail = window.tfValid.show(field, window.tfValid.message(mail));
 		if (badMail) { mail.focus(); return; }
 		var btn = form.querySelector('.au-submit'); btn.classList.add('is-busy');
 		/* contoh tanpa backend: "baru" = belum terdaftar, "aktif" = sudah aktif, selainnya kode dikirim.

@@ -302,7 +302,7 @@
 
 	/* ---------- profil & keamanan ---------- */
 	var pForm = $('[data-prof-form]');
-	pForm.addEventListener('input', function (e) { var f = e.target.closest('.tf-afld'); if (f) f.classList.remove('is-invalid'); });
+	window.tfValid.wire(pForm);   /* aturan & pesan isian: tf-valid.js */
 	var phone0 = pForm.phone.value.trim();
 	function nameSaved() {   /* nama baru ikut tampil di kartu profil, sapaan Ringkasan, dan menu akun; inisial diperbarui bila belum ada foto */
 		var n = pForm.name.value.trim().replace(/\s+/g, ' '), w = n.split(' '), ini = (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase();
@@ -311,11 +311,7 @@
 		$$('[data-acc-avatar], [data-prof-avatar], .tf-acc__ava').forEach(function (el) { if (!el.querySelector('img')) el.textContent = ini; });
 	}
 	$('[data-prof-save]').addEventListener('click', function () {
-		var bad = ['name', 'phone'].filter(function (k) { var v = !pForm[k].value.trim(); pForm[k].closest('.tf-afld').classList.toggle('is-invalid', v); return v; });
-		var phone = pForm.phone.value.trim(), pf = pForm.phone.closest('.tf-afld'), pem = $('em', pf);
-		pem.textContent = phone ? 'Nomor tidak valid. Contoh: 0812 3456 7890.' : 'Nomor handphone wajib diisi.';
-		if (phone && !window.tfAddrForm.phoneOk(phone)) { bad.push('phone'); pf.classList.add('is-invalid'); }
-		if (bad.length) { pForm[bad[0]].focus(); return; }
+		var bad = window.tfValid.validate(pForm), phone = pForm.phone.value.trim(); if (bad) { bad.focus(); return; }
 		if (phone === phone0) { nameSaved(); say('Perubahan profil disimpan'); return; }
 		/* nomor HP berubah → kode OTP ke nomor baru (contoh: 123456). Produksi: kirim via WhatsApp/SMS, verifikasi di server */
 		window.tfUI.confirm({
@@ -342,9 +338,9 @@
 	   Produksi: keadaan, data & foto dari profil Odoo; dokumen dinilai tim Toffin. */
 	var vForm = $('[data-verif-form]'), verifBtn = $('[data-verif-save]'), vErr = $('[data-verif-err]'), vAct = $('[data-verif-act]');
 	var VSEC = {
-		ktp: { label: 'KTP', no: 'ktp_no', name: 'ktp_name', addr: 'ktp_addr', img: 'ktp_img', ok: function (d) { return d.length === 16; },
+		ktp: { label: 'KTP', no: 'ktp_no', name: 'ktp_name', addr: 'ktp_addr', img: 'ktp_img',
 			mask: function (d) { return d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } },
-		npwp: { label: 'NPWP', no: 'npwp_no', name: 'npwp_name', addr: 'npwp_addr', img: 'npwp_img', ok: function (d) { return d.length === 16; },
+		npwp: { label: 'NPWP', no: 'npwp_no', name: 'npwp_name', addr: 'npwp_addr', img: 'npwp_img',
 			mask: function (d) { return d.length === 15 ? d.slice(0, 2) + '.' + d.slice(2, 5) + '.•••.•-•••.' + d.slice(12) : d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } }
 	};
 	var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
@@ -429,28 +425,23 @@
 	}
 	function renderVerif() { renderSec('ktp'); renderSec('npwp'); renderOverall(); }
 
-	/* aturan isian (Rendi 2026-12-16): nomor KTP & NPWP hanya angka, tepat 16 digit; nama KTP hanya huruf dan spasi;
-	   nama NPWP juga boleh angka, titik, & dan strip (nama resmi badan usaha, mis. CV Kopi & Teh, PT Kopi 88), minimal satu huruf.
-	   Produksi: validasi yang sama diulang di server. */
-	var NAME_OK = {
-		ktp_name: { re: /^[\p{L}\s]+$/u, msg: 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.' },
-		npwp_name: { re: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u, msg: 'Nama hanya boleh huruf, angka, spasi, titik, &, dan strip.' }
-	};
-	function fldMsg(inp, text) {   /* pesan sementara ({def} = teks bawaan); teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */
+	/* aturan isian (Rendi 2026-12-16) ada di tf-valid.js: nomor KTP & NPWP tepat 16 digit; nama KTP hanya huruf dan spasi;
+	   nama NPWP juga boleh angka, titik, & dan strip. Produksi: validasi yang sama diulang di server. */
+	function wrong(inp) { return inp.value.trim() ? window.tfValid.check(inp.getAttribute('data-val'), inp.value) : ''; }   /* '' = benar atau kosong */
+	function fldMsg(inp, text) {   /* pesan sementara; teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */
 		var em = inp.closest('.tf-afld').querySelector('em');
 		if (!em.hasAttribute('data-def')) em.setAttribute('data-def', em.textContent);
-		em.textContent = text.replace('{def}', em.getAttribute('data-def'));
+		em.textContent = text;
 	}
-	function nameMsg(inp) { var v = inp.value.trim(), r = NAME_OK[inp.name], bad = !!v && !r.re.test(v); if (bad) fldMsg(inp, /\p{L}/u.test(v) ? r.msg : 'Nama harus berisi huruf.'); return bad; }
-	function numMsg(inp) { var n = inp.value.length, bad = n > 0 && n !== 16; if (bad) fldMsg(inp, 'Baru ' + n + ' digit. {def}'); return bad; }
+	function valMsg(inp, text) { if (text) fldMsg(inp, text); return !!text; }
 	function secCheck(key, mark) {
 		var c = VSEC[key], f = vForm, digits = f[c.no].value.replace(/\D/g, ''), file = f[c.img].files[0], imgOk = file ? f[c.img].getAttribute('data-ok') === '1' : !!(V[key].redo && V[key].redo.keep);
-		var bad = { no: !c.ok(digits), name: !NAME_OK[c.name].re.test(f[c.name].value.trim()), addr: !f[c.addr].value.trim(), img: !imgOk };
+		var no = function (k) { return !f[c[k]].value.trim() || !!wrong(f[c[k]]); }, bad = { no: no('no'), name: no('name'), addr: no('addr'), img: !imgOk };
 		/* kirim ulang setelah ditolak: isian yang jadi alasan penolakan harus benar-benar diubah */
 		var rd = V[key].redo, same = function (k) { return k === 'no' ? digits === rd.old.no : f[c[k]].value.trim().replace(/\s+/g, ' ') === String(rd.old[k]).trim(); };
 		if (rd) rd.fix.forEach(function (k) { if (k !== 'img' && !bad[k] && same(k)) { bad[k] = true; if (mark) fldMsg(f[c[k]], 'Isian ini masih sama dengan yang ditolak. Perbaiki sesuai alasan penolakan.'); } });
 		var started = !!(digits || f[c.name].value.trim() || f[c.addr].value.trim() || file), complete = !bad.no && !bad.name && !bad.addr && !bad.img;
-		if (mark && started) { numMsg(f[c.no]); nameMsg(f[c.name]); }
+		if (mark && started) ['no', 'name', 'addr'].forEach(function (k) { valMsg(f[c[k]], wrong(f[c[k]])); });
 		if (mark) ['no', 'name', 'addr', 'img'].forEach(function (k) { f[c[k]].closest('.tf-afld').classList.toggle('is-invalid', started && bad[k]); });
 		if (V[key].state === 'edit') setBadge($('[data-vsec="' + key + '"] [data-vsec-state]'), complete ? 'ok' : started ? 'warn' : '', complete ? 'Lengkap' : started ? 'Belum lengkap' : 'Belum diisi');
 		return { started: started, complete: complete, firstBad: ['no', 'name', 'addr', 'img'].filter(function (k) { return bad[k]; }).map(function (k) { return f[c[k]]; })[0] };
@@ -500,13 +491,13 @@
 			var pos = Math.min(v.slice(0, inp.selectionStart).replace(/\D/g, '').length, clean.length);
 			inp.value = clean; inp.setSelectionRange(pos, pos);
 		});
-		inp.addEventListener('change', function () { if (numMsg(inp)) inp.closest('.tf-afld').classList.add('is-invalid'); });   /* pindah kolom sebelum 16 digit */
+		inp.addEventListener('change', function () { if (valMsg(inp, wrong(inp))) inp.closest('.tf-afld').classList.add('is-invalid'); });   /* pindah kolom sebelum 16 digit */
 	});
 	vForm.addEventListener('input', function (e) {
 		var fld = e.target.closest('.tf-afld'); if (fld) { fld.classList.remove('is-invalid'); var em = fld.querySelector('em[data-def]'); if (em) em.textContent = em.getAttribute('data-def'); }
 		var sec = e.target.closest('[data-vsec]'); vErr.hidden = true;
 		if (!secCheck(sec.getAttribute('data-vsec'), false).started) $$('.tf-afld.is-invalid', sec).forEach(function (x) { x.classList.remove('is-invalid'); });   /* bagian dikosongkan lagi: bersihkan tanda */
-		if (/_name$/.test(e.target.name) && nameMsg(e.target)) fld.classList.add('is-invalid');   /* karakter yang tidak diizinkan di nama langsung ditandai */
+		if (fld && valMsg(e.target, window.tfValid.typing(e.target.getAttribute('data-val'), e.target.value))) fld.classList.add('is-invalid');   /* karakter yang tidak diizinkan di nama langsung ditandai */
 	});
 	$$('[data-upl] input', vForm).forEach(function (inp) {
 		inp.addEventListener('change', function () {
@@ -582,7 +573,7 @@
 				+ '<label class="tf-acheck"><input type="checkbox" data-del-agree> Saya mengerti dan ingin menghapus akun ini</label>',
 			onOk: function (body, h) {
 				var pass = body.querySelector('[data-del-pass]'), agree = body.querySelector('[data-del-agree]');
-				if (pass.value.length < 6) { h.error('Masukkan kata sandi akun Anda (minimal 6 karakter).'); pass.focus(); return false; }
+				if (!pass.value) { h.error('Kata sandi wajib diisi.'); pass.focus(); return false; }
 				if (!agree.checked) { h.error('Centang persetujuan terlebih dulu.'); return false; }
 				if (pass.value !== 'rahasia') { h.error('Kata sandi salah.'); pass.focus(); return false; }
 				h.button.disabled = true; h.button.textContent = 'Menghapus…';

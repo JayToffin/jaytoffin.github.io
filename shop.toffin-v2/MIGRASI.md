@@ -1385,6 +1385,10 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Paket bundling tetap per kebutuhan (For Home, For Cafe, …) di `product-bundle.html` dan section beranda; judul "Italian Select Promo Oktober 2026"
     menjadi "Belanja Sesuai Kebutuhan". Menu akun: "Toffin AI Assistant" dan "Bantuan & FAQ" diarsipkan (komentar `arsip 17 Des 2026`), halamannya tetap ada.
 85. **Pesan salah di form diseragamkan** (17 Des 2026): validasi bawaan browser dimatikan (`novalidate`), pesan tampil di bawah kolom dengan satu gaya (garis `--tf-red`, teks 12px). Pola kalimat: kosong = "… wajib diisi." / "Pilih …."; salah format = contoh yang benar. Halaman masuk/daftar memakai `tfAuErr` di `tf-auth.js`. Di Odoo, pesan dari server ikut pola yang sama.
+86. **Aturan isian satu sumber: `tf-valid.js`** (17 Des 2026, Rendi): dipakai masuk, daftar, existing user, aktivasi, alamat, NPWP checkout, profil, verifikasi.
+    Markup `data-val="<jenis>"` + `data-val-name`; daftar jenis ada di kepala berkas. Nama orang tanpa angka; nama KTP hanya huruf dan spasi; nama penerima boleh `&`;
+    nama NPWP boleh angka; alamat minimal 10 karakter; kode pos 5 digit (boleh kosong); kata sandi baru minimal 8 karakter berisi huruf dan angka.
+    Odoo: aturan yang sama wajib diulang di server (klien hanya membantu pengguna).
 
 ## Bobot aset lokal `index.html`
 

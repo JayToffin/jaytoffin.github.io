@@ -216,7 +216,10 @@
 		var more = e.target.closest('[data-tf-filter-more]');
 		if (more) { more.parentElement.querySelectorAll('.tf-filter__opt[hidden]').forEach(function (o) { o.hidden = false; }); more.remove(); }
 	});
-	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) { inp.addEventListener('change', function () { syncFromInputs(); apply(); }); });
+	filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (inp) {
+		inp.addEventListener('input', function () { var n = inp.value.replace(/[^\d.]/g, ''); if (n !== inp.value) inp.value = n; });   /* hanya angka dan titik ribuan */
+		inp.addEventListener('change', function () { syncFromInputs(); apply(); });
+	});
 	function resetAll() {
 		filter.querySelectorAll('input[type="checkbox"]').forEach(function (i) { i.checked = false; });
 		filter.querySelectorAll('[data-price-min], [data-price-max]').forEach(function (i) { i.value = ''; });

@@ -147,7 +147,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 
 | # | Skenario | Hasil yang diharapkan | Status | Hasil |
 | --- | --- | --- | --- | --- |
-| R1 | Nama dikosongkan lalu disimpan | Kolom merah "Nama wajib diisi." | Prototipe | Lolos |
+| R1 | Nama dikosongkan lalu disimpan | Kolom merah "Nama lengkap wajib diisi." | Prototipe | Lolos |
 | R2 | Nama diganti lalu disimpan | Pemberitahuan muncul, dan nama baru tampil di kartu profil serta di atas form | Prototipe | Lolos |
 | R3 | Email | Hanya bisa dibaca, tidak bisa diubah | Prototipe | Lolos |
 | R4 | Nomor HP diganti | Dialog "Verifikasi Nomor Baru" meminta kode 6 digit. Nomor lama tetap dipakai sampai kode benar | Prototipe | Lolos |

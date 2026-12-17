@@ -17,7 +17,7 @@
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/cart.css">
 	<link rel="stylesheet" href="assets/css/voucher.css">
-	<link rel="stylesheet" href="assets/css/checkout.css?v=20261217g">
+	<link rel="stylesheet" href="assets/css/checkout.css?v=20261217i">
 </head>
 
 <body class="tf-co-body">
@@ -229,15 +229,15 @@
 		<div class="tf-dlg__box">
 			<div class="tf-dlg__head"><h3 id="dlg-addr-new-t">Tambah Alamat Baru</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<div class="tf-dlg__body"><form class="tf-anf" data-anf novalidate>
-				<label class="tf-anf__fld"><span>Label alamat</span><input type="text" name="label" placeholder="Kantor, Gudang, Outlet" maxlength="30" data-an-label><em>Label wajib diisi.</em></label>
-				<label class="tf-anf__fld"><span>Nama penerima</span><input type="text" name="name" autocomplete="name" data-an-name><em>Nama penerima wajib diisi.</em></label>
-				<label class="tf-anf__fld tf-anf__fld--full"><span>No. handphone</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" data-an-phone><em>Nomor handphone wajib diisi.</em></label>
-				<label class="tf-anf__fld tf-anf__fld--full"><span>Alamat</span><textarea name="street" rows="2" placeholder="Nama jalan, nomor, RT/RW, patokan" data-an-street></textarea><em>Alamat wajib diisi.</em></label>
-				<label class="tf-anf__fld"><span>Provinsi</span><select name="state_id" data-an-prov><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Bali">Bali</option><option value="Bangka Belitung">Bangka Belitung</option><option value="Banten">Banten</option><option value="Bengkulu">Bengkulu</option><option value="Gorontalo">Gorontalo</option><option value="Jakarta">Jakarta</option><option value="Jambi">Jambi</option><option value="Jawa Barat">Jawa Barat</option><option value="Jawa Tengah">Jawa Tengah</option><option value="Jawa Timur">Jawa Timur</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Kepulauan Riau">Kepulauan Riau</option><option value="Lampung">Lampung</option><option value="Maluku">Maluku</option><option value="Maluku Utara">Maluku Utara</option><option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option><option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option><option value="Papua">Papua</option><option value="Papua Barat">Papua Barat</option><option value="Riau">Riau</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Sulawesi Utara">Sulawesi Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Yogyakarta">Yogyakarta</option></select><em>Pilih provinsi.</em></label>
-				<label class="tf-anf__fld"><span>Kota / Kabupaten</span><select name="kabupaten_id" disabled data-an-kab><option value="">Pilih kota</option></select><em>Pilih kota / kabupaten.</em></label>
-				<label class="tf-anf__fld"><span>Kecamatan</span><select name="kecamatan_id" disabled data-an-kec><option value="">Pilih kecamatan</option></select><em>Pilih kecamatan.</em></label>
-				<label class="tf-anf__fld"><span>Kelurahan</span><select name="kelurahan_id" disabled data-an-kel><option value="">Pilih kelurahan</option></select><em>Pilih kelurahan.</em></label>
-				<label class="tf-anf__fld"><span>Kode pos</span><input type="text" name="zip_code" inputmode="numeric" maxlength="5" placeholder="5 digit" data-an-zip></label>
+				<label class="tf-anf__fld"><span>Label alamat</span><input type="text" name="label" data-val="label" data-val-name="Label" placeholder="Kantor, Gudang, Outlet" maxlength="30" data-an-label><em>Label wajib diisi.</em></label>
+				<label class="tf-anf__fld"><span>Nama penerima</span><input type="text" name="name" data-val="recipient" data-val-name="Nama penerima" autocomplete="name" data-an-name><em>Nama penerima wajib diisi.</em></label>
+				<label class="tf-anf__fld tf-anf__fld--full"><span>No. handphone</span><input type="tel" name="phone" data-val="phone" data-val-name="Nomor handphone" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" data-an-phone><em>Nomor handphone wajib diisi.</em></label>
+				<label class="tf-anf__fld tf-anf__fld--full"><span>Alamat</span><textarea name="street" data-val="address" data-val-name="Alamat" rows="2" placeholder="Nama jalan, nomor, RT/RW, patokan" data-an-street></textarea><em>Alamat wajib diisi.</em></label>
+				<label class="tf-anf__fld"><span>Provinsi</span><select name="state_id" data-val="pick" data-val-name="provinsi" data-an-prov><option value="">Pilih provinsi</option><option value="Aceh">Aceh</option><option value="Bali">Bali</option><option value="Bangka Belitung">Bangka Belitung</option><option value="Banten">Banten</option><option value="Bengkulu">Bengkulu</option><option value="Gorontalo">Gorontalo</option><option value="Jakarta">Jakarta</option><option value="Jambi">Jambi</option><option value="Jawa Barat">Jawa Barat</option><option value="Jawa Tengah">Jawa Tengah</option><option value="Jawa Timur">Jawa Timur</option><option value="Kalimantan Barat">Kalimantan Barat</option><option value="Kalimantan Selatan">Kalimantan Selatan</option><option value="Kalimantan Tengah">Kalimantan Tengah</option><option value="Kalimantan Timur">Kalimantan Timur</option><option value="Kalimantan Utara">Kalimantan Utara</option><option value="Kepulauan Riau">Kepulauan Riau</option><option value="Lampung">Lampung</option><option value="Maluku">Maluku</option><option value="Maluku Utara">Maluku Utara</option><option value="Nusa Tenggara Barat">Nusa Tenggara Barat</option><option value="Nusa Tenggara Timur">Nusa Tenggara Timur</option><option value="Papua">Papua</option><option value="Papua Barat">Papua Barat</option><option value="Riau">Riau</option><option value="Sulawesi Barat">Sulawesi Barat</option><option value="Sulawesi Selatan">Sulawesi Selatan</option><option value="Sulawesi Tengah">Sulawesi Tengah</option><option value="Sulawesi Tenggara">Sulawesi Tenggara</option><option value="Sulawesi Utara">Sulawesi Utara</option><option value="Sumatera Barat">Sumatera Barat</option><option value="Sumatera Selatan">Sumatera Selatan</option><option value="Sumatera Utara">Sumatera Utara</option><option value="Yogyakarta">Yogyakarta</option></select><em>Pilih provinsi.</em></label>
+				<label class="tf-anf__fld"><span>Kota / Kabupaten</span><select name="kabupaten_id" data-val="pick" data-val-name="kota / kabupaten" disabled data-an-kab><option value="">Pilih kota</option></select><em>Pilih kota / kabupaten.</em></label>
+				<label class="tf-anf__fld"><span>Kecamatan</span><select name="kecamatan_id" data-val="pick" data-val-name="kecamatan" disabled data-an-kec><option value="">Pilih kecamatan</option></select><em>Pilih kecamatan.</em></label>
+				<label class="tf-anf__fld"><span>Kelurahan</span><select name="kelurahan_id" data-val="pick" data-val-name="kelurahan" disabled data-an-kel><option value="">Pilih kelurahan</option></select><em>Pilih kelurahan.</em></label>
+				<label class="tf-anf__fld"><span>Kode pos</span><input type="text" name="zip_code" data-val="zip" data-val-name="Kode pos" data-val-opt inputmode="numeric" maxlength="5" placeholder="5 digit" data-an-zip></label>
 				<div class="tf-anf__fld tf-anf__fld--full"><span>Tandai lokasi</span>
 					<button type="button" class="tf-anf__pin" data-an-pin><svg class="tf-i" aria-hidden="true"><use href="#i-map-pin"/></svg><span data-an-pin-t>Pilih titik di peta</span><svg class="tf-i tf-anf__pin-chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
 					<em class="tf-anf__hint">Bila dilewati, titik lokasi diminta saat alamat ini dipakai.</em>
@@ -278,10 +278,10 @@
 			<div class="tf-dlg__head"><h3 id="dlg-npwp-t">Lengkapi NPWP</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<form class="tf-dlg__body tf-npwp" data-npwp-form novalidate>
 				<p class="tf-dlg__lead">Dipakai untuk menerbitkan faktur pajak dan tersimpan di <a href="my-account.html" target="_blank">Akun saya</a> untuk pesanan berikutnya.</p>
-				<label class="tf-fld"><span>Nama sesuai NPWP</span><input type="text" name="npwp_name" placeholder="PT Kopi Nusantara" autocomplete="organization" required><em>Nama sesuai NPWP wajib diisi.</em></label>
-				<label class="tf-fld"><span>Nomor NPWP</span><input type="text" name="npwp" inputmode="numeric" placeholder="16 digit angka" required><em>No. NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.</em></label>
-				<label class="tf-fld"><span>Alamat sesuai NPWP</span><textarea name="npwp_addr" rows="2" placeholder="Alamat yang tertera di NPWP" required></textarea><em>Alamat sesuai NPWP wajib diisi.</em></label>
-				<label class="tf-upload"><svg class="tf-i" aria-hidden="true"><use href="#i-camera"/></svg><span><strong data-npwp-file>Unggah foto NPWP</strong><small>JPG/PNG maks. 2 MB, opsional</small></span><input type="file" accept="image/*" data-npwp-upload hidden></label>
+				<label class="tf-fld"><span>Nama sesuai NPWP</span><input type="text" name="npwp_name" data-val="company" data-val-name="Nama sesuai NPWP" placeholder="PT Kopi Nusantara" autocomplete="organization" required><em>Nama sesuai NPWP wajib diisi.</em></label>
+				<label class="tf-fld"><span>Nomor NPWP</span><input type="text" name="npwp" data-val="npwp" data-val-name="No. NPWP" inputmode="numeric" placeholder="16 digit angka" required><em>No. NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.</em></label>
+				<label class="tf-fld"><span>Alamat sesuai NPWP</span><textarea name="npwp_addr" data-val="address" data-val-name="Alamat sesuai NPWP" rows="2" placeholder="Alamat yang tertera di NPWP" required></textarea><em>Alamat sesuai NPWP wajib diisi.</em></label>
+				<div class="tf-fld"><label class="tf-upload"><svg class="tf-i" aria-hidden="true"><use href="#i-camera"/></svg><span><strong data-npwp-file>Unggah foto NPWP</strong><small>JPG/PNG maks. 2 MB, opsional</small></span><input type="file" accept="image/png,image/jpeg" data-npwp-upload hidden></label></div>
 			</form>
 			<div class="tf-dlg__foot"><button type="button" class="tf-btn" data-npwp-save>Simpan NPWP</button></div>
 		</div>
@@ -292,7 +292,7 @@
 			<div class="tf-dlg__head"><h3 id="dlg-voucher-t">Kupon &amp; Kode Promo</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<div class="tf-dlg__body">
 				<div data-v-main>
-				<form class="tf-vform" data-v-form novalidate><input type="text" placeholder="Masukkan kode promo" maxlength="20" data-v-input aria-label="Kode promo" autocomplete="off"><button type="submit">Pakai</button></form>
+				<form class="tf-vform" data-v-form novalidate><input type="text" placeholder="Masukkan kode promo" maxlength="20" data-val="code" data-v-input aria-label="Kode promo" autocomplete="off"><button type="submit">Pakai</button></form>
 				<p class="tf-vmsg" data-v-msg hidden></p>
 				<div class="tf-vlist" data-v-list></div>
 				</div>
@@ -356,7 +356,8 @@
 
 	<script src="assets/js/tf-map.js"></script>
 	<script src="assets/js/tf-nav.js"></script>
-	<script src="assets/js/tf-addrform.js?v=20261217h"></script>
-	<script src="assets/js/tf-checkout.js?v=20261216t"></script>
+	<script src="assets/js/tf-valid.js?v=20261217i"></script>
+	<script src="assets/js/tf-addrform.js?v=20261217i"></script>
+	<script src="assets/js/tf-checkout.js?v=20261217i"></script>
 </body>
 </html>

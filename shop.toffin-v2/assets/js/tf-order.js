@@ -280,8 +280,9 @@
 			onOk: function (body, api) {
 				var type = body.querySelector('[data-cl-type]').value, desc = body.querySelector('[data-cl-desc]').value.trim(), vid = body.querySelector('[data-cl-video]').files[0];
 				if (!type) { api.error('Pilih jenis klaim.'); return false; }
-				if (desc.length < 10) { api.error('Tulis keterangan minimal 10 karakter.'); return false; }
+				if (desc.length < 10 || !/\p{L}/u.test(desc)) { api.error('Tulis keterangan minimal 10 karakter.'); return false; }
 				if (!vid) { api.error('Unggah video unboxing.'); return false; }
+				if (!/^video\/(mp4|quicktime)$/.test(vid.type)) { api.error('Format video harus MP4 atau MOV.'); return false; }
 				if (vid.size > 200 * 1024 * 1024) { api.error('Ukuran video lebih dari 200 MB.'); return false; }
 				L.claim = { no: 'CL-' + String(Date.now()).slice(-6), type: type, desc: desc, video: vid.name, at: fmtD(new Date()) }; saveLocal();
 				render();   /* produksi: POST klaim + unggah video → nomor klaim dari server, email tanda terima klaim */
