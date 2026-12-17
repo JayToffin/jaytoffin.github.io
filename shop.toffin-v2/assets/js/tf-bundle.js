@@ -4,6 +4,8 @@
      buka popup #bundle-variant dan wajib pilih semua varian dulu; bila tidak
      ada, paket langsung masuk keranjang (contoh: angka keranjang + notifikasi).
      Alur produksi: POST /apiv2/bundle/cart dengan bundle_id + product_id.
+   - Paket berisi 10 produk atau lebih (MANY): foto, judul, dan tautan kartu
+     membuka pop up #bundle-items; di bawah itu panel di dalam kartu.
    - Paket > 10 produk: ubin "+N produk lainnya" membuka sisa slide.
    - Tab segmen (Home, Cafe, … = kartu beranda) + urutkan untuk grid kartu.
    Vanilla JS; modal dibuka lewat Bootstrap 4 (jQuery tiruan bundle Odoo).
@@ -39,7 +41,10 @@
 		var need = items.filter(function (p) { return variantsOf(p).length; });
 		if (!need.length || !modal) { addToCart(bundle, btn); return; }   /* tanpa varian: langsung masuk keranjang */
 		current = { bundle: bundle, btn: btn };
-		list.innerHTML = items.map(function (p, i) {
+		/* yang harus dipilih paling atas, lalu yang hanya punya satu varian, lalu sisanya */
+		function rank(p) { var k = variantsOf(p).length; return k > 1 ? 0 : k ? 1 : 2; }
+		items = [0, 1, 2].reduce(function (out, r) { return out.concat(items.filter(function (p) { return rank(p) === r; })); }, []);
+		var rows = items.map(function (p, i) {
 			var v = variantsOf(p);
 			return '<div class="bv-item' + (v.length ? ' bv-item--need' : '') + (v.length === 1 ? ' is-single' : '') + '">'
 				+ '<div class="bv-thumb"><img src="' + p.getAttribute('data-img') + '" alt=""></div>'
@@ -50,7 +55,12 @@
 						+ '</div><span class="bv-err" role="alert">Pilih varian warna.</span>'
 					: '')   /* produk tanpa varian: cukup nama */
 				+ '</div></div>';
-		}).join('');
+		});
+		/* paket berisi banyak produk: yang tanpa pilihan dilipat satu baris, supaya pilihan warna tidak tenggelam di daftar panjang */
+		var rest = rows.slice(need.length);
+		list.innerHTML = rows.slice(0, need.length).join('') + (items.length >= MANY && rest.length
+			? '<details class="bv-rest"><summary>' + rest.length + ' produk lain di paket ini <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>' + rest.join('') + '</details>'
+			: rest.join(''));
 		if (window.jQuery) window.jQuery(modal).modal('show');
 	});
 	if (form) {
@@ -69,8 +79,48 @@
 		var card = det.closest('.tf-pk'), sum = det.querySelector('summary');
 		card.style.setProperty('--isi-bottom', Math.round(card.getBoundingClientRect().bottom - sum.getBoundingClientRect().top + 6) + 'px');
 	}
+	/* paket berisi banyak produk: panel kartu terlalu sempit, jadi isinya dibuka di pop up #bundle-items */
+	var MANY = 10, itemsModal = document.getElementById('bundle-items'), itemsFrom = null, thenAdd = null;
+	function openItems(card, from) {
+		function q(s) { return itemsModal.querySelector(s); }
+		function text(s) { var el = card.querySelector(s); return el ? el.textContent.trim() : ''; }
+		var lis = [].slice.call(card.querySelectorAll('.tf-pk__isi li'));
+		q('[data-pki-name]').textContent = text('.fs-product-title');
+		q('[data-pki-count]').textContent = lis.length;
+		q('[data-pki-price]').textContent = text('.fs-price-new');
+		q('[data-pki-old]').textContent = text('.fs-price-old');
+		q('[data-pki-list]').innerHTML = lis.map(function (li) {
+			var price = li.querySelector('b'), k = variantsOf(li).length;
+			return '<li><a href="' + esc(li.querySelector('a').getAttribute('href')) + '"><img src="' + esc(li.getAttribute('data-img')) + '" alt=""><span><em>' + esc(li.getAttribute('data-name')) + '</em>'
+				+ '<b>' + esc(price ? price.textContent : '') + '</b>' + (k > 1 ? ' <i>' + k + ' pilihan warna</i>' : '') + '</span></a></li>';
+		}).join('');
+		itemsFrom = from; thenAdd = null;
+		window.jQuery(itemsModal).modal('show');
+		q('.modal-body').scrollTop = 0;
+	}
+	if (itemsModal && window.jQuery) {
+		itemsModal.querySelector('[data-pki-add]').addEventListener('click', function () {
+			thenAdd = itemsFrom.closest('.tf-pk').querySelector('[data-bundle-cta]');
+			window.jQuery(itemsModal).modal('hide');
+		});
+		/* tunggu pop up tertutup penuh: dua .modal yang tumpang tindih membuat halaman di belakang ikut bisa digulir */
+		window.jQuery(itemsModal).on('hidden.bs.modal', function () {
+			var cta = thenAdd; thenAdd = null;
+			if (cta) cta.click(); else if (itemsFrom) itemsFrom.focus({ preventScroll: true });
+		});
+	}
+	function isMany(card) { return !!(itemsModal && window.jQuery) && card.querySelectorAll('.tf-pk__isi li').length >= MANY; }
 	document.querySelectorAll('.tf-pk__isi').forEach(function (det) {
-		var label = det.querySelector('summary').firstChild;
+		var label = det.querySelector('summary').firstChild, card = det.closest('.tf-pk');
+		if (isMany(card)) {
+			var sum = det.querySelector('summary');
+			label.nodeValue = 'Lihat ' + det.querySelectorAll('li').length + ' produk ';
+			sum.querySelector('use').setAttribute('href', '#i-chevron-right');
+			sum.setAttribute('role', 'button'); sum.setAttribute('aria-haspopup', 'dialog');
+			sum.addEventListener('click', function (e) { e.preventDefault(); openItems(card, sum); });
+			card.querySelectorAll('[data-pk-open]').forEach(function (b) { b.removeAttribute('aria-expanded'); b.setAttribute('aria-haspopup', 'dialog'); });
+			return;
+		}
 		det.addEventListener('toggle', function () {
 			if (det.open) {
 				document.querySelectorAll('.tf-pk__isi[open]').forEach(function (o) { if (o !== det) o.open = false; });   /* satu panel terbuka */
@@ -84,7 +134,8 @@
 	/* klik foto / judul kartu = buka-tutup panel yang sama (kartu mewakili paket, bukan satu produk) */
 	document.addEventListener('click', function (e) {
 		var t = e.target.closest('[data-pk-open]'); if (!t) return;
-		var det = t.closest('.tf-pk').querySelector('.tf-pk__isi'); det.open = !det.open;
+		var card = t.closest('.tf-pk'); if (isMany(card)) { openItems(card, t); return; }
+		var det = card.querySelector('.tf-pk__isi'); det.open = !det.open;
 	});
 
 	/* ---------- paket > 10 produk: ubin "+N produk lainnya" membuka slide tersembunyi ---------- */

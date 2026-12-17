@@ -17,7 +17,7 @@
 	<link rel="stylesheet" href="assets/css/tf-layout.css?v=20261217w">
 	<link rel="stylesheet" href="assets/css/tf-products.css?v=20261217u">
 	<link rel="stylesheet" href="assets/css/tf-sort.css?v=20261217r">
-	<link rel="stylesheet" href="assets/css/product-bundle.css?v=20261217w">
+	<link rel="stylesheet" href="assets/css/product-bundle.css?v=20261217x">
 
 </head>
 
@@ -502,7 +502,7 @@
 			<!-- ===== Semua paket: tab segmen + urutkan ===== -->
 			<section class="tf-promo-all" aria-labelledby="all-h">
 				<div class="tf-promo-bar">
-					<h2 class="tf-promo-sec" id="all-h">Semua Paket <span data-pk-count>22</span></h2>
+					<h2 class="tf-promo-sec" id="all-h">Semua Paket <span data-pk-count>23</span></h2>
 					<!-- Urutkan: komponen bersama tf-sort.js + tf-sort.css (sama di semua daftar produk) -->
 					<div class="tf-sort" data-pk-sort>
 						<button type="button" class="tf-sort__btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Urutkan paket">
@@ -520,13 +520,13 @@
 				</div>
 				<!-- tab segmen = enam kartu "Belanja Sesuai Kebutuhan" di beranda (index.html menaut ke ?seg=…). Pembagian paket per segmen masih contoh. -->
 				<div class="tf-promo-chips" role="group" aria-label="Segmen kebutuhan">
-					<button type="button" class="tf-promo-chip is-on" data-pk-seg="">Semua <span>22</span></button>
+					<button type="button" class="tf-promo-chip is-on" data-pk-seg="">Semua <span>23</span></button>
 					<button type="button" class="tf-promo-chip" data-pk-seg="home">For Home <span>5</span></button>
 					<button type="button" class="tf-promo-chip" data-pk-seg="cafe">For Cafe <span>8</span></button>
 					<button type="button" class="tf-promo-chip" data-pk-seg="bubble-tea">For Bubble Tea <span>2</span></button>
 					<button type="button" class="tf-promo-chip" data-pk-seg="kitchen">For Kitchen <span>2</span></button>
 					<button type="button" class="tf-promo-chip" data-pk-seg="gelateria">For Gelateria <span>2</span></button>
-					<button type="button" class="tf-promo-chip" data-pk-seg="bundle">Bundle <span>3</span></button>
+					<button type="button" class="tf-promo-chip" data-pk-seg="bundle">Bundle <span>4</span></button>
 				</div>
 				<div class="tf-pk-grid" data-pk-grid>
 				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Hario" data-seg="home" data-price="22900000" data-save="20" data-order="0">
@@ -587,7 +587,38 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="75900000" data-save="7" data-order="3">
+				<!-- CONTOH paket berisi banyak produk (14): isi, harga, dan namanya rekaan untuk rancangan. Mulai 10 produk, tf-bundle.js membuka isi paket di pop up #bundle-items, bukan panel di kartu. -->
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="bundle" data-price="306900000" data-save="12" data-order="3">
+					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Paket Buka Kafe Lengkap"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-v-2-groups-tog.jpg" alt="" loading="lazy" draggable="false"></button>
+					<div class="fs-tag">-12%</div>
+					<span class="tf-pk__var">Pilihan warna</span>
+					<div class="fs-body">
+						<h3 class="fs-product-title"><button type="button" class="tf-pk__name" data-pk-open aria-expanded="false">Paket Buka Kafe Lengkap</button></h3>
+						<div class="tf-pk__thumbs" aria-label="Isi paket lainnya"><span title="Victoria Arduino Mythos MY65 (Black)"><img src="images/bundle-promo/victoria-ardunio-mythos-my65-black-sbd.jpg" alt="" loading="lazy"></span><span title="Eureka Disko Tamper"><img src="images/bundle-promo/eureka-disko-tamper-juo.jpg" alt="" loading="lazy"></span><span title="Brita Filter Head 0-70% G3/8 Purity C CU"><img src="images/bundle-promo/brita-filter-head-0-70-g3-8-purity-c-cu-rfp.jpg" alt="" loading="lazy"></span><span title="Compak Grinder i6 Pro S"><img src="images/bundle-promo/compak-grinder-i6-pro-s-jhc.jpg" alt="" loading="lazy"></span><span class="tf-pk__more">+9</span></div>
+						<div class="fs-price-row"><div class="fs-price"><span class="fs-price-new">Rp 306.900.000</span><span class="fs-price-old">Rp 348.570.000</span></div></div>
+						<details class="tf-pk__isi">
+							<summary>Lihat semua produk <svg class="tf-i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+							<div class="tf-pk__panel"><p class="tf-pk__panel-h">Isi paket · 14 produk</p><ul>
+								<li data-name="Nuova Simonelli Appia Life V (2 Groups)" data-img="images/bundle-promo/nuova-simonelli-appia-life-v-2-groups-tog.jpg" data-variants="Black|White"><a href="detail-produk.html" class="tf-pk__item" title="Nuova Simonelli Appia Life V (2 Groups)"><img src="images/bundle-promo/nuova-simonelli-appia-life-v-2-groups-tog.jpg" alt="" loading="lazy"><span><em>Nuova Simonelli Appia Life V (2 Groups)</em><b>Rp 92.000.000</b></span></a></li>
+								<li data-name="Victoria Arduino Mythos MY65 (Black)" data-img="images/bundle-promo/victoria-ardunio-mythos-my65-black-sbd.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Victoria Arduino Mythos MY65 (Black)"><img src="images/bundle-promo/victoria-ardunio-mythos-my65-black-sbd.jpg" alt="" loading="lazy"><span><em>Victoria Arduino Mythos MY65 (Black)</em><b>Rp 49.500.000</b></span></a></li>
+								<li data-name="Eureka Disko Tamper" data-img="images/bundle-promo/eureka-disko-tamper-juo.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Eureka Disko Tamper"><img src="images/bundle-promo/eureka-disko-tamper-juo.jpg" alt="" loading="lazy"><span><em>Eureka Disko Tamper</em><b>Rp 10.000.000</b></span></a></li>
+								<li data-name="Brita Filter Head 0-70% G3/8 Purity C CU" data-img="images/bundle-promo/brita-filter-head-0-70-g3-8-purity-c-cu-rfp.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Brita Filter Head 0-70% G3/8 Purity C CU"><img src="images/bundle-promo/brita-filter-head-0-70-g3-8-purity-c-cu-rfp.jpg" alt="" loading="lazy"><span><em>Brita Filter Head 0-70% G3/8 Purity C CU</em><b>Rp 1.100.000</b></span></a></li>
+								<li data-name="Compak Grinder i6 Pro S" data-img="images/bundle-promo/compak-grinder-i6-pro-s-jhc.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Compak Grinder i6 Pro S"><img src="images/bundle-promo/compak-grinder-i6-pro-s-jhc.jpg" alt="" loading="lazy"><span><em>Compak Grinder i6 Pro S</em><b>Rp 24.200.000</b></span></a></li>
+								<li data-name="Eureka Firenze 65 (Black)" data-img="images/bundle-promo/eureka-firenze-65-black-xnm.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Eureka Firenze 65 (Black)"><img src="images/bundle-promo/eureka-firenze-65-black-xnm.jpg" alt="" loading="lazy"><span><em>Eureka Firenze 65 (Black)</em><b>Rp 10.200.000</b></span></a></li>
+								<li data-name="Eureka Mignon Tamper (Black)" data-img="images/bundle-promo/eureka-mignon-tamper-black-vqu.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Eureka Mignon Tamper (Black)"><img src="images/bundle-promo/eureka-mignon-tamper-black-vqu.jpg" alt="" loading="lazy"><span><em>Eureka Mignon Tamper (Black)</em><b>Rp 10.000.000</b></span></a></li>
+								<li data-name="Eureka Mignon Manuale (Black)" data-img="images/bundle-promo/eureka-mignon-manuale-black-ktz.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Eureka Mignon Manuale (Black)"><img src="images/bundle-promo/eureka-mignon-manuale-black-ktz.jpg" alt="" loading="lazy"><span><em>Eureka Mignon Manuale (Black)</em><b>Rp 4.500.000</b></span></a></li>
+								<li data-name="Brita Paket Instalasi 1 Cartridge" data-img="images/bundle-promo/brita-paket-instalasi-1-cartridge-myy.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Brita Paket Instalasi 1 Cartridge"><img src="images/bundle-promo/brita-paket-instalasi-1-cartridge-myy.jpg" alt="" loading="lazy"><span><em>Brita Paket Instalasi 1 Cartridge</em><b>Rp 870.000</b></span></a></li>
+								<li data-name="Brita Purity C150 Quell ST CU" data-img="images/bundle-promo/brita-purity-c150-quell-st-cu-zlb.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Brita Purity C150 Quell ST CU"><img src="images/bundle-promo/brita-purity-c150-quell-st-cu-zlb.jpg" alt="" loading="lazy"><span><em>Brita Purity C150 Quell ST CU</em><b>Rp 2.250.000</b></span></a></li>
+								<li data-name="Nuova Simonelli Oscar Home" data-img="images/bundle-promo/nuova-simonelli-oscar-home-ztl.jpg" data-variants="Black|Red"><a href="detail-produk.html" class="tf-pk__item" title="Nuova Simonelli Oscar Home"><img src="images/bundle-promo/nuova-simonelli-oscar-home-ztl.jpg" alt="" loading="lazy"><span><em>Nuova Simonelli Oscar Home</em><b>Rp 21.500.000</b></span></a></li>
+								<li data-name="Nuova Simonelli Appia Life S (1 Group)" data-img="images/bundle-promo/nuova-simonelli-appia-life-s-1-group-mwt.jpg" data-variants="Red"><a href="detail-produk.html" class="tf-pk__item" title="Nuova Simonelli Appia Life S (1 Group)"><img src="images/bundle-promo/nuova-simonelli-appia-life-s-1-group-mwt.jpg" alt="" loading="lazy"><span><em>Nuova Simonelli Appia Life S (1 Group)</em><b>Rp 62.000.000</b></span></a></li>
+								<li data-name="Officine Allegra Dinamica 1G V (Black)" data-img="images/bundle-promo/officine-allegra-dinamica-1g-v-black-xyg.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Officine Allegra Dinamica 1G V (Black)"><img src="images/bundle-promo/officine-allegra-dinamica-1g-v-black-xyg.jpg" alt="" loading="lazy"><span><em>Officine Allegra Dinamica 1G V (Black)</em><b>Rp 46.500.000</b></span></a></li>
+								<li data-name="Hario EEM-2-HSV Espresso Machine (Silver)" data-img="images/bundle-promo/hario-eem-2-hsv-espresso-machine-silver-eiw.jpg" data-variants=""><a href="detail-produk.html" class="tf-pk__item" title="Hario EEM-2-HSV Espresso Machine (Silver)"><img src="images/bundle-promo/hario-eem-2-hsv-espresso-machine-silver-eiw.jpg" alt="" loading="lazy"><span><em>Hario EEM-2-HSV Espresso Machine (Silver)</em><b>Rp 13.950.000</b></span></a></li>
+							</ul></div>
+						</details>
+						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
+					</div>
+				</div>
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="75900000" data-save="7" data-order="4">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Vibiemme Lolo Semi Automatic 1 Group"><img class="img-fluid" src="images/bundle-promo/vbm-lollo-minimax-1961-1-group-byd.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-7%</div>
 					<div class="fs-body">
@@ -608,7 +639,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="69900000" data-save="19" data-order="4">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="69900000" data-save="19" data-order="5">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Appia Life S 1 Group"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-s-1-group-mwt.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-19%</div>
 					<span class="tf-pk__var">Pilihan warna</span>
@@ -630,7 +661,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="79900000" data-save="17" data-order="5">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="79900000" data-save="17" data-order="6">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Appia Life V 1 Group"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-v-1-group-mfd.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-17%</div>
 					<span class="tf-pk__var">Pilihan warna</span>
@@ -652,7 +683,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="87900000" data-save="17" data-order="6">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="87900000" data-save="17" data-order="7">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Appia Life Compact V"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-v-compact-tuh.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-17%</div>
 					<span class="tf-pk__var">Pilihan warna</span>
@@ -674,7 +705,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="89900000" data-save="16" data-order="7">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="89900000" data-save="16" data-order="8">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Appia Life S 2 Group"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-s-2-groups-ixl.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-16%</div>
 					<div class="fs-body">
@@ -695,7 +726,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="99900000" data-save="14" data-order="8">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="99900000" data-save="14" data-order="9">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Appia Life V 2 Group"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-appia-life-v-2-groups-tog.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-14%</div>
 					<span class="tf-pk__var">Pilihan warna</span>
@@ -717,7 +748,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="142900000" data-save="10" data-order="9">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="142900000" data-save="10" data-order="10">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Nuova Aurelia S 2 Group (Titan Grey)"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-nuova-aurelia-s-2-group-titan-grey-bpk.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-10%</div>
 					<div class="fs-body">
@@ -738,7 +769,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="152900000" data-save="10" data-order="10">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Nuova Simonelli" data-seg="cafe" data-price="152900000" data-save="10" data-order="11">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Nuova Simonelli Nuova Aurelia V 2 Group (Titan Grey)"><img class="img-fluid" src="images/bundle-promo/nuova-simonelli-nuova-aurelia-v-2-group-titan-grey-hlq.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-10%</div>
 					<div class="fs-body">
@@ -759,7 +790,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="bubble-tea" data-price="162400000" data-save="10" data-order="11">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="bubble-tea" data-price="162400000" data-save="10" data-order="12">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Victoria Arduino Eagle One Prima Pro 1 Group"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-eagle-one-prima-pro-1-group-red-zrx.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-10%</div>
 					<div class="fs-body">
@@ -780,7 +811,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="bubble-tea" data-price="219900000" data-save="8" data-order="12">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="bubble-tea" data-price="219900000" data-save="8" data-order="13">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Victoria Arduino Eagle Tempo 2G"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-eagle-tempo-2g-black-fki.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-8%</div>
 					<div class="fs-body">
@@ -801,7 +832,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="kitchen" data-price="257400000" data-save="9" data-order="13">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="kitchen" data-price="257400000" data-save="9" data-order="14">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Victoria Arduino Eagle One V 2 Group"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-eagle-one-2-group-matte-black-tgy.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-9%</div>
 					<div class="fs-body">
@@ -822,7 +853,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="kitchen" data-price="282900000" data-save="16" data-order="14">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="kitchen" data-price="282900000" data-save="16" data-order="15">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Victoria Arduino Black Eagle Maverick CORE T3 2 Groups"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-maverick-core-t3-2-group-black-szx.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-16%</div>
 					<div class="fs-body">
@@ -843,7 +874,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="gelateria" data-price="300900000" data-save="16" data-order="15">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="gelateria" data-price="300900000" data-save="16" data-order="16">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Victoria Arduino Maverick 2gr"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-black-eagle-maverick-t3-2-group-rvk.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-16%</div>
 					<span class="tf-pk__var">Pilihan warna</span>
@@ -865,7 +896,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="gelateria" data-price="124900000" data-save="13" data-order="16">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Victoria Arduino" data-seg="gelateria" data-price="124900000" data-save="13" data-order="17">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Eagle One Prima V 1 Group"><img class="img-fluid" src="images/bundle-promo/victoria-arduino-eagle-one-prima-matt-black-jmi.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-13%</div>
 					<div class="fs-body">
@@ -886,7 +917,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="80600000" data-save="7" data-order="17">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="80600000" data-save="7" data-order="18">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Allegra Lyra 1G"><img class="img-fluid" src="images/bundle-promo/allegra-lyra-1g-cve.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-7%</div>
 					<div class="fs-body">
@@ -907,7 +938,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="83300000" data-save="7" data-order="18">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="83300000" data-save="7" data-order="19">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Vibiemme Black Moon 1 Group (Black)"><img class="img-fluid" src="images/bundle-promo/vibiemme-black-moon-1-group-black-dxq.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-7%</div>
 					<div class="fs-body">
@@ -928,7 +959,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="99800000" data-save="6" data-order="19">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Vibiemme" data-seg="home" data-price="99800000" data-save="6" data-order="20">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Vibiemme Black Moon 2 Group (Black)"><img class="img-fluid" src="images/bundle-promo/vibiemme-black-moon-2-groups-black-wep.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-6%</div>
 					<div class="fs-body">
@@ -949,7 +980,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="64900000" data-save="8" data-order="20">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="64900000" data-save="8" data-order="21">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Officine Allegra Dinamica 1G V"><img class="img-fluid" src="images/bundle-promo/officine-allegra-dinamica-1g-v-black-xyg.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-8%</div>
 					<div class="fs-body">
@@ -970,7 +1001,7 @@
 						<div class="fs-actions"><button type="button" class="fs-btn fs-btn-primary" data-bundle-cta>+ Keranjang</button></div>
 					</div>
 				</div>
-				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="74900000" data-save="7" data-order="21">
+				<div class="tf-product tf-pk" data-tf-bundle data-pk-card data-brand="Allegra" data-seg="bundle" data-price="74900000" data-save="7" data-order="22">
 					<button type="button" class="tf-product__img tf-pk__open" data-pk-open aria-expanded="false" aria-label="Lihat semua produk di paket Officine Allegra Dinamica 2G V"><img class="img-fluid" src="images/bundle-promo/officine-allegra-dinamica-2g-v-black-ges.jpg" alt="" loading="lazy" draggable="false"></button>
 					<div class="fs-tag">-7%</div>
 					<div class="fs-body">
@@ -1060,6 +1091,24 @@
 		</div>
 	</footer>
 
+	<!-- ===== Pop up isi paket (paket berisi 10 produk atau lebih): daftar & harga diisi tf-bundle.js dari kartu yang diklik ===== -->
+	<div id="bundle-items" class="modal fade tf-modal--pk" tabindex="-1" role="dialog" aria-labelledby="bundle-items-title" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="bundle-items-title">Isi Paket</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button>
+				</div>
+				<p class="tf-dlg__lead pk-sub"><b data-pki-name></b> · <span data-pki-count></span> produk</p>
+				<div class="modal-body" tabindex="0" aria-label="Daftar produk di paket"><ul class="pk-list" data-pki-list></ul></div>
+				<div class="modal-footer">
+					<div class="pk-total"><span>Harga paket</span><b data-pki-price></b><s data-pki-old></s></div>
+					<button type="button" class="tf-btn" data-pki-add>+ Keranjang</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<!-- ===== Modal pilih varian: Bootstrap 4, gaya default .modal; konten = modal halaman lama, daftar produk diisi tf-bundle.js dari paket yang diklik ===== -->
 	<div id="bundle-variant" class="modal fade tf-modal--bv" tabindex="-1" role="dialog" aria-labelledby="bundle-variant-title" aria-hidden="true">
 		<div class="modal-dialog modal-dialog-centered" role="document">
@@ -1092,7 +1141,7 @@
 	<script src="assets/js/mobile-nav.js?v=20261217d"></script>
 	<script src="assets/js/tf-app.js"></script>
 	<script src="assets/js/tf-sort.js?v=20261217r"></script>
-	<script src="assets/js/tf-bundle.js?v=20261217v"></script>
+	<script src="assets/js/tf-bundle.js?v=20261217x"></script>
 
 	<!-- ===== Bottom nav mobile (tf-layout.css) ===== -->
 	<nav class="tf-bottomnav" aria-label="Navigasi bawah">

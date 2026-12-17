@@ -1399,6 +1399,9 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
 90. **Dialog varian paket = chip detail produk** (17 Des 2026, Rendi): `<select>` diganti chip `.pd-chip` (gayanya pindah dari `product-detail.css` ke `tf-products.css`, satu sumber). Baris "nama paket · N produk perlu dipilih variannya" dihapus. Produk dengan satu varian langsung terpilih.
 91. **Satu pola untuk semua pop up** (17 Des 2026, Rendi): judul di tengah, deskripsi pengantar 1–2 baris di tengah (`.tf-dlg__lead`), isi rata kiri, tombol memenuhi baris dan sama lebar dengan tombol utama di kanan.
     Berlaku untuk `.modal` dan `.tf-dlg`; aturannya di akhir `tf-layout.css`. Konfirmasi berikon (`.tf-udlg`) tidak berubah. Kaki peta dan Stok Cabang Lain tetap info + tombol sebaris.
+92. **Paket berisi banyak produk** (17 Des 2026, Rendi): mulai 10 produk (`MANY` di `tf-bundle.js`), foto, judul, dan tautan "Lihat 14 produk" membuka pop up "Isi Paket" (`#bundle-items`: dua kolom di desktop, satu di ponsel, harga paket + "+ Keranjang" di kaki). Di bawah 10 tetap panel di dalam kartu. Tinggi kartu tidak berubah.
+    Dialog varian: produk yang harus dipilih tampil paling atas; di paket 10 produk atau lebih, sisanya dilipat jadi "N produk lain di paket ini".
+    Odoo: markup kartu sama untuk semua paket (daftar `li` di `.tf-pk__isi`), skrip menghitung sendiri. Kartu "Paket Buka Kafe Lengkap" (14 produk) hanya CONTOH, hapus saat data asli masuk.
 
 ## Bobot aset lokal `index.html`
 
