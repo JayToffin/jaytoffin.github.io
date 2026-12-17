@@ -564,7 +564,7 @@
 
 	/* ---------- faktur pajak & NPWP ---------- */
 	var npwp = qa('npwp') ? { name: 'PT Kopi Nusantara', no: '0012345678901000', addr: 'Jl. Pluit Permai No. 4, Penjaringan, Jakarta Utara' } : null;   /* contoh: data dari profil pelanggan */
-	function fmtNpwp(d) { return d.length === 15 ? d.replace(/^(\d{2})(\d{3})(\d{3})(\d)(\d{3})(\d{3})$/, '$1.$2.$3.$4-$5.$6') : d.replace(/(\d{4})(?=\d)/g, '$1 '); }
+	function fmtNpwp(d) { return d.replace(/(\d{4})(?=\d)/g, '$1 '); }
 	function renderTax() {
 		var on = $('[data-tax-toggle]').checked;
 		$('[data-tax-missing]').hidden = !on || !!npwp;

@@ -341,7 +341,7 @@
 		ktp: { label: 'KTP', no: 'ktp_no', name: 'ktp_name', addr: 'ktp_addr', img: 'ktp_img',
 			mask: function (d) { return d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } },
 		npwp: { label: 'NPWP', no: 'npwp_no', name: 'npwp_name', addr: 'npwp_addr', img: 'npwp_img',
-			mask: function (d) { return d.length === 15 ? d.slice(0, 2) + '.' + d.slice(2, 5) + '.•••.•-•••.' + d.slice(12) : d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } }
+			mask: function (d) { return d.slice(0, 4) + ' •••• •••• ' + d.slice(12); } }
 	};
 	var BLN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 	function tgl(d) { return d.getDate() + ' ' + BLN[d.getMonth()] + ' ' + d.getFullYear(); }

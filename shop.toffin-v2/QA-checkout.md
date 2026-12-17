@@ -128,7 +128,7 @@ Metode pembayaran tampil sebagai daftar ringkas berisi tiga baris: Virtual Accou
 | T1 | Faktur pajak tidak diminta | Tidak ada info NPWP dan tidak memengaruhi pembayaran | Prototipe |
 | T2 | Faktur diminta, NPWP belum lengkap | Kotak kuning "NPWP belum lengkap" dengan tombol "Lengkapi NPWP". Butir "Lengkapi NPWP untuk faktur pajak" muncul dan pembayaran terkunci sampai NPWP dilengkapi atau sakelar dimatikan | Prototipe |
 | T3 | Lengkapi NPWP dengan data tidak valid | Nama atau alamat kosong, atau NPWP bukan 16 digit, menampilkan pesan merah per kolom dan dialog tetap terbuka | Prototipe |
-| T4 | Lengkapi NPWP dengan data valid | Dialog tertutup. Kotak hijau menampilkan nama dan NPWP terformat, misalnya 01.234.567.8-901.000, dengan tautan "Ubah" | Prototipe |
+| T4 | Lengkapi NPWP dengan data valid | Dialog tertutup. Kotak hijau menampilkan nama dan NPWP terformat, misalnya 0012 3456 7890 1000, dengan tautan "Ubah" | Prototipe |
 | T5 | NPWP sudah ada di profil (`npwp`) | Saat sakelar dinyalakan, kotak hijau langsung tampil | Prototipe |
 | T6 | NPWP disimpan ke profil, faktur terkirim ke email | Data tersimpan di Akun saya dan faktur dikirim setelah pembayaran terkonfirmasi | Backend |
 
