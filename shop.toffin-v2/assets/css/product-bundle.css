@@ -178,14 +178,15 @@
 }
 .tf-pk-empty { grid-column: 1 / -1; padding: 40px 16px; color: var(--tf-muted); text-align: center; }
 /* penanda paket bervarian di kartu */
-.tf-pk__var { position: absolute; right: 10px; top: 10px; z-index: 3; display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-pill); background: #fff; color: var(--tf-body); font-size: 11px; font-weight: 800; line-height: 1.4; }   /* label di foto (posisi hati kartu global): tinggi kartu tetap sama */
-.tf-pk__var .tf-i { flex: none; width: 12px; height: 12px; color: var(--tf-orange-dark); }
-/* label diskon (kiri) & "Pilih varian" (kanan) satu garis: jarak atas dan tinggi dari satu aturan.
+/* murni info, bukan tombol: datar tanpa garis, ikon, atau pil putih; sudutnya sama dengan label diskon. Klik diteruskan ke foto (buka isi paket);
+   varian dipilih di dialog saat menekan + Keranjang (Rendi 17 Des 2026, dulu "Pilih varian" berbentuk pil) */
+.tf-pk__var { position: absolute; z-index: 3; border-radius: var(--tf-r-sm); background: #eceef1; color: #4b5563; font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+/* label diskon (kiri) & "Ada varian" (kanan) satu garis: jarak atas dan tinggi dari satu aturan.
    Ditaruh setelah .tf-pk__var supaya tidak tertimpa (dulu aturan ≥ 768 px kalah urutan, labelnya jadi naik 4 px) */
 .tf-pk .fs-tag, .tf-pk .tf-pk__var { top: 10px; display: inline-flex; align-items: center; box-sizing: border-box; height: 22px; padding: 0 8px; line-height: 1; }
 .tf-pk .fs-tag { left: 10px; }
 .tf-pk .tf-pk__var { right: 10px; }
-@media (max-width: 359.98px) { .tf-pk .fs-tag { left: 8px; } .tf-pk .tf-pk__var { right: 8px; } .tf-pk .tf-pk__var .tf-i { display: none; } }   /* kartu ± 140 px: tanpa ikon supaya tidak menimpa label diskon */
+@media (max-width: 359.98px) { .tf-pk .fs-tag { left: 8px; } .tf-pk .tf-pk__var { right: 8px; } }
 @media (min-width: 768px) {
 	.tf-pk .fs-tag, .tf-pk .tf-pk__var { top: 14px; height: 24px; padding: 0 10px; font-size: 12px; }
 	.tf-pk .fs-tag { left: 14px; }
