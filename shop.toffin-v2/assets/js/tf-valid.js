@@ -8,7 +8,7 @@
    tambah data-val-opt bila boleh kosong. Jenis:
      ktpname   = person                          (nama sesuai KTP, mis. Moh. Rizki, Ma'ruf)
      person    huruf, spasi, titik, petik, strip (nama orang; angka langsung dibuang)
-     nonkorp   = person, tanpa PT/CV/Tbk/Bank    (nama Virtual Account)
+     nonkorp   bebas, hanya angka yang dibuang   (nama Virtual Account)
      recipient huruf, angka, . , ' & ( ) / -     (penerima, bisa nama toko/outlet)
      company   huruf, angka, spasi, titik, &, -  (nama sesuai NPWP)
      label · address · phone · email · zip · nik · npwp · newpass · confirm
@@ -23,7 +23,7 @@
 		recipient: /^(?=.*\p{L})[\p{L}\d\s.,'’&()\/-]+$/u,
 		company: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u
 	};
-	NAME.ktpname = NAME.nonkorp = NAME.person;
+	NAME.ktpname = NAME.person;
 	var TEXT = /^[\p{L}\d\s.,:;'’"“”&()\/#+@_!?°–—-]+$/u;   /* label & alamat: tanpa < > { } dan simbol lain */
 	var MAX = { ktpname: 60, person: 60, nonkorp: 60, recipient: 60, company: 100, address: 200, email: 100, phone: 20 };
 	var CLEAN = {
@@ -46,7 +46,7 @@
 	/* nilai yang sudah terisi benar? */
 	function valid(kind, raw) {
 		var v = String(raw).trim(); if (badChar(kind, v)) return false;
-		if (NAME[kind]) return (v.match(/\p{L}/gu) || []).length >= 2 && !(kind === 'nonkorp' && /(^|[\s.])(pt|cv|tbk|bank)(?=[\s.]|$)/i.test(v));
+		if (NAME[kind]) return (v.match(/\p{L}/gu) || []).length >= 2;
 		switch (kind) {
 			case 'label': return /[\p{L}\d]/u.test(v);
 			case 'address': return v.length >= 10 && /\p{L}/u.test(v);
