@@ -7,7 +7,7 @@
    Markup: data-val="<jenis>" data-val-name="Nama penerima" pada isian,
    tambah data-val-opt bila boleh kosong. Jenis:
      ktpname   = person                          (nama sesuai KTP, mis. Moh. Rizki, Ma'ruf)
-     person    huruf, spasi, titik, petik, strip (nama orang)
+     person    huruf, spasi, titik, petik, strip (nama orang; angka langsung dibuang)
      nonkorp   = person, tanpa PT/CV/Tbk/Bank    (nama Virtual Account)
      recipient huruf, angka, . , ' & ( ) / -     (penerima, bisa nama toko/outlet)
      company   huruf, angka, spasi, titik, &, -  (nama sesuai NPWP)
@@ -19,60 +19,54 @@
 	'use strict';
 	var FIELD = '.au-field, .tf-anf__fld, .tf-fld, .tf-afld';
 	var NAME = {
-		person: { re: /^[\p{L}\s.'’-]+$/u, msg: 'Nama hanya boleh huruf, spasi, titik, petik, dan strip, tanpa angka.' },
-		recipient: { re: /^(?=.*\p{L})[\p{L}\d\s.,'’&()\/-]+$/u, msg: 'Nama hanya boleh huruf, angka, dan tanda baca umum.' },
-		company: { re: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u, msg: 'Nama hanya boleh huruf, angka, spasi, titik, &, dan strip.' }
+		person: /^[\p{L}\s.'’-]+$/u,
+		recipient: /^(?=.*\p{L})[\p{L}\d\s.,'’&()\/-]+$/u,
+		company: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u
 	};
 	NAME.ktpname = NAME.nonkorp = NAME.person;
 	var TEXT = /^[\p{L}\d\s.,:;'’"“”&()\/#+@_!?°–—-]+$/u;   /* label & alamat: tanpa < > { } dan simbol lain */
 	var MAX = { ktpname: 60, person: 60, nonkorp: 60, recipient: 60, company: 100, address: 200, email: 100, phone: 20 };
 	var CLEAN = {
+		person: function (v) { return v.replace(/\d/g, ''); },   /* nama orang: angka tidak bisa diketik */
 		phone: function (v) { return v.replace(/[^\d\s()+-]/g, ''); },
 		zip: function (v) { return v.replace(/\D/g, '').slice(0, 5); },
 		nik: function (v) { return v.replace(/\D/g, '').slice(0, 16); },
 		code: function (v) { return v.replace(/[^a-z0-9-]/gi, ''); }
 	};
-	CLEAN.npwp = CLEAN.nik;
+	CLEAN.npwp = CLEAN.nik; CLEAN.ktpname = CLEAN.nonkorp = CLEAN.person;
 
 	/* nomor HP/telepon: angka, spasi, strip, kurung; diawali 0, 62, atau +62; 9–14 digit; bukan satu angka berulang */
 	function phoneOk(v) { var s = String(v).trim(), n = s.replace(/\D/g, ''); return /^\+?[\d\s()-]+$/.test(s) && /^(0|62)/.test(n) && n.length >= 9 && n.length <= 14 && !/^(\d)\1+$/.test(n); }
-	function digits16(v, label, more) {
-		if (!/^\d{16}$/.test(v)) return (/^\d+$/.test(v) && v.length < 16 ? 'Baru ' + v.length + ' digit. ' : '') + label + ' harus 16 digit angka.' + (more || '');
-		return /^(\d)\1+$/.test(v) ? label + ' tidak valid. Periksa kembali nomornya.' : '';
+	function digits16(v) { return /^\d{16}$/.test(v) && !/^(\d)\1+$/.test(v); }
+	/* ada karakter terlarang? langsung ditandai saat mengetik */
+	function badChar(kind, v) {
+		v = v.trim(); if (!v) return false;
+		return NAME[kind] ? !NAME[kind].test(v) : (kind === 'label' || kind === 'address') && !TEXT.test(v);
 	}
-	/* karakter terlarang: langsung ditandai saat mengetik ('' = aman) */
-	function typing(kind, v) {
-		v = v.trim(); if (!v) return '';
-		if (NAME[kind]) return NAME[kind].re.test(v) ? '' : /\p{L}/u.test(v) ? NAME[kind].msg : 'Nama harus berisi huruf.';
-		if (kind === 'label' && !TEXT.test(v)) return 'Label hanya boleh huruf, angka, dan tanda baca umum.';
-		if (kind === 'address' && !TEXT.test(v)) return 'Alamat hanya boleh huruf, angka, dan tanda baca umum.';
-		return '';
-	}
-	/* pesan untuk nilai yang sudah terisi; '' = benar */
-	function check(kind, raw) {
-		var v = String(raw).trim(), t = typing(kind, v); if (t) return t;
-		if (NAME[kind]) {
-			if ((v.match(/\p{L}/gu) || []).length < 2) return 'Nama minimal 2 huruf.';
-			return kind === 'nonkorp' && /(^|[\s.])(pt|cv|tbk|bank)(?=[\s.]|$)/i.test(v) ? 'Nama tidak boleh memakai PT, CV, Tbk, atau Bank.' : '';
-		}
+	/* nilai yang sudah terisi benar? */
+	function valid(kind, raw) {
+		var v = String(raw).trim(); if (badChar(kind, v)) return false;
+		if (NAME[kind]) return (v.match(/\p{L}/gu) || []).length >= 2 && !(kind === 'nonkorp' && /(^|[\s.])(pt|cv|tbk|bank)(?=[\s.]|$)/i.test(v));
 		switch (kind) {
-			case 'label': return /[\p{L}\d]/u.test(v) ? '' : 'Label harus berisi huruf atau angka.';
-			case 'address': return v.length < 10 || !/\p{L}/u.test(v) ? 'Alamat belum lengkap. Tulis nama jalan dan nomornya, minimal 10 karakter.' : '';
-			case 'phone': return phoneOk(v) ? '' : 'Nomor tidak valid. Contoh: 0812 3456 7890.';
-			case 'email': return /^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(v) ? '' : 'Email tidak valid. Contoh: nama@email.com.';
-			case 'zip': return /^[1-9]\d{4}$/.test(v) ? '' : 'Kode pos harus 5 digit angka. Contoh: 14450.';
-			case 'nik': return digits16(v, 'No. KTP');
-			case 'npwp': return digits16(v, 'No. NPWP', ' NPWP badan usaha 15 digit: tambahkan 0 di depan.');
-			case 'newpass': return raw.length < 8 ? 'Kata sandi minimal 8 karakter.' : /\p{L}/u.test(raw) && /\d/.test(raw) ? '' : 'Kata sandi harus berisi huruf dan angka.';
+			case 'label': return /[\p{L}\d]/u.test(v);
+			case 'address': return v.length >= 10 && /\p{L}/u.test(v);
+			case 'phone': return phoneOk(v);
+			case 'email': return /^[a-z0-9_%+-]+(\.[a-z0-9_%+-]+)*@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(v);
+			case 'zip': return /^[1-9]\d{4}$/.test(v);
+			case 'nik': case 'npwp': return digits16(v);
+			case 'newpass': return raw.length >= 8 && /\p{L}/u.test(raw) && /\d/.test(raw);
 		}
-		return '';
+		return true;
 	}
+	/* pesan dibuat umum (Rendi, 17 Des 2026): "… wajib diisi." / "… tidak valid.". Kecuali kata sandi: syaratnya tetap disebut */
+	function nameOf(i) { return i.getAttribute('data-val-name') || 'Isian'; }
+	function typing(i) { return badChar(i.getAttribute('data-val'), i.value) ? nameOf(i) + ' tidak valid.' : ''; }
 	/* pesan untuk satu isian, termasuk bila kosong */
 	function message(i) {
-		var kind = i.getAttribute('data-val'), name = i.getAttribute('data-val-name') || 'Kolom ini', secret = /^(req|newpass|confirm)$/.test(kind);
+		var kind = i.getAttribute('data-val'), name = nameOf(i), secret = /^(req|newpass|confirm)$/.test(kind);
 		if (secret ? !i.value : !i.value.trim()) return i.hasAttribute('data-val-opt') ? '' : kind === 'pick' ? 'Pilih ' + name + '.' : name + ' wajib diisi.';
 		if (kind === 'confirm') return i.value === i.form.querySelector('[data-val=newpass]').value ? '' : 'Konfirmasi sandi tidak sama.';
-		return check(kind, i.value);
+		return valid(kind, i.value) ? '' : kind === 'newpass' ? 'Kata sandi minimal 8 karakter, huruf dan angka.' : name + ' tidak valid.';
 	}
 	/* tandai kolom dengan pesan; '' = bersihkan. f = pembungkus kolom. Mengembalikan true bila salah */
 	function show(f, text) {
@@ -96,18 +90,21 @@
 		});
 		return first;
 	}
-	/* saat mengetik: buang karakter yang pasti salah (nomor), tandai karakter terlarang (nama, alamat);
-	   saat pindah kolom: periksa isian yang sudah terisi */
-	function wire(form) {
-		form.querySelectorAll('[data-val]').forEach(function (i) { var m = MAX[i.getAttribute('data-val')]; if (m && !i.hasAttribute('maxlength')) i.maxLength = m; });
-		form.addEventListener('input', function (e) {   /* capture: dibersihkan sebelum pendengar lain membaca nilainya */
+	function cleaner(form) {   /* capture: dibersihkan sebelum pendengar lain membaca nilainya */
+		form.addEventListener('input', function (e) {
 			var i = e.target, c = CLEAN[i.getAttribute('data-val')]; if (!c) return;
 			var v = i.value, n = c(v); if (n === v) return;
 			var pos = c(v.slice(0, i.selectionStart)).length; i.value = n; i.setSelectionRange(pos, pos);
 		}, true);
+	}
+	/* saat mengetik: buang karakter yang pasti salah (nomor), tandai karakter terlarang (nama, alamat);
+	   saat pindah kolom: periksa isian yang sudah terisi */
+	function wire(form) {
+		form.querySelectorAll('[data-val]').forEach(function (i) { var m = MAX[i.getAttribute('data-val')]; if (m && !i.hasAttribute('maxlength')) i.maxLength = m; });
+		cleaner(form);
 		form.addEventListener('input', function (e) {
 			var i = e.target; if (!i.hasAttribute('data-val')) return;
-			show(i.closest(FIELD), typing(i.getAttribute('data-val'), i.value));
+			show(i.closest(FIELD), typing(i));
 		});
 		form.addEventListener('change', function (e) {
 			var i = e.target, kind = i.getAttribute('data-val'); if (!kind) return;
@@ -120,7 +117,7 @@
 		});
 	}
 	/* foto JPG/PNG maks. 2 MB; '' = benar */
-	function photo(f) { return !/^image\/(png|jpeg)$/.test(f.type) ? 'Format harus JPG atau PNG.' : f.size > 2 * 1024 * 1024 ? 'Ukuran foto lebih dari 2 MB.' : ''; }
+	function photo(f) { return /^image\/(png|jpeg)$/.test(f.type) && f.size <= 2 * 1024 * 1024 ? '' : 'Foto tidak valid.'; }
 
-	window.tfValid = { check: check, typing: typing, message: message, show: show, validate: validate, wire: wire, phoneOk: phoneOk, photo: photo };
+	window.tfValid = { valid: valid, typing: typing, cleaner: cleaner, message: message, show: show, validate: validate, wire: wire, phoneOk: phoneOk, photo: photo };
 }());

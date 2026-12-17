@@ -427,7 +427,7 @@
 
 	/* aturan isian (Rendi 2026-12-16) ada di tf-valid.js: nomor KTP & NPWP tepat 16 digit; nama KTP huruf, spasi, titik, petik, strip;
 	   nama NPWP juga boleh angka, titik, & dan strip. Produksi: validasi yang sama diulang di server. */
-	function wrong(inp) { return inp.value.trim() ? window.tfValid.check(inp.getAttribute('data-val'), inp.value) : ''; }   /* '' = benar atau kosong */
+	function wrong(inp) { return inp.value.trim() ? window.tfValid.message(inp) : ''; }   /* '' = benar atau kosong */
 	function fldMsg(inp, text) {   /* pesan sementara; teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */
 		var em = inp.closest('.tf-afld').querySelector('em');
 		if (!em.hasAttribute('data-def')) em.setAttribute('data-def', em.textContent);
@@ -485,19 +485,15 @@
 		var r = e.target.closest('[data-v-redo]'); if (r) { redo(r.getAttribute('data-v-redo')); return; }
 		var f = e.target.closest('[data-v-photo-form]'); if (f) { e.preventDefault(); var inp = vForm[f.getAttribute('data-v-photo-form')]; var u = inp && (inp._url || (!inp.files[0] && inp._keep && inp._keep.url)); if (u) showPhoto('Foto ' + (inp.name === 'ktp_img' ? 'KTP' : 'NPWP'), u, inp.files[0] ? inp.files[0].name : inp._keep.img); }
 	});
+	window.tfValid.cleaner(vForm);   /* nomor: hanya angka, 16 digit; nama KTP: tanpa angka */
 	$$('input[name$=_no]', vForm).forEach(function (inp) {
-		inp.addEventListener('input', function () {   /* buang selain angka (juga saat menempel nomor berspasi/bertitik), batasi 16 digit, kursor tetap di tempatnya */
-			var v = inp.value, clean = v.replace(/\D/g, '').slice(0, 16); if (clean === v) return;
-			var pos = Math.min(v.slice(0, inp.selectionStart).replace(/\D/g, '').length, clean.length);
-			inp.value = clean; inp.setSelectionRange(pos, pos);
-		});
 		inp.addEventListener('change', function () { if (valMsg(inp, wrong(inp))) inp.closest('.tf-afld').classList.add('is-invalid'); });   /* pindah kolom sebelum 16 digit */
 	});
 	vForm.addEventListener('input', function (e) {
 		var fld = e.target.closest('.tf-afld'); if (fld) { fld.classList.remove('is-invalid'); var em = fld.querySelector('em[data-def]'); if (em) em.textContent = em.getAttribute('data-def'); }
 		var sec = e.target.closest('[data-vsec]'); vErr.hidden = true;
 		if (!secCheck(sec.getAttribute('data-vsec'), false).started) $$('.tf-afld.is-invalid', sec).forEach(function (x) { x.classList.remove('is-invalid'); });   /* bagian dikosongkan lagi: bersihkan tanda */
-		if (fld && valMsg(e.target, window.tfValid.typing(e.target.getAttribute('data-val'), e.target.value))) fld.classList.add('is-invalid');   /* karakter yang tidak diizinkan di nama langsung ditandai */
+		if (fld && valMsg(e.target, window.tfValid.typing(e.target))) fld.classList.add('is-invalid');   /* karakter yang tidak diizinkan di nama langsung ditandai */
 	});
 	$$('[data-upl] input', vForm).forEach(function (inp) {
 		inp.addEventListener('change', function () {
@@ -507,7 +503,7 @@
 			if (inp._url) { URL.revokeObjectURL(inp._url); inp._url = null; }
 			if (ok) inp._url = URL.createObjectURL(f);
 			lbl.classList.toggle('is-set', ok); fld.classList.toggle('is-invalid', !!f && !ok);
-			err.textContent = f && !ok ? (f.size > 2 * 1024 * 1024 ? 'Ukuran foto lebih dari 2 MB.' : 'Format harus JPG atau PNG.') : 'Foto ' + (isK ? 'KTP' : 'NPWP') + ' wajib diunggah (JPG/PNG maks. 2 MB).';
+			err.textContent = f && !ok ? 'Foto tidak valid.' : 'Foto ' + (isK ? 'KTP' : 'NPWP') + ' wajib diunggah.';
 			if (ok) uplView(inp, inp._url, f.name, Math.round(f.size / 1024) + ' KB');
 			else if (inp._keep && !f) uplView(inp, inp._keep.url, inp._keep.img, 'Foto sebelumnya');
 			else uplView(inp, null);

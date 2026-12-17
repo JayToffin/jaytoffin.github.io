@@ -122,7 +122,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | A5 | Pilih provinsi, kota, kecamatan, lalu kelurahan | Tiap pilihan membuka daftar berikutnya. Data wilayah contoh hanya Jakarta, Jawa Barat, dan Jawa Timur | Prototipe | Lolos (Jakarta) |
 | A6 | Simpan alamat baru yang lengkap | Alamat tersimpan, pemberitahuan muncul, dan halaman tempat alamat itu berada langsung dibuka | Prototipe | Lolos |
 | A7 | Label atau nama memakai tanda `&`, misalnya `Kopi & Teh` | Tampil persis seperti yang diketik, juga setelah diubah dan disimpan ulang | Prototipe | Lolos |
-| A8 | Nomor handphone diisi huruf | Ditolak dengan pesan nomor tidak valid | Prototipe | Lolos |
+| A8 | Nomor handphone diisi huruf atau kurang dari 9 digit | Huruf langsung terbuang. Nomor yang kurang menampilkan "Nomor handphone tidak valid." | Prototipe | Lolos |
 | A9 | Ubah alamat | Form terisi data lama. Alamat contoh tanpa kecamatan dan kelurahan, misalnya Gudang, harus dilengkapi dulu sebelum bisa disimpan | Prototipe | Lolos |
 | A10 | "Jadikan utama" dari halaman 2 | Alamat pindah ke urutan pertama, halaman 1 terbuka, dan hanya ada satu alamat utama | Prototipe | Lolos |
 | A11 | Hapus alamat | Dialog konfirmasi menyebut label dan nama, lalu pemberitahuan dengan tombol "Batalkan" | Prototipe | Lolos |
@@ -153,7 +153,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | R4 | Nomor HP diganti | Dialog "Verifikasi Nomor Baru" meminta kode 6 digit. Nomor lama tetap dipakai sampai kode benar | Prototipe | Lolos |
 | R5 | Kode kosong atau salah | Pesan "Masukkan 6 digit kode." atau "Kode tidak cocok…", dan dialog tetap terbuka | Prototipe | Lolos |
 | R6 | Kode benar (`123456`) | Dialog tertutup dan muncul "Nomor HP diverifikasi, profil disimpan" | Prototipe | Lolos |
-| R7 | Nomor HP diisi huruf | Ditolak dengan pesan nomor tidak valid, sebelum kode dikirim | Prototipe | Lolos |
+| R7 | Nomor HP diisi huruf atau kurang dari 9 digit | Huruf langsung terbuang. Nomor yang kurang menampilkan "Nomor handphone tidak valid.", sebelum kode dikirim | Prototipe | Lolos |
 | R8 | Ubah foto dengan JPG/PNG di bawah 2 MB | Foto baru tampil di profil dan kartu samping | Prototipe | – |
 | R9 | Ubah foto dengan format lain atau di atas 2 MB | Pesan "Foto harus JPG/PNG maks. 2 MB" dan foto lama tetap dipakai | Prototipe | – |
 
@@ -164,11 +164,11 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V1 | Kirim tanpa mengisi apa pun | Pesan "Lengkapi minimal satu bagian (KTP atau NPWP) beserta fotonya." | Prototipe | Lolos |
 | V2 | KTP baru diisi sebagian | Kolom yang kurang ditandai merah, status "Belum lengkap", dan data tidak terkirim | Prototipe | Lolos |
 | V2b | Nomor KTP atau NPWP diketik dengan huruf, titik, atau lebih dari 16 digit | Hanya angka yang masuk dan berhenti di 16 digit. Nomor yang ditempel dengan spasi atau titik dirapikan otomatis | Prototipe | Lolos |
-| V2c | Nomor KTP atau NPWP kurang dari 16 digit | Kolom merah dengan jumlah digit yang sudah terisi saat pindah kolom, dan data tidak terkirim | Prototipe | Lolos |
-| V2d | Nama KTP berisi angka atau simbol, misalnya `Rendi 123` | Kolom langsung merah "Nama hanya boleh huruf, spasi, titik, petik, dan strip, tanpa angka.", dan data tidak terkirim | Prototipe | Lolos |
+| V2c | Nomor KTP atau NPWP kurang dari 16 digit | Kolom merah "No. KTP tidak valid." atau "No. NPWP tidak valid." saat pindah kolom, dan data tidak terkirim | Prototipe | Lolos |
+| V2d | Nama KTP berisi angka atau simbol, misalnya `Rendi 123` | Angka langsung terbuang saat diketik. Simbol membuat kolom merah "Nama sesuai KTP tidak valid.", dan data tidak terkirim | Prototipe | Lolos |
 | V2e | Nama NPWP badan usaha, misalnya `PT. Kopi 88` atau `CV Kopi & Teh` | Diterima | Prototipe | Lolos |
-| V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah dengan pesan karakter yang diizinkan atau "Nama harus berisi huruf.", dan data tidak terkirim | Prototipe | Lolos |
-| V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Format harus JPG atau PNG." atau "Ukuran foto lebih dari 2 MB." | Prototipe | Lolos |
+| V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah "Nama sesuai NPWP tidak valid.", dan data tidak terkirim | Prototipe | Lolos |
+| V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Foto tidak valid." | Prototipe | Lolos |
 | V4 | Unggah foto yang sesuai | Gambar kecil, nama berkas, dan ukurannya tampil. "Lihat" membuka foto besar | Prototipe | Lolos (selain "Lihat") |
 | V5 | Kirim KTP lengkap tanpa NPWP | Dialog konfirmasi menyebut KTP saja. KTP menjadi "Menunggu verifikasi", NPWP masih bisa diisi | Prototipe | Lolos |
 | V6 | Sedang menunggu (`pending`) | Data terkunci, nomor disamarkan, banner di Ringkasan hilang, dan tombol kirim tidak ada | Prototipe | Lolos |
