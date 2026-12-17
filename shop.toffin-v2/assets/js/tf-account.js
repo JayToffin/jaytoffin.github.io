@@ -425,7 +425,7 @@
 	}
 	function renderVerif() { renderSec('ktp'); renderSec('npwp'); renderOverall(); }
 
-	/* aturan isian (Rendi 2026-12-16) ada di tf-valid.js: nomor KTP & NPWP tepat 16 digit; nama KTP hanya huruf dan spasi;
+	/* aturan isian (Rendi 2026-12-16) ada di tf-valid.js: nomor KTP & NPWP tepat 16 digit; nama KTP huruf, spasi, titik, petik, strip;
 	   nama NPWP juga boleh angka, titik, & dan strip. Produksi: validasi yang sama diulang di server. */
 	function wrong(inp) { return inp.value.trim() ? window.tfValid.check(inp.getAttribute('data-val'), inp.value) : ''; }   /* '' = benar atau kosong */
 	function fldMsg(inp, text) {   /* pesan sementara; teks bawaan disimpan di data-def dan kembali saat isian diketik lagi */

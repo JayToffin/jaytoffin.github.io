@@ -39,7 +39,7 @@ Data contoh untuk pengujian:
 | Kata sandi untuk hapus akun | `rahasia` |
 | Nomor KTP dan NPWP valid | Tepat 16 digit angka. Selain angka otomatis terbuang saat diketik atau ditempel |
 | Nomor handphone valid | Angka, spasi, strip, dan kurung. Diawali 0, 62, atau +62, panjang 9 sampai 14 digit |
-| Nama KTP valid | Hanya huruf dan spasi |
+| Nama KTP valid | Huruf, spasi, titik, petik, dan strip, misalnya `Moh. Rizki` atau `Ma'ruf`. Tanpa angka |
 | Nama NPWP valid | Huruf, angka, spasi, titik, `&`, dan strip. Minimal ada satu huruf |
 
 Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data contoh.
@@ -165,7 +165,7 @@ Perubahan data tidak disimpan. Memuat ulang halaman mengembalikan semua data con
 | V2 | KTP baru diisi sebagian | Kolom yang kurang ditandai merah, status "Belum lengkap", dan data tidak terkirim | Prototipe | Lolos |
 | V2b | Nomor KTP atau NPWP diketik dengan huruf, titik, atau lebih dari 16 digit | Hanya angka yang masuk dan berhenti di 16 digit. Nomor yang ditempel dengan spasi atau titik dirapikan otomatis | Prototipe | Lolos |
 | V2c | Nomor KTP atau NPWP kurang dari 16 digit | Kolom merah dengan jumlah digit yang sudah terisi saat pindah kolom, dan data tidak terkirim | Prototipe | Lolos |
-| V2d | Nama KTP berisi angka atau simbol, misalnya `Rendi 123` | Kolom langsung merah "Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.", dan data tidak terkirim | Prototipe | Lolos |
+| V2d | Nama KTP berisi angka atau simbol, misalnya `Rendi 123` | Kolom langsung merah "Nama hanya boleh huruf, spasi, titik, petik, dan strip, tanpa angka.", dan data tidak terkirim | Prototipe | Lolos |
 | V2e | Nama NPWP badan usaha, misalnya `PT. Kopi 88` atau `CV Kopi & Teh` | Diterima | Prototipe | Lolos |
 | V2f | Nama NPWP berisi simbol lain, misalnya `PT Kopi @#`, atau hanya angka | Kolom langsung merah dengan pesan karakter yang diizinkan atau "Nama harus berisi huruf.", dan data tidak terkirim | Prototipe | Lolos |
 | V3 | Unggah PDF atau foto di atas 2 MB | Pesan "Format harus JPG atau PNG." atau "Ukuran foto lebih dari 2 MB." | Prototipe | Lolos |

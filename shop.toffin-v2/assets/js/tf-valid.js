@@ -6,7 +6,7 @@
 
    Markup: data-val="<jenis>" data-val-name="Nama penerima" pada isian,
    tambah data-val-opt bila boleh kosong. Jenis:
-     ktpname   huruf & spasi                     (nama sesuai KTP)
+     ktpname   = person                          (nama sesuai KTP, mis. Moh. Rizki, Ma'ruf)
      person    huruf, spasi, titik, petik, strip (nama orang)
      nonkorp   = person, tanpa PT/CV/Tbk/Bank    (nama Virtual Account)
      recipient huruf, angka, . , ' & ( ) / -     (penerima, bisa nama toko/outlet)
@@ -19,12 +19,11 @@
 	'use strict';
 	var FIELD = '.au-field, .tf-anf__fld, .tf-fld, .tf-afld';
 	var NAME = {
-		ktpname: { re: /^[\p{L}\s]+$/u, msg: 'Nama hanya boleh huruf dan spasi, tanpa angka atau simbol.' },
 		person: { re: /^[\p{L}\s.'’-]+$/u, msg: 'Nama hanya boleh huruf, spasi, titik, petik, dan strip, tanpa angka.' },
 		recipient: { re: /^(?=.*\p{L})[\p{L}\d\s.,'’&()\/-]+$/u, msg: 'Nama hanya boleh huruf, angka, dan tanda baca umum.' },
 		company: { re: /^(?=.*\p{L})[\p{L}\d\s.&-]+$/u, msg: 'Nama hanya boleh huruf, angka, spasi, titik, &, dan strip.' }
 	};
-	NAME.nonkorp = NAME.person;
+	NAME.ktpname = NAME.nonkorp = NAME.person;
 	var TEXT = /^[\p{L}\d\s.,:;'’"“”&()\/#+@_!?°–—-]+$/u;   /* label & alamat: tanpa < > { } dan simbol lain */
 	var MAX = { ktpname: 60, person: 60, nonkorp: 60, recipient: 60, company: 100, address: 200, email: 100, phone: 20 };
 	var CLEAN = {
