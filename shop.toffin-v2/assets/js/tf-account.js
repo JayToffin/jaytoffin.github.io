@@ -313,7 +313,7 @@
 	$('[data-prof-save]').addEventListener('click', function () {
 		var bad = ['name', 'phone'].filter(function (k) { var v = !pForm[k].value.trim(); pForm[k].closest('.tf-afld').classList.toggle('is-invalid', v); return v; });
 		var phone = pForm.phone.value.trim(), pf = pForm.phone.closest('.tf-afld'), pem = $('em', pf);
-		pem.textContent = phone ? 'Nomor tidak valid. Contoh: 0812 3456 7890.' : 'Nomor wajib diisi.';
+		pem.textContent = phone ? 'Nomor tidak valid. Contoh: 0812 3456 7890.' : 'Nomor handphone wajib diisi.';
 		if (phone && !window.tfAddrForm.phoneOk(phone)) { bad.push('phone'); pf.classList.add('is-invalid'); }
 		if (bad.length) { pForm[bad[0]].focus(); return; }
 		if (phone === phone0) { nameSaved(); say('Perubahan profil disimpan'); return; }

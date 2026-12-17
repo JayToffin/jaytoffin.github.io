@@ -46,7 +46,7 @@
 				+ '<div class="bv-thumb"><img src="' + p.getAttribute('data-img') + '" alt=""></div>'
 				+ '<div class="bv-info"><p class="bv-name">' + esc(p.getAttribute('data-name')) + '</p>'
 				+ (v.length
-					? '<label class="bv-label"><span>Varian warna</span><select class="bv-select" required><option value="" selected disabled>Pilih varian</option>' + v.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></label><span class="bv-err">Pilih varian dulu</span>'
+					? '<label class="bv-label"><span>Varian warna</span><select class="bv-select" required><option value="" selected disabled>Pilih varian</option>' + v.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select></label><span class="bv-err">Pilih varian warna.</span>'
 					: '')   /* produk tanpa varian: cukup nama */
 				+ '</div></div>';
 		}).join('');

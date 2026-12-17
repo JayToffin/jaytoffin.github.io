@@ -281,7 +281,7 @@
 .bv-pkg b { color: var(--tf-ink); }
 .bv-item:not(.bv-item--need) .bv-name { margin: 0; }   /* tanpa varian: hanya nama, rata tengah dengan foto */
 .bv-item--need .bv-name::after { content: "Wajib pilih"; margin-left: 8px; padding: 1px 7px; border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 11px; font-weight: 800; vertical-align: 1px; }
-.bv-err { display: none; margin-top: 5px; color: var(--tf-red-dark); font-size: 12px; font-weight: 700; }
+.bv-err { display: none; margin-top: 5px; color: var(--tf-red-dark); font-size: 12px; font-weight: 600; }
 .bv-item.is-invalid .bv-select { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }
 .bv-item.is-invalid .bv-err { display: block; }
 .tf-modal--bv .modal-footer { gap: 8px; }

@@ -17,7 +17,7 @@
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<link rel="stylesheet" href="assets/css/cart.css">
 	<link rel="stylesheet" href="assets/css/voucher.css">
-	<link rel="stylesheet" href="assets/css/checkout.css?v=20261216l">
+	<link rel="stylesheet" href="assets/css/checkout.css?v=20261217g">
 </head>
 
 <body class="tf-co-body">
@@ -252,7 +252,7 @@
 			<div class="tf-dlg__head"><h3 id="dlg-pin-t">Tandai Lokasi</h3><small class="tf-pin__for" data-pin-for></small><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<div class="tf-pin__frame">
 				<div class="tf-pin__map" data-pin-map aria-label="Peta"></div>
-				<form class="tf-pin__search" data-pin-search><span><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg></span><input type="search" placeholder="Cari alamat, gedung, atau nama tempat" aria-label="Cari lokasi" data-pin-q></form>
+				<form class="tf-pin__search" data-pin-search novalidate><span><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg></span><input type="search" placeholder="Cari alamat, gedung, atau nama tempat" aria-label="Cari lokasi" data-pin-q></form>
 				<span class="tf-pin__pin" data-pin-pin aria-hidden="true"><img src="images/marker.png" alt="" width="34" height="47"><i></i></span>
 				<button type="button" class="tf-pin__loc" data-pin-locate><svg class="tf-i" aria-hidden="true"><use href="#i-map-2"/></svg> <span>Lokasi saya</span></button>
 			</div>
@@ -278,9 +278,9 @@
 			<div class="tf-dlg__head"><h3 id="dlg-npwp-t">Lengkapi NPWP</h3><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<form class="tf-dlg__body tf-npwp" data-npwp-form novalidate>
 				<p class="tf-dlg__lead">Dipakai untuk menerbitkan faktur pajak dan tersimpan di <a href="my-account.html" target="_blank">Akun saya</a> untuk pesanan berikutnya.</p>
-				<label class="tf-fld"><span>Nama sesuai NPWP</span><input type="text" name="npwp_name" placeholder="PT Kopi Nusantara" autocomplete="organization" required><em>Isi nama sesuai kartu NPWP.</em></label>
+				<label class="tf-fld"><span>Nama sesuai NPWP</span><input type="text" name="npwp_name" placeholder="PT Kopi Nusantara" autocomplete="organization" required><em>Nama sesuai NPWP wajib diisi.</em></label>
 				<label class="tf-fld"><span>Nomor NPWP</span><input type="text" name="npwp" inputmode="numeric" placeholder="16 digit angka" required><em>No. NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.</em></label>
-				<label class="tf-fld"><span>Alamat sesuai NPWP</span><textarea name="npwp_addr" rows="2" placeholder="Alamat yang tertera di NPWP" required></textarea><em>Isi alamat sesuai NPWP.</em></label>
+				<label class="tf-fld"><span>Alamat sesuai NPWP</span><textarea name="npwp_addr" rows="2" placeholder="Alamat yang tertera di NPWP" required></textarea><em>Alamat sesuai NPWP wajib diisi.</em></label>
 				<label class="tf-upload"><svg class="tf-i" aria-hidden="true"><use href="#i-camera"/></svg><span><strong data-npwp-file>Unggah foto NPWP</strong><small>JPG/PNG maks. 2 MB, opsional</small></span><input type="file" accept="image/*" data-npwp-upload hidden></label>
 			</form>
 			<div class="tf-dlg__foot"><button type="button" class="tf-btn" data-npwp-save>Simpan NPWP</button></div>

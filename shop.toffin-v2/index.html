@@ -1226,7 +1226,7 @@
 			<div class="tf-dlg__head"><h3 id="dlg-pin-t">Tandai Lokasi</h3><small class="tf-pin__for" data-pin-for></small><button type="button" class="tf-dlg__x" data-dlg-close aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 			<div class="tf-pin__frame">
 				<div class="tf-pin__map" data-pin-map aria-label="Peta"></div>
-				<form class="tf-pin__search" data-pin-search><span><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg></span><input type="search" placeholder="Cari alamat, gedung, atau nama tempat" aria-label="Cari lokasi" data-pin-q></form>
+				<form class="tf-pin__search" data-pin-search novalidate><span><svg class="tf-i" aria-hidden="true"><use href="#i-search"/></svg></span><input type="search" placeholder="Cari alamat, gedung, atau nama tempat" aria-label="Cari lokasi" data-pin-q></form>
 				<span class="tf-pin__pin" data-pin-pin aria-hidden="true"><img src="images/marker.png" alt="" width="34" height="47"><i></i></span>
 				<button type="button" class="tf-pin__loc" data-pin-locate><svg class="tf-i" aria-hidden="true"><use href="#i-map-2"/></svg> <span>Lokasi saya</span></button>
 			</div>
@@ -1311,7 +1311,7 @@
 					<h5 class="modal-title" id="contact-modal-title">Pilih Alamat Pengiriman</h5>
 					<button type="button" class="close" data-dismiss="modal" aria-label="Tutup"><svg class="tf-i" aria-hidden="true"><use href="#i-x"/></svg></button>
 				</div>
-				<form id="contactForm" name="contact">
+				<form id="contactForm" name="contact" novalidate>
 				<!-- Pola marketplace (Tokopedia/Shopee): pencarian dipin di atas, Tambah Alamat + Pilih Alamat dipin di bawah,
 				     hanya daftar kartu yang menggulir. Kartu = <label> yang bisa diklik; kartu terpilih dapat bingkai oranye + centang.
 				     Baris "Sudah/Belum pinpoint" hanya keterangan: mengatur pinpoint dilakukan lewat Ubah Alamat, bukan di sini.

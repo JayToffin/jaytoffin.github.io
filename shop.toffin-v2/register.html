@@ -13,7 +13,7 @@
 	<link rel="stylesheet" href="assets/css/tf-layout.css">
 	<!-- Leaflet 1.9 (OpenStreetMap) untuk modal Tandai Lokasi: peta interaktif, pusat peta terbaca saat digeser -->
 	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-	<link rel="stylesheet" href="assets/css/auth.css">
+	<link rel="stylesheet" href="assets/css/auth.css?v=20261217g">
 </head>
 
 <body class="au-body">
@@ -54,7 +54,7 @@
 						</div>
 						<div class="au-grid" data-au-when="company" hidden>
 							<label class="au-field"><span class="au-field__l">Nama sesuai NPWP<span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Dipakai untuk faktur pajak dan dokumen penagihan.</span></span></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-building-store"/></svg><input type="text" name="company_name" autocomplete="organization" placeholder="mis. PT Kopi Nusantara" required></span></label>
-							<label class="au-field "><span class="au-field__l">NPWP</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-id"/></svg><input type="text" name="npwp" inputmode="numeric" placeholder="16 digit angka" required></span><span class="au-field__err">NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.</span></label>
+							<label class="au-field "><span class="au-field__l">NPWP</span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-id"/></svg><input type="text" name="npwp" inputmode="numeric" placeholder="16 digit angka" required></span><span class="au-field__err">No. NPWP harus 16 digit angka. NPWP badan usaha 15 digit: tambahkan 0 di depan.</span></label>
 							<label class="au-field "><span class="au-field__l">Nama non-korporat <span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info nama non-korporat"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Dipakai untuk penamaan Virtual Account Anda. Mohon tidak memakai unsur korporasi seperti PT, CV, atau Bank.</span></span></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-user"/></svg><input type="text" name="name2" autocomplete="name" placeholder="Nama penanggung jawab" required></span></label>
 							<label class="au-field"><span class="au-field__l">Email perusahaan<span class="au-tip" data-pd-tip><button type="button" class="au-tip__btn" aria-label="Info"><svg class="tf-i" aria-hidden="true"><use href="#i-info-circle"/></svg></button><span class="au-tip__box" role="tooltip">Dipakai untuk masuk dan menerima kode verifikasi.</span></span></span><span class="au-field__box"><svg class="tf-i" aria-hidden="true"><use href="#i-mail"/></svg><input type="email" name="login" autocomplete="email" inputmode="email" placeholder="nama@perusahaan.com" required></span></label>
 
@@ -90,6 +90,7 @@
 					</section>
 
 					<label class="au-check au-check--terms"><input type="checkbox" name="agree" required data-au-agree><span>Saya menyetujui <a href="syarat-dan-ketentuan.html" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a> dan <a href="kebijakan-privasi.html" target="_blank" rel="noopener">Kebijakan Privasi</a> Toffin.</span></label>
+					<span class="au-field__err">Centang persetujuan ini untuk melanjutkan.</span>
 					<div class="au-alert" data-au-alert hidden role="alert"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Periksa kembali kolom yang ditandai merah.</span></div>
 					<div class="au-alert" data-au-alert="active" hidden role="alert"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Email ini sudah terdaftar. Silakan <a href="login.html">masuk</a> atau pakai email lain.</span></div>
 					<div class="au-alert" data-au-alert="inactive" hidden role="alert"><svg class="tf-i" aria-hidden="true"><use href="#i-alert-circle"/></svg><span>Email ini sudah terdaftar tapi akunnya belum aktif. <a href="check-email.html">Aktifkan sekarang</a>.</span></div>
@@ -124,7 +125,7 @@
 	<script src="js/popper.min.js"></script>
 	<script src="js/bootstrap.min.js"></script>
 	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-	<script src="assets/js/tf-auth.js?v=20261217e"></script>
+	<script src="assets/js/tf-auth.js?v=20261217g"></script>
 </body>
 
 </html>

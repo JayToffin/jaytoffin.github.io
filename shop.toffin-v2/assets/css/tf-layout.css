@@ -774,8 +774,8 @@
 .tf-anf__fld select { padding-right: 36px; cursor: pointer; }
 .tf-anf__fld input:focus, .tf-anf__fld textarea:focus, .tf-anf__fld select:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
 .tf-anf__fld select:disabled { background-color: var(--tf-bg-2); color: var(--tf-muted-2); cursor: not-allowed; }
-.tf-anf__fld em { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 700; }
-.tf-anf__fld.is-invalid input, .tf-anf__fld.is-invalid textarea, .tf-anf__fld.is-invalid select { border-color: #f87171; }
+.tf-anf__fld em { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 600; }
+.tf-anf__fld.is-invalid input, .tf-anf__fld.is-invalid textarea, .tf-anf__fld.is-invalid select { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }   /* gaya isian salah: sama di semua form (.au-field, .tf-fld, .tf-afld, .bv-item) */
 .tf-anf__fld.is-invalid em { display: block; }
 /* tombol tandai lokasi (pola .au-mapbtn register) */
 .tf-anf__pin { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 10px 0 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-muted-2); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
@@ -1381,7 +1381,7 @@
 .tf-udlg__body .tf-uupl.is-set { border-style: solid; border-color: #86efac; background: #f0fdf4; }
 .tf-udlg__body .tf-unote { display: flex; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: var(--tf-r-md); background: var(--tf-amber-soft); color: #92400e; font-size: 13px; line-height: 1.45; }
 .tf-udlg__body .tf-unote .tf-i { flex: none; width: 16px; height: 16px; color: var(--tf-amber); }
-.tf-udlg__err { margin: 10px 0 0 !important; color: var(--tf-red-dark) !important; font-weight: 700; }
+.tf-udlg__err { margin: 10px 0 0 !important; color: var(--tf-red-dark) !important; font-size: 12px !important; font-weight: 600; }
 .tf-udlg__err[hidden] { display: none; }
 .tf-udlg__act { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
 .tf-udlg__act button { min-height: 44px; padding: 0 14px; border-radius: var(--tf-r-pill); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }

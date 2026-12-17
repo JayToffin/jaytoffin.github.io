@@ -61,7 +61,7 @@
 
 /* kartu umum */
 .tf-co__card { background: #fff; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); }
-.tf-co__card.is-invalid { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .15); }
+.tf-co__card.is-invalid { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }
 .tf-co__chead { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--tf-line); }
 .tf-co__chead h2 { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-co__chead h2 .tf-i { width: 18px; height: 18px; color: var(--tf-orange-dark); }
@@ -333,8 +333,8 @@
 .tf-fld > span { color: var(--tf-ink); font-size: 13px; font-weight: 800; }
 .tf-fld input, .tf-fld textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); background: #fff; color: var(--tf-ink); font: inherit; font-size: 14px; resize: vertical; }
 .tf-fld input:focus, .tf-fld textarea:focus { outline: 0; border-color: var(--tf-orange); box-shadow: 0 0 0 3px rgba(var(--tf-orange-rgb), .18); }
-.tf-fld em { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 700; }
-.tf-fld.is-invalid input, .tf-fld.is-invalid textarea { border-color: #f87171; }
+.tf-fld em { display: none; color: var(--tf-red-dark); font-size: 12px; font-style: normal; font-weight: 600; }
+.tf-fld.is-invalid input, .tf-fld.is-invalid textarea { border-color: var(--tf-red); box-shadow: 0 0 0 3px rgba(var(--tf-red-rgb), .14); }
 .tf-fld.is-invalid em { display: block; }
 .tf-upload { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 14px; border: 1px dashed #d6d9de; border-radius: var(--tf-r-md); background: var(--tf-bg-2); cursor: pointer; }
 .tf-upload:hover { border-color: var(--tf-orange); }
@@ -376,7 +376,7 @@
 .tf-cosum__agree { margin-top: 14px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: var(--tf-body); }
 .tf-cosum__agree input { margin-top: 1px; }
 .tf-cosum__agree a { color: var(--tf-orange-dark); font-weight: 800; }
-.tf-cosum__agree.is-invalid input { border-color: #f87171; }
+.tf-cosum__agree.is-invalid input { border-color: var(--tf-red); }
 .tf-cosum__todo { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--tf-r-md); background: #fff7ed; list-style: none; font-size: 12px; line-height: 1.4; color: #92400e; }
 .tf-cosum__todo li { display: flex; gap: 6px; }
 .tf-cosum__todo li + li { margin-top: 4px; }
