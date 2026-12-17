@@ -787,9 +787,6 @@
 .tf-anf__pin.is-set > .tf-i:first-child { color: var(--tf-green); }
 .tf-anf__hint { color: var(--tf-muted-2); font-size: 12px; font-style: normal; font-weight: 600; }
 .tf-anf__hint .tf-i { width: 14px; height: 14px; vertical-align: -2px; }
-/* kaki dialog form alamat: dua tombol selebar sama, Batal bergaris */
-.tf-dlg__foot--anf button { flex: 1 1 0; justify-content: center; }
-.tf-dlg__foot--anf .tf-btn--ghost { border: 1px solid var(--tf-line); box-shadow: none; }
 @media (max-width: 575.98px) { .tf-anf { grid-template-columns: 1fr; } }
 
 /* =====================================================================
@@ -1072,7 +1069,7 @@
 	overscroll-behavior: contain;
 }
 .modal .modal-body > :last-child { margin-bottom: 0; }
-/* kaki: aksi rata kanan, tanpa garis */
+/* kaki: tanpa garis; lebar tombol di "POLA SEMUA POP UP" (akhir berkas) */
 .modal .modal-footer {
 	display: flex;
 	align-items: center;
@@ -1152,9 +1149,7 @@
 /* --- modal pilih alamat, pola marketplace (Tokopedia/Shopee): pencarian dipin di atas, kartu menggulir, tombol dipin di bawah --- */
 .tf-modal--addr .modal-dialog { max-width: 520px; }
 .tf-modal--addr .modal-body { height: min(58vh, 520px); max-height: none; padding: 14px 24px 8px; }   /* tinggi tetap: hasil pencarian tidak mengecilkan modal */
-.tf-modal--addr .modal-footer { flex-wrap: nowrap; gap: 10px; border-top: 1px solid var(--tf-line); padding-top: 14px; }
-.tf-modal--addr .modal-footer .tf-btn, .tf-modal--addr .modal-footer .tf-addr-add { flex: 1 1 0; justify-content: center; min-height: 46px; font-size: 14px; }
-@media (max-width: 575.98px) { .tf-modal--addr .modal-footer { gap: 8px; } .tf-modal--addr .modal-footer .tf-btn, .tf-modal--addr .modal-footer .tf-addr-add { min-height: 44px; padding-left: 10px; padding-right: 10px; font-size: 13px; } }
+.tf-modal--addr .modal-footer { border-top: 1px solid var(--tf-line); padding-top: 14px; }
 .tf-addr-tools { display: flex; gap: 10px; padding: 4px 24px 14px; border-bottom: 1px solid var(--tf-line); }
 .tf-addr-search {
 	flex: 1 1 auto;
@@ -1288,21 +1283,21 @@
 .tf-dlg { position: fixed; inset: 0; z-index: var(--tf-z-dialog); display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(15, 18, 25, .5); font-family: var(--tf-font); overscroll-behavior: contain; }
 .tf-dlg.is-open { display: flex; }
 .tf-dlg__box { display: flex; flex-direction: column; width: 100%; max-width: 520px; max-height: min(86vh, 720px); max-height: min(86dvh, 720px); border-radius: var(--tf-r-lg); background: #fff; box-shadow: var(--tf-shadow-3); overflow: hidden; }
-.tf-dlg__head { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--tf-line); }
-.tf-dlg__head h3 { margin: 0; color: var(--tf-ink); font-size: 16px; font-weight: 900; }
-.tf-dlg__x { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
-.tf-dlg__x .tf-i { width: 18px; height: 18px; }
+.tf-dlg__head { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 20px 56px 14px; }   /* = .modal-header: judul di tengah, tutup di sudut kanan atas */
+.tf-dlg__head h3 { margin: 0; color: var(--tf-ink); font-size: 16px; font-weight: 900; line-height: 1.35; text-align: center; }
+.tf-dlg__x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 34px; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--tf-bg-3); color: var(--tf-ink); cursor: pointer; }
+.tf-dlg__x .tf-i { width: 14px; height: 14px; }
 .tf-dlg__body { padding: 16px 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; font-size: 13px; line-height: 1.55; color: var(--tf-body); }
 .tf-dlg__body h4 { margin: 16px 0 6px; color: var(--tf-ink); font-size: 14px; font-weight: 800; }
 .tf-dlg__body h4:first-child { margin-top: 0; }
 .tf-dlg__body ul { margin: 0 0 8px; padding-left: 18px; }
 .tf-dlg__foot { display: flex; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--tf-line); }
-.tf-dlg__foot .tf-btn { flex: 1 1 auto; justify-content: center; padding: 11px 18px; font-size: 14px; }
 .tf-dlg__lead { margin: 0 0 12px; color: var(--tf-muted); font-size: 13px; }
 .tf-dlg__lead b { color: var(--tf-ink); }
 
 /* pinpoint lokasi (dialog peta, tf-map.js) */
 .tf-dlg--map .tf-dlg__box { max-width: 760px; }
+.tf-dlg__head .tf-pin__for:empty { display: none; }
 .tf-dlg__head .tf-pin__for { color: var(--tf-muted); font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tf-pin__frame { position: relative; height: min(58vh, 460px); background: var(--tf-bg-3); overflow: hidden; }
 .tf-pin__map { width: 100%; height: 100%; }
@@ -1402,3 +1397,19 @@
 @keyframes tfBump { 40% { transform: scale(1.45); } }
 /* kartu produk: keadaan sesaat setelah Add to cart */
 .fs-btn-primary.is-added { background: var(--tf-green) !important; border-color: var(--tf-green) !important; color: #fff !important; pointer-events: none; }
+
+/* =====================================================================
+   POLA SEMUA POP UP (Rendi 17 Des 2026): .modal (Bootstrap) dan .tf-dlg sama.
+   Judul di tengah · deskripsi pengantar 1–2 baris di tengah · isi (form, daftar, S&K) rata kiri ·
+   tombol memenuhi baris, sama lebar, utama di kanan. Konfirmasi berikon (.tf-udlg) sudah di tengah semua.
+   ===================================================================== */
+.tf-dlg__lead { text-align: center; }
+.modal .modal-footer, .tf-dlg__foot { flex-wrap: nowrap; gap: 10px; }
+.modal .modal-footer > button, .modal .modal-footer > a, .tf-dlg__foot > button {
+	flex: 1 1 0; box-sizing: border-box; justify-content: center; min-width: 0; min-height: 44px; padding: 8px 12px;
+	border-width: 1px; border-style: solid; font-size: 14px; white-space: nowrap; box-shadow: none;
+}
+.modal .modal-footer > .tf-btn:not(.tf-btn--ghost), .tf-dlg__foot > .tf-btn:not(.tf-btn--ghost) { border-color: transparent; }
+.tf-dlg__foot > .tf-btn--ghost { border-color: var(--tf-line); }
+.tf-dlg__foot > .tf-btn:hover { transform: none; box-shadow: none; }
+@media (max-width: 359.98px) { .modal .modal-footer > button, .modal .modal-footer > a { padding: 8px 6px; font-size: 13px; } .modal .modal-footer > button .tf-i { display: none; } }   /* dua tombol di layar ± 320 px: rapat dan tanpa ikon supaya muat */

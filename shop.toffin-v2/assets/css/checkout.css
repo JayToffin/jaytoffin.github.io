@@ -395,9 +395,9 @@
 .tf-co__help:hover { border-color: var(--tf-orange); color: var(--tf-body); text-decoration: none; }
 
 /* dialog ringan (.tf-dlg) & peta pinpoint (.tf-pin) = komponen bersama di tf-layout.css */
-.tf-dlg__foot--addr { align-items: center; }
-.tf-dlg__foot--addr .tf-check { flex: 1 1 auto; font-size: 13px; font-weight: 700; color: var(--tf-ink); }
-.tf-dlg__foot--addr .tf-btn { flex: 0 0 auto; }
+.tf-dlg__foot.tf-dlg__foot--addr { flex-wrap: wrap; }   /* kotak centang satu baris, tombol selebar baris di bawahnya */
+.tf-dlg__foot--addr .tf-check { flex: 1 1 100%; font-size: 13px; font-weight: 700; color: var(--tf-ink); }
+.tf-dlg__foot.tf-dlg__foot--addr > .tf-btn { flex: 1 1 100%; }
 
 /* daftar alamat di modal */
 .tf-coaddrs { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
@@ -517,8 +517,6 @@
 
 	.tf-ship__row { padding: 12px; }
 	.tf-ship__types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.tf-dlg__foot--addr { flex-wrap: wrap; }
-	.tf-dlg__foot--addr .tf-btn { flex: 1 1 100%; }
 	.tf-coi { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; padding: 12px 14px; }
 	.tf-coi__thumb { width: 56px; height: 56px; }
 	.tf-coi__total { grid-column: 2; text-align: left; font-size: 14px; }
