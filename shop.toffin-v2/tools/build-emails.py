@@ -3,7 +3,7 @@
 # Email-safe: tabel, gaya inline, lebar 600px, tanpa SVG (ikon = PNG di images/email/), font Nunito Sans + cadangan.
 import os, re, html as H
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))   # folder shop.toffin-v2
-# Jalankan: python3 tools/build-emails.py  (menimpa semua email-*.html)
+# Jalankan: python3 tools/build-emails.py  (menimpa semua email/email-*.html)
 
 F = "'Nunito Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 INK, BODY, MUTED, LINE = '#1f2328', '#3d434c', '#6b7280', '#ebe8e2'
@@ -302,8 +302,12 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
 </html>
 '''
 
+OUT = 'email'   # semua template email di folder shop.toffin-v2/email/ (Rendi, 18 Des 2026)
 def write(fname, *a, **k):
-    open(PREFIX + fname, 'w', encoding='utf-8').write(page(fname, *a, **k))
+    """Tulis ke email/<nama>. Tautan dan gambar relatif (index.html, images/...) diberi ../ karena berkas ada satu folder di bawah situs."""
+    html = re.sub(r'(href|src)="(?!https?:|mailto:|#|/|\.\./)([^"]+)"', r'\1="../\2"', page(fname, *a, **k))
+    os.makedirs(OUT, exist_ok=True)
+    open(os.path.join(OUT, PREFIX + fname), 'w', encoding='utf-8').write(html)
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
