@@ -1,13 +1,15 @@
-# Generator template email shop.toffin-v2 (langkah 77). Menulis ulang email-*.html dari komponen bersama.
+# Generator template email shop.toffin-v2 (langkah 77; desain ulang langkah 97, 18 Des 2026).
+# Menulis ulang email-*.html dari komponen bersama.
 # Email-safe: tabel, gaya inline, lebar 600px, tanpa SVG (ikon = PNG di images/email/), font Nunito Sans + cadangan.
 import os, re, html as H
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))   # folder shop.toffin-v2
 # Jalankan: python3 tools/build-emails.py  (menimpa semua email-*.html)
 
 F = "'Nunito Sans',-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
-INK, BODY, MUTED, LINE = '#212121', '#31353b', '#6d7588', '#e5e7e9'
-OR, ORD, ORS = '#f8941f', '#e07c0c', '#fff4e7'
-GR, GRS, RD, RDS = '#16a34a', '#e8f7ee', '#d6453d', '#fff1f1'
+INK, BODY, MUTED, LINE = '#1f2328', '#3d434c', '#6b7280', '#ebe8e2'
+BG, SOFT, DARK = '#f4f1ec', '#f8f6f2', '#1f2328'           # latar halaman hangat, kotak lembut, kartu gelap
+OR, ORD, ORS = '#f8941f', '#d97408', '#fff3e3'
+GR, GRS, RD, RDS = '#16a34a', '#e9f8ef', '#dc2626', '#fff1f1'
 WA = 'https://wa.me/628119983378'
 e = H.escape
 
@@ -38,18 +40,28 @@ def tc(text, first=True):
     return ''.join(out)
 
 
-
 def T(inner, w='100%', style=''):
     return f'<table role="presentation" width="{w}" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;{style}">{inner}</table>'
 
+def circle(mark, size, bg, fg, fs):
+    """lingkaran berisi angka/tanda (sel tabel, aman di semua klien email)"""
+    return T(f'<tr><td align="center" width="{size}" height="{size}" style="width:{size}px;height:{size}px;border-radius:{size // 2}px;background:{bg};color:{fg};font-family:{F};font-size:{fs}px;font-weight:900;line-height:{size}px;text-align:center">{mark}</td></tr>', w=str(size), style='margin:0 auto')
+
 # ---------- komponen ----------
+TONE = {'o': (ORS, ORD), 'g': (GRS, GR), 'r': (RDS, RD)}
+
 def hero(badge, eyebrow, title, lead='', tone='o'):
+    """Bagian atas kartu: latar lembut sesuai status, ikon di lingkaran putih, label status berbentuk pil, judul di tengah.
+    Dibungkus penanda supaya page() bisa menaruhnya di luar padding isi kartu."""
     eyebrow, title = tc(eyebrow), tc(title)
-    col = {'o': ORD, 'g': GR, 'r': RD}[tone]
-    return (f'<tr><td style="padding:0 0 8px"><img src="images/email/{badge}.png" width="56" height="56" alt="" style="display:block;border:0;width:56px;height:56px"></td></tr>'
-            f'<tr><td style="padding:10px 0 0;font-family:{F};font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{col}">{eyebrow}</td></tr>'
-            f'<tr><td class="h1" style="padding:6px 0 0;font-family:{F};font-size:26px;line-height:1.25;font-weight:900;color:{INK};letter-spacing:-.01em">{title}</td></tr>'
-            + (f'<tr><td style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{BODY}">{lead}</td></tr>' if lead else ''))
+    bg, col = TONE[tone]
+    ico = T(f'<tr><td align="center" width="88" height="88" style="width:88px;height:88px;border-radius:44px;background:#ffffff"><img src="images/email/{badge}.png" width="56" height="56" alt="" style="display:block;margin:0 auto;border:0;width:56px;height:56px"></td></tr>', w='88', style='margin:0 auto')
+    pill = T(f'<tr><td style="padding:5px 14px;border-radius:999px;background:#ffffff;font-family:{F};font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{col}">{eyebrow}</td></tr>', w='auto', style='margin:0 auto')
+    rows = (f'<tr><td align="center">{ico}</td></tr>'
+            f'<tr><td align="center" style="padding:18px 0 0">{pill}</td></tr>'
+            f'<tr><td class="h1" align="center" style="padding:14px 0 0;font-family:{F};font-size:28px;line-height:1.22;font-weight:900;color:{INK};letter-spacing:-.02em;text-align:center">{title}</td></tr>'
+            + (f'<tr><td align="center" style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{BODY};text-align:center">{lead}</td></tr>' if lead else ''))
+    return f'<!--hero:{bg}-->{rows}<!--/hero-->'
 
 def p(t, pad='16px 0 0', size=15, color=BODY):
     return f'<tr><td style="padding:{pad};font-family:{F};font-size:{size}px;line-height:1.6;color:{color}">{t}</td></tr>'
@@ -58,107 +70,133 @@ def hi(name): return p(f'Halo <b style="color:{INK}">{e(name)}</b>,', '24px 0 0'
 
 def section(title, right=''):
     title = tc(title)
-    r = f'<td align="right" style="font-family:{F};font-size:13px;font-weight:700;color:{MUTED}">{right}</td>' if right else ''
-    return f'<tr><td style="padding:28px 0 10px">{T(f"<tr><td style=\"font-family:{F};font-size:16px;font-weight:900;color:{INK}\">{title}</td>{r}</tr>")}</td></tr>'
+    r = f'<td class="secr" align="right" style="font-family:{F};font-size:12.5px;font-weight:700;color:{MUTED}">{right}</td>' if right else ''
+    return f'<tr><td style="padding:34px 0 12px">{T(f"<tr><td class=\"sect\" style=\"font-family:{F};font-size:17px;font-weight:900;color:{INK};letter-spacing:-.01em\">{title}</td>{r}</tr>")}</td></tr>'
 
-def box(inner, bg='#fafbfc', border=LINE, pad='6px 18px'):
-    return f'<tr><td style="padding:16px 0 0">{T(f"<tr><td style=\"padding:{pad};background:{bg};border:1px solid {border};border-radius:14px\">{T(inner)}</td></tr>")}</td></tr>'
+def box(inner, bg=SOFT, border=None, pad='8px 20px'):
+    bd = f'border:1px solid {border};' if border else ''
+    return f'<tr><td style="padding:16px 0 0">{T(f"<tr><td style=\"padding:{pad};background:{bg};{bd}border-radius:16px\">{T(inner)}</td></tr>")}</td></tr>'
 
 def kv(rows, first_pad=True):
-    """baris label | nilai (nilai rata kanan, tebal); garis putus-putus di antaranya"""
+    """baris label | nilai (nilai rata kanan, tebal); garis tipis di antaranya"""
     out = ''
     for i, (k, v) in enumerate(rows):
-        bt = '' if i == 0 else f'border-top:1px dashed {LINE};'
-        out += (f'<tr><td class="kvk" style="{bt}padding:11px 12px 11px 0;font-family:{F};font-size:13px;color:{MUTED};vertical-align:top;width:42%">{k}</td>'
-                f'<td class="kvv" style="{bt}padding:11px 0;font-family:{F};font-size:14px;font-weight:700;color:{INK};text-align:right;vertical-align:top">{v}</td></tr>')
+        bt = '' if i == 0 else f'border-top:1px solid {LINE};'
+        out += (f'<tr><td class="kvk" style="{bt}padding:12px 12px 12px 0;font-family:{F};font-size:13px;color:{MUTED};vertical-align:top;width:42%">{k}</td>'
+                f'<td class="kvv" style="{bt}padding:12px 0;font-family:{F};font-size:14px;font-weight:700;color:{INK};text-align:right;vertical-align:top">{v}</td></tr>')
     return out
 
 def amount(label, value, sub='', tone='o'):
-    bg, bd, col = {'o': (ORS, '#fde3c4', ORD), 'g': (GRS, '#c7efd6', GR)}[tone]
-    inner = (f'<tr><td style="font-family:{F};font-size:13px;font-weight:700;color:{MUTED}">{label}</td></tr>'
-             f'<tr><td class="amt" style="padding-top:4px;font-family:{F};font-size:30px;line-height:1.15;font-weight:900;color:{INK};letter-spacing:-.01em">{value}</td></tr>'
-             + (f'<tr><td style="padding-top:6px;font-family:{F};font-size:13px;font-weight:700;color:{col}">{sub}</td></tr>' if sub else ''))
-    return box(inner, bg, bd, '18px 20px')
+    """kartu gelap: label, nominal besar, keterangan berbentuk pil (oranye = menunggu, hijau = lunas)"""
+    pbg, pfg = {'o': (OR, '#ffffff'), 'g': ('#22c55e', '#ffffff')}[tone]
+    pill = T(f'<tr><td style="padding:6px 14px;border-radius:999px;background:{pbg};font-family:{F};font-size:12.5px;line-height:1.4;font-weight:800;color:{pfg};text-align:center">{sub}</td></tr>', w='auto', style='margin:0 auto') if sub else ''
+    inner = (f'<tr><td align="center" style="font-family:{F};font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a8adb7;text-align:center">{label}</td></tr>'
+             f'<tr><td class="amt" align="center" style="padding-top:6px;font-family:{F};font-size:36px;line-height:1.15;font-weight:900;color:#ffffff;letter-spacing:-.02em;text-align:center">{value}</td></tr>'
+             + (f'<tr><td align="center" style="padding-top:14px">{pill}</td></tr>' if sub else ''))
+    return f'<tr><td style="padding:28px 0 0">{T(f"<tr><td style=\"padding:26px 20px;background:{DARK};border-radius:20px\">{T(inner)}</td></tr>")}</td></tr>'
 
 def steps(cur, labels=('Dibuat', 'Dibayar', 'Diproses', 'Dikirim', 'Selesai')):
-    """progres: langkah < cur selesai (hijau ✓), = cur aktif (oranye), > cur abu-abu"""
-    tds = ''
-    w = int(100 / len(labels))
+    """progres bersambung: langkah < cur selesai (hijau ✓), = cur aktif (oranye), > cur abu-abu; garis penghubung di antara titik"""
+    n, tds = len(labels), ''
+    w = int(100 / n)
+    OFF = '#e6e3dd'
     for i, l in enumerate(labels):
         if i < cur: bg, fg, mark, lc = GR, '#ffffff', '&#10003;', INK
         elif i == cur: bg, fg, mark, lc = OR, '#ffffff', str(i + 1), ORD
-        else: bg, fg, mark, lc = '#eceef1', '#9ca3af', str(i + 1), '#9ca3af'
-        dot = T(f'<tr><td align="center" width="30" height="30" style="width:30px;height:30px;border-radius:15px;background:{bg};color:{fg};font-family:{F};font-size:13px;font-weight:900;line-height:30px;text-align:center">{mark}</td></tr>', w='30', style='margin:0 auto')
-        tds += f'<td width="{w}%" align="center" valign="top" style="padding:0 2px">{dot}<div style="padding-top:7px;font-family:{F};font-size:11.5px;line-height:1.3;font-weight:800;color:{lc}">{l}</div></td>'
-    return f'<tr><td style="padding:22px 0 0">{T("<tr>" + tds + "</tr>")}</td></tr>'
+        else: bg, fg, mark, lc = OFF, '#9aa0aa', str(i + 1), '#9aa0aa'
+        left = 'transparent' if i == 0 else (GR if i <= cur else OFF)          # garis kiri: hijau bila langkah sebelumnya selesai
+        right = 'transparent' if i == n - 1 else (GR if i < cur else OFF)
+        line = lambda c: f'<td valign="middle"><div style="height:3px;line-height:3px;font-size:0;background:{c}">&nbsp;</div></td>'
+        dot = f'<td width="30" style="width:30px">{circle(mark, 30, bg, fg, 13)}</td>'
+        tds += (f'<td width="{w}%" align="center" valign="top">{T("<tr>" + line(left) + dot + line(right) + "</tr>")}'
+                f'<div style="padding-top:8px;font-family:{F};font-size:11.5px;line-height:1.3;font-weight:800;color:{lc};text-align:center">{l}</div></td>')
+    return f'<tr><td style="padding:30px 0 0">{T("<tr>" + tds + "</tr>")}</td></tr>'
 
 def items(rows):
-    """rows: (nama, varian, qty, harga, harga_coret, label)"""
+    """rows: (nama, varian, qty, harga, harga_coret, label[, gambar]); gambar = foto produk 56 px (opsional)"""
     out = ''
-    for i, (n, var, q, pr, old, tag) in enumerate(rows):
+    for i, r in enumerate(rows):
+        n, var, q, pr, old, tag = r[:6]
+        img = r[6] if len(r) > 6 else ''
         bt = '' if i == 0 else f'border-top:1px solid {LINE};'
-        tg = f'<span style="display:inline-block;margin-bottom:4px;padding:2px 8px;border-radius:999px;background:{RDS};color:{RD};font-size:11px;font-weight:800">{tag}</span><br>' if tag else ''
+        tg = f'<span style="display:inline-block;margin-bottom:4px;padding:2px 9px;border-radius:999px;background:{RDS};color:{RD};font-size:11px;font-weight:800">{tag}</span><br>' if tag else ''
         vr = f'<br><span style="color:{MUTED};font-size:12.5px;font-weight:600">{var}</span>' if var else ''
-        od = f' <s style="color:#9ca3af">{rp(old)}</s>' if old else ''
-        out += (f'<tr><td style="{bt}padding:14px 12px 14px 0;font-family:{F};font-size:14px;line-height:1.45;color:{INK};font-weight:800;vertical-align:top">{tg}{e(n)}{vr}'
+        od = f' <s style="color:#9aa0aa;white-space:nowrap">{rp(old)}</s>' if old else ''
+        th = (f'<td width="72" valign="top" style="{bt}width:72px;padding:16px 0"><img src="{img}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border:0;border-radius:12px;background:{SOFT};object-fit:cover"></td>' if img else '')
+        out += (f'<tr>{th}<td style="{bt}padding:16px 12px 16px 0;font-family:{F};font-size:14.5px;line-height:1.45;color:{INK};font-weight:800;vertical-align:top">{tg}{e(n)}{vr}'
                 f'<br><span style="color:{BODY};font-size:13px;font-weight:600">{q} &times; {rp(pr)}{od}</span></td>'
-                f'<td style="{bt}padding:14px 0;font-family:{F};font-size:14px;font-weight:800;color:{INK};text-align:right;vertical-align:top;white-space:nowrap">{rp(pr * q)}</td></tr>')
+                f'<td style="{bt}padding:16px 0;font-family:{F};font-size:14.5px;font-weight:800;color:{INK};text-align:right;vertical-align:top;white-space:nowrap">{rp(pr * q)}</td></tr>')
     return f'<tr><td>{T(out)}</td></tr>'
 
 def totals(rows, total_label, total, save=None, earn=None):
+    """rincian biaya di kotak lembut; baris total besar; "Anda hemat" hijau; info point di bawahnya"""
     out = ''
     for k, v, disc in rows:
-        c = GR if disc else BODY
-        out += f'<tr><td style="padding:5px 0;font-family:{F};font-size:13.5px;color:{BODY}">{k}</td><td style="padding:5px 0;font-family:{F};font-size:13.5px;color:{c};text-align:right;font-weight:{700 if disc else 600}">{v}</td></tr>'
-    out += (f'<tr><td style="padding:14px 0 4px;border-top:1px solid {LINE};font-family:{F};font-size:15px;font-weight:900;color:{INK}">{total_label}</td>'
-            f'<td style="padding:14px 0 4px;border-top:1px solid {LINE};font-family:{F};font-size:20px;font-weight:900;color:{INK};text-align:right">{total}</td></tr>')
+        c = GR if disc else INK
+        out += f'<tr><td style="padding:5px 0;font-family:{F};font-size:13.5px;color:{BODY}">{k}</td><td style="padding:5px 0;font-family:{F};font-size:13.5px;color:{c};text-align:right;font-weight:700">{v}</td></tr>'
+    out += (f'<tr><td colspan="2" style="padding:9px 0 0"><div style="height:1px;line-height:1px;font-size:0;background:#e0dcd4">&nbsp;</div></td></tr>'
+            f'<tr><td style="padding:12px 0 2px;font-family:{F};font-size:15px;font-weight:900;color:{INK}">{total_label}</td>'
+            f'<td style="padding:12px 0 2px;font-family:{F};font-size:22px;font-weight:900;color:{INK};text-align:right;letter-spacing:-.01em">{total}</td></tr>')
     s = ''
     if save:
         row = f'<tr><td style="font-family:{F};font-size:13px;font-weight:800;color:{GR}">Anda hemat</td><td style="font-family:{F};font-size:13px;font-weight:900;color:{GR};text-align:right">{save}</td></tr>'
-        s += f'<tr><td style="padding-top:10px">{T(f"<tr><td style=\"padding:10px 14px;background:{GRS};border-radius:10px\">" + T(row) + "</td></tr>")}</td></tr>'
+        s += f'<tr><td style="padding-top:10px">{T(f"<tr><td style=\"padding:11px 16px;background:{GRS};border-radius:12px\">" + T(row) + "</td></tr>")}</td></tr>'
     if earn:
-        s += p(earn, '10px 0 0', 12.5, MUTED)
-    return f'<tr><td style="padding:14px 0 0;border-top:1px solid {LINE}">{T(out)}</td></tr>' + s
+        s += p(earn, '12px 0 0', 12.5, MUTED)
+    return f'<tr><td style="padding:4px 0 0">{T(f"<tr><td style=\"padding:14px 20px 16px;background:{SOFT};border-radius:16px\">{T(out)}</td></tr>")}</td></tr>' + s
 
 def address(label, name, phone, line, extra=''):
-    inner = (f'<tr><td style="padding:12px 0 2px;font-family:{F};font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{MUTED}">{label}</td></tr>'
-             f'<tr><td style="font-family:{F};font-size:14px;line-height:1.55;color:{BODY}"><b style="color:{INK}">{e(name)}</b> &middot; {e(phone)}<br>{e(line)}</td></tr>'
-             + (f'<tr><td style="padding:10px 0 12px;font-family:{F};font-size:13px;color:{BODY}">{extra}</td></tr>' if extra else '<tr><td style="height:12px"></td></tr>'))
+    inner = (f'<tr><td style="padding:12px 0 4px;font-family:{F};font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{MUTED}">{label}</td></tr>'
+             f'<tr><td style="font-family:{F};font-size:14px;line-height:1.6;color:{BODY}"><b style="color:{INK}">{e(name)}</b> &middot; {e(phone)}<br>{e(line)}</td></tr>'
+             + (f'<tr><td style="padding:12px 0 0"><div style="height:1px;line-height:1px;font-size:0;background:{LINE}">&nbsp;</div></td></tr><tr><td style="padding:11px 0 12px;font-family:{F};font-size:13px;color:{BODY}">{extra}</td></tr>' if extra else '<tr><td style="height:12px"></td></tr>'))
     return box(inner)
 
 def button(text, href, kind='primary', pad='28px 0 0'):
     if kind == 'primary': bg, fg, bd = OR, '#ffffff', OR
-    else: bg, fg, bd = '#ffffff', INK, '#d6d9de'
-    a = f'<a href="{href}" target="_blank" style="display:block;padding:15px 28px;font-family:{F};font-size:15px;font-weight:800;color:{fg};text-decoration:none;text-align:center;border-radius:999px">{text}</a>'
+    else: bg, fg, bd = '#ffffff', INK, '#d8d4cc'
+    a = f'<a href="{href}" target="_blank" style="display:block;padding:16px 28px;font-family:{F};font-size:15px;font-weight:800;color:{fg};text-decoration:none;text-align:center;border-radius:999px">{text}</a>'
     return f'<tr><td style="padding:{pad}">{T(f"<tr><td align=\"center\" style=\"background:{bg};border:1px solid {bd};border-radius:999px\">{a}</td></tr>")}</td></tr>'
 
 def fallback(href):
     return p(f'Tombol tidak berfungsi? Salin tautan ini ke browser:<br><a href="{href}" style="color:{ORD};word-break:break-all">{href}</a>', '14px 0 0', 12.5, MUTED)
 
 def note(t, tone='o', title=''):
-    bg, bd, col = {'o': (ORS, OR, '#9a3412'), 'g': (GRS, GR, '#166534'), 'r': (RDS, RD, '#991b1b'), 'm': ('#f6f7f9', '#cbd0d8', BODY)}[tone]
-    tt = f'<b style="display:block;margin-bottom:2px;color:{INK}">{tc(title)}</b>' if title else ''
-    return f'<tr><td style="padding:20px 0 0">{T(f"<tr><td style=\"padding:14px 16px;background:{bg};border-left:4px solid {bd};border-radius:10px;font-family:{F};font-size:13.5px;line-height:1.55;color:{col}\">{tt}{t}</td></tr>")}</td></tr>'
+    """kotak catatan lembut tanpa garis tepi; judul berwarna sesuai nada"""
+    bg, tcol, col = {'o': (ORS, ORD, '#7c4a12'), 'g': (GRS, '#15803d', '#166534'), 'r': (RDS, RD, '#991b1b'), 'm': (SOFT, INK, BODY)}[tone]
+    tt = f'<b style="display:block;margin-bottom:3px;font-size:14px;font-weight:800;color:{tcol}">{tc(title)}</b>' if title else ''
+    return f'<tr><td style="padding:20px 0 0">{T(f"<tr><td style=\"padding:16px 18px;background:{bg};border-radius:14px;font-family:{F};font-size:13.5px;line-height:1.6;color:{col}\">{tt}{t}</td></tr>")}</td></tr>'
 
 def bullets(lines, mark='&#10003;', color=GR):
-    out = ''.join(f'<tr><td width="26" valign="top" style="padding:6px 0;font-family:{F};font-size:14px;font-weight:900;color:{color}">{mark}</td><td style="padding:6px 0;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for l in lines)
+    """daftar: tanda centang putih di lingkaran hijau, atau titik berwarna"""
+    def m():
+        if mark == '&#10003;': return circle(mark, 20, color, '#ffffff', 11)
+        return T(f'<tr><td width="20" height="20" align="center" style="width:20px;height:20px;font-family:{F};font-size:18px;line-height:20px;font-weight:900;color:{color}">{mark}</td></tr>', w='20')
+    out = ''.join(f'<tr><td width="32" valign="top" style="padding:8px 0 6px">{m()}</td><td style="padding:7px 0;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for l in lines)
     return f'<tr><td style="padding:10px 0 0">{T(out)}</td></tr>'
 
 def numbered(lines):
-    out = ''.join(f'<tr><td width="38" valign="top" style="padding:7px 0">{T(f"<tr><td align=\"center\" width=\"26\" height=\"26\" style=\"width:26px;height:26px;border-radius:13px;background:{ORS};color:{ORD};font-family:{F};font-size:12.5px;font-weight:900;line-height:26px;text-align:center\">{i + 1}</td></tr>", w="26")}</td><td style="padding:9px 0 7px;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for i, l in enumerate(lines))
+    out = ''.join(f'<tr><td width="40" valign="top" style="padding:7px 0">{circle(i + 1, 26, ORS, ORD, 12.5)}</td><td style="padding:9px 0 7px;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for i, l in enumerate(lines))
     return f'<tr><td style="padding:8px 0 0">{T(out)}</td></tr>'
 
 def signoff(team='Tim Toffin Indonesia'):
-    return p(f'Salam hangat,<br><b style="color:{INK}">{team}</b>', '28px 0 0')
+    return p(f'Salam hangat,<br><b style="color:{INK}">{team}</b>', '32px 0 0')
 
 def rp(n): return 'Rp ' + f'{n:,}'.replace(',', '.')
 
 # ---------- kerangka ----------
-def page(fname, title, pre, body, audience='Anda menerima email ini karena memiliki akun di shop.toffin.id.', help=True, logo='images/toffin-logo.png', logo_w=112, comment=''):
+def page(fname, title, pre, body, audience='Anda menerima email ini karena memiliki akun di shop.toffin.id.', help=True, logo='images/toffin-logo.png', logo_w=118, comment=''):
     helpcard = ''
     if help:
-        helpcard = (f'<tr><td style="padding:16px 0 0">{T(f"<tr><td style=\"padding:16px 20px;background:#ffffff;border:1px solid #eceef1;border-radius:16px\">" + T(f"<tr><td width=\"44\" valign=\"middle\"><img src=\"images/email/ico-wa.png\" width=\"28\" height=\"28\" alt=\"\" style=\"display:block;border:0\"></td><td valign=\"middle\" style=\"font-family:{F};font-size:13.5px;line-height:1.45;color:{BODY}\"><b style=\"color:{INK}\">Butuh Bantuan?</b> Tim Toffin siap membantu lewat WhatsApp.</td><td align=\"right\" valign=\"middle\" style=\"padding-left:10px\"><a href=\"{WA}\" target=\"_blank\" style=\"display:inline-block;padding:9px 16px;border:1px solid #c7efd6;border-radius:999px;background:{GRS};font-family:{F};font-size:13px;font-weight:800;color:{GR};text-decoration:none;white-space:nowrap\">Chat kami</a></td></tr>") + "</td></tr>")}</td></tr>')
+        helpcard = (f'<tr><td style="padding:14px 0 0">{T(f"<tr><td class=\"help\" style=\"padding:18px 24px;background:#ffffff;border-radius:20px\">" + T(f"<tr><td width=\"52\" valign=\"middle\"><img src=\"images/email/ico-wa.png\" width=\"36\" height=\"36\" alt=\"\" style=\"display:block;border:0;width:36px;height:36px\"></td><td valign=\"middle\" style=\"font-family:{F};font-size:13.5px;line-height:1.45;color:{BODY}\"><b style=\"display:block;font-size:14.5px;color:{INK}\">Butuh Bantuan?</b>Tim Toffin siap membantu lewat WhatsApp.</td><td align=\"right\" valign=\"middle\" style=\"padding-left:10px\"><a href=\"{WA}\" target=\"_blank\" style=\"display:inline-block;padding:10px 18px;border-radius:999px;background:{GR};font-family:{F};font-size:13px;font-weight:800;color:#ffffff;text-decoration:none;white-space:nowrap\">Chat Kami</a></td></tr>") + "</td></tr>")}</td></tr>')
     lh = round(logo_w * 305 / 1000) if 'toffin-logo' in logo else round(logo_w * 1512 / 6621)
+    m = re.match(r'<!--hero:(#[0-9a-f]+)-->(.*?)<!--/hero-->(.*)$', body, re.S)
+    if m:   # hero berlatar warna menempel ke tepi atas kartu, isi di bawahnya
+        hbg, hrows, rest = m.groups()
+        card = (f'<tr><td class="hero" style="padding:40px 40px 34px;background:{hbg};border-radius:24px 24px 0 0">{T(hrows)}</td></tr>'
+                f'<tr><td class="card" style="padding:10px 40px 40px;background:#ffffff;border-radius:0 0 24px 24px">{T(rest)}</td></tr>')
+    else:
+        card = f'<tr><td class="card" style="padding:36px 40px 40px;background:#ffffff;border-radius:24px">{T(body)}</td></tr>'
+    link = f'color:{BODY};font-weight:800;text-decoration:none'
     return f'''<!DOCTYPE html>
 <html lang="id" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -168,11 +206,11 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>{e(tc(title))}</title>
-<!-- Template email Toffin v2 (MIGRASI.md langkah 77), dibuat dari generator bersama supaya semua email seragam.
+<!-- Template email Toffin v2 (MIGRASI.md langkah 77 dan 97), dibuat dari generator bersama supaya semua email seragam.
      {comment}
      Data di bawah adalah contoh. Produksi: template mail Odoo (QWeb), nilai diganti field record; tautan relatif prototipe
      diganti URL absolut https://shop.toffin.id/...; gambar di images/email/ di-host di domain yang sama. -->
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   body,table,td,a {{ -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }}
   table,td {{ mso-table-lspace:0pt; mso-table-rspace:0pt; }}
@@ -180,32 +218,36 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
   body {{ margin:0 !important; padding:0 !important; width:100% !important; }}
   a[x-apple-data-detectors] {{ color:inherit !important; text-decoration:none !important; font:inherit !important; }}
   @media screen and (max-width:620px) {{
-    .wrap {{ padding:0 12px !important; }}
-    .card {{ padding:28px 20px 30px !important; }}
-    .h1 {{ font-size:22px !important; }}
-    .amt {{ font-size:26px !important; }}
+    .wrap {{ padding:0 10px !important; }}
+    .hero {{ padding:32px 22px 28px !important; }}
+    .card {{ padding-left:22px !important; padding-right:22px !important; padding-bottom:32px !important; }}
+    .help {{ padding:16px 18px !important; }}
+    .h1 {{ font-size:23px !important; }}
+    .amt {{ font-size:30px !important; }}
     .kvk, .kvv {{ display:block !important; width:100% !important; text-align:left !important; }}
+    .sect, .secr {{ display:block !important; width:100% !important; text-align:left !important; }}
+    .secr {{ padding-top:2px !important; }}
     .kvk {{ padding-bottom:0 !important; }}
     .kvv {{ border-top:0 !important; padding-top:2px !important; }}
   }}
 </style>
 </head>
-<body style="margin:0;padding:0;background:#f4f5f7">
-<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#f4f5f7">{e(pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f5f7">
+<body style="margin:0;padding:0;background:{BG}">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:{BG}">{e(pre)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG}">
 <tr><td align="center" class="wrap" style="padding:0 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
-  <tr><td style="padding:30px 4px 18px"><a href="index.html" target="_blank"><img src="{logo}" width="{logo_w}" height="{lh}" alt="Toffin" style="display:block;border:0;width:{logo_w}px;height:auto"></a></td></tr>
-  <tr><td style="background:#ffffff;border:1px solid #eceef1;border-radius:20px;border-top:4px solid {OR}">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="card" style="padding:36px 40px 38px">
-      {T(body)}
-    </td></tr></table>
+  <tr><td align="center" style="padding:34px 4px 22px"><a href="index.html" target="_blank"><img src="{logo}" width="{logo_w}" height="{lh}" alt="Toffin" style="display:block;margin:0 auto;border:0;width:{logo_w}px;height:auto"></a></td></tr>
+  <tr><td>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
+      {card}
+    </table>
   </td></tr>
   {helpcard}
-  <tr><td align="center" style="padding:26px 12px 34px;font-family:{F};font-size:12px;line-height:1.7;color:{MUTED}">
-    <a href="index.html" target="_blank" style="color:{BODY};font-weight:800;text-decoration:none">shop.toffin.id</a> &nbsp;&middot;&nbsp;
-    <a href="faq.html" target="_blank" style="color:{BODY};font-weight:800;text-decoration:none">FAQ</a> &nbsp;&middot;&nbsp;
-    <a href="kebijakan-privasi.html" target="_blank" style="color:{BODY};font-weight:800;text-decoration:none">Kebijakan Privasi</a><br>
+  <tr><td align="center" style="padding:28px 12px 36px;font-family:{F};font-size:12px;line-height:1.75;color:{MUTED}">
+    <a href="index.html" target="_blank" style="{link}">shop.toffin.id</a> &nbsp;&middot;&nbsp;
+    <a href="faq.html" target="_blank" style="{link}">FAQ</a> &nbsp;&middot;&nbsp;
+    <a href="kebijakan-privasi.html" target="_blank" style="{link}">Kebijakan Privasi</a><br>
     Toffin Indonesia &middot; Jl. Pluit Permai No. 4, Pluit, Penjaringan, Jakarta Utara 14450<br>
     {audience} Email ini dikirim otomatis, mohon tidak dibalas.<br>
     &copy; 2026 Toffin Indonesia. Semua hak dilindungi.
@@ -223,12 +265,12 @@ def write(fname, *a, **k):
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
 DETAIL = 'detail-pembelian.html?so=' + SO
-ITEMS = [('Eureka Mignon Zero 65 mm', 'Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale'),
-         ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '')]
+ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale', 'images/grinder.jpg'),
+         ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '', 'images/product-4.jpg')]
 TOT_ROWS = [('Total harga (3 barang)', rp(10360000), False), ('Diskon produk', '&minus;' + rp(2360000), True),
             ('Ongkos kirim (JNE REG)', rp(85000), False), ('Biaya packing', rp(150000), False), ('Biaya admin', rp(4000), False)]
 ADDR = ('Kirim ke &middot; Kantor', 'Rendi Bagus', '0812 2200 0XXX', 'Jl. Pluit Permai No. 4, RT.9/RW.4, Pluit, Penjaringan, Jakarta Utara, DKI Jakarta 14450')
-def order_block(right='Distributor Toffin Jakarta', earn='Dapat <b style="color:#e07c0c">8.000</b> Toffin Point setelah pesanan selesai.'):
+def order_block(right='Distributor Toffin Jakarta', earn='Dapat <b style="color:#d97408">8.000</b> Toffin Point setelah pesanan selesai.'):
     return section(f'Pesanan {SO}', right) + items(ITEMS) + totals(TOT_ROWS, 'Total', rp(8239000), rp(2360000), earn)
 
 # 1. menunggu pembayaran
@@ -297,7 +339,7 @@ write('email-payment-aftersales.html', 'Permintaan servis FO/2026/10/0255 terkon
 # 7. training
 write('email-payment-training.html', 'Jadwal training Anda terkonfirmasi', 'Training Pengembangan Produk, Jumat 23 Oktober 2026, 09.30–11.30 WIB di Toffin Showroom.',
     hero('training', 'Training terkonfirmasi', 'Sampai jumpa di sesi training', 'Pembayaran sudah kami terima dan jadwal training Anda sudah terkonfirmasi.', 'g')
-    + box(kv([('Jadwal', 'Jumat, 23 Oktober 2026'), ('Sesi', 'Sesi 1 &middot; 09.30&ndash;11.30 WIB'), ('Tipe training', 'Pengembangan Produk'), ('Trainer', 'Angga Tunjung')]), ORS, '#fde3c4')
+    + box(kv([('Jadwal', 'Jumat, 23 Oktober 2026'), ('Sesi', 'Sesi 1 &middot; 09.30&ndash;11.30 WIB'), ('Tipe training', 'Pengembangan Produk'), ('Trainer', 'Angga Tunjung')]), ORS)
     + section('Lokasi')
     + address('Toffin Showroom', 'PIC: Stephanie', '+62 812 3456 7890', 'Jl. Pluit Permai No. 4, RT.1/RW.7, Pluit, Penjaringan, Jakarta Utara, DKI Jakarta 14450')
     + section('Pembayaran')
@@ -326,10 +368,10 @@ write('email-forgot-password.html', 'Atur ulang kata sandi akun Toffin', 'Klik t
     + signoff(), comment='Lupa kata sandi (auth_signup reset_password).')
 
 # 10. verifikasi email: kode OTP (alur check-email.html / existing-user.html -> otp.html)
-code = ''.join(f'<td align="center" width="44" height="54" style="width:44px;height:54px;border:1px solid #fde3c4;border-radius:12px;background:#ffffff;font-family:{F};font-size:26px;font-weight:900;color:{INK};line-height:54px;text-align:center">{c}</td><td width="8" style="width:8px"></td>' for c in '123456')
+code = ''.join(f'<td align="center" width="44" height="54" style="width:44px;height:54px;border:1px solid #fbdcb4;border-radius:12px;background:#ffffff;font-family:{F};font-size:26px;font-weight:900;color:{INK};line-height:54px;text-align:center">{c}</td><td width="8" style="width:8px"></td>' for c in '123456')
 write('email-verify-account.html', 'Kode verifikasi akun Toffin: 123456', 'Kode verifikasi Anda 123456. Berlaku 5 menit. Jangan berikan kode ini kepada siapa pun.',
     hero('verify', 'Verifikasi email', 'Masukkan kode ini untuk mengaktifkan akun', 'Ketik kode 6 digit di bawah pada halaman verifikasi Toffin.')
-    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border:1px solid #fde3c4;border-radius:16px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div></td></tr>")}</td></tr>'
+    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border-radius:20px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div></td></tr>")}</td></tr>'
     + p('Kode kedaluwarsa? Minta kode baru lewat tombol <b>Kirim ulang</b> di halaman verifikasi.', '16px 0 0', 13.5)
     + note('Tim Toffin tidak pernah meminta kode ini. Jangan berikan kode verifikasi kepada siapa pun, termasuk yang mengaku dari Toffin.', 'r', 'Jaga kerahasiaan kode')
     + signoff(), comment='Kode verifikasi email (OTP 6 digit, berlaku 5 menit, sama dengan otp.html / tf-auth.js). Menggantikan tombol "Konfirmasi akun" lama.')
@@ -357,7 +399,7 @@ write('email-verify-admin.html', '[Admin] Verifikasi KTP/NPWP: Rendi Bagus', 'Pe
     + box(kv([('Nama', 'Rendi Bagus'), ('Email', 'rendi@toffin.id'), ('No. handphone', '0812 2200 0442'), ('Tipe akun', 'Korporat &middot; PT Kopi Nusantara'),
               ('Alamat', 'Jl. Kirai No. 5, Cipete Utara, Kebayoran Baru, Jakarta Selatan')]))
     + section('Dokumen')
-    + f'<tr><td>{T(f"<tr><td align=\"center\" height=\"150\" style=\"height:150px;background:#f1f2f5;border:1px dashed #cbd0d8;border-radius:14px;font-family:{F};font-size:13px;font-weight:700;color:{MUTED}\">Pratinjau foto KTP / NPWP<br><span style=\"font-weight:600\">(lampiran dari pelanggan)</span></td></tr>")}</td></tr>'
+    + f'<tr><td>{T(f"<tr><td align=\"center\" height=\"150\" style=\"height:150px;background:{SOFT};border:1px dashed #d8d4cc;border-radius:16px;font-family:{F};font-size:13px;font-weight:700;color:{MUTED}\">Pratinjau foto KTP / NPWP<br><span style=\"font-weight:600\">(lampiran dari pelanggan)</span></td></tr>")}</td></tr>'
     + button('Buka dan verifikasi', '#')
     + signoff('Sistem Toffin'), audience='Email internal untuk admin verifikasi Toffin.', help=False, comment='Notifikasi internal ke admin: pelanggan mengirim KTP/NPWP.')
 
@@ -389,21 +431,4 @@ write('email-invitation-app.html', 'Kenalan dengan Toffin AI Personal Assistant 
     + section('Cara mendaftar')
     + f'<tr><td style="padding:4px 0 0"><img src="images/user-guide.png" width="518" alt="Langkah pendaftaran Toffin App: buka aplikasi, daftar sebagai pelanggan, pilih cabang, pilih alamat" style="display:block;width:100%;max-width:518px;height:auto;border:1px solid {LINE};border-radius:14px"></td></tr>'
     + signoff('Tim Toffin Digital'), comment='Undangan memakai Toffin App + AI Personal Assistant 2.0.')
-
-# 17. resep Toffin AI
-stars = ''.join(f'<td style="padding:0 4px"><a href="rating-recipe.html?recipeId=peach-lychee-sparkling-mocktail&amp;rating={i}" target="_blank" title="{i} bintang" style="font-family:Arial,sans-serif;font-size:34px;line-height:1;color:#f5a524;text-decoration:none">&#9733;</a></td>' for i in range(1, 6))
-write('email-AI-recipe-v2.html', 'Resep signature untuk Anda: Peach Lychee Sparkling Mocktail', 'Toffin AI meracik menu signature dari bahan yang biasa Anda beli. Coba resep ini di bar Anda.',
-    f'<tr><td style="font-family:{F};font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{ORD}">Toffin AI Recipe</td></tr>'
-    f'<tr><td class="h1" style="padding:6px 0 0;font-family:{F};font-size:26px;line-height:1.25;font-weight:900;color:{INK}">Peach Lychee Sparkling Mocktail</td></tr>'
-    + hi('Toffin Customer')
-    + p('Jadikan barista Anda bintang di balik bar. Toffin AI menganalisis riwayat belanja Anda dan menemukan menu signature yang belum pernah ada di daftar menu Anda.', '8px 0 0')
-    + f'<tr><td style="padding:22px 0 0"><img src="images/recipe.jpg" width="518" alt="Peach Lychee Sparkling Mocktail" style="display:block;width:100%;max-width:518px;height:auto;border-radius:16px"></td></tr>'
-    + section('Bahan', 'Mocktail')
-    + bullets(['FO Peach Syrup 750 ml', 'FO Lychee Syrup 750 ml', 'FO White Peach Syrup (sedikit, penguat aroma)', 'Soda water', 'Es batu'], '&bull;', ORD)
-    + section('Cara membuat')
-    + numbered(['Isi gelas dengan es batu hingga 3/4 penuh.', 'Tambahkan FO Peach Syrup dan FO Lychee Syrup.', 'Tambahkan sedikit FO White Peach Syrup untuk memperkuat aroma buah.', 'Tuang soda water perlahan hingga penuh.', 'Aduk perlahan, lalu sajikan.'])
-    + f'<tr><td style="padding:26px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:18px 12px;background:{ORS};border-radius:16px\"><div style=\"font-family:{F};font-size:14px;font-weight:800;color:{INK}\">Seberapa Menarik Resep Ini?</div>" + T("<tr>" + stars + "</tr>", w="auto", style="margin:8px auto 0") + f"<div style=\"padding-top:6px;font-family:{F};font-size:12px;color:{MUTED}\">Ketuk bintang untuk memberi nilai</div></td></tr>")}</td></tr>'
-    + button('Eksplor varian rasa lainnya', 'product-list.html?cat=Syrup')
-    + p('Resep ini dibuat otomatis oleh Toffin AI dari bahan yang Anda beli di Toffin. Tambah varian bahan untuk membuka lebih banyak resep kreatif yang cocok dengan bisnis Anda.', '18px 0 0', 12.5, MUTED)
-    + signoff(), comment='Resep otomatis Toffin AI dari riwayat belanja bahan, dengan rating bintang (rating-recipe.html).')
 print('ok')
