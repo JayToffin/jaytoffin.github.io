@@ -1411,6 +1411,8 @@ skrip di bawahnya. Tidak berpengaruh pada `index.html` karena `main.js` sudah ti
     Odoo: nomor VA harus datang dari Xendit per pelanggan (fixed VA); contoh di mockup rekaan.
 95. **Istilah "point"** (17 Des 2026, Rendi): teks yang tampil memakai "point" ("Toffin Point", "250.000 point"), bukan "poin". Tulisan yang sudah "Toffin Points" dibiarkan.
 
+96. **Menu Akun ponsel = menu akun desktop** (18 Des 2026, Rendi): isi lembar Akun di ponsel disamakan dengan dropdown akun desktop: kartu pengguna, Toffin Points dan Kupon, enam tautan akun, Chat Customer Service, Keluar. Kotak "Daftar Belanja" (Bayar/Diproses/Dikirim/Selesai), judul kelompok (Akun, Pengaturan, Bantuan), dan tautan Informasi Pengiriman dihapus dari 17 halaman; Informasi Pengiriman tetap ada di footer. Label flash sale kini "Maks 2 per akun" (kartu produk dan checkout).
+
 ## Bobot aset lokal `index.html`
 
 | | Sebelum | Sesudah langkah 1–3 | Sesudah langkah 5 | Sesudah langkah 6 |
