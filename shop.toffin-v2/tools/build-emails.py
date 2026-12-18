@@ -308,8 +308,8 @@ def write(fname, *a, **k):
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
 DETAIL = 'detail-pembelian.html?so=' + SO
-ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale', 'images/grinder.jpg'),
-         ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '', 'images/product-4.jpg')]
+ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale'),
+         ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '')]   # tanpa foto produk (Rendi, 18 Des 2026); items() masih menerima gambar sebagai unsur ke-7
 TOT_ROWS = [('Total harga (3 barang)', rp(10360000), False), ('Diskon produk', '&minus;' + rp(2360000), True),
             ('Ongkos kirim (JNE REG)', rp(85000), False), ('Biaya packing', rp(150000), False), ('Biaya admin', rp(4000), False)]
 ADDR = ('Kirim ke &middot; Kantor', 'Rendi Bagus', '0812 2200 0XXX', 'Jl. Pluit Permai No. 4, RT.9/RW.4, Pluit, Penjaringan, Jakarta Utara, DKI Jakarta 14450')
