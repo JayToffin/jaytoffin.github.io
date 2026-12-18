@@ -14,7 +14,7 @@
 	   Templat: sengaja tampil di semua kartu contoh. Produksi (Odoo): tampilkan HANYA untuk kategori Ingredients,
 	   teks dari masa kedaluwarsa produk */
 	var EXP = '<p class="fs-exp"><svg class="tf-i" aria-hidden="true"><use href="#i-clock"/></svg> Kedaluwarsa 3–6 bulan</p>';
-	var LIMIT = '<span class="fs-limit">Max 2 per akun</span>';   /* batas beli flash sale per akun: di foto, kiri bawah */
+	var LIMIT = '<span class="fs-limit">Maks 2 per akun</span>';   /* batas beli flash sale per akun: di foto, kiri bawah */
 	var pad = function (n) { return String(Math.max(0, n)).padStart(2, '0'); };
 	function rupiah(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 	function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
