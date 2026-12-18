@@ -145,13 +145,13 @@ def items(rows):
         n, var, q, pr, old, tag = r[:6]
         img = r[6] if len(r) > 6 else ''
         bt = '' if i == 0 else f'border-top:1px solid {LINE};'
-        tg = f'<span style="display:inline-block;margin-bottom:4px;padding:2px 9px;border-radius:999px;background:{RDS};color:{RD};font-size:11px;font-weight:800">{tag}</span><br>' if tag else ''
+        tg = f'<br><span style="display:inline-block;margin-top:5px;padding:1px 8px;border-radius:999px;background:{RDS};color:{RD};font-size:10.5px;line-height:1.5;font-weight:800;white-space:nowrap">{tag}</span>' if tag else ''   # label di kolom kanan, di bawah total baris (tidak menambah baris di kolom nama)
         vr = f'<br><span style="color:{MUTED};font-size:12.5px;font-weight:600">{var}</span>' if var else ''
         od = f' <s style="color:#9aa0aa;white-space:nowrap">{rp(old)}</s>' if old else ''
         th = (f'<td width="72" valign="top" style="{bt}width:72px;padding:16px 0"><img src="{img}" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border:0;border-radius:12px;background:{SOFT};object-fit:cover"></td>' if img else '')
-        out += (f'<tr>{th}<td style="{bt}padding:16px 12px 16px 0;font-family:{F};font-size:14.5px;line-height:1.45;color:{INK};font-weight:800;vertical-align:top">{tg}{e(n)}{vr}'
+        out += (f'<tr>{th}<td style="{bt}padding:16px 12px 16px 0;font-family:{F};font-size:14.5px;line-height:1.45;color:{INK};font-weight:800;vertical-align:top">{e(n)}{vr}'
                 f'<br><span style="color:{BODY};font-size:13px;font-weight:600">{q} &times; {rp(pr)}{od}</span></td>'
-                f'<td style="{bt}padding:16px 0;font-family:{F};font-size:14.5px;font-weight:800;color:{INK};text-align:right;vertical-align:top;white-space:nowrap">{rp(pr * q)}</td></tr>')
+                f'<td style="{bt}padding:16px 0;font-family:{F};font-size:14.5px;font-weight:800;color:{INK};text-align:right;vertical-align:top;white-space:nowrap">{rp(pr * q)}{tg}</td></tr>')
     return f'<tr><td>{T(out)}</td></tr>'
 
 def totals(rows, total_label, total, save=None, earn=None):
