@@ -10,6 +10,14 @@ INK, BODY, MUTED, LINE = '#1f2328', '#3d434c', '#6b7280', '#ebe8e2'
 BG, SOFT, DARK = '#f4f1ec', '#f8f6f2', '#1f2328'           # latar halaman hangat, kotak lembut, kartu gelap
 OR, ORD, ORS = '#f8941f', '#d97408', '#fff3e3'
 GR, GRS, RD, RDS = '#16a34a', '#e9f8ef', '#dc2626', '#fff1f1'
+THEME = os.environ.get('EMAIL_THEME', 'b')        # b = minimal profesional (dipilih Rendi 18 Des 2026, bawaan), a = hangat, c = header gelap
+PREFIX = os.environ.get('EMAIL_PREFIX', '')       # awalan nama berkas, untuk membuat pratinjau opsi tanpa menimpa email-*.html
+RAD, BOXBD, BTNR, CARDR = 16, '', '999px', 24      # radius kotak, garis kotak, radius tombol, radius kartu
+if THEME == 'b':
+    BG, SOFT, LINE = '#f5f6f8', '#ffffff', '#e6e8ec'
+    RAD, BOXBD, BTNR, CARDR = 12, f'border:1px solid {LINE};', '10px', 14
+elif THEME == 'c':
+    BG = '#eceae6'
 WA = 'https://wa.me/628119983378'
 e = H.escape
 
@@ -51,17 +59,26 @@ def circle(mark, size, bg, fg, fs):
 TONE = {'o': (ORS, ORD), 'g': (GRS, GR), 'r': (RDS, RD)}
 
 def hero(badge, eyebrow, title, lead='', tone='o'):
-    """Bagian atas kartu: latar lembut sesuai status, ikon di lingkaran putih, label status berbentuk pil, judul di tengah.
-    Dibungkus penanda supaya page() bisa menaruhnya di luar padding isi kartu."""
+    """Bagian atas kartu. Dibungkus penanda supaya page() bisa menaruhnya di luar padding isi kartu.
+    a: latar lembut sesuai status, ikon di lingkaran putih, label pil, judul di tengah.
+    b: rata kiri tanpa ikon; label status pindah ke baris logo (lihat page()).
+    c: latar gelap, judul putih, label pil berwarna penuh."""
     eyebrow, title = tc(eyebrow), tc(title)
     bg, col = TONE[tone]
+    if THEME == 'b':
+        rows = (f'<tr><td class="h1" style="font-family:{F};font-size:27px;line-height:1.25;font-weight:800;color:{INK};letter-spacing:-.02em">{title}</td></tr>'
+                + (f'<tr><td style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{BODY}">{lead}</td></tr>' if lead else ''))
+        return f'<!--hero:{tone}|{eyebrow}-->{rows}<!--/hero-->'
+    dark = THEME == 'c'
     ico = T(f'<tr><td align="center" width="88" height="88" style="width:88px;height:88px;border-radius:44px;background:#ffffff"><img src="images/email/{badge}.png" width="56" height="56" alt="" style="display:block;margin:0 auto;border:0;width:56px;height:56px"></td></tr>', w='88', style='margin:0 auto')
-    pill = T(f'<tr><td style="padding:5px 14px;border-radius:999px;background:#ffffff;font-family:{F};font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{col}">{eyebrow}</td></tr>', w='auto', style='margin:0 auto')
+    pbg, pfg = ({'o': OR, 'g': '#22c55e', 'r': '#ef4444'}[tone], '#ffffff') if dark else ('#ffffff', col)
+    pill = T(f'<tr><td style="padding:5px 14px;border-radius:999px;background:{pbg};font-family:{F};font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{pfg}">{eyebrow}</td></tr>', w='auto', style='margin:0 auto')
+    tcol, lcol = ('#ffffff', '#c9cdd4') if dark else (INK, BODY)
     rows = (f'<tr><td align="center">{ico}</td></tr>'
             f'<tr><td align="center" style="padding:18px 0 0">{pill}</td></tr>'
-            f'<tr><td class="h1" align="center" style="padding:14px 0 0;font-family:{F};font-size:28px;line-height:1.22;font-weight:900;color:{INK};letter-spacing:-.02em;text-align:center">{title}</td></tr>'
-            + (f'<tr><td align="center" style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{BODY};text-align:center">{lead}</td></tr>' if lead else ''))
-    return f'<!--hero:{bg}-->{rows}<!--/hero-->'
+            f'<tr><td class="h1" align="center" style="padding:14px 0 0;font-family:{F};font-size:28px;line-height:1.22;font-weight:900;color:{tcol};letter-spacing:-.02em;text-align:center">{title}</td></tr>'
+            + (f'<tr><td align="center" style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{lcol};text-align:center">{lead}</td></tr>' if lead else ''))
+    return f'<!--hero:{tone}|{eyebrow}-->{rows}<!--/hero-->'
 
 def p(t, pad='16px 0 0', size=15, color=BODY):
     return f'<tr><td style="padding:{pad};font-family:{F};font-size:{size}px;line-height:1.6;color:{color}">{t}</td></tr>'
@@ -73,9 +90,10 @@ def section(title, right=''):
     r = f'<td class="secr" align="right" style="font-family:{F};font-size:12.5px;font-weight:700;color:{MUTED}">{right}</td>' if right else ''
     return f'<tr><td style="padding:34px 0 12px">{T(f"<tr><td class=\"sect\" style=\"font-family:{F};font-size:17px;font-weight:900;color:{INK};letter-spacing:-.01em\">{title}</td>{r}</tr>")}</td></tr>'
 
-def box(inner, bg=SOFT, border=None, pad='8px 20px'):
-    bd = f'border:1px solid {border};' if border else ''
-    return f'<tr><td style="padding:16px 0 0">{T(f"<tr><td style=\"padding:{pad};background:{bg};{bd}border-radius:16px\">{T(inner)}</td></tr>")}</td></tr>'
+def box(inner, bg=None, border=None, pad='8px 20px'):
+    bd = f'border:1px solid {border};' if border else (BOXBD if bg is None else '')
+    bg = SOFT if bg is None else bg
+    return f'<tr><td style="padding:16px 0 0">{T(f"<tr><td style=\"padding:{pad};background:{bg};{bd}border-radius:{RAD}px\">{T(inner)}</td></tr>")}</td></tr>'
 
 def kv(rows, first_pad=True):
     """baris label | nilai (nilai rata kanan, tebal); garis tipis di antaranya"""
@@ -87,13 +105,21 @@ def kv(rows, first_pad=True):
     return out
 
 def amount(label, value, sub='', tone='o'):
-    """kartu gelap: label, nominal besar, keterangan berbentuk pil (oranye = menunggu, hijau = lunas)"""
+    """a: kartu gelap, nominal putih, keterangan pil. b: kotak bergaris rata kiri, keterangan teks berwarna.
+    c: kotak berwarna lembut (header sudah gelap), keterangan pil."""
+    if THEME == 'b':
+        col = {'o': ORD, 'g': GR}[tone]
+        inner = (f'<tr><td style="font-family:{F};font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:{MUTED}">{label}</td></tr>'
+                 f'<tr><td class="amt" style="padding-top:4px;font-family:{F};font-size:34px;line-height:1.15;font-weight:800;color:{INK};letter-spacing:-.02em">{value}</td></tr>'
+                 + (f'<tr><td style="padding-top:6px;font-family:{F};font-size:13.5px;font-weight:700;color:{col}">{sub}</td></tr>' if sub else ''))
+        return f'<tr><td style="padding:26px 0 0">{T(f"<tr><td style=\"padding:20px 22px;background:#ffffff;{BOXBD}border-radius:{RAD}px\">{T(inner)}</td></tr>")}</td></tr>'
     pbg, pfg = {'o': (OR, '#ffffff'), 'g': ('#22c55e', '#ffffff')}[tone]
+    cbg, lab, val = (DARK, '#a8adb7', '#ffffff') if THEME == 'a' else ({'o': ORS, 'g': GRS}[tone], MUTED, INK)
     pill = T(f'<tr><td style="padding:6px 14px;border-radius:999px;background:{pbg};font-family:{F};font-size:12.5px;line-height:1.4;font-weight:800;color:{pfg};text-align:center">{sub}</td></tr>', w='auto', style='margin:0 auto') if sub else ''
-    inner = (f'<tr><td align="center" style="font-family:{F};font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#a8adb7;text-align:center">{label}</td></tr>'
-             f'<tr><td class="amt" align="center" style="padding-top:6px;font-family:{F};font-size:36px;line-height:1.15;font-weight:900;color:#ffffff;letter-spacing:-.02em;text-align:center">{value}</td></tr>'
+    inner = (f'<tr><td align="center" style="font-family:{F};font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{lab};text-align:center">{label}</td></tr>'
+             f'<tr><td class="amt" align="center" style="padding-top:6px;font-family:{F};font-size:36px;line-height:1.15;font-weight:900;color:{val};letter-spacing:-.02em;text-align:center">{value}</td></tr>'
              + (f'<tr><td align="center" style="padding-top:14px">{pill}</td></tr>' if sub else ''))
-    return f'<tr><td style="padding:28px 0 0">{T(f"<tr><td style=\"padding:26px 20px;background:{DARK};border-radius:20px\">{T(inner)}</td></tr>")}</td></tr>'
+    return f'<tr><td style="padding:28px 0 0">{T(f"<tr><td style=\"padding:26px 20px;background:{cbg};border-radius:20px\">{T(inner)}</td></tr>")}</td></tr>'
 
 def steps(cur, labels=('Dibuat', 'Dibayar', 'Diproses', 'Dikirim', 'Selesai')):
     """progres bersambung: langkah < cur selesai (hijau ✓), = cur aktif (oranye), > cur abu-abu; garis penghubung di antara titik"""
@@ -143,7 +169,7 @@ def totals(rows, total_label, total, save=None, earn=None):
         s += f'<tr><td style="padding-top:10px">{T(f"<tr><td style=\"padding:11px 16px;background:{GRS};border-radius:12px\">" + T(row) + "</td></tr>")}</td></tr>'
     if earn:
         s += p(earn, '12px 0 0', 12.5, MUTED)
-    return f'<tr><td style="padding:4px 0 0">{T(f"<tr><td style=\"padding:14px 20px 16px;background:{SOFT};border-radius:16px\">{T(out)}</td></tr>")}</td></tr>' + s
+    return f'<tr><td style="padding:4px 0 0">{T(f"<tr><td style=\"padding:14px 20px 16px;background:{SOFT};{BOXBD}border-radius:{RAD}px\">{T(out)}</td></tr>")}</td></tr>' + s
 
 def address(label, name, phone, line, extra=''):
     inner = (f'<tr><td style="padding:12px 0 4px;font-family:{F};font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{MUTED}">{label}</td></tr>'
@@ -154,15 +180,15 @@ def address(label, name, phone, line, extra=''):
 def button(text, href, kind='primary', pad='28px 0 0'):
     if kind == 'primary': bg, fg, bd = OR, '#ffffff', OR
     else: bg, fg, bd = '#ffffff', INK, '#d8d4cc'
-    a = f'<a href="{href}" target="_blank" style="display:block;padding:16px 28px;font-family:{F};font-size:15px;font-weight:800;color:{fg};text-decoration:none;text-align:center;border-radius:999px">{text}</a>'
-    return f'<tr><td style="padding:{pad}">{T(f"<tr><td align=\"center\" style=\"background:{bg};border:1px solid {bd};border-radius:999px\">{a}</td></tr>")}</td></tr>'
+    a = f'<a href="{href}" target="_blank" style="display:block;padding:16px 28px;font-family:{F};font-size:15px;font-weight:800;color:{fg};text-decoration:none;text-align:center;border-radius:{BTNR}">{text}</a>'
+    return f'<tr><td style="padding:{pad}">{T(f"<tr><td align=\"center\" style=\"background:{bg};border:1px solid {bd};border-radius:{BTNR}\">{a}</td></tr>")}</td></tr>'
 
 def fallback(href):
     return p(f'Tombol tidak berfungsi? Salin tautan ini ke browser:<br><a href="{href}" style="color:{ORD};word-break:break-all">{href}</a>', '14px 0 0', 12.5, MUTED)
 
 def note(t, tone='o', title=''):
     """kotak catatan lembut tanpa garis tepi; judul berwarna sesuai nada"""
-    bg, tcol, col = {'o': (ORS, ORD, '#7c4a12'), 'g': (GRS, '#15803d', '#166534'), 'r': (RDS, RD, '#991b1b'), 'm': (SOFT, INK, BODY)}[tone]
+    bg, tcol, col = {'o': (ORS, ORD, '#7c4a12'), 'g': (GRS, '#15803d', '#166534'), 'r': (RDS, RD, '#991b1b'), 'm': ('#f3f4f6' if THEME == 'b' else SOFT, INK, BODY)}[tone]
     tt = f'<b style="display:block;margin-bottom:3px;font-size:14px;font-weight:800;color:{tcol}">{tc(title)}</b>' if title else ''
     return f'<tr><td style="padding:20px 0 0">{T(f"<tr><td style=\"padding:16px 18px;background:{bg};border-radius:14px;font-family:{F};font-size:13.5px;line-height:1.6;color:{col}\">{tt}{t}</td></tr>")}</td></tr>'
 
@@ -187,15 +213,32 @@ def rp(n): return 'Rp ' + f'{n:,}'.replace(',', '.')
 def page(fname, title, pre, body, audience='Anda menerima email ini karena memiliki akun di shop.toffin.id.', help=True, logo='images/toffin-logo.png', logo_w=118, comment=''):
     helpcard = ''
     if help:
-        helpcard = (f'<tr><td style="padding:14px 0 0">{T(f"<tr><td class=\"help\" style=\"padding:18px 24px;background:#ffffff;border-radius:20px\">" + T(f"<tr><td width=\"52\" valign=\"middle\"><img src=\"images/email/ico-wa.png\" width=\"36\" height=\"36\" alt=\"\" style=\"display:block;border:0;width:36px;height:36px\"></td><td valign=\"middle\" style=\"font-family:{F};font-size:13.5px;line-height:1.45;color:{BODY}\"><b style=\"display:block;font-size:14.5px;color:{INK}\">Butuh Bantuan?</b>Tim Toffin siap membantu lewat WhatsApp.</td><td align=\"right\" valign=\"middle\" style=\"padding-left:10px\"><a href=\"{WA}\" target=\"_blank\" style=\"display:inline-block;padding:10px 18px;border-radius:999px;background:{GR};font-family:{F};font-size:13px;font-weight:800;color:#ffffff;text-decoration:none;white-space:nowrap\">Chat Kami</a></td></tr>") + "</td></tr>")}</td></tr>')
+        helpcard = (f'<tr><td style="padding:14px 0 0">{T(f"<tr><td class=\"help\" style=\"padding:18px 24px;background:#ffffff;{BOXBD}border-radius:{20 if THEME != 'b' else CARDR}px\">" + T(f"<tr><td width=\"52\" valign=\"middle\"><img src=\"images/email/ico-wa.png\" width=\"36\" height=\"36\" alt=\"\" style=\"display:block;border:0;width:36px;height:36px\"></td><td valign=\"middle\" style=\"font-family:{F};font-size:13.5px;line-height:1.45;color:{BODY}\"><b style=\"display:block;font-size:14.5px;color:{INK}\">Butuh Bantuan?</b>Tim Toffin siap membantu lewat WhatsApp.</td><td align=\"right\" valign=\"middle\" style=\"padding-left:10px\"><a href=\"{WA}\" target=\"_blank\" style=\"display:inline-block;padding:10px 18px;border-radius:999px;background:{GR};font-family:{F};font-size:13px;font-weight:800;color:#ffffff;text-decoration:none;white-space:nowrap\">Chat Kami</a></td></tr>") + "</td></tr>")}</td></tr>')
     lh = round(logo_w * 305 / 1000) if 'toffin-logo' in logo else round(logo_w * 1512 / 6621)
-    m = re.match(r'<!--hero:(#[0-9a-f]+)-->(.*?)<!--/hero-->(.*)$', body, re.S)
-    if m:   # hero berlatar warna menempel ke tepi atas kartu, isi di bawahnya
-        hbg, hrows, rest = m.groups()
-        card = (f'<tr><td class="hero" style="padding:40px 40px 34px;background:{hbg};border-radius:24px 24px 0 0">{T(hrows)}</td></tr>'
-                f'<tr><td class="card" style="padding:10px 40px 40px;background:#ffffff;border-radius:0 0 24px 24px">{T(rest)}</td></tr>')
+    m = re.match(r'<!--hero:(\w)\|(.*?)-->(.*?)<!--/hero-->(.*)$', body, re.S)
+    R = CARDR
+    logo_img = lambda src, w, al: f'<a href="index.html" target="_blank"><img src="{src}" width="{w}" height="{round(w * 305 / 1000)}" alt="Toffin" style="display:block;{al}border:0;width:{w}px;height:auto"></a>'
+    toplogo = f'<tr><td align="center" style="padding:34px 4px 22px">{logo_img(logo, logo_w, "margin:0 auto;")}</td></tr>'
+    if m and THEME == 'b':     # logo kiri + status kanan di dalam kartu, garis tipis, lalu judul rata kiri
+        tone, eyebrow, hrows, rest = m.groups()
+        sbg, scol = TONE[tone]
+        chip = T(f'<tr><td style="padding:5px 12px;border-radius:999px;background:{sbg};font-family:{F};font-size:11.5px;font-weight:800;color:{scol};white-space:nowrap">{eyebrow}</td></tr>', w='auto')
+        head = T(f'<tr><td valign="middle">{logo_img(logo, 104, "")}</td><td align="right" valign="middle">{chip}</td></tr>')
+        toplogo = '<tr><td style="height:28px;line-height:28px;font-size:0">&nbsp;</td></tr>'
+        card = (f'<tr><td class="hero" style="padding:24px 40px 22px;background:#ffffff;border:1px solid {LINE};border-bottom:1px solid {LINE};border-radius:{R}px {R}px 0 0">{head}</td></tr>'
+                f'<tr><td class="card" style="padding:32px 40px 40px;background:#ffffff;border:1px solid {LINE};border-top:0;border-radius:0 0 {R}px {R}px">{T(hrows + rest)}</td></tr>')
+    elif m and THEME == 'c':   # header gelap: logo terang + judul putih menempel ke tepi atas kartu
+        tone, eyebrow, hrows, rest = m.groups()
+        toplogo = '<tr><td style="height:28px;line-height:28px;font-size:0">&nbsp;</td></tr>'
+        lg = f'<tr><td align="center" style="padding:0 0 28px">{logo_img("images/toffin-logo-light.png", 112, "margin:0 auto;")}</td></tr>'
+        card = (f'<tr><td class="hero" style="padding:32px 40px 38px;background:{DARK};border-radius:{R}px {R}px 0 0">{T(lg + hrows)}</td></tr>'
+                f'<tr><td class="card" style="padding:10px 40px 40px;background:#ffffff;border-radius:0 0 {R}px {R}px">{T(rest)}</td></tr>')
+    elif m:                    # a: hero berlatar warna lembut menempel ke tepi atas kartu
+        tone, eyebrow, hrows, rest = m.groups()
+        card = (f'<tr><td class="hero" style="padding:40px 40px 34px;background:{TONE[tone][0]};border-radius:{R}px {R}px 0 0">{T(hrows)}</td></tr>'
+                f'<tr><td class="card" style="padding:10px 40px 40px;background:#ffffff;border-radius:0 0 {R}px {R}px">{T(rest)}</td></tr>')
     else:
-        card = f'<tr><td class="card" style="padding:36px 40px 40px;background:#ffffff;border-radius:24px">{T(body)}</td></tr>'
+        card = f'<tr><td class="card" style="padding:36px 40px 40px;background:#ffffff;border-radius:{R}px">{T(body)}</td></tr>'
     link = f'color:{BODY};font-weight:800;text-decoration:none'
     return f'''<!DOCTYPE html>
 <html lang="id" xmlns="http://www.w3.org/1999/xhtml">
@@ -237,7 +280,7 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:{BG}">
 <tr><td align="center" class="wrap" style="padding:0 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px">
-  <tr><td align="center" style="padding:34px 4px 22px"><a href="index.html" target="_blank"><img src="{logo}" width="{logo_w}" height="{lh}" alt="Toffin" style="display:block;margin:0 auto;border:0;width:{logo_w}px;height:auto"></a></td></tr>
+  {toplogo}
   <tr><td>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate">
       {card}
@@ -260,7 +303,7 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
 '''
 
 def write(fname, *a, **k):
-    open(fname, 'w', encoding='utf-8').write(page(fname, *a, **k))
+    open(PREFIX + fname, 'w', encoding='utf-8').write(page(fname, *a, **k))
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
