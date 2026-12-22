@@ -898,6 +898,14 @@ a.tf-reward__btn:hover { color: #fff; text-decoration: none; }
 .tf-forcard:hover, .tf-forcard:focus { color: var(--tf-ink); text-decoration: none; }
 .tf-forcard:focus-visible { outline: 3px solid rgba(var(--tf-orange-rgb), .55); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .tf-forcard:hover { transform: translateY(-3px); border-color: var(--tf-orange-line); box-shadow: 0 10px 24px rgba(20, 23, 40, .10); } }
+/* kartu ajakan gelap di slot keenam (2026-12-22, pengganti kartu Bundle) */
+.tf-forcard--all { position: relative; justify-content: flex-end; padding: 16px 14px; border-color: var(--tf-ink); background: var(--tf-ink); color: #fff; }
+.tf-forcard--all:hover, .tf-forcard--all:focus { color: #fff; border-color: var(--tf-ink); }
+.tf-forcard__kick { position: absolute; top: 14px; left: 14px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-orange); }
+.tf-forcard__big { font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; }
+.tf-forcard__sub { margin-top: 6px; font-size: 12px; font-weight: 500; line-height: 1.4; color: rgba(255, 255, 255, .72); }
+.tf-forcard__go { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-top: 14px; border-radius: 50%; background: var(--tf-orange); color: #fff; }
+@media (max-width: 575.98px) { .tf-forcard--all { padding: 12px 10px; } .tf-forcard__big { font-size: 17px; } }
 @media (max-width: 991.98px) { .tf-forgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } }
 @media (max-width: 575.98px) { .tf-forgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tf-forcard__txt { padding: 8px 10px 10px; } .tf-forcard__name { font-size: 15px; } .tf-forcard__desc { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .tf-forcard { transition: none; } }
