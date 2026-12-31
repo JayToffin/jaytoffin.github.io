@@ -332,7 +332,7 @@ LIST = []   # (berkas, subjek) untuk halaman pratinjau email/index.html
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
-VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077 0812 2200 0421</span>' + copylink('8077 0812 2200 0421', 'va')
+VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077081222000421</span>' + copylink('8077081222000421', 'va')   # tanpa spasi supaya tekan lama / klik dua kali memilih seluruh nomor (31 Des 2026)
 DETAIL = 'detail-pembelian.html?so=' + SO
 ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale'),
          ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '')]   # tanpa foto produk (Rendi, 18 Des 2026); items() masih menerima gambar sebagai unsur ke-7
@@ -419,7 +419,7 @@ write('email-forgot-password.html', 'Atur ulang kata sandi akun Toffin', 'Klik t
 code = ''.join(f'<td align="center" width="44" height="54" style="width:44px;height:54px;border:1px solid #fbdcb4;border-radius:12px;background:#ffffff;font-family:{F};font-size:26px;font-weight:900;color:{INK};line-height:54px;text-align:center">{c}</td><td width="8" style="width:8px"></td>' for c in '123456')
 write('email-verify-account.html', 'Kode verifikasi akun Toffin: 123456', 'Kode verifikasi Anda 123456. Berlaku 5 menit. Jangan berikan kode ini kepada siapa pun.',
     hero('verify', 'Verifikasi email', 'Aktivasi akun Anda', 'Ketik kode 6 digit di bawah pada halaman verifikasi Toffin.')
-    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border-radius:20px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div>" + copylink('123456', 'otp', 'Salin kode', True) + "</td></tr>")}</td></tr>'
+    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border-radius:20px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div></td></tr>")}</td></tr>'
     + p('Kode kedaluwarsa? Minta kode baru lewat tombol <b>Kirim ulang</b> di halaman verifikasi.', '16px 0 0', 13.5)
     + note('Jangan berikan kode ini kepada siapa pun, termasuk yang mengaku dari Toffin. Toffin tidak pernah meminta kode verifikasi Anda.', 'r', 'Jaga kerahasiaan kode')
     + signoff(), comment='Kode verifikasi email (OTP 6 digit, berlaku 5 menit, sama dengan otp.html / tf-auth.js). Menggantikan tombol "Konfirmasi akun" lama.')
