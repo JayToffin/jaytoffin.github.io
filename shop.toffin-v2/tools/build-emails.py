@@ -216,7 +216,6 @@ def numbered(lines):
     out = ''.join(f'<tr><td width="40" valign="top" style="padding:7px 0">{circle(i + 1, 26, ORS, ORD, 12.5)}</td><td style="padding:9px 0 7px;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for i, l in enumerate(lines))
     return f'<tr><td style="padding:8px 0 0">{T(out)}</td></tr>'
 
-OLD_TEAM = 'Tim Toffin Indonesia'   # penutup lama; masih dipakai 8 template yang statusnya menunggu keputusan (revisi 30 Des 2026)
 def signoff(team='Toffin Indonesia'):   # revisi Steph 30 Des 2026: penutup "Salam hangat, Toffin Indonesia"
     return p(f'Salam hangat,<br><b style="color:{INK}">{team}</b>', '32px 0 0')
 
@@ -321,6 +320,8 @@ def write(fname, *a, **k):
     html = re.sub(r'(href|src)="(?!https?:|mailto:|#|/|\.\./)([^"]+)"', r'\1="../\2"', page(fname, *a, **k))
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, PREFIX + fname), 'w', encoding='utf-8').write(html)
+    LIST.append((PREFIX + fname, tc(a[0])))
+LIST = []   # (berkas, subjek) untuk halaman pratinjau email/index.html
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
@@ -361,18 +362,9 @@ write('email-delivered.html', 'Pesanan ' + SO + ' sudah sampai', 'Pesanan Anda s
     + address('Diterima di &middot; Kantor', 'Rendi Bagus', '0812 2200 0XXX', ADDR[3], 'Dikirim dengan <b>JNE REG</b> &middot; Resi JR0042100777')
     + signoff(), comment='Pesanan diterima (stock.picking selesai). Fitur rating produk sudah tidak ada, jadi tombol "Beri penilaian" diganti info masa klaim.')
 
-# 4. servis credit: menunggu pembayaran
+# 4. (dihapus 31 Des 2026: menunggu pembayaran Servis Credit digabung ke email-order-confirmed; data contoh di bawah masih dipakai nomor 5)
 SC = 'SO/2026/10/0433'
 SC_ROWS = [('Total harga (1 barang)', rp(250000), False), ('Biaya admin', rp(4000), False)]
-write('email-order-confirmed-servis-credit.html', 'Selesaikan pembayaran Servis Credit ' + SC, 'Bayar Rp 254.000 sebelum Jumat, 16 Oktober 2026, 10.15 WIB untuk mengaktifkan Servis Credit.',
-    hero('scredit', 'Menunggu pembayaran', 'Selesaikan pembayaran Servis Credit', 'Servis Credit aktif di akun Anda setelah pembayaran pesanan <b>' + SC + '</b> masuk.')
-    + amount('Total tagihan', rp(254000), 'Bayar sebelum Jumat, 16 Oktober 2026, 10.15 WIB')
-    + box(kv([('Metode pembayaran', 'Virtual Account BCA'), ('Nomor Virtual Account', f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077 0812 2200 0433</span>'), ('Dipesan', 'Kamis, 15 Oktober 2026, 10.15 WIB')]))
-    + button('Bayar sekarang', 'success-checkout.html')
-    + section('Pesanan ' + SC) + items([('Servis Credit', '1 kredit &middot; untuk After Sales &amp; Training', 1, 250000, 0, '')])
-    + totals(SC_ROWS, 'Total', rp(254000))
-    + note('Servis Credit dipakai untuk permintaan After Sales dan Training di Toffin App.', 'm')
-    + signoff(OLD_TEAM), comment='Pembelian Servis Credit, menunggu pembayaran.')
 
 # 5. service credit: lunas
 write('email-payment-service-credit.html', 'Service Credit Anda sudah aktif', 'Pembayaran Rp 254.000 diterima. Service Credit siap dipakai untuk After Sales dan Training di Toffin App.',
@@ -408,18 +400,6 @@ write('email-payment-training.html', 'Jadwal training Anda terkonfirmasi', 'Trai
     + note('Trainer kami akan menghubungi PIC untuk konfirmasi ulang. Pastikan nomor handphone PIC aktif.', 'o')
     + signoff(), comment='Training lunas dan terjadwal.')
 
-# 8. credit limit jatuh tempo
-CL = [('Jumat, 2 Okt 2026', 'SO/2026/10/0302', 1850000), ('Jumat, 9 Okt 2026', 'SO/2026/10/0355', 1150000)]
-cl_rows = ''.join(f'<tr><td style="padding:12px 10px 12px 0;{"" if i == 0 else f"border-top:1px solid {LINE};"}font-family:{F};font-size:13.5px;color:{INK};font-weight:800">{s}<br><span style="color:{MUTED};font-size:12px;font-weight:600">{d}</span></td>'
-                  f'<td style="padding:12px 0;{"" if i == 0 else f"border-top:1px solid {LINE};"}font-family:{F};font-size:13.5px;font-weight:800;color:{INK};text-align:right;white-space:nowrap">{rp(v)}<br><span style="display:inline-block;margin-top:3px;padding:1px 8px;border-radius:999px;background:{RDS};color:{RD};font-size:11px">Belum dibayar</span></td></tr>' for i, (d, s, v) in enumerate(CL))
-write('email-credit-limit.html', 'Tagihan Credit Limit jatuh tempo 2 November 2026', 'Tagihan Credit Limit Rp 3.000.000 jatuh tempo Senin, 2 November 2026. Bayar agar Credit Limit bisa dipakai lagi.',
-    hero('due', 'Pengingat tagihan', 'Tagihan Credit Limit Anda segera jatuh tempo', 'Bayar sebelum tanggal jatuh tempo supaya Credit Limit tetap bisa dipakai untuk transaksi berikutnya.')
-    + amount('Total tagihan', rp(3000000), 'Jatuh tempo Senin, 2 November 2026')
-    + section('Transaksi yang ditagih', '2 transaksi') + f'<tr><td>{T(cl_rows)}</td></tr>'
-    + button('Bayar tagihan', 'my-account.html#ringkasan') + fallback('https://shop.toffin.id/my/credit-limit')
-    + note('Selama tagihan belum dibayar setelah jatuh tempo, Credit Limit tidak bisa dipakai untuk transaksi baru.', 'm')
-    + signoff(OLD_TEAM), comment='Pengingat Credit Limit jatuh tempo.')
-
 # 9. lupa kata sandi
 write('email-forgot-password.html', 'Atur ulang kata sandi akun Toffin', 'Klik tautan di email ini untuk membuat kata sandi baru akun Toffin Anda.',
     hero('password', 'Keamanan akun', 'Atur ulang kata sandi Anda', 'Kami menerima permintaan untuk mengganti kata sandi akun <b>rendi@toffin.id</b>. Klik tombol di bawah untuk membuat kata sandi baru.')
@@ -454,17 +434,6 @@ write('email-verify-decline.html', 'Data KTP/NPWP perlu diperbarui', 'Data KTP/N
     + bullets(['Foto KTP/NPWP jelas, tidak buram, dan tidak terpotong', 'Nomor KTP/NPWP sesuai dengan dokumen', 'Nama KTP/NPWP sesuai dengan nama di akun Anda'], '&bull;', ORD)
     + button('Perbarui data identitas', 'my-account.html')
     + signoff(), comment='Verifikasi KTP/NPWP ditolak admin, dengan alasan.')
-
-# 13. admin: minta verifikasi
-write('email-verify-admin.html', '[Admin] Verifikasi KTP/NPWP: Rendi Bagus', 'Pelanggan baru mengirim data KTP/NPWP dan menunggu verifikasi.',
-    hero('admin', 'Untuk admin Toffin', 'Data KTP/NPWP menunggu verifikasi', 'Pelanggan berikut mengirim data identitas. Periksa kecocokan data dan dokumen sebelum menyetujui.')
-    + section('Data pelanggan')
-    + box(kv([('Nama', 'Rendi Bagus'), ('Email', 'rendi@toffin.id'), ('No. handphone', '0812 2200 0442'), ('Tipe akun', 'Korporat &middot; PT Kopi Nusantara'),
-              ('Alamat', 'Jl. Kirai No. 5, Cipete Utara, Kebayoran Baru, Jakarta Selatan')]))
-    + section('Dokumen')
-    + f'<tr><td>{T(f"<tr><td align=\"center\" height=\"150\" style=\"height:150px;background:{SOFT};border:1px dashed #d8d4cc;border-radius:16px;font-family:{F};font-size:13px;font-weight:700;color:{MUTED}\">Pratinjau foto KTP / NPWP<br><span style=\"font-weight:600\">(lampiran dari pelanggan)</span></td></tr>")}</td></tr>'
-    + button('Buka dan verifikasi', '#')
-    + signoff('Sistem Toffin'), audience='Email internal untuk admin verifikasi Toffin.', help=False, comment='Notifikasi internal ke admin: pelanggan mengirim KTP/NPWP.')
 
 # 14. ganti sales: belum disetujui
 write('email-salesperson.html', 'Tanggapan permintaan ganti Sales Representative', 'Permintaan Anda sudah kami evaluasi. Untuk saat ini Sales Representative Anda belum diganti.',
@@ -511,24 +480,6 @@ write('email-new-order-shipped.html', 'Pesanan ' + SO + ' sedang dikirim', 'Pesa
     + note('Rekam <b>video unboxing tanpa jeda</b> saat paket dibuka. Klaim barang rusak, kurang, atau tidak sesuai diterima maksimal 1x24 jam sejak paket diterima.', 'o', 'Saat paket tiba')
     + signoff(), comment='[BARU 18 Des 2026] Pesanan dikirim (stock.picking divalidasi, nomor resi terisi). Untuk kurir instan, "Nomor resi" diganti kode booking.')
 
-# 18. faktur pajak
-write('email-new-tax-invoice.html', 'Faktur pajak pesanan ' + SO, 'Faktur pajak untuk pesanan ' + SO + ' terlampir dalam bentuk PDF.',
-    hero('paid', 'Faktur pajak', 'Faktur pajak pesanan Anda sudah terbit', 'Faktur pajak untuk pesanan <b>' + SO + '</b> kami lampirkan di email ini dalam bentuk PDF.', 'g')
-    + box(kv([('No. faktur pajak', '010.006-26.12345678'), ('Tanggal faktur', 'Rabu, 14 Oktober 2026'), ('Atas nama', 'PT Kopi Nusantara'), ('NPWP', '01.234.567.8-012.000'), ('No. pesanan', SO), ('Nilai transaksi', rp(8239000))]))
-    + button('Unduh invoice pesanan', 'invoice.html?so=' + SO)
-    + note('Faktur diterbitkan sesuai data NPWP di profil Anda. Bila ada data yang perlu dikoreksi, hubungi tim Toffin lewat WhatsApp sebelum akhir bulan transaksi.', 'm', 'Data tidak sesuai?')
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Faktur pajak (dipilih "Penerbitan Faktur Pajak" di checkout); PDF faktur dilampirkan. Nomor faktur dan NPWP di atas hanya contoh.')
-
-# 19. pengingat flash sale
-write('email-new-flashsale-reminder.html', 'Flash sale dimulai 10 menit lagi', 'Eureka Mignon Zero 65 mm turun jadi Rp 7.490.000. Sesi dimulai pukul 12.00 WIB, stok terbatas.',
-    hero('pending', 'Pengingat flash sale', 'Flash sale dimulai 10 menit lagi', 'Produk yang Anda tandai masuk sesi flash sale <b>hari ini pukul 12.00 WIB</b>. Siapkan keranjang Anda, stok terbatas.')
-    + section('Produk yang Anda tandai', 'Sesi 12.00&ndash;14.00 WIB')
-    + items([('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam &middot; Maks 2 per akun', 1, 7490000, 9850000, 'Hemat 24%')])
-    + button('Buka halaman flash sale', 'flashsale.html')
-    + note('Harga flash sale berlaku selama sesi berlangsung atau sampai stok habis, dan tidak bisa digabung dengan kupon.', 'm')
-    + p('Tidak ingin diingatkan lagi? Matikan pengingat lewat tombol <b>Pengingat aktif</b> di halaman flash sale.', '16px 0 0', 12.5, MUTED)
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Pengingat flash sale: dikirim 10 menit sebelum sesi untuk produk yang ditandai "Ingatkan saya" (tf-flash.js).')
-
 # 20. pengingat bayar sebelum batas waktu
 write('email-new-payment-reminder.html', 'Pesanan ' + SO + ' menunggu pembayaran', 'Batas pembayaran Rp 8.239.000 tinggal 1 jam lagi, sampai Kamis, 15 Oktober 2026, 11.40 WIB.',
     hero('due', 'Pengingat pembayaran', 'Batas pembayaran tinggal 1 jam lagi')
@@ -546,43 +497,6 @@ write('email-new-payment-expired.html', 'Pesanan ' + SO + ' dibatalkan', 'Pembay
     + button('Beli lagi', 'cart.html')
     + order_block(earn=None)
     + signoff(), comment='[BARU 18 Des 2026] Pesanan kedaluwarsa: invoice Xendit tidak dibayar sampai batas waktu (status "Kedaluwarsa" di detail-pembelian).')
-
-# 22. pesanan dibatalkan oleh pelanggan
-write('email-new-order-cancelled.html', 'Pesanan ' + SO + ' dibatalkan', 'Pesanan dibatalkan sesuai permintaan Anda. Tagihan tidak perlu dibayar.',
-    hero('declined', 'Pesanan dibatalkan', 'Pesanan Anda sudah dibatalkan', 'Pesanan <b>' + SO + '</b> dibatalkan sesuai permintaan Anda pada <b>Rabu, 14 Oktober 2026, 13.10 WIB</b>.', 'r')
-    + box(kv([('No. pesanan', SO), ('Alasan', 'Ingin mengubah produk atau jumlah'), ('Total pesanan', rp(8239000))]))
-    + note('Tagihan Virtual Account BCA tidak perlu dibayar. Bila Anda sudah terlanjur membayar, dana dikembalikan <b>3&ndash;7 hari kerja</b> ke sumber pembayaran.', 'm', 'Tentang pembayaran')
-    + button('Beli lagi', 'cart.html') + button('Lihat detail pesanan', DETAIL, 'secondary', '10px 0 0')
-    + order_block(earn=None)
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Pesanan dibatalkan pelanggan lewat "Batalkan pesanan" di detail-pembelian (hanya sebelum diproses).')
-
-# 23. klaim diterima
-CLAIM = 'CL-204817'
-write('email-new-claim-received.html', 'Klaim ' + CLAIM + ' kami terima', 'Klaim untuk pesanan ' + SO + ' sedang diverifikasi. Tim Toffin menghubungi Anda via WhatsApp maksimal 1x24 jam.',
-    hero('pending', 'Klaim diterima', 'Klaim Anda sedang kami verifikasi', 'Terima kasih sudah melapor. Klaim untuk pesanan <b>' + SO + '</b> sudah kami terima.')
-    + box(kv([('No. klaim', CLAIM), ('Jenis klaim', 'Barang rusak / cacat'), ('Produk', 'Eureka Mignon Zero 65 mm'), ('Diajukan', 'Sabtu, 17 Oktober 2026, 16.05 WIB'), ('Lampiran', 'Video unboxing')]))
-    + section('Langkah selanjutnya')
-    + numbered(['Tim Toffin memeriksa video unboxing dan data pesanan Anda.', 'Kami menghubungi Anda lewat <b>WhatsApp maksimal 1x24 jam</b>.', 'Hasil klaim kami kirim lewat email ini juga.'])
-    + button('Lihat status klaim', DETAIL)
-    + note('Simpan barang, kemasan, dan seluruh kelengkapannya sampai klaim selesai.', 'o')
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Klaim diajukan pelanggan dari detail-pembelian (maks. 1x24 jam setelah pesanan diterima).')
-
-# 24. klaim disetujui
-write('email-new-claim-approved.html', 'Klaim ' + CLAIM + ' disetujui', 'Klaim Anda disetujui. Barang pengganti kami kirim setelah barang lama dijemput kurir.',
-    hero('verified', 'Klaim disetujui', 'Klaim Anda kami setujui', 'Kami minta maaf atas kendala pada pesanan <b>' + SO + '</b>. Setelah kami periksa, klaim <b>' + CLAIM + '</b> disetujui.', 'g')
-    + box(kv([('No. klaim', CLAIM), ('Produk', 'Eureka Mignon Zero 65 mm'), ('Penyelesaian', 'Tukar barang baru'), ('Biaya', 'Ditanggung Toffin')]))
-    + section('Langkah selanjutnya')
-    + numbered(['Kemas barang beserta seluruh kelengkapannya di kemasan asli.', 'Kurir menjemput barang di alamat pengiriman pada <b>Senin, 19 Oktober 2026</b>.', 'Barang pengganti dikirim setelah barang lama kami terima.'])
-    + button('Lihat detail pesanan', DETAIL)
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Hasil klaim: disetujui. "Penyelesaian" bisa: tukar barang baru, kirim kekurangan, atau pengembalian dana (3-7 hari kerja).')
-
-# 25. klaim ditolak
-write('email-new-claim-declined.html', 'Klaim ' + CLAIM + ' belum bisa disetujui', 'Setelah kami periksa, klaim Anda belum bisa kami setujui. Lihat alasannya di email ini.',
-    hero('declined', 'Klaim belum disetujui', 'Klaim Anda belum bisa kami setujui', 'Terima kasih sudah menunggu. Klaim <b>' + CLAIM + '</b> untuk pesanan <b>' + SO + '</b> sudah kami periksa.', 'r')
-    + note('Video unboxing tidak memperlihatkan paket dalam keadaan tersegel sejak awal, sehingga kerusakan tidak dapat kami pastikan terjadi saat pengiriman.', 'r', 'Alasan')
-    + p('Bila Anda memiliki bukti tambahan, kirimkan kepada tim Toffin lewat WhatsApp dengan menyebut nomor klaim. Kami akan meninjau kembali klaim Anda.')
-    + button('Hubungi tim Toffin', WA, 'secondary')
-    + signoff(OLD_TEAM), comment='[BARU 18 Des 2026] Hasil klaim: ditolak, dengan alasan.')
 
 # 26. kata sandi berhasil diubah
 write('email-new-password-changed.html', 'Kata sandi akun Toffin Anda sudah diubah', 'Kata sandi akun Anda berhasil diubah. Jika bukan Anda, segera amankan akun.',
@@ -617,5 +531,26 @@ write('email-new-verify-submitted.html', 'Data KTP/NPWP Anda kami terima', 'Data
     + p('Hasil verifikasi kami kirim lewat email.')
     + button('Lihat status verifikasi', 'my-account.html#profil')
     + note('Jika Anda tidak mengirim data ini, segera hubungi tim Toffin.', 'm', 'Bukan Anda?')
-    + signoff(), comment='[BARU 18 Des 2026] Data KTP/NPWP dikirim pelanggan, menunggu verifikasi admin (pasangan email-verify-admin). Baris "Perkiraan selesai" dihapus (30 Des 2026).')
+    + signoff(), comment='[BARU 18 Des 2026] Data KTP/NPWP dikirim pelanggan, menunggu verifikasi admin. Baris "Perkiraan selesai" dihapus (30 Des 2026).')
+# Halaman pratinjau (31 Des 2026): email/index.html berisi daftar semua template, hanya untuk dicek tim; bukan email.
+if not PREFIX:
+    rows = ''.join(f'<li><a href="{f}" target="view">{e(t)}</a><small>{f}</small></li>' for f, t in LIST)
+    open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(f"""<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Pratinjau Template Email Toffin</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{{box-sizing:border-box}} body{{margin:0;font-family:{F};color:{INK};background:{BG};display:flex;height:100vh}}
+aside{{width:320px;flex:none;overflow-y:auto;padding:20px 16px;background:#fff;border-right:1px solid {LINE}}}
+h1{{margin:0 0 4px;font-size:18px}} p{{margin:0 0 14px;font-size:13px;color:{MUTED}}}
+ul{{list-style:none;margin:0;padding:0}} li a{{display:block;padding:9px 10px 0;font-size:14px;font-weight:700;color:{INK};text-decoration:none}}
+li small{{display:block;padding:0 10px 9px;font-size:11.5px;color:{MUTED};border-bottom:1px solid {LINE}}} li a:hover{{color:{ORD}}}
+iframe{{flex:1;border:0;min-width:0}}
+@media (max-width:760px){{body{{display:block;height:auto}} aside{{width:auto;border:0}} iframe{{display:none}}}}
+</style></head><body>
+<aside><h1>Pratinjau Template Email</h1><p>{len(LIST)} template. Klik judul untuk melihat.</p><ul>{rows}</ul></aside>
+<iframe name="view" src="{LIST[0][0]}" title="Pratinjau email"></iframe>
+<script>if (matchMedia('(max-width:760px)').matches) document.querySelectorAll('a[target=view]').forEach(function (a) {{ a.target = '_self'; }});</script>
+</body></html>
+""")
 print('ok')
