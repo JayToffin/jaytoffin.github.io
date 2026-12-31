@@ -329,16 +329,35 @@ document.addEventListener('mouseover', function (e) {
 		if (r && e.target.type === 'radio') { r.classList.remove('is-invalid'); r.classList.add('is-picked'); }
 	});
 
+	/* centang per produk favorit + "Pilih semua" (31 Des 2026): hanya yang dicentang ikut dipesan; label tombol mengikuti jumlah */
+	function favSync(box) {
+		var all = box.querySelectorAll('[data-fav-check]'), on = 0;
+		all.forEach(function (c) { var r = c.closest('.tf-favrow'); if (c.checked) on++; if (r) { r.classList.toggle('is-skip', !c.checked); if (!c.checked) r.classList.remove('is-invalid'); } });
+		var master = box.querySelector('[data-fav-all]'), cnt = box.querySelector('[data-fav-count]'), btn = box.querySelector('[data-fav-bulk]');
+		if (master) { master.checked = on === all.length; master.indeterminate = on > 0 && on < all.length; }
+		if (cnt) cnt.textContent = all.length;
+		if (btn && !btn.classList.contains('is-added')) { btn.disabled = !on; btn.textContent = !on ? 'Pilih produk dulu' : on === all.length ? 'Pesan semua' : 'Pesan ' + on + ' produk'; }
+	}
+	document.addEventListener('change', function (e) {
+		var t = e.target; if (!t.matches || !t.matches('[data-fav-check], [data-fav-all]')) return;
+		var box = t.closest('.modal') || document;
+		if (t.matches('[data-fav-all]')) box.querySelectorAll('[data-fav-check]').forEach(function (c) { c.checked = t.checked; });
+		favSync(box);
+	});
+
 	/* ---------- Pesan semua favorit (beranda, popup #fav-modal): BULK — semua produk favorit masuk keranjang sekaligus,
 	   masing-masing 1 (Rendi 2026-11-06). Produksi: satu POST berisi seluruh wishlist ke keranjang Odoo. ---------- */
 	document.addEventListener('click', function (e) {
 		var btn = e.target.closest('[data-fav-bulk]');
 		if (!btn || btn.classList.contains('is-added')) return;
-		var n = parseInt(btn.getAttribute('data-fav-bulk'), 10) || 1;
-		/* favorit yang punya varian ([data-fav-variant]) wajib dipilih dulu (31 Des 2026) */
 		var box = btn.closest('.modal') || document, miss = [];
+		var checks = box.querySelectorAll('[data-fav-check]');
+		var n = checks.length ? box.querySelectorAll('[data-fav-check]:checked').length : (parseInt(btn.getAttribute('data-fav-bulk'), 10) || 1);
+		if (!n) return;
+		/* favorit yang punya varian ([data-fav-variant]) wajib dipilih dulu (31 Des 2026); baris yang tidak dicentang dilewati */
 		box.querySelectorAll('[data-fav-variant]').forEach(function (r) {
-			var bad = !r.querySelector('input[type=radio]:checked');
+			var on = r.querySelector('[data-fav-check]');
+			var bad = (!on || on.checked) && !r.querySelector('input[type=radio]:checked');
 			r.classList.toggle('is-invalid', bad); if (bad) miss.push(r);
 		});
 		if (miss.length) {
@@ -352,6 +371,7 @@ document.addEventListener('mouseover', function (e) {
 		setTimeout(function () {
 			btn.classList.remove('is-added'); btn.innerHTML = html;
 			var modal = btn.closest('.modal'); if (modal && window.jQuery) window.jQuery(modal).modal('hide');
+			if (checks.length) favSync(box);
 		}, 900);
 	});
 })();
