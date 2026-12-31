@@ -324,12 +324,28 @@ document.addEventListener('mouseover', function (e) {
 		setTimeout(function () { btn.classList.remove('is-added'); btn.innerHTML = html; }, 1800);
 	});
 
+	document.addEventListener('change', function (e) {
+		var r = e.target.closest && e.target.closest('[data-fav-variant]');
+		if (r && e.target.type === 'radio') { r.classList.remove('is-invalid'); r.classList.add('is-picked'); }
+	});
+
 	/* ---------- Pesan semua favorit (beranda, popup #fav-modal): BULK — semua produk favorit masuk keranjang sekaligus,
 	   masing-masing 1 (Rendi 2026-11-06). Produksi: satu POST berisi seluruh wishlist ke keranjang Odoo. ---------- */
 	document.addEventListener('click', function (e) {
 		var btn = e.target.closest('[data-fav-bulk]');
 		if (!btn || btn.classList.contains('is-added')) return;
 		var n = parseInt(btn.getAttribute('data-fav-bulk'), 10) || 1;
+		/* favorit yang punya varian ([data-fav-variant]) wajib dipilih dulu (31 Des 2026) */
+		var box = btn.closest('.modal') || document, miss = [];
+		box.querySelectorAll('[data-fav-variant]').forEach(function (r) {
+			var bad = !r.querySelector('input[type=radio]:checked');
+			r.classList.toggle('is-invalid', bad); if (bad) miss.push(r);
+		});
+		if (miss.length) {
+			miss[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+			var first = miss[0].querySelector('input[type=radio]'); if (first) first.focus({ preventScroll: true });
+			return;
+		}
 		badge(n);
 		toast('<b>' + n + ' produk favorit</b> masuk keranjang', { link: { href: 'cart.html', label: 'Lihat keranjang' } });
 		var html = btn.innerHTML; btn.classList.add('is-added'); btn.innerHTML = ico('i-check') + ' Masuk keranjang';

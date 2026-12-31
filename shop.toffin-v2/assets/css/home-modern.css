@@ -151,6 +151,17 @@
 .tf-favrow .fs-product-title { display: block; min-height: 0; height: auto; margin: 0 0 2px; font-size: 13px; font-weight: 700; line-height: 1.3; overflow: hidden; }
 .tf-favrow .fs-product-title a { display: block; overflow: hidden; color: var(--tf-ink); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .tf-favrow__price { display: block; color: var(--tf-ink); font-size: 13px; font-weight: 800; }
+/* baris favorit yang punya varian (31 Des 2026): chip varian di bawah harga, wajib dipilih sebelum "Pesan semua" */
+.tf-favrow--var { align-items: start; }
+.tf-favrow__vlabel { display: block; margin-top: 8px; color: var(--tf-muted); font-size: 12px; font-weight: 800; }
+.tf-favrow__vlabel em { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: var(--tf-r-pill); background: var(--tf-orange-soft); color: var(--tf-orange-dark); font-size: 11px; font-style: normal; font-weight: 800; }
+.tf-favrow.is-picked .tf-favrow__vlabel em { display: none; }
+.tf-favrow .pd-chips { margin: 6px 0 2px; gap: 6px; }
+.tf-favrow .pd-chip { margin: 0; }   /* label Bootstrap: buang margin bawah */
+.tf-favrow .pd-chip span { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.tf-favrow__err { display: none; margin-top: 4px; color: var(--tf-red-dark); font-size: 12px; font-weight: 600; }
+.tf-favrow.is-invalid { border-color: var(--tf-red); }
+.tf-favrow.is-invalid .tf-favrow__err { display: block; }
 /* right rewards widget */
 .tf-reward { border: 1px solid var(--tf-line); border-radius: var(--tf-r-md); padding: 6px 14px 14px; display: flex; flex-direction: column; flex: 1; }
 .tf-rtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--tf-line); margin: 0 -14px 14px; padding: 0 8px; }

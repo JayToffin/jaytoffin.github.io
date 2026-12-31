@@ -16,7 +16,7 @@
 	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261217p">
 	<link rel="stylesheet" href="assets/css/tf-layout.css?v=20261217w">
 	<link rel="stylesheet" href="assets/css/tf-products.css?v=20261218a">
-	<link rel="stylesheet" href="assets/css/home-modern.css?v=20261229f">
+	<link rel="stylesheet" href="assets/css/home-modern.css?v=20261231a">
 </head>
 
 <body>
@@ -1399,9 +1399,19 @@
 							<a href="detail-produk.html" class="tf-favrow__img"><img src="images/product-2.jpg" alt="" loading="lazy" width="800" height="800"></a>
 							<div class="tf-favrow__txt"><h4 class="fs-product-title"><a href="detail-produk.html">Victoria Arduino Eagle One Prima</a></h4><span class="tf-favrow__price">Rp 118.500.000</span></div>
 						</article>
-						<article class="tf-favrow">
+						<!-- contoh produk favorit yang punya varian (31 Des 2026): varian wajib dipilih sebelum "Pesan semua" (tf-nav.js, [data-fav-variant]).
+						     Chip = .pd-chip detail produk. Produksi: tampil hanya bila product.template punya lebih dari satu varian; varian kosong diberi .is-off + disabled. -->
+						<article class="tf-favrow tf-favrow--var" data-fav-variant>
 							<a href="detail-produk.html" class="tf-favrow__img"><img src="images/grinder.jpg" alt="" loading="lazy" width="900" height="1197"></a>
-							<div class="tf-favrow__txt"><h4 class="fs-product-title"><a href="detail-produk.html">Eureka Mignon Specialita 55 mm</a></h4><span class="tf-favrow__price">Rp 9.950.000</span></div>
+							<div class="tf-favrow__txt"><h4 class="fs-product-title"><a href="detail-produk.html">Eureka Mignon Specialita 55 mm</a></h4><span class="tf-favrow__price">Rp 9.950.000</span>
+								<span class="tf-favrow__vlabel" id="fav-v-grinder">Varian Warna: <em>Wajib pilih</em></span>
+								<div class="pd-chips" role="radiogroup" aria-labelledby="fav-v-grinder">
+									<label class="pd-chip"><input type="radio" name="fav-v-grinder" value="Hitam"><span>Hitam</span></label>
+									<label class="pd-chip"><input type="radio" name="fav-v-grinder" value="Putih"><span>Putih</span></label>
+									<label class="pd-chip"><input type="radio" name="fav-v-grinder" value="Chrome"><span>Chrome</span></label>
+								</div>
+								<span class="tf-favrow__err" role="alert">Pilih varian warna.</span>
+							</div>
 						</article>
 						<article class="tf-favrow">
 							<a href="detail-produk.html" class="tf-favrow__img"><img src="images/product-3.jpg" alt="" loading="lazy" width="800" height="800"></a>
