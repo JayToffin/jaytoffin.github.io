@@ -212,13 +212,6 @@ def feature(title, tag, text, hint=''):
           f'<b style="display:block;margin-bottom:4px;font-size:15px;font-weight:800;color:{ORD}">{title}{tg}</b>{text}{hn}</td>')
     return f'<tr><td style="padding:20px 0 0">{T("<tr>" + td + "</tr>")}</td></tr>'
 
-def copylink(value, kind, text='Salin', block=False):
-    """Tautan "Salin" (31 Des 2026). Email tidak bisa menjalankan JavaScript, jadi tombol ini membuka salin.html
-    yang menampilkan nilai + tombol salin. Nilai dibawa di bagian # supaya tidak terkirim ke server. kind: va | otp."""
-    href = 'salin.html#v=' + value.replace(' ', '') + '&amp;l=' + kind
-    pos = 'margin-top:14px;padding:8px 20px;font-size:13px' if block else 'margin-left:10px;padding:3px 11px;font-size:12px;vertical-align:middle'
-    return f'<a href="{href}" target="_blank" style="display:inline-block;{pos};border:1px solid #f6d3a0;border-radius:999px;background:#ffffff;font-family:{F};line-height:1.5;font-weight:800;letter-spacing:0;color:{ORD};text-decoration:none;white-space:nowrap">{text}</a>'
-
 def numbered(lines):
     out = ''.join(f'<tr><td width="40" valign="top" style="padding:7px 0">{circle(i + 1, 26, ORS, ORD, 12.5)}</td><td style="padding:9px 0 7px;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for i, l in enumerate(lines))
     return f'<tr><td style="padding:8px 0 0">{T(out)}</td></tr>'
@@ -332,7 +325,7 @@ LIST = []   # (berkas, subjek) untuk halaman pratinjau email/index.html
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
-VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077081222000421</span>' + copylink('8077081222000421', 'va')   # tanpa spasi supaya tekan lama / klik dua kali memilih seluruh nomor (31 Des 2026)
+VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077081222000421</span>'   # tanpa spasi supaya tekan lama / klik dua kali memilih seluruh nomor (31 Des 2026)
 DETAIL = 'detail-pembelian.html?so=' + SO
 ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale'),
          ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '')]   # tanpa foto produk (Rendi, 18 Des 2026); items() masih menerima gambar sebagai unsur ke-7
