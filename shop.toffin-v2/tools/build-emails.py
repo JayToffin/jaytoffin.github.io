@@ -212,6 +212,13 @@ def feature(title, tag, text, hint=''):
           f'<b style="display:block;margin-bottom:4px;font-size:15px;font-weight:800;color:{ORD}">{title}{tg}</b>{text}{hn}</td>')
     return f'<tr><td style="padding:20px 0 0">{T("<tr>" + td + "</tr>")}</td></tr>'
 
+def copylink(value, kind, text='Salin', block=False):
+    """Tautan "Salin" (31 Des 2026). Email tidak bisa menjalankan JavaScript, jadi tombol ini membuka salin.html
+    yang menampilkan nilai + tombol salin. Nilai dibawa di bagian # supaya tidak terkirim ke server. kind: va | otp."""
+    href = 'salin.html#v=' + value.replace(' ', '') + '&amp;l=' + kind
+    pos = 'margin-top:14px;padding:8px 20px;font-size:13px' if block else 'margin-left:10px;padding:3px 11px;font-size:12px;vertical-align:middle'
+    return f'<a href="{href}" target="_blank" style="display:inline-block;{pos};border:1px solid #f6d3a0;border-radius:999px;background:#ffffff;font-family:{F};line-height:1.5;font-weight:800;letter-spacing:0;color:{ORD};text-decoration:none;white-space:nowrap">{text}</a>'
+
 def numbered(lines):
     out = ''.join(f'<tr><td width="40" valign="top" style="padding:7px 0">{circle(i + 1, 26, ORS, ORD, 12.5)}</td><td style="padding:9px 0 7px;font-family:{F};font-size:14.5px;line-height:1.5;color:{BODY}">{l}</td></tr>' for i, l in enumerate(lines))
     return f'<tr><td style="padding:8px 0 0">{T(out)}</td></tr>'
@@ -325,6 +332,7 @@ LIST = []   # (berkas, subjek) untuk halaman pratinjau email/index.html
 
 # ---------- data contoh (sama dengan detail-pembelian.html, SO/2026/10/0421) ----------
 SO = 'SO/2026/10/0421'
+VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077 0812 2200 0421</span>' + copylink('8077 0812 2200 0421', 'va')
 DETAIL = 'detail-pembelian.html?so=' + SO
 ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000, 'Flash Sale'),
          ('Toffin House Blend Ground Coffee 1 kg', '', 2, 255000, 0, '')]   # tanpa foto produk (Rendi, 18 Des 2026); items() masih menerima gambar sebagai unsur ke-7
@@ -338,7 +346,7 @@ def order_block(right='Distributor Toffin Jakarta', earn='Dapat <b style="color:
 write('email-order-confirmed.html', 'Selesaikan pembayaran pesanan ' + SO, 'Bayar Rp 8.239.000 sebelum Kamis, 15 Oktober 2026, 11.40 WIB lewat Virtual Account BCA.',
     hero('pending', 'Menunggu pembayaran', 'Selesaikan pembayaran Anda')
     + amount('Total tagihan', rp(8239000), 'Bayar sebelum Kamis, 15 Oktober 2026, 11.40 WIB')
-    + box(kv([('Nomor pesanan', SO), ('Metode pembayaran', 'Virtual Account BCA'), ('Nomor Virtual Account', f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077 0812 2200 0421</span>'), ('Dipesan', 'Rabu, 14 Oktober 2026, 11.40 WIB')]))
+    + box(kv([('Nomor pesanan', SO), ('Metode pembayaran', 'Virtual Account BCA'), ('Nomor Virtual Account', VA), ('Dipesan', 'Rabu, 14 Oktober 2026, 11.40 WIB')]))
     + button('Bayar sekarang', 'success-checkout.html')
     + p('Pesanan akan batal secara otomatis jika pembayaran belum dilakukan melewati batas waktu.', '12px 0 0', 12.5, MUTED)
     + steps(1) + order_block() + address(*ADDR, extra='Pengiriman: <b>JNE REG</b> &middot; 2&ndash;3 hari setelah dikirim')
@@ -411,7 +419,7 @@ write('email-forgot-password.html', 'Atur ulang kata sandi akun Toffin', 'Klik t
 code = ''.join(f'<td align="center" width="44" height="54" style="width:44px;height:54px;border:1px solid #fbdcb4;border-radius:12px;background:#ffffff;font-family:{F};font-size:26px;font-weight:900;color:{INK};line-height:54px;text-align:center">{c}</td><td width="8" style="width:8px"></td>' for c in '123456')
 write('email-verify-account.html', 'Kode verifikasi akun Toffin: 123456', 'Kode verifikasi Anda 123456. Berlaku 5 menit. Jangan berikan kode ini kepada siapa pun.',
     hero('verify', 'Verifikasi email', 'Aktivasi akun Anda', 'Ketik kode 6 digit di bawah pada halaman verifikasi Toffin.')
-    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border-radius:20px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div></td></tr>")}</td></tr>'
+    + f'<tr><td style="padding:22px 0 0">{T(f"<tr><td align=\"center\" style=\"padding:22px 12px;background:{ORS};border-radius:20px\">" + T("<tr>" + code[:-len("<td width=\"8\" style=\"width:8px\"></td>")] + "</tr>", w="auto", style="margin:0 auto") + f"<div style=\"padding-top:12px;font-family:{F};font-size:13px;font-weight:700;color:{ORD}\">Berlaku 5 menit</div>" + copylink('123456', 'otp', 'Salin kode', True) + "</td></tr>")}</td></tr>'
     + p('Kode kedaluwarsa? Minta kode baru lewat tombol <b>Kirim ulang</b> di halaman verifikasi.', '16px 0 0', 13.5)
     + note('Jangan berikan kode ini kepada siapa pun, termasuk yang mengaku dari Toffin. Toffin tidak pernah meminta kode verifikasi Anda.', 'r', 'Jaga kerahasiaan kode')
     + signoff(), comment='Kode verifikasi email (OTP 6 digit, berlaku 5 menit, sama dengan otp.html / tf-auth.js). Menggantikan tombol "Konfirmasi akun" lama.')
@@ -467,7 +475,6 @@ write('email-invitation-app.html', 'Kelola kebutuhan bisnis F&B Anda dari satu a
 
 # ===================== email tambahan (langkah 98, 18 Des 2026): yang dipicu fitur shop.toffin-v2 tetapi belum punya template =====================
 # Penanda sementara (permintaan Rendi): nama berkas berawalan email-new- dan komentar [BARU ...] di dalam berkas, supaya mudah dicek satu per satu.
-VA = f'<span style="font-size:17px;letter-spacing:.06em;color:{ORD}">8077 0812 2200 0421</span>'
 RESI = 'JR0042100777'
 
 # 17. pesanan dikirim (nomor resi)

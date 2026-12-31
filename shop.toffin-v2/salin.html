@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+	<title>Salin - Toffin Indonesia</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<meta name="robots" content="noindex">
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="assets/css/tf-base.css?v=20261217p">
+	<!-- Halaman salin (31 Des 2026): tujuan tautan "Salin" di email (Nomor Virtual Account, kode verifikasi).
+	     Email tidak bisa menjalankan JavaScript, jadi tombol salin di email hanya bisa berupa tautan ke halaman ini.
+	     Nilai dibawa di bagian # (tidak ikut terkirim ke server, tidak masuk log): salin.html#v=NILAI&l=va|otp.
+	     Hanya huruf, angka, spasi, titik, garis miring, dan tanda hubung yang diterima (maks. 40 karakter). -->
+	<style>
+		body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: #f5f6f8; font-family: 'Nunito Sans', -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--tf-ink); }
+		*, *::before, *::after { box-sizing: border-box; }
+		.sl .tf-btn:disabled { opacity: .45; cursor: not-allowed; }
+		.sl { width: 100%; max-width: 380px; padding: 28px 24px; border: 1px solid var(--tf-line); border-radius: var(--tf-r-lg); background: #fff; text-align: center; }
+		.sl__logo { display: block; width: 104px; height: auto; margin: 0 auto 22px; }
+		.sl__label { margin: 0; color: var(--tf-muted); font-size: 13px; font-weight: 700; }
+		.sl__val { margin: 6px 0 20px; font-size: 26px; font-weight: 900; letter-spacing: .04em; word-break: break-word; user-select: all; -webkit-user-select: all; }
+		.sl .tf-btn { width: 100%; justify-content: center; }
+		.sl__note { margin: 14px 0 0; color: var(--tf-muted); font-size: 12.5px; line-height: 1.5; }
+		.sl__back { display: inline-block; margin-top: 16px; color: var(--tf-orange-dark); font-size: 13px; font-weight: 800; }
+	</style>
+</head>
+
+<body>
+	<main class="sl">
+		<a href="index.html"><img class="sl__logo" src="images/toffin-logo.png" alt="Toffin" width="104" height="32"></a>
+		<p class="sl__label" id="sl-label">Salin</p>
+		<p class="sl__val" id="sl-val" aria-live="polite">&ndash;</p>
+		<button type="button" class="tf-btn" id="sl-btn">Salin</button>
+		<p class="sl__note" id="sl-note">Ketuk tombol di atas, lalu tempel di aplikasi bank atau halaman verifikasi.</p>
+		<a class="sl__back" href="index.html">Buka shop.toffin.id</a>
+	</main>
+	<script>
+	(function () {
+		'use strict';
+		var LABEL = { va: 'Nomor Virtual Account', otp: 'Kode Verifikasi' };
+		var q = new URLSearchParams(location.hash.slice(1));
+		var raw = (q.get('v') || '').slice(0, 40), kind = q.get('l');
+		var ok = /^[0-9A-Za-z .\/-]+$/.test(raw);
+		var val = document.getElementById('sl-val'), btn = document.getElementById('sl-btn'), note = document.getElementById('sl-note');
+		document.getElementById('sl-label').textContent = LABEL[kind] || 'Salin';
+		if (!ok) { val.textContent = '\u2013'; btn.disabled = true; note.textContent = 'Tidak ada yang bisa disalin. Buka kembali tautan dari email Anda.'; return; }
+		val.textContent = raw;
+		var text = /^[\d ]+$/.test(raw) ? raw.replace(/ /g, '') : raw;   /* nomor VA disalin tanpa spasi */
+		function done() { btn.textContent = 'Tersalin'; note.textContent = (LABEL[kind] || 'Teks') + ' sudah disalin. Tempel di aplikasi bank atau halaman verifikasi.'; setTimeout(function () { btn.textContent = 'Salin lagi'; }, 2000); }
+		function legacy() {
+			var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+			document.body.appendChild(t); t.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} document.body.removeChild(t); return r;
+		}
+		function copy() {
+			if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () { if (legacy()) done(); });
+			else if (legacy()) done();
+		}
+		btn.addEventListener('click', copy);
+	})();
+	</script>
+</body>
+
+</html>
