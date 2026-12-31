@@ -332,7 +332,7 @@ ITEMS = [('Eureka Mignon Zero 65 mm', 'Varian Warna: Hitam', 1, 7490000, 9850000
 TOT_ROWS = [('Total harga (3 barang)', rp(10360000), False), ('Diskon produk', '&minus;' + rp(2360000), True),
             ('Ongkos kirim (JNE REG)', rp(85000), False), ('Biaya packing', rp(150000), False), ('Biaya admin', rp(4000), False)]
 ADDR = ('Kirim ke &middot; Kantor', 'Rendi Bagus', '0812 2200 0XXX', 'Jl. Pluit Permai No. 4, RT.9/RW.4, Pluit, Penjaringan, Jakarta Utara, DKI Jakarta 14450')
-def order_block(right='Distributor Toffin Jakarta', earn='Dapat <b style="color:#d97408">8.000</b> Toffin Point setelah pesanan selesai.'):
+def order_block(right='Distributor Toffin Jakarta', earn='Dapat <b style="color:#d97408">8.000</b> Toffin Points setelah pesanan selesai.'):
     return section(f'Pesanan {SO}', right) + items(ITEMS) + totals(TOT_ROWS, 'Total', rp(8239000), rp(2360000), earn)
 
 # 1. menunggu pembayaran
@@ -477,7 +477,6 @@ write('email-new-order-shipped.html', 'Pesanan ' + SO + ' sedang dikirim', 'Pesa
     + button('Lacak pesanan', DETAIL + '#od-track')
     + steps(3) + order_block()
     + address(*ADDR, extra='Pengiriman: <b>JNE REG</b> &middot; Resi ' + RESI)
-    + note('Rekam <b>video unboxing tanpa jeda</b> saat paket dibuka. Klaim barang rusak, kurang, atau tidak sesuai diterima maksimal 1x24 jam sejak paket diterima.', 'o', 'Saat paket tiba')
     + signoff(), comment='[BARU 18 Des 2026] Pesanan dikirim (stock.picking divalidasi, nomor resi terisi). Untuk kurir instan, "Nomor resi" diganti kode booking.')
 
 # 20. pengingat bayar sebelum batas waktu
@@ -499,16 +498,15 @@ write('email-new-payment-expired.html', 'Pesanan ' + SO + ' dibatalkan', 'Pembay
     + signoff(), comment='[BARU 18 Des 2026] Pesanan kedaluwarsa: invoice Xendit tidak dibayar sampai batas waktu (status "Kedaluwarsa" di detail-pembelian).')
 
 # 26. kata sandi berhasil diubah
-write('email-new-password-changed.html', 'Kata sandi akun Toffin Anda sudah diubah', 'Kata sandi akun Anda berhasil diubah. Jika bukan Anda, segera amankan akun.',
+write('email-new-password-changed.html', 'Kata sandi akun Toffin Anda sudah diubah', 'Kata sandi akun Anda berhasil diubah.',
     hero('password', 'Keamanan akun', 'Kata sandi Anda berhasil diubah', 'Kata sandi akun <b>rendi@toffin.id</b> diubah pada <b>Rabu, 14 Oktober 2026, 10.02 WIB</b>.', 'g')
     + button('Masuk ke akun', 'login.html')
-    + note('Jika Anda tidak mengubah kata sandi, segera atur ulang lewat <b>Lupa kata sandi</b> di halaman masuk, lalu hubungi tim Toffin lewat WhatsApp.', 'r', 'Bukan Anda?')
     + signoff(), comment='[BARU 18 Des 2026] Konfirmasi keamanan setelah kata sandi diubah (lewat tautan lupa kata sandi atau Ubah Kata Sandi di Akun saya).')
 
 # 27. akun dihapus
 write('email-new-account-deleted.html', 'Akun Toffin Anda sudah dihapus', 'Akun Anda sudah dihapus permanen sesuai permintaan Anda.',
     hero('admin', 'Akun dihapus', 'Akun Anda sudah dihapus', 'Akun <b>rendi@toffin.id</b> dihapus permanen sesuai permintaan Anda pada <b>Rabu, 14 Oktober 2026, 15.40 WIB</b>.')
-    + bullets(['Riwayat pesanan, alamat, dan Toffin Rewards tidak dapat diakses lagi', 'Point dan kupon yang tersisa hangus', 'Anda tidak lagi menerima email dari shop.toffin.id'], '&bull;', ORD)
+    + bullets(['Riwayat pesanan, alamat, dan Toffin Points tidak dapat diakses lagi', 'Toffin Points dan kupon yang tersisa hangus', 'Anda tidak lagi menerima email dari shop.toffin.id'], '&bull;', ORD)
     + p('Terima kasih sudah berbelanja di Toffin. Anda bisa mendaftar kembali kapan saja.')
     + button('Daftar akun baru', 'register.html', 'secondary')
     + note('Jika Anda tidak meminta penghapusan akun, segera hubungi tim Toffin.', 'r', 'Bukan Anda?')
@@ -518,7 +516,7 @@ write('email-new-account-deleted.html', 'Akun Toffin Anda sudah dihapus', 'Akun 
 write('email-new-welcome.html', 'Selamat datang di Toffin', 'Akun Anda sudah aktif. Lengkapi Verifikasi ID supaya faktur pajak bisa diterbitkan.',
     hero('verified', 'Akun aktif', 'Selamat datang di Toffin', 'Halo <b>Rendi Bagus</b>, email Anda sudah terverifikasi dan akun <b>rendi@toffin.id</b> siap dipakai.', 'g')
     + section('Yang bisa Anda lakukan')
-    + bullets(['Belanja mesin, grinder, dan bahan F&amp;B dari distributor Toffin terdekat', 'Kumpulkan Toffin Point di setiap transaksi dan pakai kupon belanja', 'Ikuti flash sale dan pesan ulang produk favorit dengan cepat'])
+    + bullets(['Belanja mesin, grinder, dan bahan F&amp;B dari distributor Toffin terdekat', 'Kumpulkan Toffin Points di setiap transaksi dan pakai kupon belanja', 'Ikuti flash sale dan pesan ulang produk favorit dengan cepat'])
     + button('Mulai belanja', 'index.html')
     + note('Lengkapi data KTP atau NPWP di <b>Akun saya &rsaquo; Profil &amp; Keamanan</b> supaya faktur pajak dapat diterbitkan atas nama Anda atau usaha Anda.', 'o', 'Lengkapi Verifikasi ID')
     + button('Lengkapi Verifikasi ID', 'my-account.html#profil', 'secondary', '14px 0 0')
