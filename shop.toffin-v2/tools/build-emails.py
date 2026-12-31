@@ -66,7 +66,7 @@ def hero(badge, eyebrow, title, lead='', tone='o'):
     eyebrow, title = tc(eyebrow), tc(title)
     bg, col = TONE[tone]
     if THEME == 'b':
-        rows = (f'<tr><td class="h1" style="font-family:{F};font-size:27px;line-height:1.25;font-weight:800;color:{INK};letter-spacing:-.02em">{title}</td></tr>'
+        rows = (f'<tr><td class="h1" style="font-family:{F};font-size:24px;line-height:1.3;font-weight:800;color:{INK};letter-spacing:-.02em">{title}</td></tr>'
                 + (f'<tr><td style="padding:10px 0 0;font-family:{F};font-size:15px;line-height:1.6;color:{BODY}">{lead}</td></tr>' if lead else ''))
         return f'<!--hero:{tone}|{eyebrow}-->{rows}<!--/hero-->'
     dark = THEME == 'c'
@@ -277,7 +277,7 @@ def page(fname, title, pre, body, audience='Anda menerima email ini karena memil
     .hero {{ padding:32px 22px 28px !important; }}
     .card {{ padding-left:22px !important; padding-right:22px !important; padding-bottom:32px !important; }}
     .help {{ padding:16px 18px !important; }}
-    .h1 {{ font-size:23px !important; }}
+    .h1 {{ font-size:21px !important; }}
     .amt {{ font-size:30px !important; }}
     .kvk, .kvv {{ display:block !important; width:100% !important; text-align:left !important; }}
     .sect, .secr {{ display:block !important; width:100% !important; text-align:left !important; }}
